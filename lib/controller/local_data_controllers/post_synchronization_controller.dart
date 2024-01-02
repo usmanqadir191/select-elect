@@ -6,6 +6,7 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -56,6 +57,9 @@ class PostSynchronizationController extends GetxController implements GetxServic
         politicianController.politicianDetailList.last.timelineListing?.removeAt(timelineIndex);
         politicianController.politicianDetailList.last.timelineListing
             ?.insert(timelineIndex, updatedPost);
+        politicianController.politicianDetailList.last.timelineListing?[timelineIndex].createdBy =
+            Get.find<UserController>().userModel.value;
+        politicianController.update();
       }
       int? myTimelineIndex = politicianController.politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == post.id);
@@ -63,6 +67,10 @@ class PostSynchronizationController extends GetxController implements GetxServic
         politicianController.politicianDetailList.last.timelineListing?.removeAt(myTimelineIndex);
         politicianController.politicianDetailList.last.timelineListing
             ?.insert(myTimelineIndex, updatedPost);
+        politicianController.update();
+        politicianController.politicianDetailList.last.timelineListing?[myTimelineIndex].createdBy =
+            Get.find<UserController>().userModel.value;
+        politicianController.update();
       }
       politicianController.update();
     }

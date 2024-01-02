@@ -52,9 +52,8 @@ class SearchEvent extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: 12.h),
                         minusWidth: Get.width - 100.w,
                         eventImageWidth: double.infinity,
-                        imageUrl: discoverSearchController
-                                .discoverSearchModel?.suggestedEvent?[index].page?.profileImage ??
-                            "",
+                        imageUrl:
+                            "${addBaseUrlToImagePath(discoverSearchController.discoverSearchModel?.suggestedEvent?[index].page?.profileImage)}",
                         eventTitle: event.title!,
                         pageTitle: event.partyDetail?.name ?? "",
                         location: discoverSearchController
@@ -80,7 +79,7 @@ class SearchEvent extends StatelessWidget {
                           if (response == true) {
                             discoverSearchController.discoverSearchModel?.suggestedEvent![index]
                                 .eventModel!.isGoing = event.isGoing == true ? false : true;
-                            Get.find<EventController>().update();
+                            discoverSearchController.update();
                           }
                         },
                         onTap: () {

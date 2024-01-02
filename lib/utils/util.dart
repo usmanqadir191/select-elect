@@ -89,13 +89,11 @@ class Util {
 
   ///image picker from camera and gallery
   ///
-  static Future<List<XFile>?> pickImage(
-      {ImageSource? source, bool? getMultiImages}) async {
+  static Future<List<XFile>?> pickImage({ImageSource? source, bool? getMultiImages}) async {
     List<XFile>? pickedImages;
     if (source == ImageSource.gallery) {
       if (getMultiImages != true) {
-        XFile? image = await imagePicker.pickImage(
-            source: ImageSource.gallery, imageQuality: 75);
+        XFile? image = await imagePicker.pickImage(source: ImageSource.gallery, imageQuality: 75);
         if (image != null) {
           pickedImages = [];
           pickedImages.add(image);
@@ -105,8 +103,7 @@ class Util {
       }
       return pickedImages;
     } else {
-      XFile? image = await imagePicker.pickImage(
-          source: ImageSource.camera, imageQuality: 75);
+      XFile? image = await imagePicker.pickImage(source: ImageSource.camera, imageQuality: 75);
       if (image != null) {
         pickedImages = [];
         pickedImages.add(image);
@@ -184,8 +181,7 @@ class Util {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: Get.size.width * 0.02),
+                            padding: EdgeInsets.symmetric(horizontal: Get.size.width * 0.02),
                             child: cropper,
                           ),
                         ),
@@ -247,9 +243,7 @@ class Util {
                                   title: AppTexts.search,
                                   isActive: true,
                                   titleStyle: AppTextStyle.bodyNormalBold
-                                      .copyWith(
-                                          fontSize: 16.sp,
-                                          color: AppColors.background),
+                                      .copyWith(fontSize: 16.sp, color: AppColors.background),
                                   onTap: () {
                                     Navigator.of(context).pop();
                                   },
@@ -277,9 +271,7 @@ class Util {
                                   title: AppTexts.search,
                                   isActive: true,
                                   titleStyle: AppTextStyle.bodyNormalBold
-                                      .copyWith(
-                                          fontSize: 16.sp,
-                                          color: AppColors.background),
+                                      .copyWith(fontSize: 16.sp, color: AppColors.background),
                                   onTap: () async {
                                     final result = await crop();
                                     // ignore: use_build_context_synchronously
@@ -390,8 +382,7 @@ class Util {
       snackPosition: SnackPosition.BOTTOM,
       titleText: Text(
         message,
-        style: AppTextStyle.bodyNormalRegular
-            .copyWith(color: AppColors.background),
+        style: AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.background),
       ),
       messageText: const SizedBox(),
       padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
@@ -543,8 +534,7 @@ class Util {
                     },
                     child: Text(
                       AppTexts.login,
-                      style: AppTextStyle.headingsH4
-                          .copyWith(color: AppColors.secondary),
+                      style: AppTextStyle.headingsH4.copyWith(color: AppColors.secondary),
                     ),
                   )
                 ],
@@ -830,8 +820,7 @@ class Util {
   static void verificationDialog({String? title}) {
     Get.dialog(
         AlertDialog(
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
+          contentPadding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 14.sp),
           backgroundColor: AppColors.generalPrimary.withOpacity(0.05),
           alignment: Alignment.center,
           shape: RoundedRectangleBorder(
@@ -861,8 +850,7 @@ class Util {
                     ),
                     Text(
                       title ?? AppTexts.verifying,
-                      style: AppTextStyle.bodySmallRegular
-                          .copyWith(fontSize: 12.sp),
+                      style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 12.sp),
                     ),
                   ],
                 ),
@@ -905,8 +893,7 @@ class Util {
                       autoFocused: true,
                       textInputAction: TextInputAction.next,
                       capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       onSaved: (value) {
                         ///TODO of name save
                       },
@@ -927,8 +914,7 @@ class Util {
                       autoFocused: true,
                       textInputAction: TextInputAction.next,
                       capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       onSaved: (value) {
                         ///TODO of email save
                       },
@@ -948,8 +934,7 @@ class Util {
                     style: AppTextStyle.bodySmallMedium,
                   ),
 
-                  GetBuilder<PoliticianController>(
-                      builder: (politicianController) {
+                  GetBuilder<PoliticianController>(builder: (politicianController) {
                     return ListView.builder(
                       itemCount: adminRoles.length,
                       shrinkWrap: true,
@@ -962,14 +947,12 @@ class Util {
                               margin: EdgeInsets.only(top: 8.h),
                               child: CommonRadioTile(
                                 isImageRequired: false,
-                                selectedValue: politicianController
-                                        .selectAdminRole.value.isNotEmpty
+                                selectedValue: politicianController.selectAdminRole.value.isNotEmpty
                                     ? politicianController.selectAdminRole.value
                                     : "",
                                 radioButtonValue: adminRoles[index],
                                 onPressed: () {
-                                  politicianController.selectAdminRole.value =
-                                      adminRoles[index];
+                                  politicianController.selectAdminRole.value = adminRoles[index];
                                   politicianController.update();
                                 },
                               ),
@@ -1089,8 +1072,7 @@ class Util {
                           });
                         });
                       },
-                      textStyle: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.primary),
+                      textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                     ),
                   )
                 ],
@@ -1157,16 +1139,13 @@ class Util {
                                       height: 40.w,
                                       width: 40.w,
                                       isPending: index == 1 ? true : false,
-                                      secImage: index == 1
-                                          ? AppAssets.commentSvg
-                                          : null,
+                                      secImage: index == 1 ? AppAssets.commentSvg : null,
                                     ),
                                     WidgetSpacer(
                                       width: 16.w,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           "Cory Skinner",
@@ -1176,9 +1155,7 @@ class Util {
                                         Text(
                                           "Address",
                                           style: AppTextStyle.bodySmallRegular
-                                              .copyWith(
-                                                  color: AppColors
-                                                      .generalSecondary),
+                                              .copyWith(color: AppColors.generalSecondary),
                                         ),
                                       ],
                                     ),
@@ -1188,9 +1165,7 @@ class Util {
                                   onTap: null,
                                   svg: AppAssets.check,
                                   showBorder: false,
-                                  fillColor: index == 0
-                                      ? AppColors.primary
-                                      : Colors.transparent,
+                                  fillColor: index == 0 ? AppColors.primary : Colors.transparent,
                                   boxShape: BoxShape.circle,
                                   splashRadius: 20,
                                   height: 24.h,
@@ -1215,9 +1190,9 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static feedPostActionButtonSheet(BuildContext context,
-      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum,
-      {bool? fromProfile = false, bool? isPoll = false}) {
+  static feedPostActionButtonSheet(
+      BuildContext context, GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum,
+      {bool? fromProfile = false, bool? isPoll = false, bool? isFromIssue = false}) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -1227,8 +1202,7 @@ class Util {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (isPoll == false)
-              listTileItemWidget(AppAssets.comment, AppTexts.comment,
-                  onTap: () {
+              listTileItemWidget(AppAssets.comment, AppTexts.comment, onTap: () {
                 Navigator.pop(context);
                 Get.put(CommentsController());
                 Get.find<CommentsController>().goToCommentsScreen(post);
@@ -1241,8 +1215,7 @@ class Util {
             if (isPoll == false)
               listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
                 Navigator.pop(context);
-                FlutterClipboard.copy("${post.description?.toString()}")
-                    .then((value) {
+                FlutterClipboard.copy("${post.description?.toString()}").then((value) {
                   Util.showToast("Copied");
                 });
               }),
@@ -1253,8 +1226,7 @@ class Util {
                   child: const CommonDivider(),
                 ),
             if (post.postMedia?.isNotEmpty ?? false)
-              listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos,
-                  onTap: () {
+              listTileItemWidget(AppAssets.download, AppTexts.downloadPhotos, onTap: () {
                 Get.back();
                 if (post.postMedia?.isNotEmpty ?? false) {
                   downloadMediaToDevice(post.postMedia!
@@ -1271,50 +1243,44 @@ class Util {
                 (post.userId == Get.find<UserController>().userModel.value.id))
               Column(
                 children: [
+                  if (isFromIssue == false)
+                    if (isPoll == false)
+                      listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy, onTap: () {
+                        Get.back();
+                        Get.find<HomeController>().createPostModel.value.postPrivacy =
+                            post.status == PostPrivacyEnum.public.name
+                                ? PostPrivacyEnum.public
+                                : post.status == PostPrivacyEnum.followers.name
+                                    ? PostPrivacyEnum.followers
+                                    : PostPrivacyEnum.private;
+                        Get.find<HomeController>().update();
+                        editPostPrivacyBottomSheet(context, post, timelineTypeEnum);
+                      }),
+                  if (isFromIssue == false)
+                    if (isPoll == false)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 4.h),
+                        child: const CommonDivider(),
+                      ),
                   if (isPoll == false)
-                    listTileItemWidget(AppAssets.lock, AppTexts.editPrivacy,
-                        onTap: () {
+                    listTileItemWidget(AppAssets.editSvg, AppTexts.editPost, onTap: () {
                       Get.back();
-                      Get.find<HomeController>()
-                              .createPostModel
-                              .value
-                              .postPrivacy =
-                          post.status == PostPrivacyEnum.public.name
-                              ? PostPrivacyEnum.public
-                              : post.status == PostPrivacyEnum.followers.name
-                                  ? PostPrivacyEnum.followers
-                                  : PostPrivacyEnum.private;
-                      Get.find<HomeController>().update();
-                      editPostPrivacyBottomSheet(
-                          context, post, timelineTypeEnum);
+                      Get.find<HomeController>().dataAssignmentToUpdatePost(post, timelineTypeEnum);
                     }),
                   if (isPoll == false)
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 4.h),
                       child: const CommonDivider(),
                     ),
-                  if (isPoll == false)
-                    listTileItemWidget(AppAssets.editSvg, AppTexts.editPost,
-                        onTap: () {
-                      Get.back();
-                      Get.find<HomeController>()
-                          .dataAssignmentToUpdatePost(post, timelineTypeEnum);
-                    }),
-                  if (isPoll == false)
-                    Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4.h),
-                      child: const CommonDivider(),
-                    ),
-                  listTileItemWidget(AppAssets.delete,
-                      isPoll! ? AppTexts.deletePoll : AppTexts.deletePost,
+                  listTileItemWidget(
+                      AppAssets.delete, isPoll! ? AppTexts.deletePoll : AppTexts.deletePost,
                       onTap: () {
                     Get.back();
-                    Util.deletePoliticianPage(AppTexts.deletePostConfirmation,
-                        AppTexts.deletePostDetail, () {
+                    Util.deletePoliticianPage(
+                        AppTexts.deletePostConfirmation, AppTexts.deletePostDetail, () {
                       Get.back();
-                      Get.find<CommonApiController>().deletePostRequest(
-                          post.id!,
-                          timelineTypeEnum: timelineTypeEnum);
+                      Get.find<CommonApiController>()
+                          .deletePostRequest(post.id!, timelineTypeEnum: timelineTypeEnum);
                     }, forPoliticianDeletion: false);
                   }),
                   if (isPoll == false)
@@ -1329,11 +1295,8 @@ class Util {
                             ? AppTexts.turnOffComments
                             : AppTexts.turnOnComments, onTap: () {
                       Get.back();
-                      Get.find<CommonApiController>()
-                          .turnOnOffCommentsRequestFunction(
-                              post.id!,
-                              timelineTypeEnum,
-                              post.commentStatus == 1 ? 0 : 1);
+                      Get.find<CommonApiController>().turnOnOffCommentsRequestFunction(
+                          post.id!, timelineTypeEnum, post.commentStatus == 1 ? 0 : 1);
                     }),
                   WidgetSpacer(
                     height: 4.h,
@@ -1342,16 +1305,12 @@ class Util {
               ),
             if (fromProfile == false &&
                 (post.userId != Get.find<UserController>().userModel.value.id))
-              listTileItemWidget(AppAssets.warning, AppTexts.reportPost,
-                  onTap: () {
+              listTileItemWidget(AppAssets.warning, AppTexts.reportPost, onTap: () {
                 Get.back();
-                Get.find<CommonApiController>().localReportModel?.reportableId =
-                    post.id;
-                Get.find<CommonApiController>()
-                    .localReportModel
-                    ?.reportableType = ReportTypeEnums.Post.name;
-                Get.toNamed(routeReport,
-                    arguments: {"reportFrom": AppTexts.post});
+                Get.find<CommonApiController>().localReportModel?.reportableId = post.id;
+                Get.find<CommonApiController>().localReportModel?.reportableType =
+                    ReportTypeEnums.Post.name;
+                Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.post});
               }),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 32.h,
@@ -1361,8 +1320,8 @@ class Util {
       ),
       backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       isScrollControlled: true,
       enableDrag: true,
@@ -1398,8 +1357,7 @@ class Util {
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign,
-                onTap: () {}),
+            listTileItemWidget(AppAssets.createCampaign, AppTexts.campaign, onTap: () {}),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
             )
@@ -1408,16 +1366,15 @@ class Util {
       ),
       backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       enableDrag: true,
     );
   }
 
   ///feed post reaction bottom sheet
-  static selectedCommentOptionBottomSheet(
-      BuildContext context, GlobalCommentModel commentModel,
+  static selectedCommentOptionBottomSheet(BuildContext context, GlobalCommentModel commentModel,
       {bool? isPublic = true}) {
     return Get.bottomSheet(
       Padding(
@@ -1430,16 +1387,14 @@ class Util {
             listTileItemWidget(AppAssets.comment, AppTexts.reply, onTap: () {
               log("reply on tap");
               try {
-                CommentsController commentsController =
-                    Get.find<CommentsController>();
-                commentsController.commentsHistoryListing.last
-                    .commentLocaleModel.value.isLongPress = false;
-                commentsController.commentsHistoryListing.last
-                    .commentLocaleModel.value.isReply = true;
-                commentsController.commentsHistoryListing.last
-                    .commentLocaleModel.value.parentId = commentModel.id!;
-                commentsController.commentsHistoryListing.last
-                        .commentLocaleModel.value.replyingTo =
+                CommentsController commentsController = Get.find<CommentsController>();
+                commentsController
+                    .commentsHistoryListing.last.commentLocaleModel.value.isLongPress = false;
+                commentsController.commentsHistoryListing.last.commentLocaleModel.value.isReply =
+                    true;
+                commentsController.commentsHistoryListing.last.commentLocaleModel.value.parentId =
+                    commentModel.id!;
+                commentsController.commentsHistoryListing.last.commentLocaleModel.value.replyingTo =
                     "${commentModel.user?.firstName ?? ""} ${commentModel.user?.lastName ?? ""}";
                 Navigator.pop(context);
                 commentsController.update();
@@ -1453,8 +1408,7 @@ class Util {
             ),
             listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
               Navigator.pop(context);
-              FlutterClipboard.copy("${commentModel.commentText?.toString()}")
-                  .then((value) {
+              FlutterClipboard.copy("${commentModel.commentText?.toString()}").then((value) {
                 Util.showToast("Copied");
               });
             }),
@@ -1464,15 +1418,11 @@ class Util {
                   height: 4.h,
                 ),
                 if (!isPublic! &&
-                    commentModel.userId ==
-                        Get.find<UserController>().userModel.value.id)
-                  listTileItemWidget(AppAssets.editSvg, AppTexts.editComment,
-                      onTap: () {
+                    commentModel.userId == Get.find<UserController>().userModel.value.id)
+                  listTileItemWidget(AppAssets.editSvg, AppTexts.editComment, onTap: () {
                     try {
-                      CommentsController commentsController =
-                          Get.find<CommentsController>();
-                      commentsController.commentsHistoryListing.last
-                              .commentLocaleModel.value =
+                      CommentsController commentsController = Get.find<CommentsController>();
+                      commentsController.commentsHistoryListing.last.commentLocaleModel.value =
                           CommentModel(
                               id: commentModel.id.toString(),
                               userId: commentModel.userId,
@@ -1480,11 +1430,8 @@ class Util {
                               commentImage: commentModel.commentImage,
                               text: commentModel.commentText,
                               parentId: commentModel.parentId);
-                      commentsController
-                          .commentsHistoryListing
-                          .last
-                          .commentTextController
-                          .text = commentModel.commentText ?? "";
+                      commentsController.commentsHistoryListing.last.commentTextController.text =
+                          commentModel.commentText ?? "";
                       Navigator.pop(context);
                       commentsController.update();
                       FocusScope.of(context).requestFocus();
@@ -1496,18 +1443,15 @@ class Util {
                   WidgetSpacer(
                     height: 4.h,
                   ),
-                if (commentModel.userId ==
-                        Get.find<UserController>().userModel.value.id ||
+                if (commentModel.userId == Get.find<UserController>().userModel.value.id ||
                     Get.find<CommentsController>()
                             .commentsHistoryListing
                             .last
                             .globalTimelineModel
                             ?.userId ==
                         Get.find<UserController>().userModel.value.id)
-                  listTileItemWidget(AppAssets.delete, AppTexts.deleteComment,
-                      onTap: () {
-                    CommentsController commentsController =
-                        Get.find<CommentsController>();
+                  listTileItemWidget(AppAssets.delete, AppTexts.deleteComment, onTap: () {
+                    CommentsController commentsController = Get.find<CommentsController>();
                     Navigator.pop(context);
                     commentsController.deleteComment(commentModel.id!,
                         parentId: commentModel.parentId);
@@ -1521,31 +1465,24 @@ class Util {
                         .globalTimelineModel
                         ?.userId ==
                     Get.find<UserController>().userModel.value.id)
-                  listTileItemWidget(
-                      commentModel.status == 1
-                          ? AppAssets.eyeCross
-                          : AppAssets.eye,
-                      commentModel.status == 1
-                          ? AppTexts.hideComment
-                          : AppTexts.showComment, onTap: () {
+                  listTileItemWidget(commentModel.status == 1 ? AppAssets.eyeCross : AppAssets.eye,
+                      commentModel.status == 1 ? AppTexts.hideComment : AppTexts.showComment,
+                      onTap: () {
                     Get.back();
-                    Get.find<CommentsController>().hideShowCommentRequest(
-                        commentModel.id!, commentModel.status == 1 ? 0 : 1);
+                    Get.find<CommentsController>()
+                        .hideShowCommentRequest(commentModel.id!, commentModel.status == 1 ? 0 : 1);
                   }),
               ],
             ),
             WidgetSpacer(
               height: 4.h,
             ),
-            listTileItemWidget(AppAssets.warning, AppTexts.reportComment,
-                onTap: () {
+            listTileItemWidget(AppAssets.warning, AppTexts.reportComment, onTap: () {
               Get.back();
-              Get.find<CommonApiController>().localReportModel?.reportableId =
-                  commentModel.id;
+              Get.find<CommonApiController>().localReportModel?.reportableId = commentModel.id;
               Get.find<CommonApiController>().localReportModel?.reportableType =
                   ReportTypeEnums.Comment.name;
-              Get.toNamed(routeReport,
-                  arguments: {"reportFrom": AppTexts.comment});
+              Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.comment});
             }),
             WidgetSpacer(
               height: MediaQuery.of(context).padding.bottom + 15.h,
@@ -1555,15 +1492,14 @@ class Util {
       ),
       backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       enableDrag: true,
     );
   }
 
-  static Widget listTileItemWidget(String iconPath, String title,
-      {Function()? onTap}) {
+  static Widget listTileItemWidget(String iconPath, String title, {Function()? onTap}) {
     return ListTile(
       onTap: onTap,
       dense: true,
@@ -1583,8 +1519,8 @@ class Util {
   }
 
   ///feed post reaction bottom sheet
-  static editPostPrivacyBottomSheet(BuildContext context,
-      GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
+  static editPostPrivacyBottomSheet(
+      BuildContext context, GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     return Get.bottomSheet(
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
@@ -1628,8 +1564,8 @@ class Util {
       ),
       backgroundColor: AppColors.background,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       elevation: 0,
       enableDrag: true,
     );
@@ -1785,8 +1721,7 @@ class Util {
     );
   }
 
-  static void deletePoliticianPage(
-      String title, String detail, Function() removeOnTap,
+  static void deletePoliticianPage(String title, String detail, Function() removeOnTap,
       {bool forPoliticianDeletion = true}) {
     Get.dialog(
       AlertDialog(
@@ -1814,8 +1749,7 @@ class Util {
                 ),
                 Text(
                   detail,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -1828,8 +1762,7 @@ class Util {
               TextButtonWidget(
                 label: AppTexts.remove,
                 onTap: removeOnTap,
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 8.w,
@@ -1839,13 +1772,11 @@ class Util {
                 onTap: () {
                   Get.back();
                   if (forPoliticianDeletion) {
-                    Get.find<PoliticianController>().isAdminSelect.value =
-                        false;
+                    Get.find<PoliticianController>().isAdminSelect.value = false;
                     Get.find<PoliticianController>().update();
                   }
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           )
@@ -1866,8 +1797,7 @@ class Util {
           ),
         ),
         content: StatefulBuilder(builder: (context, StateSetter setState) {
-          return GetBuilder<CommonApiController>(
-              builder: (commonApiController) {
+          return GetBuilder<CommonApiController>(builder: (commonApiController) {
             return Container(
               width: 335.w,
               // height: 40.h,
@@ -1881,9 +1811,7 @@ class Util {
                     children: [
                       Text(
                         isUpdate!
-                            ? (commonApiController
-                                    .positionOnIssueLocal?.value.title ??
-                                "")
+                            ? (commonApiController.positionOnIssueLocal?.value.title ?? "")
                             : AppTexts.addIssue,
                         style: AppTextStyle.headingsH5,
                       ),
@@ -1923,16 +1851,12 @@ class Util {
                         onSaved: (String? newValue) {},
                         onChanged: (String? newValue) {},
                         onItemSubmitted: (PositionOnIssueLocal value) {
-                          commonApiController.positionOnIssueLocal?.value
-                              .generalIssueId = value.id;
-                          commonApiController
-                              .positionOnIssueLocal?.value.orderId = value
-                                  .orderId ??
-                              commonApiController.positionOnIssues.length + 1;
-                          commonApiController.positionOnIssueLocal?.value
-                              .isGeneral = value.isGeneral;
-                          commonApiController.issueTitle.text =
-                              value.title ?? "";
+                          commonApiController.positionOnIssueLocal?.value.generalIssueId = value.id;
+                          commonApiController.positionOnIssueLocal?.value.orderId =
+                              value.orderId ?? commonApiController.positionOnIssues.length + 1;
+                          commonApiController.positionOnIssueLocal?.value.isGeneral =
+                              value.isGeneral;
+                          commonApiController.issueTitle.text = value.title ?? "";
                           commonApiController.update();
                         },
                         validator: (value) {
@@ -1945,28 +1869,27 @@ class Util {
                       CommonTextFieldNewWithLabel(
                           outerLabelText: '',
                           showLabel: false,
-                          initialText: commonApiController.positionOnIssueLocal
-                              ?.value.description?.description,
+                          initialText: commonApiController
+                              .positionOnIssueLocal?.value.description?.description,
                           hintText: AppTexts.writeYourPositionOnThisIssue,
                           maxLines: 5,
                           minLines: 5,
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 12.w, vertical: 12.h),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                           onSaved: (value) {
-                            commonApiController.positionOnIssueLocal?.value
-                                .description ??= IssueDescription();
-                            commonApiController.positionOnIssueLocal?.value
-                                .description?.description = value;
+                            commonApiController.positionOnIssueLocal?.value.description ??=
+                                IssueDescription();
+                            commonApiController
+                                .positionOnIssueLocal?.value.description?.description = value;
                             commonApiController.update();
                           },
                           validator: (value) {
                             return simpleValidator(value, null);
                           },
                           onChanged: (value) {
-                            commonApiController.positionOnIssueLocal?.value
-                                .description ??= IssueDescription();
-                            commonApiController.positionOnIssueLocal?.value
-                                .description?.description = value;
+                            commonApiController.positionOnIssueLocal?.value.description ??=
+                                IssueDescription();
+                            commonApiController
+                                .positionOnIssueLocal?.value.description?.description = value;
                             commonApiController.update();
                           },
                           filled: false),
@@ -1992,8 +1915,7 @@ class Util {
                     onTap: () {
                       Get.back();
                     },
-                    textStyle: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.primary),
+                    textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                   ),
                   WidgetSpacer(
                     width: 8.w,
@@ -2001,42 +1923,35 @@ class Util {
                   TextButtonWidget(
                     label: AppTexts.save,
                     onTap: () {
-                      if (commonApiController.issueFormKey.currentState!
-                          .validate()) {
+                      if (commonApiController.issueFormKey.currentState!.validate()) {
                         if (!isUpdate!) {
                           commonApiController.issueFormKey.currentState!.save();
-                          commonApiController
-                                  .positionOnIssueLocal?.value.orderId =
+                          commonApiController.positionOnIssueLocal?.value.orderId =
                               commonApiController.positionOnIssues.length + 1;
-                          commonApiController
-                                  .positionOnIssueLocal?.value.isGeneral =
-                              commonApiController
-                                  .positionOnIssueLocal?.value.isGeneral;
-                          commonApiController.positionOnIssueLocal?.value
-                              .pageId = commonApiController.pageId;
-                          commonApiController.positionOnIssueLocal?.value
-                              .title = commonApiController.issueTitle.text;
+                          commonApiController.positionOnIssueLocal?.value.isGeneral =
+                              commonApiController.positionOnIssueLocal?.value.isGeneral;
+                          commonApiController.positionOnIssueLocal?.value.pageId =
+                              commonApiController.pageId;
+                          commonApiController.positionOnIssueLocal?.value.title =
+                              commonApiController.issueTitle.text;
                           log("description => ${commonApiController.positionOnIssueLocal?.value.description?.description}");
                           commonApiController.createCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value);
                         } else {
                           log("in update request");
                           commonApiController.issueFormKey.currentState!.save();
-                          commonApiController
-                                  .positionOnIssueLocal?.value.orderId =
+                          commonApiController.positionOnIssueLocal?.value.orderId =
                               commonApiController.positionOnIssues.length + 1;
                           commonApiController.updateCustomIssueRequest(
                               commonApiController.positionOnIssueLocal!.value,
-                              isCustom: commonApiController.positionOnIssueLocal
-                                          ?.value.isGeneral ==
-                                      1
-                                  ? false
-                                  : true);
+                              isCustom:
+                                  commonApiController.positionOnIssueLocal?.value.isGeneral == 1
+                                      ? false
+                                      : true);
                         }
                       }
                     },
-                    textStyle: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.primary),
+                    textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                   ),
                 ],
               ),
@@ -2050,8 +1965,7 @@ class Util {
     );
   }
 
-  static void addGeneralPositionComment(
-      String title, PositionOnIssueLocal positionOnIssueLocal) {
+  static void addGeneralPositionComment(String title, PositionOnIssueLocal positionOnIssueLocal) {
     Get.dialog(
       AlertDialog(
           alignment: Alignment.center,
@@ -2061,8 +1975,7 @@ class Util {
             ),
           ),
           content: StatefulBuilder(builder: (context, StateSetter setState) {
-            return GetBuilder<CommonApiController>(
-                builder: (commonApiController) {
+            return GetBuilder<CommonApiController>(builder: (commonApiController) {
               return Container(
                 width: 335.w,
                 color: AppColors.white,
@@ -2080,17 +1993,15 @@ class Util {
                     CommonTextFieldNewWithLabel(
                         outerLabelText: '',
                         showLabel: false,
-                        initialText:
-                            positionOnIssueLocal.description?.description,
+                        initialText: positionOnIssueLocal.description?.description,
                         hintText: AppTexts.writeYourPositionOnThisIssue,
                         maxLines: 5,
                         minLines: 5,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
                           if (value.toString().trim().isNotEmpty) {
-                            commonApiController.positionOnIssueLocal?.value
-                                .description?.description = value!;
+                            commonApiController
+                                .positionOnIssueLocal?.value.description?.description = value!;
                             commonApiController.update();
                           }
                         },
@@ -2099,8 +2010,8 @@ class Util {
                         },
                         onChanged: (value) {
                           if (value.toString().trim().isNotEmpty) {
-                            commonApiController.positionOnIssueLocal?.value
-                                .description?.description = value!;
+                            commonApiController
+                                .positionOnIssueLocal?.value.description?.description = value!;
                             commonApiController.update();
                           }
                         },
@@ -2116,8 +2027,7 @@ class Util {
                           onTap: () {
                             Get.back();
                           },
-                          textStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.primary),
+                          textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                         ),
                         WidgetSpacer(
                           width: 8.w,
@@ -2125,12 +2035,10 @@ class Util {
                         TextButtonWidget(
                           label: AppTexts.save,
                           onTap: () {
-                            commonApiController.updateCustomIssueRequest(
-                                positionOnIssueLocal,
+                            commonApiController.updateCustomIssueRequest(positionOnIssueLocal,
                                 isCustom: false);
                           },
-                          textStyle: AppTextStyle.bodySmallBold
-                              .copyWith(color: AppColors.primary),
+                          textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                         ),
                       ],
                     )
@@ -2156,7 +2064,6 @@ class Util {
           content: StatefulBuilder(builder: (context, StateSetter setState) {
             return Container(
               width: 335.w,
-// height: 40.h,
               color: AppColors.white,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2171,8 +2078,8 @@ class Util {
                   ),
                   Text(
                     AppTexts.ownershipWarning,
-                    style: AppTextStyle.bodySmallRegular
-                        .copyWith(color: AppColors.generalSecondary),
+                    style:
+                        AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -2181,12 +2088,11 @@ class Util {
                         label: AppTexts.cancel,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.statesError500),
+                        textStyle:
+                            AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
                       ),
                       WidgetSpacer(
                         width: 8.w,
@@ -2195,14 +2101,11 @@ class Util {
                         label: AppTexts.transferOwner,
                         onTap: () {
                           Get.back();
-                          Get.find<PoliticianController>().isAdminSelect.value =
-                              false;
+                          Get.find<PoliticianController>().isAdminSelect.value = false;
                           Get.find<PoliticianController>().update();
-                          Util.showToast(
-                              AppTexts.transferOwnershipRequestSubmission);
+                          Util.showToast(AppTexts.transferOwnershipRequestSubmission);
                         },
-                        textStyle: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.primary),
+                        textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
                       ),
                     ],
                   )
@@ -2225,6 +2128,9 @@ class Util {
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       backgroundColor: AppColors.white,
       enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       StatefulBuilder(builder: (context, StateSetter setState) {
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -2239,17 +2145,17 @@ class Util {
               WidgetSpacer(
                 height: 16.h,
               ),
-              NotificationSheetTile(
-                iconUrl: AppAssets.profileBorder,
-                heading: AppTexts.myProfile,
-                onTap: () {},
-              ),
+              // NotificationSheetTile(
+              //   iconUrl: AppAssets.profileBorder,
+              //   heading: AppTexts.myProfile,
+              //   onTap: () {},
+              // ),
               NotificationSheetTile(
                 iconUrl: AppAssets.politicianIcon,
-                heading: AppTexts.politicians,
+                heading: AppTexts.politician,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.politicians);
+                  notificationSortFilter(AppTexts.politicians, PageTypeEnums.Politician.name);
                 },
               ),
               NotificationSheetTile(
@@ -2257,7 +2163,7 @@ class Util {
                 heading: AppTexts.party,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.party);
+                  notificationSortFilter(AppTexts.party, PageTypeEnums.Political_Party.name);
                 },
               ),
               NotificationSheetTile(
@@ -2265,7 +2171,7 @@ class Util {
                 heading: AppTexts.organization,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.organization);
+                  notificationSortFilter(AppTexts.organization, PageTypeEnums.Organization.name);
                 },
               ),
               NotificationSheetTile(
@@ -2273,7 +2179,15 @@ class Util {
                 heading: AppTexts.vendor,
                 onTap: () {
                   Get.back();
-                  notificationSortFilter(AppTexts.vendor);
+                  notificationSortFilter(AppTexts.vendor, PageTypeEnums.Business.name);
+                },
+              ),
+              NotificationSheetTile(
+                iconUrl: AppAssets.calenderIconSvg,
+                heading: AppTexts.events,
+                onTap: () {
+                  Get.back();
+                  notificationSortFilter(AppTexts.events, PageTypeEnums.Event.name);
                 },
               ),
               WidgetSpacer(
@@ -2288,6 +2202,7 @@ class Util {
 
   static void notificationSortFilter(
     String filterHeading,
+    String pageName,
   ) {
     Get.bottomSheet(
       ignoreSafeArea: false,
@@ -2298,53 +2213,167 @@ class Util {
       barrierColor: AppColors.generalPrimary.withOpacity(0.6),
       backgroundColor: AppColors.white,
       enableDrag: false,
+      shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r))),
       StatefulBuilder(builder: (context, StateSetter setState) {
-        return GetBuilder<NotificationController>(
-            builder: (notificationController) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  filterHeading,
-                  style: AppTextStyle.headingH6,
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                ListView.builder(
-                  itemCount: notificationPageFilter.length,
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
-                      child: CommonRadioTile(
-                        isImageRequired: false,
-                        selectedValue: notificationController
-                                .selectedSortFilter.value.isNotEmpty
-                            ? notificationController.selectedSortFilter.value
-                            : "",
-                        radioButtonValue: notificationPageFilter[index],
-                        onPressed: () {
-                          notificationController.updateSelectSortFilter(
-                              notificationPageFilter[index]);
-// homeController.updateEndorseSelectedIndex(index);
+        return GetBuilder<NotificationController>(builder: (notificationController) {
+          return GetBuilder<UserController>(builder: (userController) {
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    filterHeading,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  if (pageName == PageTypeEnums.Politician.name)
+                    ListView.builder(
+                      itemCount: userController.politicianList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.politicianList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.politicianList?[index].name ?? "");
+                              log("${notificationController.selectedSortFilter.value}");
+                              // homeController.updateEndorseSelectedIndex(index);
 
-//log(homeController.selectedEndorseIndex.toString());
-                        },
-                      ),
-                    );
-                  },
-                ),
-                WidgetSpacer(
-                  height: Platform.isIOS ? 28.h : 15.h,
-                )
-              ],
-            ),
-          );
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Political_Party.name)
+                    ListView.builder(
+                      itemCount: userController.partyList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.partyList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.partyList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Organization.name)
+                    ListView.builder(
+                      itemCount: userController.organizationList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.organizationList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.organizationList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Business.name)
+                    ListView.builder(
+                      itemCount: userController.businessList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.businessList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.businessList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  if (pageName == PageTypeEnums.Event.name)
+                    ListView.builder(
+                      itemCount: userController.eventList?.length ?? 0,
+                      shrinkWrap: true,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.h),
+                          child: CommonRadioTile(
+                            isImageRequired: false,
+                            selectedValue:
+                                notificationController.selectedSortFilter.value.isNotEmpty
+                                    ? notificationController.selectedSortFilter.value
+                                    : "",
+                            radioButtonValue: userController.eventList?[index].name ?? "",
+                            onPressed: () {
+                              notificationController.updateSelectSortFilter(
+                                  userController.eventList?[index].name ?? "");
+
+                              // homeController.updateEndorseSelectedIndex(index);
+
+                              //log(homeController.selectedEndorseIndex.toString());
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  WidgetSpacer(
+                    height: Platform.isIOS ? 28.h : 15.h,
+                  )
+                ],
+              ),
+            );
+          });
         });
       }),
     );
@@ -2445,16 +2474,13 @@ class Util {
                                       height: 40.w,
                                       width: 40.w,
                                       isPending: index == 1 ? true : false,
-                                      secImage: index == 1
-                                          ? AppAssets.commentSvg
-                                          : null,
+                                      secImage: index == 1 ? AppAssets.commentSvg : null,
                                     ),
                                     WidgetSpacer(
                                       width: 16.w,
                                     ),
                                     Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           "Cory Skinner",
@@ -2464,9 +2490,7 @@ class Util {
                                         Text(
                                           "Address",
                                           style: AppTextStyle.bodySmallRegular
-                                              .copyWith(
-                                                  color: AppColors
-                                                      .generalSecondary),
+                                              .copyWith(color: AppColors.generalSecondary),
                                         ),
                                       ],
                                     ),
@@ -2476,9 +2500,7 @@ class Util {
                                   onTap: null,
                                   svg: AppAssets.check,
                                   showBorder: false,
-                                  fillColor: index == 0
-                                      ? AppColors.primary
-                                      : Colors.transparent,
+                                  fillColor: index == 0 ? AppColors.primary : Colors.transparent,
                                   boxShape: BoxShape.circle,
                                   splashRadius: 20,
                                   height: 24.h,
@@ -2609,8 +2631,7 @@ class Util {
                 ),
                 Text(
                   AppTexts.doYouWantToExitThisApp,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -2626,8 +2647,7 @@ class Util {
                   Get.back();
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 10.w,
@@ -2637,8 +2657,7 @@ class Util {
                 onTap: () {
                   SystemNavigator.pop();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -2658,8 +2677,7 @@ class Util {
         AlertDialog(
           backgroundColor: AppColors.background,
           // alignment: Alignment.center,
-          contentPadding:
-              EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+          contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
           shadowColor: Colors.transparent,
           insetPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
           shape: RoundedRectangleBorder(
@@ -2693,9 +2711,8 @@ class Util {
                             isRequired: true,
                             hintText: Text(
                               AppTexts.startYear,
-                              style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: AppColors.generalPlaceHolder),
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                             ),
                             items: years
                                 .map((String item) => DropdownMenuItem<String>(
@@ -2711,18 +2728,15 @@ class Util {
                             },
                             onSaved: (value) {
                               if (value != null) {
-                                jobController
-                                    .localJobEducation.value.startYear = value;
+                                jobController.localJobEducation.value.startYear = value;
                                 jobController.update();
                               }
                               return null;
                             },
                             onChanged: (dynamic value) {
                               if (value != null) {
-                                jobController
-                                    .localJobEducation.value.startYear = value;
-                                jobController.localJobEducation.value.endYear =
-                                    null;
+                                jobController.localJobEducation.value.startYear = value;
+                                jobController.localJobEducation.value.endYear = null;
                                 // Get.find<AppConfigController>()
                                 //     .getEndYearList(int.parse(value));
                                 jobController.update();
@@ -2741,9 +2755,8 @@ class Util {
                             isRequired: true,
                             hintText: Text(
                               AppTexts.endYear,
-                              style: AppTextStyle.bodyNormalRegular.copyWith(
-                                  fontSize: 14.sp,
-                                  color: AppColors.generalPlaceHolder),
+                              style: AppTextStyle.bodyNormalRegular
+                                  .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                             ),
                             items: years
                                 .map((String item) => DropdownMenuItem<String>(
@@ -2759,16 +2772,14 @@ class Util {
                             },
                             onSaved: (value) {
                               if (value != null) {
-                                jobController.localJobEducation.value.endYear =
-                                    value;
+                                jobController.localJobEducation.value.endYear = value;
                                 jobController.update();
                               }
                               return null;
                             },
                             onChanged: (dynamic value) {
                               if (value != null) {
-                                jobController
-                                    .localJobEducation.value.startYear = value;
+                                jobController.localJobEducation.value.startYear = value;
                                 jobController.update();
                               }
                               return null;
@@ -2784,14 +2795,10 @@ class Util {
                       children: [
                         CommonCheckboxButton(
                           onTap: () {
-                            if (jobController
-                                    .localJobEducation.value.iStillStudy ==
-                                true) {
-                              jobController
-                                  .localJobEducation.value.iStillStudy = false;
+                            if (jobController.localJobEducation.value.iStillStudy == true) {
+                              jobController.localJobEducation.value.iStillStudy = false;
                             } else {
-                              jobController
-                                  .localJobEducation.value.iStillStudy = true;
+                              jobController.localJobEducation.value.iStillStudy = true;
                             }
                             jobController.update();
                           },
@@ -2799,13 +2806,10 @@ class Util {
                           // showBorder: false,
                           // fillColor: AppColors.primary,
                           showBorder:
-                              jobController.localJobEducation.value.iStillStudy!
-                                  ? false
-                                  : true,
-                          fillColor:
-                              jobController.localJobEducation.value.iStillStudy!
-                                  ? AppColors.primary
-                                  : AppColors.background,
+                              jobController.localJobEducation.value.iStillStudy! ? false : true,
+                          fillColor: jobController.localJobEducation.value.iStillStudy!
+                              ? AppColors.primary
+                              : AppColors.background,
                           boxShape: BoxShape.circle,
                           splashRadius: 20,
                           height: 24.h,
@@ -2816,21 +2820,16 @@ class Util {
                         ),
                         GestureDetector(
                           onTap: () {
-                            if (jobController
-                                    .localJobEducation.value.iStillStudy ==
-                                true) {
-                              jobController
-                                  .localJobEducation.value.iStillStudy = false;
+                            if (jobController.localJobEducation.value.iStillStudy == true) {
+                              jobController.localJobEducation.value.iStillStudy = false;
                             } else {
-                              jobController
-                                  .localJobEducation.value.iStillStudy = true;
+                              jobController.localJobEducation.value.iStillStudy = true;
                             }
                             jobController.update();
                           },
                           child: Text(
                             AppTexts.iStillStudyHere,
-                            style: AppTextStyle.bodyNormalRegular
-                                .copyWith(fontSize: 16),
+                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                           ),
                         ),
                       ],
@@ -2842,18 +2841,15 @@ class Util {
                         outerLabelText: AppTexts.degreeName,
                         isRequired: true,
                         hintText: "e.g. Lawyer",
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          jobController.localJobEducation.value.degreeName =
-                              value;
+                          jobController.localJobEducation.value.degreeName = value;
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          jobController.localJobEducation.value.degreeName =
-                              value;
+                          jobController.localJobEducation.value.degreeName = value;
                         },
                         filled: false),
                     WidgetSpacer(
@@ -2863,18 +2859,15 @@ class Util {
                         outerLabelText: AppTexts.instituteName,
                         isRequired: true,
                         hintText: "e.g. Yale",
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          jobController.localJobEducation.value.instituteName =
-                              value;
+                          jobController.localJobEducation.value.instituteName = value;
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          jobController.localJobEducation.value.instituteName =
-                              value;
+                          jobController.localJobEducation.value.instituteName = value;
                         },
                         filled: false),
                     WidgetSpacer(
@@ -2887,8 +2880,8 @@ class Util {
                             title: AppTexts.addEducation,
                             isActive: true,
                             padding: EdgeInsets.symmetric(vertical: 10.h),
-                            titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                                fontSize: 16.sp, color: AppColors.background),
+                            titleStyle: AppTextStyle.bodyNormalBold
+                                .copyWith(fontSize: 16.sp, color: AppColors.background),
                             onTap: () {
                               jobController.addEducationToList();
                               // if (formKey.currentState!.validate()) {
@@ -2931,8 +2924,7 @@ class Util {
     Get.dialog(
         AlertDialog(
           backgroundColor: AppColors.background,
-          contentPadding:
-              EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+          contentPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
           shadowColor: Colors.transparent,
           insetPadding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
           shape: RoundedRectangleBorder(
@@ -2960,8 +2952,8 @@ class Util {
                   isRequired: true,
                   hintText: Text(
                     AppTexts.startYear,
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                        fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: years
                       .map((String item) => DropdownMenuItem<String>(
@@ -3027,8 +3019,7 @@ class Util {
                       },
                       child: Text(
                         AppTexts.iStillWorkHere,
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 16),
+                        style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
                       ),
                     ),
                   ],
@@ -3040,8 +3031,7 @@ class Util {
                     outerLabelText: AppTexts.description,
                     isRequired: true,
                     hintText: "e.g. Lawyer",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {},
                     validator: (value) {
                       return null;
@@ -3055,8 +3045,7 @@ class Util {
                     outerLabelText: AppTexts.organizationName,
                     isRequired: true,
                     hintText: "e.g. Yale",
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {},
                     validator: (value) {
                       return null;
@@ -3073,8 +3062,8 @@ class Util {
                         title: AppTexts.addExperience,
                         isActive: true,
                         padding: EdgeInsets.symmetric(vertical: 10.h),
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
                         onTap: () {
                           Get.toNamed(routeApplyJob);
                         },
@@ -3189,9 +3178,7 @@ class Util {
                   height: 16.h,
                 ),
                 ListView.builder(
-                  itemCount: Get.find<AppConfigController>()
-                      .covertMapIntoList()
-                      .length,
+                  itemCount: Get.find<AppConfigController>().covertMapIntoList().length,
                   shrinkWrap: true,
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
@@ -3210,8 +3197,7 @@ class Util {
                           transferOnTap: () {
                             setState(() {
                               jobController.jobSearchModel.value.jobType =
-                                  Get.find<AppConfigController>()
-                                      .covertMapIntoList()[index];
+                                  Get.find<AppConfigController>().covertMapIntoList()[index];
                               jobController.update();
                               choosenIndex = index;
                             });
@@ -3219,25 +3205,13 @@ class Util {
                             Get.back();
                           },
                         ),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           WidgetSpacer(
                             height: 5.h,
                           ),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           const CommonDivider(),
-                        if (index !=
-                            Get.find<AppConfigController>()
-                                    .covertMapIntoList()
-                                    .length -
-                                1)
+                        if (index != Get.find<AppConfigController>().covertMapIntoList().length - 1)
                           WidgetSpacer(
                             height: 10.h,
                           ),
@@ -3350,8 +3324,7 @@ class Util {
     );
   }
 
-  void createPostOrPoll(
-      int typeId, PageTypeEnums type, TimelineTypeEnums timelineTypeEnum,
+  void createPostOrPoll(int typeId, PageTypeEnums type, TimelineTypeEnums timelineTypeEnum,
       {bool? isIssue = false}) {
     Get.bottomSheet(
       ignoreSafeArea: false,
@@ -3393,12 +3366,10 @@ class Util {
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
                   homeController.createPostModel.value.typeId = typeId;
-                  homeController.createPostModel.value.type =
-                      PageTypeEnums.User;
+                  homeController.createPostModel.value.type = PageTypeEnums.User;
                   homeController.createPostModel.value.pageType = type;
                   homeController.createPostModel.value.isPoll = false;
-                  homeController.createPostModel.value.timelineTypeEnum =
-                      timelineTypeEnum;
+                  homeController.createPostModel.value.timelineTypeEnum = timelineTypeEnum;
                   homeController.update();
                   Get.back();
                   Get.toNamed(routeCreatePost);
@@ -3429,8 +3400,7 @@ class Util {
                     // homeController.createPostModel.value.typeId =
                     //     Get.find<UserController>().userModel.value.id!;
                     homeController.createPostModel.value.typeId = typeId;
-                    homeController.createPostModel.value.type =
-                        PageTypeEnums.User;
+                    homeController.createPostModel.value.type = PageTypeEnums.User;
                     homeController.createPostModel.value.pageType = type;
                     homeController.createPostModel.value.isPoll = true;
                     homeController.update();
@@ -3528,19 +3498,16 @@ class Util {
                             isRequired: false,
                             hintText: AppTexts.min,
                             showLabel: false,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController
-                                  .localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.minPrice = value;
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController
-                                  .localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.minPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3554,22 +3521,17 @@ class Util {
                             isRequired: false,
                             hintText: AppTexts.max,
                             showLabel: false,
-                            contentPadding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 12.h),
+                            contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController
-                                  .localProductSearch.value.maxPrice = value;
-                              log(vendorController
-                                  .localProductSearch.value.maxPrice
-                                  .toString());
+                              vendorController.localProductSearch.value.maxPrice = value;
+                              log(vendorController.localProductSearch.value.maxPrice.toString());
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController
-                                  .localProductSearch.value.maxPrice = value;
+                              vendorController.localProductSearch.value.maxPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3632,8 +3594,7 @@ class Util {
                 ),
                 Text(
                   AppTexts.areYouSureYouWantToLogout,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -3649,8 +3610,7 @@ class Util {
                   Util.showLoading(AppTexts.pleaseWait);
                   Get.find<UserController>().logoutFromServerRequest();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 10.w,
@@ -3660,8 +3620,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -3702,8 +3661,7 @@ class Util {
                 ),
                 Text(
                   AppTexts.deleteMyAccountAlertMessage,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
               ],
             ),
@@ -3718,8 +3676,7 @@ class Util {
                 onTap: () {
                   Get.find<UserController>().deactivateMyAccountRequest();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.statesError500),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
               ),
               WidgetSpacer(
                 width: 10.w,
@@ -3729,8 +3686,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),
@@ -3776,8 +3732,7 @@ class Util {
                     children: <TextSpan>[
                       TextSpan(
                         text: supportEmail,
-                        style: AppTextStyle.bodySmallMedium
-                            .copyWith(color: AppColors.miscBlue),
+                        style: AppTextStyle.bodySmallMedium.copyWith(color: AppColors.miscBlue),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
                             await sendEmail(supportEmail, "subject", "body");
@@ -3799,8 +3754,7 @@ class Util {
                 onTap: () {
                   Get.back();
                 },
-                textStyle: AppTextStyle.bodySmallBold
-                    .copyWith(color: AppColors.primary),
+                textStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.primary),
               ),
             ],
           ),

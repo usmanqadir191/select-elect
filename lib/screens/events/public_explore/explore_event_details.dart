@@ -85,6 +85,7 @@ class ExploreEventDetails extends StatelessWidget {
                       controller: eventController.eventProfileScrollController,
                       floatHeaderSlivers: false,
                       headerSliverBuilder: (context, innerBoxIsScrolled) {
+                        print("--->${eventController.eventsDetails.last.eventDetails?.isGoing}");
                         return [
                           SliverToBoxAdapter(
                               child: CommonEventDetailHeader(
@@ -96,6 +97,10 @@ class ExploreEventDetails extends StatelessWidget {
                                 "",
                             eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
                             level: eventController.eventsDetails.last.eventDetails!.level!.name!,
+                            isGoing:
+                                eventController.eventsDetails.last.eventDetails?.isGoing == true
+                                    ? true
+                                    : false,
                             tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
                             goingOnTap: () {
                               ///Todo :-- Going Tap

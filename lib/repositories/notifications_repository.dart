@@ -8,14 +8,11 @@ import 'package:select_elect/model/global/general_response_model.dart';
 class NotificationsRepository extends ApiHelper {
   ///function to get notifications listing
   ///
-  Future<GeneralResponseModel?>? getNotificationsListingRepo(
-      {Map<String, String>? params}) async {
+  Future<GeneralResponseModel?>? getNotificationsListingRepo({Map<String, String>? params}) async {
     try {
       dynamic resultData = await super.get(
           "notificationsListing",
-          super
-              .getApiUrls()[notificationsListing]!
-              .replace(queryParameters: params),
+          super.getApiUrls()[notificationsListing]!.replace(queryParameters: params),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -33,8 +30,7 @@ class NotificationsRepository extends ApiHelper {
           "markAsReadNotifications",
           id == null
               ? super.getApiUrls()[markAsReadUnReadNotification]!
-              : Uri.parse(
-                  "${super.getApiUrls()[markAsReadUnReadNotification]!}$id"),
+              : Uri.parse("${super.getApiUrls()[markAsReadUnReadNotification]!}/$id"),
           super.getAuthHeader(),
           {"status": status});
       return GeneralResponseModel.fromJson(resultData);
@@ -53,8 +49,7 @@ class NotificationsRepository extends ApiHelper {
           "markAsUnreadNotifications",
           id == null
               ? super.getApiUrls()[markAsReadUnReadNotification]!
-              : Uri.parse(
-                  "${super.getApiUrls()[markAsReadUnReadNotification]!}$id"),
+              : Uri.parse("${super.getApiUrls()[markAsReadUnReadNotification]!}$id"),
           super.getAuthHeader(),
           {"status": status});
       return GeneralResponseModel.fromJson(resultData);
@@ -72,17 +67,12 @@ class NotificationsRepository extends ApiHelper {
       IosDeviceInfo? iosDeviceInfo,
       String deviceToken) async {
     try {
-      dynamic resultData = await super.post(
-          "saveDeviceInfo",
-          super.getApiUrls()[saveUserDevice]!,
+      dynamic resultData = await super.post("saveDeviceInfo", super.getApiUrls()[saveUserDevice]!,
           super.getAuthHeader(), <String, dynamic>{
-        "udid": androidDeviceInfo == null
-            ? iosDeviceInfo?.identifierForVendor
-            : androidDeviceInfo.id,
+        "udid":
+            androidDeviceInfo == null ? iosDeviceInfo?.identifierForVendor : androidDeviceInfo.id,
         "device_token": deviceToken,
-        "type": androidDeviceInfo == null
-            ? DeviceTypeEnums.ios.name
-            : DeviceTypeEnums.android.name
+        "type": androidDeviceInfo == null ? DeviceTypeEnums.ios.name : DeviceTypeEnums.android.name
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {

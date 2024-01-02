@@ -1332,7 +1332,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           await politicianRepository.announceCandidacyRepo(announceCandidacyModel);
       if (generalResponseModel?.status?.success == true) {
         localAnnounceCandidacy.value = AnnounceCandidacyModel();
-        await getPoliticianDetailRequest(politicianDetailList.last.politicianDetailModel.id!);
+        await getPoliticianDetailRequest(currentPoliticianId.value);
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         if (fromProfile!) {

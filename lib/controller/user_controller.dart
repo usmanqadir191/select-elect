@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:select_elect/model/global/page.dart' as page;
 
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -46,6 +47,13 @@ class UserController extends GetxController
   RxString currentAddress = "".obs;
   Position? currentPosition;
 
+  ///User pages
+  List<page.Page>? politicianList;
+  List<page.Page>? partyList;
+  List<page.Page>? organizationList;
+  List<page.Page>? businessList;
+  List<page.Page>? eventList;
+
   ///report a problem
   Rx<LocalReportProblemModel> localReportProblem = LocalReportProblemModel().obs;
   GlobalKey<FormState> reportProblemKey = GlobalKey();
@@ -63,6 +71,7 @@ class UserController extends GetxController
     Get.find<AppConfigController>().getCandidacyRelatedData();
     super.onInit();
     listenToUserProfileScrollingState();
+    getUserAllPagesRequest();
   }
 
   updateIsGuest(bool value) {
@@ -617,6 +626,7 @@ class UserController extends GetxController
     }
   }
 
+  ///report a problem
   Future<GeneralResponseModel?> reportAppProblemRequest() async {
     Util.showLoading(AppTexts.pleaseWait);
     GeneralResponseModel? generalResponseModel =
@@ -634,6 +644,31 @@ class UserController extends GetxController
       Util.showToast(generalResponseModel!.status!.message!);
     } else {
       Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///get user all pages
+  Future<GeneralResponseModel?> getUserAllPagesRequest() async {
+    GeneralResponseModel? generalResponseModel = await UserRepository().getUserPagesRepo();
+    if (generalResponseModel?.status?.success == true) {
+      partyList = List<page.Page>.from(
+          generalResponseModel?.data['Political Party'].map((e) => page.Page.fromJson(e))).toList();
+      politicianList = List<page.Page>.from(
+          generalResponseModel?.data['Politician'].map((e) => page.Page.fromJson(e))).toList();
+
+      organizationList = List<page.Page>.from(
+          generalResponseModel?.data['Organization'].map((e) => page.Page.fromJson(e))).toList();
+      eventList = List<page.Page>.from(
+          generalResponseModel?.data['Event'].map((e) => page.Page.fromJson(e))).toList();
+      businessList = List<page.Page>.from(
+          generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
+      update();
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      Util.showToast(generalResponseModel!.status!.message!);
+    } else {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;

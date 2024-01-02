@@ -46,6 +46,7 @@ class NewsFeedWidget extends StatelessWidget {
   final bool? showPostUserData, showPostStates;
   final Color? postBgColor;
   final bool? showCreatedBy;
+  final bool? isFromIssue;
 
   const NewsFeedWidget(
       {super.key,
@@ -67,6 +68,7 @@ class NewsFeedWidget extends StatelessWidget {
       this.showPostUserData = true,
       this.showPostStates = true,
       this.postBgColor,
+      this.isFromIssue,
       this.showCreatedBy = false});
 
   @override
@@ -93,32 +95,21 @@ class NewsFeedWidget extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             GestureDetector(
-                              onTap: fromProfile == false
-                                  ? goToProfileDetailsFromPosts
-                                  : null,
+                              onTap: fromProfile == false ? goToProfileDetailsFromPosts : null,
                               child: UserAvatar(
                                 radius: 20.h,
                                 showCreatedBy: showCreatedBy,
-                                imagePath: returnImageForPost(
-                                    globalTimelineModel?.user),
-                                errorText: splitFullNameToFirstAndLastName(
-                                    title ?? ""),
-                                userErrorText:
-                                    globalTimelineModel?.user?.page != null &&
-                                            globalTimelineModel?.createdBy !=
-                                                null
-                                        ? splitFullNameToFirstAndLastName(
-                                            globalTimelineModel!
-                                                    .createdBy!.firstName! +
-                                                (globalTimelineModel!
-                                                        .createdBy!.lastName ??
-                                                    ""))
-                                        : null,
-                                userImagePath:
-                                    globalTimelineModel?.user?.page != null
-                                        ? returnImageForPost(
-                                            globalTimelineModel?.createdBy)
-                                        : null,
+                                imagePath: returnImageForPost(globalTimelineModel?.user),
+                                errorText: splitFullNameToFirstAndLastName(title ?? ""),
+                                userErrorText: globalTimelineModel?.user?.page != null &&
+                                        globalTimelineModel?.createdBy != null
+                                    ? splitFullNameToFirstAndLastName(
+                                        globalTimelineModel!.createdBy!.firstName! +
+                                            (globalTimelineModel!.createdBy!.lastName ?? ""))
+                                    : null,
+                                userImagePath: globalTimelineModel?.user?.page != null
+                                    ? returnImageForPost(globalTimelineModel?.createdBy)
+                                    : null,
                               ),
                             ),
                             WidgetSpacer(
@@ -132,15 +123,13 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
                                     GestureDetector(
-                                      onTap: fromProfile == false
-                                          ? goToProfileDetailsFromPosts
-                                          : null,
-                                      child: Text(title ?? "@user",
-                                          style: AppTextStyle.bodySmallBold),
+                                      onTap:
+                                          fromProfile == false ? goToProfileDetailsFromPosts : null,
+                                      child:
+                                          Text(title ?? "@user", style: AppTextStyle.bodySmallBold),
                                     ),
                                     if (fromProfile != true &&
-                                        isShowFollowOnTimeLineCopy(
-                                            globalTimelineModel!))
+                                        isShowFollowOnTimeLineCopy(globalTimelineModel!))
                                       Row(
                                         children: [
                                           WidgetSpacer(
@@ -151,8 +140,7 @@ class NewsFeedWidget extends StatelessWidget {
                                             width: 3,
                                             decoration: const BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                color:
-                                                    AppColors.generalSecondary),
+                                                color: AppColors.generalSecondary),
                                           ),
                                           WidgetSpacer(
                                             width: 5.w,
@@ -163,12 +151,8 @@ class NewsFeedWidget extends StatelessWidget {
                                               onTap: followOnTap,
                                               child: Text(
                                                 AppTexts.follow,
-                                                style: AppTextStyle
-                                                    .bodySmallBold
-                                                    .copyWith(
-                                                        color: AppColors
-                                                            .secondary500,
-                                                        fontSize: 14.sp),
+                                                style: AppTextStyle.bodySmallBold.copyWith(
+                                                    color: AppColors.secondary500, fontSize: 14.sp),
                                               ),
                                             ),
                                           )
@@ -180,32 +164,20 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    if (globalTimelineModel?.createdBy !=
-                                            null &&
-                                        showCreatedBy!)
+                                    if (globalTimelineModel?.createdBy != null && showCreatedBy!)
                                       Text(
-                                        globalTimelineModel!
-                                                .createdBy!.firstName! +
-                                            (globalTimelineModel!
-                                                        .createdBy!.lastName !=
-                                                    null
+                                        globalTimelineModel!.createdBy!.firstName! +
+                                            (globalTimelineModel!.createdBy!.lastName != null
                                                 ? " ${globalTimelineModel!.createdBy!.lastName ?? ""} • "
                                                 : ""),
-                                        style: AppTextStyle.captionRegular
-                                            .copyWith(
-                                                fontSize: 12.sp,
-                                                color:
-                                                    AppColors.generalSecondary),
+                                        style: AppTextStyle.captionRegular.copyWith(
+                                            fontSize: 12.sp, color: AppColors.generalSecondary),
                                       ),
                                     Text(
-                                      postTimeFormat(globalTimelineModel
-                                              ?.updatedAt ??
+                                      postTimeFormat(globalTimelineModel?.updatedAt ??
                                           DateTime.now().toUtc().toString()),
-                                      style: AppTextStyle.captionRegular
-                                          .copyWith(
-                                              fontSize: 12.sp,
-                                              color:
-                                                  AppColors.generalSecondary),
+                                      style: AppTextStyle.captionRegular.copyWith(
+                                          fontSize: 12.sp, color: AppColors.generalSecondary),
                                     ),
                                     WidgetSpacer(
                                       width: 4.w,
@@ -243,9 +215,8 @@ class NewsFeedWidget extends StatelessWidget {
                             Util.feedPostActionButtonSheet(
                                 context, globalTimelineModel!, timelineTypeEnum,
                                 fromProfile: fromProfile,
-                                isPoll: globalTimelineModel?.pollModel != null
-                                    ? true
-                                    : false);
+                                isPoll: globalTimelineModel?.pollModel != null ? true : false,
+                                isFromIssue: isFromIssue);
                           },
                           svg: AppAssets.menu,
                           showBorder: false,
@@ -257,9 +228,7 @@ class NewsFeedWidget extends StatelessWidget {
                     Column(
                       children: [
                         WidgetSpacer(
-                          height: globalTimelineModel?.user?.page != null
-                              ? 4.h
-                              : 6.h,
+                          height: globalTimelineModel?.user?.page != null ? 4.h : 6.h,
                         ),
                         PollWidget(
                           globalTimelineModel: globalTimelineModel!,
@@ -270,20 +239,15 @@ class NewsFeedWidget extends StatelessWidget {
                   else
                     Column(
                       children: [
-                        if (globalTimelineModel?.description?.isNotEmpty ??
-                            false)
+                        if (globalTimelineModel?.description?.isNotEmpty ?? false)
                           WidgetSpacer(
-                            height: globalTimelineModel?.pollModel != null
-                                ? 12.h
-                                : 9.h,
+                            height: globalTimelineModel?.pollModel != null ? 12.h : 9.h,
                           ),
                         PostCaptionWidget(
-                          isIssue:
-                              globalTimelineModel?.issueId != null && isIssue!,
+                          isIssue: globalTimelineModel?.issueId != null && isIssue!,
                           issue: globalTimelineModel?.issueId != null
                               ? Get.find<IssuesController>()
-                                  .getIssueObjectFromIssueId(
-                                      globalTimelineModel!.issueId!)
+                                  .getIssueObjectFromIssueId(globalTimelineModel!.issueId!)
                               : null,
                           description: globalTimelineModel?.description,
                           readLessOnTap: captionReadLessOnTap,
@@ -292,11 +256,9 @@ class NewsFeedWidget extends StatelessWidget {
                         ),
                         if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
                           WidgetSpacer(
-                            height:
-                                (globalTimelineModel?.description?.isNotEmpty ??
-                                        false)
-                                    ? 12.h
-                                    : 9.h,
+                            height: (globalTimelineModel?.description?.isNotEmpty ?? false)
+                                ? 12.h
+                                : 9.h,
                           ),
                         if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
                           PostMediaWidget(
@@ -305,47 +267,40 @@ class NewsFeedWidget extends StatelessWidget {
                             mediaOnTap: () {
                               Get.put(MediaPreviewController());
                               Get.find<MediaPreviewController>()
-                                  .updateGlobalTimelineModel(
-                                      globalTimelineModel!);
+                                  .updateGlobalTimelineModel(globalTimelineModel!);
                               Get.find<MediaPreviewController>().update();
                               Get.toNamed(routeImagePostPreview);
                             },
                             onPageChanged: (int page) {
                               if (pageTypeEnums == null) {
-                                Get.find<HomeController>().onPageViewChange(
-                                    page, globalTimelineModel);
-                              } else if (pageTypeEnums ==
-                                  PageTypeEnums.Politician) {
+                                Get.find<HomeController>()
+                                    .onPageViewChange(page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Politician) {
                                 Get.find<PoliticianController>()
-                                    .onPageViewChange(
-                                        page, globalTimelineModel);
-                              } else if (pageTypeEnums ==
-                                      PageTypeEnums.Political_Party ||
+                                    .onPageViewChange(page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
                                   pageTypeEnums == PageTypeEnums.Organization) {
-                                Get.find<PartyController>().onPageViewChange(
-                                    page, globalTimelineModel);
+                                Get.find<PartyController>()
+                                    .onPageViewChange(page, globalTimelineModel);
 
                                 ///TODO of party and organization timeline media page view
-                              } else if (pageTypeEnums ==
-                                  PageTypeEnums.Business) {
+                              } else if (pageTypeEnums == PageTypeEnums.Business) {
                                 // Get.find<VendorController>()
                                 //     .onPageViewChange(page, globalTimelineModel);
                                 ///TODO of vendor timeline media page view
-                              } else if (pageTypeEnums ==
-                                  PageTypeEnums.Business) {
-                                Get.find<VendorController>().onPageViewChange(
-                                    page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Business) {
+                                Get.find<VendorController>()
+                                    .onPageViewChange(page, globalTimelineModel);
 
                                 ///TODO of vendor timeline media page view
                               } else if (pageTypeEnums == PageTypeEnums.Issue) {
-                                Get.find<IssuesController>().onPageViewChange(
-                                    page, globalTimelineModel);
+                                Get.find<IssuesController>()
+                                    .onPageViewChange(page, globalTimelineModel);
 
                                 ///TODO of vendor timeline media page view
                               } else {
                                 Get.find<ProfileViewController>()
-                                    .onPageViewChange(
-                                        page, globalTimelineModel, index);
+                                    .onPageViewChange(page, globalTimelineModel, index);
                               }
                             },
                           ),
@@ -365,8 +320,7 @@ class NewsFeedWidget extends StatelessWidget {
                       iconWidth: 25.w,
                       iconHeight: 22.h,
                       iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
-                      countWithUnit:
-                          globalTimelineModel?.likesCount?.toString() ?? "0",
+                      countWithUnit: globalTimelineModel?.likesCount?.toString() ?? "0",
                       color: AppColors.generalSecondary,
                       textOnTap: () {
                         Get.put(PostStatisticsController());
@@ -382,16 +336,13 @@ class NewsFeedWidget extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           Get.put(CommentsController());
-                          Get.find<CommentsController>()
-                              .goToCommentsScreen(globalTimelineModel!);
+                          Get.find<CommentsController>().goToCommentsScreen(globalTimelineModel!);
                         },
                         child: IconButtonWithCount(
                           iconWidth: 22.w,
                           iconHeight: 20.h,
                           iconPath: AppAssets.comment,
-                          countWithUnit:
-                              globalTimelineModel?.commentsCount?.toString() ??
-                                  "0",
+                          countWithUnit: globalTimelineModel?.commentsCount?.toString() ?? "0",
                           color: AppColors.generalSecondary,
                         ),
                       )
@@ -408,8 +359,7 @@ class NewsFeedWidget extends StatelessWidget {
                       iconWidth: 40.w,
                       iconHeight: 38.h,
                       iconPath: AppAssets.share,
-                      countWithUnit:
-                          globalTimelineModel?.sharesCount?.toString() ?? "0",
+                      countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
                       color: AppColors.generalSecondary,
                     ),
                   ],
@@ -426,15 +376,13 @@ class NewsFeedWidget extends StatelessWidget {
   goToProfileDetailsFromPosts() {
     if (globalTimelineModel?.user?.pageId == null) {
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().goToUserDetailsScreen(
-          globalTimelineModel!.user!,
-          isPublicView: globalTimelineModel!.user!.id !=
-                  Get.find<UserController>().userModel.value.id!
-              ? true
-              : false,
+      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!,
+          isPublicView:
+              globalTimelineModel!.user!.id != Get.find<UserController>().userModel.value.id!
+                  ? true
+                  : false,
           removeController: true);
-    } else if (globalTimelineModel?.user?.page?.pageableType ==
-        PageTypeEnums.Politician.name) {
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Politician.name) {
       Get.put(PoliticianController(
           isPrivateView: globalTimelineModel?.user?.page?.createdBy !=
                   Get.find<UserController>().userModel.value.id
@@ -457,8 +405,7 @@ class NewsFeedWidget extends StatelessWidget {
             ? false
             : true,
       );
-    } else if (globalTimelineModel?.user?.page?.pageableType ==
-        PageTypeEnums.Organization.name) {
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Organization.name) {
       Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
         globalTimelineModel!.user!.page!.pageableId!,
         globalTimelineModel!.user!.page!.id!,
@@ -467,8 +414,7 @@ class NewsFeedWidget extends StatelessWidget {
             ? false
             : true,
       );
-    } else if (globalTimelineModel?.user?.page?.pageableType ==
-        PageTypeEnums.Business.name) {
+    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Business.name) {
       Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
         globalTimelineModel!.user!.page!.pageableId!,
         globalTimelineModel!.user!.page!.id!,

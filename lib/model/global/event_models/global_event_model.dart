@@ -52,7 +52,11 @@ class GlobalEventModel {
     endDate = json['end_date'];
     startTime = json['start_time'];
     endTime = json['end_time'];
-    isGoing = json['is_going'] ?? false;
+    isGoing = json['is_going'] != null && json['is_going'].runtimeType == int
+        ? json['is_going'] == 1
+            ? true
+            : false
+        : json['is_going'];
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     eventHost = json['host'] != null ? UserGlobal.fromJson(json['host']) : null;
     createdBy = json['created_by'];
