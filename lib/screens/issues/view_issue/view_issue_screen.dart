@@ -172,8 +172,8 @@ class ViewIssueScreen extends StatelessWidget {
                               children: [
                                 GestureDetector(
                                   onTap: () {
-                                    issueController.updateStatInfoTab(0);
-                                    Get.toNamed(routeViewIssueStats);
+                                    // issueController.updateStatInfoTab(0);
+                                    // Get.toNamed(routeViewIssueStats);
                                   },
                                   child: Column(
                                     crossAxisAlignment:
@@ -211,8 +211,8 @@ class ViewIssueScreen extends StatelessWidget {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    issueController.updateStatInfoTab(1);
-                                    Get.toNamed(routeViewIssueStats);
+                                    // issueController.updateStatInfoTab(1);
+                                    // Get.toNamed(routeViewIssueStats);
                                   },
                                   child: Column(
                                     crossAxisAlignment:
