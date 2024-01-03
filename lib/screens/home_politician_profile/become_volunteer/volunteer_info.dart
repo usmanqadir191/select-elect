@@ -132,6 +132,7 @@ class VolunteerInfo extends StatelessWidget {
                                             .copyWith(color: AppColors.background),
                                         onTap: () {
                                           Get.put(CommonApiController());
+                                          Get.put(PoliticianController(isPrivateView: false.obs));
                                           Get.find<CommonApiController>()
                                               .acceptOrRejectVolunteerRequest(
                                                   Get.find<PoliticianController>()

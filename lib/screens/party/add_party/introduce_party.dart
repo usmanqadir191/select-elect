@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_party/add_party_model.dart';
 import 'package:select_elect/model/local/add_party/party_detail_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/checkbox_button.dart';
@@ -140,6 +141,11 @@ class IntroduceParty extends StatelessWidget {
                         partyController.localAddParty.value.profilePhoto = null;
                         partyController.localAddParty.value.coverPhoto = null;
                         partyController.localAddParty.value.currentPartyId = null;
+                        partyController.localAddParty.value =
+                            AddPartyModel(partyDetails: PartyDetailModel());
+                        partyController.phoneList.clear();
+                        partyController.emailLists.clear();
+                        partyController.update();
 
                         Get.toNamed(routeAddParty, arguments: isParty);
                         partyController.updateIsParty(isParty ?? true);

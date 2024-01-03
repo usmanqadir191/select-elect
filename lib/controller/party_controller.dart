@@ -247,6 +247,11 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     update();
   }
 
+  updatePositionOnIssueSeeMoreLess(bool value, int index) {
+    partyDetail?.page?.Issues![index].description?.readMore = value;
+    update();
+  }
+
   ///on page view change function
   ///
   onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
@@ -1129,9 +1134,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
-        phoneList = [];
+        phoneList.clear();
         addNewPhoneField();
-        emailLists = [];
+        emailLists.clear();
         addNewEmailField();
         localAddParty.value.is18YearsOld = false;
         localAddParty.value.isAmericanCitizen = false;

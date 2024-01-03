@@ -25,6 +25,7 @@ class GlobalPoliticianModel {
     this.updatedBy,
     this.createdAt,
     this.updatedAt,
+    this.isReadMore = false,
   });
 
   GlobalPoliticianModel.fromJson(dynamic json) {
@@ -43,18 +44,16 @@ class GlobalPoliticianModel {
     }
     if (json['political_details'] != null) {
       politicalExperiences = List<PoliticalExperienceModel>.from(
-              json['political_details'].map((e) => PoliticalExperienceModel.fromJson(e)))
-          .toList();
+          json['political_details'].map((e) => PoliticalExperienceModel.fromJson(e))).toList();
     }
     if (json['professional_details'] != null) {
       professionalExperiences = List<ProfessionalExperienceModel>.from(
-          json['professional_details']
-              .map((e) => ProfessionalExperienceModel.fromJson(e))).toList();
+              json['professional_details'].map((e) => ProfessionalExperienceModel.fromJson(e)))
+          .toList();
     }
     if (json['volunteer_details'] != null) {
       volunteerWorks = List<VolunteerWorkExpModel>.from(
-              json['volunteer_details'].map((e) => VolunteerWorkExpModel.fromJson(e)))
-          .toList();
+          json['volunteer_details'].map((e) => VolunteerWorkExpModel.fromJson(e))).toList();
     }
     if (json['candidate_detail'] != null) {
       candidacyDetails = AnnounceCandidacyModel.fromJson(json['candidate_detail']);
@@ -81,6 +80,7 @@ class GlobalPoliticianModel {
   AnnounceCandidacyModel? candidacyDetails;
   int? createdBy;
   int? updatedBy;
+  bool? isReadMore;
   String? createdAt;
   String? updatedAt;
 
@@ -107,8 +107,7 @@ class GlobalPoliticianModel {
       map['political_details'] = politicalExperiences?.map((e) => e.toJson()).toList();
     }
     if (professionalExperiences != null) {
-      map['professional_details'] =
-          professionalExperiences?.map((e) => e.toJson()).toList();
+      map['professional_details'] = professionalExperiences?.map((e) => e.toJson()).toList();
     }
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;

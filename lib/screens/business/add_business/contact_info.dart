@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -26,6 +27,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("--->${vendorController.localAddVendor.value.vendorContactInfo?.address}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
@@ -128,7 +130,7 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                     isRequired: true,
                     initialText: showAppBar == true
                         ? vendorController.localAddVendor.value.vendorContactInfo?.address
-                        : Get.find<UserController>().currentAddress.value,
+                        : "",
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
                     suffixOnTap: () {
