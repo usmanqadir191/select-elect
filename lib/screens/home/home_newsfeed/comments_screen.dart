@@ -40,21 +40,22 @@ class CommentsScreen extends StatelessWidget {
         child: Scaffold(
           backgroundColor: AppColors.background,
           appBar: customAppBar(
-              showBackButton: true,
-              title: AppTexts.comments,
-              centerTitle: false,
-              actions: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w),
-                  child: CommonIconButton(
-                    svg: AppAssets.menu,
-                    onTap: () {},
-                    showBorder: false,
-                    iconSize: 20.h,
-                    splashRadius: 10,
-                  ),
-                ),
-              ]),
+            showBackButton: true,
+            title: AppTexts.comments,
+            centerTitle: false,
+            // actions: [
+            //   Padding(
+            //     padding: EdgeInsets.symmetric(horizontal: 8.w),
+            //     child: CommonIconButton(
+            //       svg: AppAssets.menu,
+            //       onTap: () {},
+            //       showBorder: false,
+            //       iconSize: 20.h,
+            //       splashRadius: 10,
+            //     ),
+            //   ),
+            // ]
+          ),
           body: AnnotatedRegion<SystemUiOverlayStyle>(
             value: SystemUiOverlayStyle.light.copyWith(
                 systemNavigationBarColor: AppColors.generalDisabled,
@@ -222,10 +223,10 @@ class CommentsScreen extends StatelessWidget {
                                         contentPadding:
                                             EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
                                         showLabel: false,
-                                        suffixSvg: AppAssets.switchAccount,
-                                        suffixOnTap: () {
-                                          Util.chooseProfileToCommentFrom();
-                                        },
+                                        // suffixSvg: AppAssets.switchAccount,
+                                        //  suffixOnTap: () {
+                                        //  //  Util.chooseProfileToCommentFrom();
+                                        //  },
                                         onChanged: (value) {
                                           commentsCon.commentsHistoryListing[profileId]
                                               .commentLocaleModel.value.text = value;
