@@ -254,7 +254,11 @@ String? returnImageForTimelinePosts(UserGlobal user, UserGlobal createdBy,
 ///
 String? returnImageForPost(UserGlobal? user) {
   if (user != null) {
-    return user.profileImage;
+    if (user.page != null) {
+      return user.page?.profileImage;
+    } else {
+      return user.profileImage;
+    }
   } else {
     return null;
   }

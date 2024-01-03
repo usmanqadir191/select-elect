@@ -7,6 +7,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -664,10 +665,7 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
-        removeDeletedPostFromNewsFeed(id);
-        if (timelineTypeEnum == TimelineTypeEnums.EventTimeline) {
-          removeDeletedPostFromEventTimeline(id);
-        }
+        deletedPostEffectOnBusinessTimeline(id);
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -682,6 +680,18 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
     }
     return null;
+  }
+
+  ///deleted post effect on business timeline
+  ///
+  deletedPostEffectOnBusinessTimeline(int postId) {
+    removeDeletedPostFromNewsFeed(postId);
+    removeDeletedPostFromUserTimeline(postId);
+    removeDeletedPostFromEventTimeline(postId);
+    removeDeletedPostFromPoliticianTimeline(postId);
+    removeDeletedPostFromPartyTimeline(postId);
+    removeDeletedPostFromBusinessTimeline(postId);
+    removeDeletedPostFromIssueTimeline(postId);
   }
 
   ///function to remove post from home newsfeed on deletion
@@ -720,6 +730,58 @@ class CommonApiController extends GetxController implements GetxService {
       eventController.eventsDetails.last.eventTimeline
           ?.removeWhere((element) => element.id == id);
       eventController.update();
+    }
+  }
+
+  ///function to remove post from politician's timeline on deletion
+  ///
+  removeDeletedPostFromPoliticianTimeline(int id) {
+    if (Get.isRegistered<PoliticianController>() &&
+        Get.find<PoliticianController>().politicianDetailList.isNotEmpty) {
+      PoliticianController politicianController =
+          Get.find<PoliticianController>();
+      politicianController.politicianDetailList.every((politiciansProfile) {
+        politiciansProfile.timelineListing
+            ?.removeWhere((post) => post.id == id);
+        return true;
+      });
+      politicianController.update();
+    }
+  }
+
+  ///function to remove post from party's timeline on deletion
+  ///
+  removeDeletedPostFromPartyTimeline(int id) {
+    if (Get.isRegistered<PartyController>() &&
+        Get.find<PartyController>().timelineListing != null) {
+      PartyController partyController = Get.find<PartyController>();
+      partyController.timelineListing?.removeWhere((post) => post.id == id);
+      partyController.update();
+    }
+  }
+
+  ///function to remove post from business's timeline on deletion
+  ///
+  removeDeletedPostFromBusinessTimeline(int id) {
+    if (Get.isRegistered<VendorController>() &&
+        Get.find<VendorController>().timelinePosts != null) {
+      VendorController vendorController = Get.find<VendorController>();
+      vendorController.timelinePosts?.removeWhere((post) => post.id == id);
+      vendorController.update();
+    }
+  }
+
+  ///function to remove post from issue's timeline on deletion
+  ///
+  removeDeletedPostFromIssueTimeline(int id) {
+    if (Get.isRegistered<IssuesController>() &&
+        Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
+      IssuesController issuesController = Get.find<IssuesController>();
+      issuesController.issueDetailsList.every((issueDetails) {
+        issueDetails.issueTimeline?.removeWhere((post) => post.id == id);
+        return true;
+      });
+      issuesController.update();
     }
   }
 
