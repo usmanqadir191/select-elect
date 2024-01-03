@@ -54,8 +54,7 @@ class OrderDetails extends StatelessWidget {
                             ])}"),
                     CommonOrderDetailTile(
                         heading: "${AppTexts.order} #",
-                        text:
-                            "${orderController.orderDetail?.inquiry?.orderId}"),
+                        text: "${orderController.orderDetail?.inquiry?.orderId}"),
                     CommonOrderDetailTile(
                         heading: AppTexts.totalItem,
                         text: "${orderController.orderDetail?.totalItems}"),
@@ -67,8 +66,7 @@ class OrderDetails extends StatelessWidget {
                       CommonOrderDetailTile(
                           heading: AppTexts.note,
                           showDivider: false,
-                          text:
-                              "${orderController.orderDetail?.inquiry?.note}"),
+                          text: "${orderController.orderDetail?.inquiry?.note}"),
                     WidgetSpacer(
                       height: 12.h,
                     ),
@@ -85,32 +83,26 @@ class OrderDetails extends StatelessWidget {
                       CommonOrderDetailTile(
                           heading: AppTexts.name,
                           text:
-                              "${orderController.orderDetail?.user?.firstName} ${orderController.orderDetail?.user?.lastName}"),
+                              "${orderController.orderDetail?.user?.firstName ?? ""} ${orderController.orderDetail?.user?.lastName ?? ""}"),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.email != null &&
-                              orderController
-                                  .orderDetail!.user!.email!.isNotEmpty
+                              orderController.orderDetail!.user!.email!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.email,
-                              text:
-                                  "${orderController.orderDetail?.user?.email}",
+                              text: "${orderController.orderDetail?.user?.email}",
                               showArrow: true,
                               onTap: () async {
                                 await sendEmail(
-                                    "${orderController.orderDetail?.user?.email}",
-                                    "",
-                                    "");
+                                    "${orderController.orderDetail?.user?.email}", "", "");
                               },
                             )
                           : const SizedBox(),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.user?.phoneNumber != null &&
-                              orderController
-                                  .orderDetail!.user!.phoneNumber!.isNotEmpty
+                              orderController.orderDetail!.user!.phoneNumber!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.phoneNo,
-                              text:
-                                  "${orderController.orderDetail?.user?.phoneNumber}",
+                              text: "${orderController.orderDetail?.user?.phoneNumber}",
                               showArrow: true,
                               showDivider: false,
                               onTap: () async {
@@ -130,24 +122,18 @@ class OrderDetails extends StatelessWidget {
                       height: 12.h,
                     ),
                     ListView.builder(
-                      itemCount:
-                          orderController.orderDetail?.orderItems?.length,
+                      itemCount: orderController.orderDetail?.orderItems?.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         return CommonDetailItem(
                             imgUrl:
                                 "${orderController.orderDetail?.orderItems?[index].product?.medias?.first.mediaPath}",
-                            qty:
-                                "${orderController.orderDetail?.orderItems?[index].quantity}",
+                            qty: "${orderController.orderDetail?.orderItems?[index].quantity}",
                             heading: orderController
-                                    .orderDetail
-                                    ?.orderItems?[index]
-                                    .product
-                                    ?.productTitle ??
+                                    .orderDetail?.orderItems?[index].product?.productTitle ??
                                 "Product not available",
-                            price:
-                                "${orderController.orderDetail?.orderItems?[index].price}");
+                            price: "${orderController.orderDetail?.orderItems?[index].price}");
                       },
                     ),
                     WidgetSpacer(
