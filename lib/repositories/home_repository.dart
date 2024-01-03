@@ -9,13 +9,14 @@ import 'package:select_elect/repositories/common_repository.dart';
 class HomeRepository extends ApiHelper {
   ///API function to get ballot details
   ///
-  Future<GeneralResponseModel?> findYourBallotGetRepo(String address, String year) async {
+  Future<GeneralResponseModel?> findYourBallotGetRepo(
+      String address, String year) async {
     try {
       dynamic resultData = await super.get(
           "findYourBallot",
-          super
-              .getApiUrls()[findYourBallot]!
-              .replace(queryParameters: ApiHelper().getFindYourBallotParams(address, year)),
+          super.getApiUrls()[findYourBallot]!.replace(
+              queryParameters:
+                  ApiHelper().getFindYourBallotParams(address, year)),
           super.defaultHeader);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -42,14 +43,18 @@ class HomeRepository extends ApiHelper {
 
   ///API function to create a post
   ///
-  Future<GeneralResponseModel?> createPostRequest(CreatePostModel createPostModel) async {
+  Future<GeneralResponseModel?> createPostRequest(
+      CreatePostModel createPostModel) async {
     try {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
         "user_id": createPostModel.typeId.toString(),
       };
       if (createPostModel.globalIssueModel != null) {
-        fields.addAll({"issue_id": createPostModel.globalIssueModel!.page!.user!.id!.toString()});
+        fields.addAll({
+          "issue_id":
+              createPostModel.globalIssueModel!.page!.user!.id!.toString()
+        });
       }
 
       if (createPostModel.isPoll == false) {
@@ -70,14 +75,20 @@ class HomeRepository extends ApiHelper {
       List<File> files = [];
       if (createPostModel.isPoll == false) {
         for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
-          fields.addAll({"media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name});
+          fields.addAll({
+            "media[$i][media_type]":
+                createPostModel.postMedia![i].mediaType!.name
+          });
           files.add(createPostModel.postMedia![i].mediaFile!);
         }
       }
 
       log("fields-->${fields.toString()}");
       var data = await CommonRepository().createPostMultiPartRequest(
-          super.getApiUrls()[createPost]!, super.getAuthHeader(), files, fields);
+          super.getApiUrls()[createPost]!,
+          super.getAuthHeader(),
+          files,
+          fields);
       return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create post request => ${e.toString()}");
@@ -87,7 +98,8 @@ class HomeRepository extends ApiHelper {
 
   ///API function to update a post
   ///
-  Future<GeneralResponseModel?> updatePostRepoFunction(CreatePostModel createPostModel) async {
+  Future<GeneralResponseModel?> updatePostRepoFunction(
+      CreatePostModel createPostModel) async {
     try {
       final fields = <String, String>{
         "status": createPostModel.postPrivacy?.name ?? "",
@@ -96,9 +108,17 @@ class HomeRepository extends ApiHelper {
         "user_id": createPostModel.typeId.toString(),
         "_method": "Put",
       };
+      if (createPostModel.globalIssueModel != null) {
+        fields.addAll({
+          "issue_id":
+              createPostModel.globalIssueModel!.page!.user!.id!.toString()
+        });
+      }
       List<File> files = [];
       for (int i = 0; i < (createPostModel.postMedia?.length ?? 0); i++) {
-        fields.addAll({"media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name});
+        fields.addAll({
+          "media[$i][media_type]": createPostModel.postMedia![i].mediaType!.name
+        });
         files.add(createPostModel.postMedia![i].mediaFile!);
       }
       var data = await CommonRepository().createPostMultiPartRequest(
@@ -121,8 +141,8 @@ class HomeRepository extends ApiHelper {
       dynamic resultData = await super.get(
           "postsListing",
           super.getApiUrls()[postListing]!.replace(
-              queryParameters:
-                  super.getNewsFeedParams(userId, page: page, perPage: perPage, isGeneral: true)),
+              queryParameters: super.getNewsFeedParams(userId,
+                  page: page, perPage: perPage, isGeneral: true)),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -135,8 +155,10 @@ class HomeRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?>? getPostDetailsRepo(int postId) async {
     try {
-      dynamic resultData = await super.get("getPostDetails",
-          Uri.parse("${super.getApiUrls()[getPostDetail]!}$postId"), super.getAuthHeader());
+      dynamic resultData = await super.get(
+          "getPostDetails",
+          Uri.parse("${super.getApiUrls()[getPostDetail]!}$postId"),
+          super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in getting post details repo => ${e.toString()}");

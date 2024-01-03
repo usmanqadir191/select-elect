@@ -363,6 +363,11 @@ class HomeController extends GetxController
       GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     createPostModel.value.id = post.id;
     createPostModel.value.previousMedia = post.postMedia;
+    if (post.issueId != null) {
+      createPostModel.value.globalIssueModel =
+          Get.find<IssuesController>().getIssueObjectFromIssueId(post.issueId!);
+      createPostModel.value.pageType = PageTypeEnums.Issue;
+    }
     createPostModel.value.postPrivacy =
         post.status == PostPrivacyEnum.public.name
             ? PostPrivacyEnum.public
@@ -1268,10 +1273,8 @@ class HomeController extends GetxController
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         newsFeedListing ??= [];
-        GlobalTimelineModel timelineModel =
-            GlobalTimelineModel.fromJson(generalResponseModel.data);
-        timelineModel.createdBy = Get.find<UserController>().userModel.value;
-        newsFeedListing!.insert(0, timelineModel);
+        newsFeedListing!
+            .insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
         pollList = [];
         pollExpireDate.clear();
         pollExpireTime.clear();
@@ -1310,7 +1313,6 @@ class HomeController extends GetxController
   ///
   addPostToPagesOrUserTimeline(
       CreatePostModel postModel, GlobalTimelineModel globalTimelineModel) {
-    globalTimelineModel.createdBy = Get.find<UserController>().userModel.value;
     if (postModel.pageType == PageTypeEnums.Politician) {
       Get.find<PoliticianController>()
           .politicianDetailList

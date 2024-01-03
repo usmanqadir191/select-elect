@@ -11,12 +11,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -227,8 +229,7 @@ String formatVolunteerTypesToSingleString(
 
 ///return name for post
 ///
-///return name for post
-///
+
 String returnNameForPost(UserGlobal? user) {
   if (user != null) {
     return "${user.firstName ?? ""}${user.lastName != null && user.lastName!.isNotEmpty ? " ${user.lastName!}" : ""}";
@@ -239,23 +240,41 @@ String returnNameForPost(UserGlobal? user) {
 
 ///checkForTimelineImage
 ///
-String? returnImageForTimelinePosts(UserGlobal user, UserGlobal createdBy,
-    {TimelineTypeEnums timelineTypeEnums = TimelineTypeEnums.Newsfeed}) {
-  if (timelineTypeEnums == TimelineTypeEnums.Newsfeed) {
-    return returnImageForPost(user);
-  } else if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
-    return returnImageForPost(user);
+String? returnImageForTimelinePosts(
+    GlobalTimelineModel timelinePost, TimelineTypeEnums timelineTypeEnum) {
+  if (timelineTypeEnum == TimelineTypeEnums.IssueTimeline) {
+    if (timelinePost.issueId == timelinePost.user?.id) {
+      return timelinePost.user?.page?.profileImage;
+    } else {
+      List<GlobalIssueModel>? issues = Get.find<IssuesController>()
+          .issuesListing
+          ?.where((element) => element.page?.user?.id == timelinePost.issueId)
+          .toList();
+      if (issues?.isNotEmpty ?? false) {
+        return issues?.first.page?.profileImage;
+      } else {
+        return null;
+      }
+    }
   } else {
-    return returnImageForPost(createdBy);
+    if (timelinePost.user?.page != null) {
+      return timelinePost.user?.page?.profileImage;
+    } else {
+      return timelinePost.user?.profileImage;
+    }
   }
 }
 
 ///return image for post
 ///
-String? returnImageForPost(UserGlobal? user) {
+String? returnImageForPost(UserGlobal? user, {bool? fromCreatedBy = false}) {
   if (user != null) {
     if (user.page != null) {
-      return user.page?.profileImage;
+      if (fromCreatedBy!) {
+        return user.profileImage;
+      } else {
+        return user.page?.profileImage;
+      }
     } else {
       return user.profileImage;
     }
@@ -470,8 +489,6 @@ formatTheDateTime(String date) {
 formatTheDateTimeForEndorsement(String date) {
   String formatsDate = "";
   var parse = DateTime.parse(date);
-  log("time");
-  log("in local time => ${parse.toLocal()}");
   formatsDate =
       formatDate(parse.toLocal(), [dd, ' ', M, ' at ', hh, ':', nn, ' ', "am"]);
   return formatsDate;
@@ -631,6 +648,50 @@ launchMapIOS(BuildContext context, {String? address}) async {
     await launch(urlAppleMaps);
   } else {
     throw 'Could not launch $url';
+  }
+}
+
+///function to get title for issue post
+///
+String? getTitleOfPoster(
+    GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
+  if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
+    if (timelineModel.issueId == timelineModel.user?.id) {
+      return "${timelineModel.createdBy!.firstName!} ${timelineModel.createdBy!.lastName!}";
+    } else if (timelineModel.issueId != null) {
+      if (timelineModel.user?.page != null) {
+        return timelineModel.user?.firstName;
+      } else {
+        return "${timelineModel.user!.firstName!} ${timelineModel.user?.lastName ?? ""}";
+      }
+    } else {
+      return "";
+    }
+  } else {
+    return "${timelineModel.createdBy!.firstName!} ${timelineModel.createdBy?.lastName ?? ""}";
+  }
+}
+
+///function to get
+///
+String? getImageForPoster(
+    GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
+  if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
+    if (timelineModel.issueId == timelineModel.user?.id) {
+      return timelineModel.createdBy?.profileImage;
+    } else {
+      if (timelineModel.issueId != null) {
+        if (timelineModel.user?.page != null) {
+          return timelineModel.user?.page?.profileImage;
+        } else {
+          return timelineModel.user?.profileImage;
+        }
+      } else {
+        return "";
+      }
+    }
+  } else {
+    return timelineModel.createdBy?.profileImage;
   }
 }
 

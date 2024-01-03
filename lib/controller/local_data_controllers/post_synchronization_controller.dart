@@ -39,7 +39,6 @@ class PostSynchronizationController extends GetxController
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     log("in news feed privacy updation function");
     if (Get.isRegistered<HomeController>()) {
-      updatedPost.user = Get.find<UserController>().userModel.value;
       HomeController homeController = Get.find<HomeController>();
       int? newsFeedIndex = homeController.newsFeedListing
           ?.indexWhere((element) => element.id == post.id);
@@ -55,7 +54,6 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnPoliticianTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PoliticianController>()) {
-      updatedPost.createdBy = Get.find<UserController>().userModel.value;
       PoliticianController politicianController =
           Get.find<PoliticianController>();
       int? timelineIndex = politicianController
@@ -76,7 +74,6 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnPartyOrgaTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PartyController>()) {
-      updatedPost.user = Get.find<UserController>().userModel.value;
       PartyController partyController = Get.find<PartyController>();
       int? timelineIndex = partyController.timelineListing
           ?.indexWhere((element) => element.id == post.id);
@@ -99,7 +96,6 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnBusinessTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<VendorController>()) {
-      updatedPost.user = Get.find<UserController>().userModel.value;
       VendorController businessController = Get.find<VendorController>();
       int? timelineIndex = businessController.timelinePosts
           ?.indexWhere((element) => element.id == post.id);
@@ -123,7 +119,6 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnEventTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<VendorController>()) {
-      updatedPost.user = Get.find<UserController>().userModel.value;
       VendorController businessController = Get.find<VendorController>();
       int? timelineIndex = businessController.timelinePosts
           ?.indexWhere((element) => element.id == post.id);
@@ -147,7 +142,6 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnUserTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<ProfileViewController>()) {
-      updatedPost.user = Get.find<UserController>().userModel.value;
       ProfileViewController profileViewController =
           Get.find<ProfileViewController>();
       profileViewController.userProfileDetailsList.every((profile) {

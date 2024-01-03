@@ -47,27 +47,28 @@ class NewsFeedWidget extends StatelessWidget {
   final Color? postBgColor;
   final bool? showCreatedBy;
 
-  const NewsFeedWidget(
-      {super.key,
-      this.fromProfile,
-      this.title,
-      this.isLocked = true,
-      this.issueTxt,
-      this.isIssue = true,
-      this.globalTimelineModel,
-      this.captionReadLessOnTap,
-      this.captionReadMoreOnTap,
-      this.pageTypeEnums,
-      this.likeOnTap,
-      this.isLiked = false,
-      required this.index,
-      required this.timelineTypeEnum,
-      this.onVote,
-      this.followOnTap,
-      this.showPostUserData = true,
-      this.showPostStates = true,
-      this.postBgColor,
-      this.showCreatedBy = false});
+  const NewsFeedWidget({
+    super.key,
+    this.fromProfile,
+    this.title,
+    this.isLocked = true,
+    this.issueTxt,
+    this.isIssue = true,
+    this.globalTimelineModel,
+    this.captionReadLessOnTap,
+    this.captionReadMoreOnTap,
+    this.pageTypeEnums,
+    this.likeOnTap,
+    this.isLiked = false,
+    required this.index,
+    required this.timelineTypeEnum,
+    this.onVote,
+    this.followOnTap,
+    this.showPostUserData = true,
+    this.showPostStates = true,
+    this.postBgColor,
+    this.showCreatedBy = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -100,27 +101,22 @@ class NewsFeedWidget extends StatelessWidget {
                                 radius: 20.h,
                                 showCreatedBy: showCreatedBy,
                                 imagePath: returnImageForTimelinePosts(
-                                        globalTimelineModel!.user!,
-                                        globalTimelineModel!.createdBy!,
-                                        timelineTypeEnums: timelineTypeEnum) ??
-                                    "",
+                                    globalTimelineModel!, timelineTypeEnum),
                                 errorText: splitFullNameToFirstAndLastName(
                                     title ?? ""),
                                 userErrorText:
-                                    globalTimelineModel?.user?.page != null &&
-                                            globalTimelineModel?.createdBy !=
-                                                null
+                                    globalTimelineModel?.user?.page != null
                                         ? splitFullNameToFirstAndLastName(
-                                            globalTimelineModel!
-                                                    .createdBy!.firstName! +
-                                                (globalTimelineModel!
-                                                        .createdBy!.lastName ??
-                                                    ""))
+                                            getTitleOfPoster(
+                                                    globalTimelineModel!,
+                                                    timelineTypeEnum) ??
+                                                "")
                                         : null,
                                 userImagePath:
                                     globalTimelineModel?.user?.page != null
-                                        ? returnImageForPost(
-                                            globalTimelineModel?.createdBy)
+                                        ? getImageForPoster(
+                                            globalTimelineModel!,
+                                            timelineTypeEnum)
                                         : null,
                               ),
                             ),
@@ -183,17 +179,11 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    if (globalTimelineModel?.createdBy !=
+                                    if (globalTimelineModel?.user?.page !=
                                             null &&
                                         showCreatedBy!)
                                       Text(
-                                        globalTimelineModel!
-                                                .createdBy!.firstName! +
-                                            (globalTimelineModel!
-                                                        .createdBy!.lastName !=
-                                                    null
-                                                ? " ${globalTimelineModel!.createdBy!.lastName ?? ""} • "
-                                                : ""),
+                                        "${getTitleOfPoster(globalTimelineModel!, timelineTypeEnum)!} • ",
                                         style: AppTextStyle.captionRegular
                                             .copyWith(
                                                 fontSize: 12.sp,
@@ -213,13 +203,12 @@ class NewsFeedWidget extends StatelessWidget {
                                     WidgetSpacer(
                                       width: 4.w,
                                     ),
-                                    Container(
-                                      height: 3,
-                                      width: 3,
-                                      decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: AppColors.generalSecondary),
-                                    ),
+                                    Text("•",
+                                        style: AppTextStyle.captionRegular
+                                            .copyWith(
+                                                fontSize: 12.sp,
+                                                color: AppColors
+                                                    .generalSecondary)),
                                     WidgetSpacer(
                                       width: 4.w,
                                     ),

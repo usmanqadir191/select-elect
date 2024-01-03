@@ -415,6 +415,8 @@ class UserController extends GetxController
           .userGlobal
           ?.profileImage = profile;
       Get.find<ProfileViewController>().update();
+      userModel.value.profileImage = profile;
+      update();
     }
     if (cover != null) {
       userModel.value.coverImage = cover;
@@ -425,7 +427,6 @@ class UserController extends GetxController
           .last
           .userGlobal
           ?.coverImage = cover;
-      Get.find<ProfileViewController>().update();
     }
     update();
   }
@@ -435,6 +436,7 @@ class UserController extends GetxController
   removeUserImagesFromUserObjects(int profile, int cover) async {
     if (profile == 1) {
       userModel.value.profileImage = null;
+      await saveInfoInHive(userModel.value, isUpdate: true);
       if (Get.isRegistered<ProfileViewController>()) {
         ProfileViewController profileViewController =
             Get.find<ProfileViewController>();
@@ -454,6 +456,7 @@ class UserController extends GetxController
     }
     if (cover == 1) {
       userModel.value.coverImage = null;
+      await saveInfoInHive(userModel.value, isUpdate: true);
       if (Get.isRegistered<ProfileViewController>()) {
         ProfileViewController profileViewController =
             Get.find<ProfileViewController>();
@@ -471,7 +474,6 @@ class UserController extends GetxController
         }
       }
     }
-    await saveInfoInHive(userModel.value, isUpdate: true);
     update();
   }
 
@@ -704,19 +706,23 @@ class UserController extends GetxController
 
   ///get user all pages
   Future<GeneralResponseModel?> getUserAllPagesRequest() async {
-    GeneralResponseModel? generalResponseModel = await UserRepository().getUserPagesRepo();
+    GeneralResponseModel? generalResponseModel =
+        await UserRepository().getUserPagesRepo();
     if (generalResponseModel?.status?.success == true) {
-      partyList = List<page.Page>.from(
-          generalResponseModel?.data['Political Party'].map((e) => page.Page.fromJson(e))).toList();
-      politicianList = List<page.Page>.from(
-          generalResponseModel?.data['Politician'].map((e) => page.Page.fromJson(e))).toList();
+      partyList = List<page.Page>.from(generalResponseModel
+          ?.data['Political Party']
+          .map((e) => page.Page.fromJson(e))).toList();
+      politicianList = List<page.Page>.from(generalResponseModel
+          ?.data['Politician']
+          .map((e) => page.Page.fromJson(e))).toList();
 
-      organizationList = List<page.Page>.from(
-          generalResponseModel?.data['Organization'].map((e) => page.Page.fromJson(e))).toList();
-      eventList = List<page.Page>.from(
-          generalResponseModel?.data['Event'].map((e) => page.Page.fromJson(e))).toList();
-      businessList = List<page.Page>.from(
-          generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
+      organizationList = List<page.Page>.from(generalResponseModel
+          ?.data['Organization']
+          .map((e) => page.Page.fromJson(e))).toList();
+      eventList = List<page.Page>.from(generalResponseModel?.data['Event']
+          .map((e) => page.Page.fromJson(e))).toList();
+      businessList = List<page.Page>.from(generalResponseModel?.data['Business']
+          .map((e) => page.Page.fromJson(e))).toList();
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {

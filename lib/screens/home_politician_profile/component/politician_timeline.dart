@@ -84,13 +84,14 @@ class PoliticianTimeLine extends StatelessWidget {
                           child: NewsFeedWidget(
                             index: index,
                             fromProfile: true,
+                            showCreatedBy: true,
                             timelineTypeEnum:
                                 TimelineTypeEnums.PoliticianTimeline,
                             title: returnNameForPost(politicianController
                                 .politicianDetailList
                                 .last
                                 .timelineListing?[index]
-                                .createdBy),
+                                .user),
                             globalTimelineModel: politicianController
                                 .politicianDetailList
                                 .last

@@ -12,6 +12,7 @@ import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/history_models/issue_detail_history_model.dart';
 import 'package:select_elect/repositories/issues_repository.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
@@ -60,20 +61,21 @@ class IssuesController extends GetxController
 
   ///function to get title for issue post
   ///
-  String getTitleForIssuePost(int index) {
-    if (issueDetailsList.last.issueTimeline![index].user?.page != null &&
-        issueDetailsList.last.issueTimeline![index].user?.id !=
-            issueDetailsList.last.issueDetails?.page?.user?.id) {
-      return issueDetailsList.last.issueTimeline![index].user!.firstName! +
-          (issueDetailsList.last.issueTimeline![index].user!.lastName != null
-              ? " ${issueDetailsList.last.issueTimeline![index].createdBy?.lastName}"
-              : "");
+  String getTitleForIssuePost(UserGlobal user, int issueId) {
+    List<GlobalIssueModel>? issueModels = issuesListing
+        ?.where((element) => element.page?.user?.id == user.id)
+        .toList();
+    if ((issueModels?.isNotEmpty ?? false)) {
+      return user.firstName!;
     } else {
-      return issueDetailsList.last.issueTimeline![index].createdBy!.firstName! +
-          (issueDetailsList.last.issueTimeline![index].createdBy!.lastName !=
-                  null
-              ? " ${issueDetailsList.last.issueTimeline![index].createdBy?.lastName}"
-              : "");
+      List<GlobalIssueModel>? issueModels = issuesListing
+          ?.where((element) => element.page?.user?.id == issueId)
+          .toList();
+      if ((issueModels?.isNotEmpty ?? false)) {
+        return issueModels!.first.title!;
+      } else {
+        return "";
+      }
     }
   }
 
