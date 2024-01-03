@@ -1485,13 +1485,7 @@ class Util {
                   }),
               ],
             ),
-            if (Get.find<CommentsController>()
-                    .commentsHistoryListing
-                    .last
-                    .globalTimelineModel
-                    ?.createdBy
-                    ?.id !=
-                Get.find<UserController>().userModel.value.id)
+            if (commentModel.user?.id != Get.find<UserController>().userModel.value.id)
               Column(
                 children: [
                   WidgetSpacer(

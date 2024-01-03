@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -18,11 +17,11 @@ import 'package:select_elect/utils/util.dart';
 class ApiHelper {
   ///base url for APIs request
   ///
-  String baseURL = baseUrlForDevelopment;
+  String baseURL = baseUrlForStaging;
   String baseURLState = baseUrlForStateCity;
   String devBaseURL = baseUrlForDevelopment;
   String stagingTestingBaseURL = baseUrlForStaging;
-  String imagesBaseUrl = imagesBaseUrlDev;
+  String imagesBaseUrl = imagesBaseUrlTestingStaging;
   String imagesDevBaseURL = imagesBaseUrlDev;
 
   ///Authentication APIs end points

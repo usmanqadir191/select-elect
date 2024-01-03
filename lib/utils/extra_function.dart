@@ -79,8 +79,7 @@ String? phoneValidator(String? value, String? validationError) {
 }
 
 getUserCurrentAddress() async {
-  List<Placemark> placemarks =
-      await placemarkFromCoordinates(52.2165157, 6.9437819);
+  List<Placemark> placemarks = await placemarkFromCoordinates(52.2165157, 6.9437819);
   return placemarks.first;
 }
 
@@ -94,8 +93,7 @@ String? simpleValidator(String? value, String? validationMsg) {
 
 ///function to split full name
 ///into first and last name
-dynamic splitFullNameToFirstAndLastName(String fullName,
-    {bool? isSplitOnly = false}) {
+dynamic splitFullNameToFirstAndLastName(String fullName, {bool? isSplitOnly = false}) {
   var names = fullName.split(" ");
   names.removeWhere((element) => element == "");
   if (names.length <= 2) {
@@ -138,8 +136,7 @@ String? getFirstLetterOfNames(String firstName, String lastName) {
 ///
 addBaseUrlToImagePath(String? imagePath) {
   if (imagePath?.isNotEmpty ?? false) {
-    if ((imagePath?.contains("http://") ?? false) ||
-        (imagePath?.contains("https://") ?? false)) {
+    if ((imagePath?.contains("http://") ?? false) || (imagePath?.contains("https://") ?? false)) {
       return imagePath;
     } else {
       return "${ApiHelper().imagesBaseUrl}$imagePath";
@@ -179,19 +176,16 @@ isExpired(String? date, String? time) {
 Future<Uri?> generateDynamicLink(String email) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
-      link: Uri.parse(
-          "https://selectnelect.page.link/resetPassword?email=$email"),
+      link: Uri.parse("https://selectnelect.page.link/resetPassword?email=$email"),
       uriPrefix: "https://selectnelect.page.link",
-      androidParameters:
-          const AndroidParameters(packageName: "com.app.selectnelect"),
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
           appStoreId: "6451142362",
           bundleId: "com.app.selectnelect",
           customScheme: "https://selectnelect.page.link/resetPassword",
           minimumVersion: "1"),
     );
-    final dynamicLink =
-        await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
+    final dynamicLink = await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
     log("dynamicLink.path => ${dynamicLink.shortUrl.path}");
     log("preview.path => ${dynamicLink.previewLink?.path}");
     if (kDebugMode) {
@@ -208,19 +202,16 @@ Future<Uri?> generateDynamicLink(String email) async {
 
 ///function to format volunteer types into single string
 ///
-String formatVolunteerTypesToSingleString(
-    List<VolunteerWorkTypes> volunteerTypes) {
+String formatVolunteerTypesToSingleString(List<VolunteerWorkTypes> volunteerTypes) {
   String volunteerTypesString = '';
   if (volunteerTypes.length == 1) {
     volunteerTypesString = volunteerTypes[0].name ?? "";
   } else {
     for (int i = 0; i < volunteerTypes.length; i++) {
       if (i < volunteerTypes.length - 1) {
-        volunteerTypesString =
-            "$volunteerTypesString${volunteerTypes[i].name!}, ";
+        volunteerTypesString = "$volunteerTypesString${volunteerTypes[i].name!}, ";
       } else {
-        volunteerTypesString =
-            "$volunteerTypesString & ${volunteerTypes[i].name}";
+        volunteerTypesString = "$volunteerTypesString & ${volunteerTypes[i].name}";
       }
     }
   }
@@ -286,15 +277,12 @@ String? returnImageForPost(UserGlobal? user, {bool? fromCreatedBy = false}) {
 ///return image for post
 ///
 bool isShowFollowOnTimeLine(GlobalTimelineModel timeline) {
-  if (timeline.user != null &&
-      timeline.user?.id != Get.find<UserController>().userModel.value.id) {
+  if (timeline.user != null && timeline.user?.id != Get.find<UserController>().userModel.value.id) {
     if (timeline.issueId == null &&
-        timeline.user?.page?.createdBy !=
-            Get.find<UserController>().userModel.value.id) {
+        timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
       return !(timeline.user!.isFollowed!);
     } else if (timeline.user?.page != null &&
-        timeline.user?.page?.createdBy !=
-            Get.find<UserController>().userModel.value.id) {
+        timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
       return !(timeline.createdBy!.isFollowed!);
     } else {
       return false;
@@ -309,14 +297,12 @@ bool isShowFollowOnTimeLine(GlobalTimelineModel timeline) {
 bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
   if (timeline.user != null || timeline.user?.page != null) {
     if (timeline.user?.page != null) {
-      if (timeline.user?.page?.createdBy !=
-          Get.find<UserController>().userModel.value.id) {
+      if (timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
         return !(timeline.user!.isFollowed!);
       } else {
         return false;
       }
-    } else if (timeline.user?.id !=
-        Get.find<UserController>().userModel.value.id) {
+    } else if (timeline.user?.id != Get.find<UserController>().userModel.value.id) {
       return !(timeline.user!.isFollowed!);
     } else {
       return false;
@@ -328,23 +314,20 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
 
 ///generate dynamic link for reset password
 ///
-Future<Uri?> generateDynamicLinkForPageProfile(
-    int id, PageTypeEnums pageType) async {
+Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
       link: Uri.parse(
           "https://selectnelect.page.link/shareProfile?id=$id&pageType=${pageType.name.replaceAll("_", " ")}"),
       uriPrefix: "https://selectnelect.page.link",
-      androidParameters:
-          const AndroidParameters(packageName: "com.app.selectnelect"),
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
           appStoreId: "6451142362",
           bundleId: "com.app.selectnelect",
           customScheme: "https://selectnelect.page.link/shareProfile",
           minimumVersion: "1"),
     );
-    final dynamicLink =
-        await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
+    final dynamicLink = await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
     log("dynamicLink.path => ${dynamicLink.shortUrl.path}");
     log("preview.path => ${dynamicLink.previewLink?.path}");
     if (kDebugMode) {
@@ -379,8 +362,7 @@ String? handleLinkData(PendingDynamicLinkData? data) {
 ///get dynamic link
 ///
 Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data =
-      await FirebaseDynamicLinks.instance.getInitialLink();
+  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
   if (data != null) {
     final queryParams = data.link.queryParameters;
     if (queryParams.isNotEmpty) {
@@ -489,8 +471,7 @@ formatTheDateTime(String date) {
 formatTheDateTimeForEndorsement(String date) {
   String formatsDate = "";
   var parse = DateTime.parse(date);
-  formatsDate =
-      formatDate(parse.toLocal(), [dd, ' ', M, ' at ', hh, ':', nn, ' ', "am"]);
+  formatsDate = formatDate(parse.toLocal(), [dd, ' ', M, ' at ', hh, ':', nn, ' ', "am"]);
   return formatsDate;
 }
 
@@ -547,19 +528,17 @@ formatMeetingTime(String time) {
   int minutes = int.parse(timeComponents[1]);
   int seconds = int.parse(timeComponents[2]);
   //DateTime Conversion
-  DateTime dateTimeObject = DateTime(currentDate.year, currentDate.month,
-      currentDate.day, hours, minutes, seconds);
+  DateTime dateTimeObject =
+      DateTime(currentDate.year, currentDate.month, currentDate.day, hours, minutes, seconds);
   // Format
-  String formattedTime =
-      formatDate(dateTimeObject, ['hh', ':', 'nn', ' ', 'am']);
+  String formattedTime = formatDate(dateTimeObject, ['hh', ':', 'nn', ' ', 'am']);
 
   return formattedTime;
 }
 
 ///open time calender to select time
 ///
-Future<DateTime?> openCalenderToSelectDate(
-    BuildContext context, DateTime? initialDate) async {
+Future<DateTime?> openCalenderToSelectDate(BuildContext context, DateTime? initialDate) async {
   return await showDatePicker(
       context: context,
       initialDate: initialDate ?? DateTime.now(),
@@ -653,8 +632,7 @@ launchMapIOS(BuildContext context, {String? address}) async {
 
 ///function to get title for issue post
 ///
-String? getTitleOfPoster(
-    GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
+String? getTitleOfPoster(GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
   if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
     if (timelineModel.issueId == timelineModel.user?.id) {
       return "${timelineModel.createdBy!.firstName!} ${timelineModel.createdBy!.lastName!}";
@@ -674,8 +652,7 @@ String? getTitleOfPoster(
 
 ///function to get
 ///
-String? getImageForPoster(
-    GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
+String? getImageForPoster(GlobalTimelineModel timelineModel, TimelineTypeEnums timelineTypeEnums) {
   if (timelineTypeEnums == TimelineTypeEnums.IssueTimeline) {
     if (timelineModel.issueId == timelineModel.user?.id) {
       return timelineModel.createdBy?.profileImage;
@@ -743,8 +720,7 @@ void pickFile() async {
 downloadMediaToDevice(List<dynamic> media) async {
   FileDownloader.setLogEnabled(true);
   FileDownloader.setMaximumParallelDownloads(10);
-  Util.showToast(
-      "Downloading has been started, for progress see notification bar");
+  Util.showToast("Downloading has been started, for progress see notification bar");
   await FileDownloader.downloadFiles(
       urls: media.map((e) => e.toString()).toList(),
       isParallel: true,
@@ -1117,13 +1093,7 @@ final List<String> notificationPageFilter = [
   "Politician Name",
 ];
 
-final List<String> natureOfIssue = [
-  "Issue 1",
-  "Issue 2",
-  "Issue 3",
-  "Issue 4",
-  "Other"
-];
+final List<String> natureOfIssue = ["Issue 1", "Issue 2", "Issue 3", "Issue 4", "Other"];
 
 final List<Map<String, dynamic>> adsData = [
   {
@@ -1236,8 +1206,7 @@ final List<String> pollOption = [
 
 Map<dynamic, dynamic> pollData = {
   'id': 1,
-  'question':
-      'Is Flutter the best framework for building cross-platform applications?',
+  'question': 'Is Flutter the best framework for building cross-platform applications?',
   'end_date': DateTime(2023, 11, 21),
   'options': [
     {

@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
+import 'package:select_elect/screens/components/circle_border_box.dart';
+import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/util.dart';
 
 class OnBoarding extends StatelessWidget {
   const OnBoarding({super.key});
@@ -178,70 +184,67 @@ class OnBoarding extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          //         Row(
-                          //           mainAxisAlignment: MainAxisAlignment.center,
-                          //           crossAxisAlignment: CrossAxisAlignment.center,
-                          //           children: [
-                          //             ///sign in with google button
-                          //             GestureDetector(
-                          //               onTap: () async {
-                          //                 Util.showLoading(AppTexts.pleaseWait);
-                          //                 UserLocalModel? userModel =
-                          //                     await authController.googleAuthSignIn();
-                          //                 if (userModel?.email != null) {
-                          //                   GeneralResponseModel? generalResponseModel =
-                          //                       await Get.find<AuthApiController>()
-                          //                           .loginWithGoogle(userModel!);
-                          //                   if (generalResponseModel?.status?.success ==
-                          //                           false &&
-                          //                       (generalResponseModel?.status?.message
-                          //                               ?.contains(
-                          //                                   "User does not exists") ??
-                          //                           false)) {
-                          //                     Get.toNamed(routeSignUp);
-                          //                   }
-                          //                 } else {
-                          //                   Util.dismiss();
-                          //                 }
-                          //               },
-                          //               child: CircleBorderedBox(
-                          //                   child: ImageDisplayComponent(
-                          //                 imagePath: AppAssets.googleLogo,
-                          //                 height: 24.h,
-                          //                 width: 24.w,
-                          //               )),
-                          //             ),
-                          //
-                          //             //spacer
-                          //             WidgetSpacer(
-                          //               width: 16.h,
-                          //             ),
-                          //
-                          //             //sign in with apple button GestureDetector
-                          //             GestureDetector(
-                          //               onTap: () async {
-                          //                 authController.connectedWith.value =
-                          //                     AppTexts.connectedWithApple;
-                          //                 authController.isSocialSignup.value = true;
-                          //                 await authController.appleSignIn();
-                          //                 authController.update();
-                          //                 // Get.toNamed(routeSignUp);
-                          //               },
-                          //               child: CircleBorderedBox(
-                          //                   child: Center(
-                          //                 child: ImageDisplayComponent(
-                          //                   imagePath: AppAssets.appleLogo,
-                          //                   height: 24.h,
-                          //                   width: 24.w,
-                          //                 ),
-                          //               )),
-                          //             )
-                          //           ],
-                          //         ),
-                          //         //spacer
-                          //         WidgetSpacer(
-                          //           height: 16.h,
-                          //         ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              ///sign in with google button
+                              GestureDetector(
+                                onTap: () async {
+                                  Util.showLoading(AppTexts.pleaseWait);
+                                  UserLocalModel? userModel =
+                                      await authController.googleAuthSignIn();
+                                  if (userModel?.email != null) {
+                                    GeneralResponseModel? generalResponseModel =
+                                        await Get.find<AuthApiController>()
+                                            .loginWithGoogle(userModel!);
+                                    if (generalResponseModel?.status?.success == false &&
+                                        (generalResponseModel?.status?.message
+                                                ?.contains("User does not exists") ??
+                                            false)) {
+                                      Get.toNamed(routeSignUp);
+                                    }
+                                  } else {
+                                    Util.dismiss();
+                                  }
+                                },
+                                child: CircleBorderedBox(
+                                    child: ImageDisplayComponent(
+                                  imagePath: AppAssets.googleLogo,
+                                  height: 24.h,
+                                  width: 24.w,
+                                )),
+                              ),
+
+                              //spacer
+                              WidgetSpacer(
+                                width: 16.h,
+                              ),
+
+                              //sign in with apple button GestureDetector
+                              GestureDetector(
+                                onTap: () async {
+                                  authController.connectedWith.value = AppTexts.connectedWithApple;
+                                  authController.isSocialSignup.value = true;
+                                  await authController.appleSignIn();
+                                  authController.update();
+                                  // Get.toNamed(routeSignUp);
+                                },
+                                child: CircleBorderedBox(
+                                    child: Center(
+                                  child: ImageDisplayComponent(
+                                    imagePath: AppAssets.appleLogo,
+                                    height: 24.h,
+                                    width: 24.w,
+                                  ),
+                                )),
+                              )
+                            ],
+                          ),
+                          //spacer
+                          WidgetSpacer(
+                            height: 16.h,
+                          ),
 
                           ///already have an account widget
                           ///

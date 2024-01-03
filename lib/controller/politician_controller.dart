@@ -1548,7 +1548,9 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           .addUpdateVerificationDocumentsRepo(verificationModel, isUpdate: isUpdate);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        politicianDetailList.last.politicianDetailModel.page?.pageDocument = verificationModel;
+        if (politicianDetailList.isNotEmpty) {
+          politicianDetailList.last.politicianDetailModel.page?.pageDocument = verificationModel;
+        }
         localVerificationModel.value = VerificationModel();
         Util.dismiss();
         if (isUpdate!) {

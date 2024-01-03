@@ -206,10 +206,11 @@ class NotificationScreen extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
+                          notificationCon.markAsReadNotificationsRequest(
+                              notificationCon.notifications?[index].id!);
                           notificationCon.getSingleNotificationDetail(
                               notificationCon.notifications?[index] ?? GlobalNotificationModel());
                           notificationCon.routeNotificationBasesOnType();
-                          //   Get.toNamed(routeAccountAccessBlock);
                         },
                         child: NotificationWidget(
                           imageUrl: notificationCon.notifications?[index].image,

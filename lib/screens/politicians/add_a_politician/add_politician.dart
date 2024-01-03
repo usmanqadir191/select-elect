@@ -41,11 +41,11 @@ class AddPolitician extends StatelessWidget {
                     Get.back();
                   } else {
                     if (politiciansController.currentStep.value == 3) {
-                      if (politiciansController.localPoliticianModel.value
-                              .isAddingPoliticalExperience ==
+                      if (politiciansController
+                              .localPoliticianModel.value.isAddingPoliticalExperience ==
                           true) {
-                        politiciansController.localPoliticianModel.value
-                            .isAddingPoliticalExperience = false;
+                        politiciansController
+                            .localPoliticianModel.value.isAddingPoliticalExperience = false;
                         politiciansController.update();
                       } else {
                         politiciansController.updateStep(1);
@@ -59,142 +59,107 @@ class AddPolitician extends StatelessWidget {
                     }
                   }
                 } else if (politiciansController.currentStep.value == 5) {
-                  if (politiciansController
-                          .localPoliticianModel.value.isAddingProfessionalExp ==
+                  if (politiciansController.localPoliticianModel.value.isAddingProfessionalExp ==
                       true) {
-                    politiciansController.localPoliticianModel.value
-                        .isAddingProfessionalExp = false;
+                    politiciansController.localPoliticianModel.value.isAddingProfessionalExp =
+                        false;
                     politiciansController.update();
                   } else {
-                    politiciansController.updateStep(
-                        politiciansController.currentStep.value - 1);
+                    politiciansController.updateStep(politiciansController.currentStep.value - 1);
                   }
                 } else if (politiciansController.currentStep.value == 6) {
-                  if (politiciansController
-                          .localPoliticianModel.value.isAddingVolunteerExp ==
+                  if (politiciansController.localPoliticianModel.value.isAddingVolunteerExp ==
                       true) {
-                    politiciansController.localPoliticianModel.value
-                        .isAddingVolunteerExp = false;
+                    politiciansController.localPoliticianModel.value.isAddingVolunteerExp = false;
                     politiciansController.update();
                   } else {
-                    politiciansController.updateStep(
-                        politiciansController.currentStep.value - 1);
+                    politiciansController.updateStep(politiciansController.currentStep.value - 1);
                   }
                 } else if (politiciansController.currentStep.value == 7) {
-                  if (politiciansController
-                          .localPoliticianModel.value.isAddingEducation ==
-                      true) {
-                    politiciansController
-                        .localPoliticianModel.value.isAddingEducation = false;
+                  if (politiciansController.localPoliticianModel.value.isAddingEducation == true) {
+                    politiciansController.localPoliticianModel.value.isAddingEducation = false;
                     politiciansController.update();
                   } else {
-                    politiciansController.updateStep(
-                        politiciansController.currentStep.value - 1);
+                    politiciansController.updateStep(politiciansController.currentStep.value - 1);
                   }
                 } else {
-                  politiciansController
-                      .updateStep(politiciansController.currentStep.value - 1);
+                  politiciansController.updateStep(politiciansController.currentStep.value - 1);
                 }
               },
               showBackButton: true,
               centerTitle: false,
               actions: [
                 Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   child: MainButton(
                       onTap: () async {
-                        if (politiciansController
-                                    .checkForAddPoliticianButtonState() ==
+                        if (politiciansController.checkForAddPoliticianButtonState() ==
                                 AppTexts.next ||
-                            politiciansController
-                                    .checkForAddPoliticianButtonState() ==
+                            politiciansController.checkForAddPoliticianButtonState() ==
                                 AppTexts.skip) {
                           if (politiciansController.currentStep.value == 1) {
-                            if (politiciansController
-                                .validatePoliticianNamesForm()) {
-                              politiciansController.updateStep(
-                                  politiciansController.currentStep.value + 1);
+                            if (politiciansController.validatePoliticianNamesForm()) {
+                              politiciansController
+                                  .updateStep(politiciansController.currentStep.value + 1);
                             }
-                          } else if (politiciansController.currentStep.value ==
-                              2) {
+                          } else if (politiciansController.currentStep.value == 2) {
                             Get.find<AppConfigController>()
                                 .getConfigDataRequest(getFromServer: true);
-                            if (politiciansController
-                                .validatePoliticianOfficialInfoForm()) {
+                            if (politiciansController.validatePoliticianOfficialInfoForm()) {
                               politiciansController.createPoliticianRequest(
-                                  politiciansController
-                                      .localPoliticianModel.value);
+                                  politiciansController.localPoliticianModel.value);
                             }
-                          } else if (politiciansController.currentStep.value ==
-                              8) {
-                            if (politiciansController.localPoliticianModel.value
-                                        .profilePhoto !=
+                          } else if (politiciansController.currentStep.value == 8) {
+                            if (politiciansController.localPoliticianModel.value.profilePhoto !=
                                     null ||
-                                politiciansController.localPoliticianModel.value
-                                        .coverPhoto !=
+                                politiciansController.localPoliticianModel.value.coverPhoto !=
                                     null) {
                               log("in upload images function");
                               GeneralResponseModel? generalResponseModel =
-                                  await politiciansController
-                                      .uploadProfileAndBannerImagesRequest(
-                                          politiciansController
-                                              .localPoliticianModel.value,
-                                          type: PageTypeEnums.Politician.name);
-                              if (generalResponseModel?.status?.success ==
-                                  true) {
-                                politiciansController.updateStep(
-                                    politiciansController.currentStep.value +
-                                        1);
+                                  await politiciansController.uploadProfileAndBannerImagesRequest(
+                                      politiciansController.localPoliticianModel.value,
+                                      type: PageTypeEnums.Politician.name);
+                              if (generalResponseModel?.status?.success == true) {
+                                politiciansController
+                                    .updateStep(politiciansController.currentStep.value + 1);
                               }
                             } else {
-                              Get.find<AppConfigController>()
-                                  .clearPositionsData();
-                              politiciansController.updateStep(
-                                  politiciansController.currentStep.value + 1);
+                              Get.find<AppConfigController>().clearPositionsData();
+                              politiciansController
+                                  .updateStep(politiciansController.currentStep.value + 1);
                             }
                           } else {
-                            Get.find<AppConfigController>()
-                                .clearPositionsData();
-                            politiciansController.updateStep(
-                                politiciansController.currentStep.value + 1);
+                            Get.find<AppConfigController>().clearPositionsData();
+                            politiciansController
+                                .updateStep(politiciansController.currentStep.value + 1);
                           }
                         } else {
-                          if (politiciansController
-                                  .localVerificationModel.value.documentValue !=
+                          if (politiciansController.localVerificationModel.value.documentValue !=
                               null) {
-                            if (politiciansController.localVerificationModel
-                                        .value.documentType !=
-                                    null ||
-                                politiciansController.localVerificationModel
-                                        .value.documentValue !=
+                            if (politiciansController.localVerificationModel.value.documentType
+                                        ?.toLowerCase() !=
+                                    "skip" &&
+                                politiciansController.localVerificationModel.value.documentValue !=
                                     null) {
-                              politiciansController
-                                      .localVerificationModel.value.pageId =
+                              politiciansController.localVerificationModel.value.pageId =
                                   politiciansController.currentPageId.value;
-                              politiciansController
-                                  .addUpdateVerificationDocumentsRequest(
-                                      politiciansController
-                                          .localVerificationModel.value);
+                              politiciansController.addUpdateVerificationDocumentsRequest(
+                                  politiciansController.localVerificationModel.value);
                             } else {
-                              Get.find<AppConfigController>()
-                                  .clearPositionsData();
-                              politiciansController.updateStep(
-                                  politiciansController.currentStep.value + 1);
+                              Get.find<AppConfigController>().clearPositionsData();
+                              politiciansController
+                                  .updateStep(politiciansController.currentStep.value + 1);
                             }
                           } else {
                             Get.toNamed(routeAddPoliticianRequestSubmitted);
                           }
                         }
                       },
-                      padding:
-                          EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                       textColor: AppColors.white,
                       isActive: true,
-                      titleStyle: AppTextStyle.bodySmallBold
-                          .copyWith(color: AppColors.white),
-                      title: politiciansController
-                              .checkForAddPoliticianButtonState() ??
+                      titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                      title: politiciansController.checkForAddPoliticianButtonState() ??
                           AppTexts.next),
                 )
               ]),
@@ -204,9 +169,7 @@ class AddPolitician extends StatelessWidget {
                 SizedBox(
                   height: 10.h,
                 ),
-                CustomStepper(
-                    totalSteps: 9,
-                    currentStep: politiciansController.currentStep.value),
+                CustomStepper(totalSteps: 9, currentStep: politiciansController.currentStep.value),
                 if (politiciansController.currentStep.value == 1)
                   const Expanded(
                       child: PoliticianName(

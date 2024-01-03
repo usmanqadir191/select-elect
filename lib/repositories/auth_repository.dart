@@ -207,11 +207,13 @@ class AuthenticationRepository extends ApiHelper {
   appleAuthenticator() async {
     try {
       final credential = await SignInWithApple.getAppleIDCredential(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
-      );
+          scopes: [
+            AppleIDAuthorizationScopes.email,
+            AppleIDAuthorizationScopes.fullName,
+          ],
+          webAuthenticationOptions: WebAuthenticationOptions(
+              clientId: "com.app.selectnelect",
+              redirectUri: Uri.parse("https://com.app.selectnelect/signin-apple/callback")));
 
       final oauthCredential = OAuthProvider("apple.com")
           .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);

@@ -6,6 +6,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -148,6 +149,7 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
+                              Get.find<IssuesController>().getIssuesListing();
                               Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>().isLogin.isTrue) {
                               Get.toNamed(routeIssuesScreen);

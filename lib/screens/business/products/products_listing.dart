@@ -114,6 +114,8 @@ class ProductsListing extends StatelessWidget {
                                     showIcon: false,
                                     onTap: () {
                                       businessController.showProduct.value = "hidden";
+
+                                      ///Enum to be added
                                       businessController.update();
                                       businessController.getProductListApi(
                                         businessId: businessController
@@ -129,10 +131,10 @@ class ProductsListing extends StatelessWidget {
                           ),
                         ),
                       if (businessController.globalTopProductList.isEmpty &&
-                          businessController.globalProductList!.isEmpty)
+                          (businessController.globalProductList?.isEmpty ?? false))
                         WidgetSpacer(height: 100.h),
                       if (businessController.globalTopProductList.isEmpty &&
-                          businessController.globalProductList!.isEmpty)
+                          (businessController.globalProductList?.isEmpty ?? true))
                         Center(
                           child: NoDataFound(
                               title: AppTexts.noProductFound,

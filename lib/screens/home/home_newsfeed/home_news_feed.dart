@@ -125,8 +125,11 @@ class HomeNewsFeed extends StatelessWidget {
                             UserAvatar(
                               radius: 20.h,
                               imagePath: Get.find<UserController>().userModel.value.profileImage,
-                              errorText: splitFullNameToFirstAndLastName(
-                                  "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}"),
+                              errorText: Get.find<UserController>().userModel.value.firstName !=
+                                      null
+                                  ? splitFullNameToFirstAndLastName(
+                                      "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}")
+                                  : null,
                             ),
                             WidgetSpacer(
                               width: 12.w,
