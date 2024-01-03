@@ -44,6 +44,7 @@ class MeetingController extends GetxController {
   RxBool selectAll = false.obs;
   GlobalKey<FormState> createMeetingFormKey = GlobalKey();
   RxBool isPrivate = false.obs;
+  TextEditingController searchKeyword = TextEditingController();
 
   @override
   void onInit() {
@@ -259,6 +260,7 @@ class MeetingController extends GetxController {
     listOfInvitedMember?.clear();
     startTime.clear();
     endTime.clear();
+    searchKeyword.clear();
     selectedDate = DateTime.now();
     update();
   }

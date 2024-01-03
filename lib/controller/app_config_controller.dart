@@ -336,10 +336,10 @@ class AppConfigController extends GetxController implements GetxService {
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
         pageTypes = List<GlobalPartyLevelModel>.from(generalResponseModel.data['page_types']
             .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        volunteerTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
-            .data['volunteer_work_types']
-            .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
-        volunteerTypes.add(GlobalPartyLevelModel(id: -1, name: AppTexts.other));
+        // volunteerTypes = List<GlobalPartyLevelModel>.from(generalResponseModel
+        //     .data['volunteer_work_types']
+        //     .map((e) => GlobalPartyLevelModel.fromJson(e))).toList();
+        // volunteerTypes.add(GlobalPartyLevelModel(id: -1, name: AppTexts.other));
 
         jobCategoryType = generalResponseModel.data['job_category_types'];
         jobSalaryType = generalResponseModel.data['job_salary_types'];
@@ -396,7 +396,7 @@ class AppConfigController extends GetxController implements GetxService {
         Util.showToast(AppTexts.errorTryAGainLater);
       }
     } catch (e) {
-      log("exception in app config => ${e.toString()}");
+      log("exception in get candidacy => ${e.toString()}");
     }
     update();
   }
