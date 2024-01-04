@@ -24,6 +24,7 @@ class EventScreen extends StatelessWidget {
         CommonIconButton(
           onTap: () {
             Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
+            Get.find<DiscoverSearchController>().update();
             Get.toNamed(routeSearch);
           },
           svg: AppAssets.search,

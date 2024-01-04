@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
@@ -53,7 +54,7 @@ class SearchEvent extends StatelessWidget {
                         minusWidth: Get.width - 100.w,
                         eventImageWidth: double.infinity,
                         imageUrl:
-                            "${addBaseUrlToImagePath(discoverSearchController.discoverSearchModel?.suggestedEvent?[index].page?.profileImage)}",
+                            "${addBaseUrlToImagePath(discoverSearchController.discoverSearchModel?.suggestedEvent?[index].page?.bannerImage)}",
                         eventTitle: event.title!,
                         pageTitle: event.partyDetail?.name ?? "",
                         location: discoverSearchController
@@ -72,15 +73,15 @@ class SearchEvent extends StatelessWidget {
                         onEventEdit: () {
                           ///TODO of event edit
                         },
-                        isGoing: event.isGoing == true ? 1 : 0,
+                        isGoing: event.isGoing == true &&
+                                event.page?.createdBy !=
+                                    Get.find<UserController>().userModel.value.id
+                            ? 1
+                            : 0,
                         onGoingTap: () async {
-                          bool? response = await Get.find<EventController>()
+                          Get.put(EventController());
+                          Get.find<EventController>()
                               .sendEventGoingRequest(event.id!, event.isGoing == true ? 0 : 1);
-                          if (response == true) {
-                            discoverSearchController.discoverSearchModel?.suggestedEvent![index]
-                                .eventModel!.isGoing = event.isGoing == true ? false : true;
-                            discoverSearchController.update();
-                          }
                         },
                         onTap: () {
                           discoverSearchController.goToEventDetailScreen(event.id!);

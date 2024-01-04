@@ -38,8 +38,7 @@ class ExploreEventDetails extends StatelessWidget {
           if (eventController.eventsDetails.last.eventDetails != null &&
               eventController.eventsDetails.last.eventDetails?.id != null)
             CommonPopUpMenuButton(
-                items: eventController
-                            .eventsDetails.last.eventDetails!.eventHost?.id ==
+                items: eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
                         Get.find<UserController>().userModel.value.id
                     ? [
                         [AppTexts.inviteFollowers, AppAssets.addUserSvg],
@@ -57,9 +56,7 @@ class ExploreEventDetails extends StatelessWidget {
                     eventController.getFollowersListingRequest(
                         eventController.eventsDataListing.last.userId,
                         updatePage: false,
-                        type: eventController.eventsDetails.last.eventDetails
-                                    ?.user?.pageId !=
-                                null
+                        type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
                             ? PageTypeEnums.Page.name
                             : PageTypeEnums.User.name);
                     Get.toNamed(routeInviteFollowers);
@@ -68,23 +65,16 @@ class ExploreEventDetails extends StatelessWidget {
                     ///TODO of share event
                   }
                   if (value == 2 &&
-                      eventController
-                              .eventsDetails.last.eventDetails!.eventHost?.id !=
+                      eventController.eventsDetails.last.eventDetails!.eventHost?.id !=
                           Get.find<UserController>().userModel.value.id) {
                     Get.back();
-                    Get.find<CommonApiController>().localReportModel =
-                        LocalReportModel();
-                    Get.find<CommonApiController>()
-                            .localReportModel
-                            ?.reportableId =
-                        eventController
-                            .eventsDetails.last.eventDetails!.page!.user!.id!;
-                    Get.find<CommonApiController>()
-                        .localReportModel
-                        ?.reportableType = ReportTypeEnums.User.name;
+                    Get.find<CommonApiController>().localReportModel = LocalReportModel();
+                    Get.find<CommonApiController>().localReportModel?.reportableId =
+                        eventController.eventsDetails.last.eventDetails!.page!.user!.id!;
+                    Get.find<CommonApiController>().localReportModel?.reportableType =
+                        ReportTypeEnums.User.name;
                     Get.toNamed(routeReport);
-                    Get.toNamed(routeReport,
-                        arguments: {"reportFrom": AppTexts.event});
+                    Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
                   }
                   if (value == 3) {
                     //TODO of edit event
@@ -109,29 +99,31 @@ class ExploreEventDetails extends StatelessWidget {
                         return [
                           SliverToBoxAdapter(
                               child: CommonEventDetailHeader(
-                            eventImage: eventController.eventsDetails.last
-                                    .eventDetails?.page?.bannerImage ??
+                            eventImage: eventController
+                                    .eventsDetails.last.eventDetails?.page?.bannerImage ??
                                 "",
-                            pageTitle: eventController.eventsDetails.last
-                                    .eventDetails?.partyDetail?.name ??
+                            pageTitle: eventController
+                                    .eventsDetails.last.eventDetails?.partyDetail?.name ??
                                 "",
-                            eventTitle: eventController
-                                .eventsDetails.last.eventDetails!.title!,
-                            level: eventController
-                                .eventsDetails.last.eventDetails!.level!.name!,
-                            isGoing: eventController
-                                .eventsDetails.last.eventDetails?.isGoing,
-                            tags: eventController.eventsDetails.last
-                                .eventDetails!.category!.title!,
-                            goingOnTap: () {
-                              ///Todo :-- Going Tap
-                            },
-                            onGoingTap: () {
-                              ///Todo :-- ON Going Tap
-                            },
-                            isPrivate: eventController.eventsDetails.last
-                                    .eventDetails!.eventHost?.id ==
-                                Get.find<UserController>().userModel.value.id,
+                            eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
+                            level: eventController.eventsDetails.last.eventDetails!.level!.name!,
+                            isGoing: eventController.eventsDetails.last.eventDetails?.isGoing,
+                            tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
+                            goingOnTap: eventController
+                                        .eventsDetails.last.eventDetails?.page?.createdBy !=
+                                    Get.find<UserController>().userModel.value.id
+                                ? () {
+                                    eventController.sendEventGoingRequest(
+                                        eventController.eventsDetails.last.eventDetails!.id!,
+                                        eventController.eventsDetails.last.eventDetails?.isGoing ==
+                                                true
+                                            ? 0
+                                            : 1);
+                                  }
+                                : null,
+                            isPrivate:
+                                eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                                    Get.find<UserController>().userModel.value.id,
                           )),
                           SliverToBoxAdapter(
                             child: WidgetSpacer(
@@ -192,8 +184,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

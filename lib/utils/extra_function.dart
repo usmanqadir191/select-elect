@@ -297,16 +297,18 @@ bool isShowFollowOnTimeLine(GlobalTimelineModel timeline) {
 bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
   if (timeline.user != null || timeline.user?.page != null) {
     if (timeline.user?.page != null) {
-      if (timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
+      if (timeline.issueId == timeline.user?.id) {
+        return !(timeline.user!.isFollowed!);
+      } else if (timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
         return !(timeline.user!.isFollowed!);
       } else {
         return false;
       }
-    } else if (timeline.user?.id != Get.find<UserController>().userModel.value.id) {
-      return !(timeline.user!.isFollowed!);
     } else {
       return false;
     }
+  } else if (timeline.user?.id != Get.find<UserController>().userModel.value.id) {
+    return !(timeline.user!.isFollowed!);
   } else {
     return false;
   }
@@ -403,7 +405,6 @@ checkForIsContinue(String year) {
     return year;
   }
 }
-
 
 ///check for correct badge according to the
 ///elected and end year of term
@@ -742,8 +743,6 @@ final calenderThemeData = ThemeData().copyWith(
         //correct
         onBackground: AppColors.white));
 
-
-
 ///function to close keyboard when button is tapped
 ///
 closeKeyBoard(BuildContext context) {
@@ -905,9 +904,11 @@ const List<Tab> searchTabs = [
   Tab(
     child: Text(AppTexts.issues),
   ),
-  Tab(
-    child: Text(AppTexts.jobs),
-  ),
+
+  ///Commenting the job search for time being
+  // Tab(
+  //   child: Text(AppTexts.jobs),
+  // ),
   Tab(
     child: Text(AppTexts.event),
   ),

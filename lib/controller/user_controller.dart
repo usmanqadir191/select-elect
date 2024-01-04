@@ -504,6 +504,12 @@ class UserController extends GetxController
         Util.showToast(generalResponseModel!.status!.message!);
         saveInfoInHive(UserGlobal.fromJson(generalResponseModel.data), isUpdate: true);
         userModel.value = UserGlobal.fromJson(generalResponseModel.data);
+        if (Get.isRegistered<ProfileViewController>() &&
+            Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+          Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal =
+              UserGlobal.fromJson(generalResponseModel.data);
+          Get.find<ProfileViewController>().update();
+        }
         Util.dismiss();
         update();
         Get.back();

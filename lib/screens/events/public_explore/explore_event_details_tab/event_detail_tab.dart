@@ -2,12 +2,15 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/local_data_controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/event_widgets/common_detail_tile.dart';
@@ -126,8 +129,16 @@ class EventDetailTab extends StatelessWidget {
                         height: 16.h,
                       ),
                       MainButton(
-                        title: AppTexts.follow,
-                        onTap: () {},
+                        title:
+                            eventController.eventsDetails.last.eventDetails!.eventHost!.isFollowed!
+                                ? AppTexts.unfollow
+                                : AppTexts.follow,
+                        onTap: () {
+                          followUnFollowDataController.followUnFollowOnTap(
+                              eventController.eventsDetails.last.eventDetails!.eventHost!,
+                              FollowablePlaces.evenHost,
+                              pageType: PageTypeEnums.User);
+                        },
                         isActive: true,
                       ),
                     ],

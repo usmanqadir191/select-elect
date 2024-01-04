@@ -403,8 +403,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///save party details to locale model
   ///
   addUpPartyDetailsToLocal(dynamic value, PartyDetailEnums partyDetailEnum) {
-    log("value => $value");
-    log("enum => $partyDetailEnum");
     switch (partyDetailEnum) {
       case PartyDetailEnums.name:
         localAddParty.value.partyDetails.partyName = value;
@@ -457,8 +455,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         break;
       case PartyDetailEnums.partyAffiliation:
         localAddParty.value.partyDetails.partyAffiliation = value;
-        log("party affiliation: ${value.toJson()}");
-        log("party affiliation id: ${localAddParty.value.partyDetails.partyAffiliation?.id}");
         update();
         break;
       case PartyDetailEnums.organizationIdeology:
@@ -484,8 +480,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///save party contact info to locale model
   ///
   addUpPartyContactInfoToLocal(dynamic value, PartyContactInfoEnums partyContactInfoEnum) {
-    log("value => $value");
-    log("enum => $partyContactInfoEnum");
+    localAddParty.value.partyContactInfo ??= PartyContactInfoModel();
     switch (partyContactInfoEnum) {
       case PartyContactInfoEnums.officialWebsite:
         localAddParty.value.partyContactInfo?.officialWebsite = value;
@@ -1028,9 +1023,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         localAddParty.value.partyDetails.partyAffiliation = Get.find<AppConfigController>()
             .getAffiliationObjectFromId(
                 int.parse(partyDetail!.page!.partyAffiliationId.toString()));
-      } else {
-        localAddParty.value.partyDetails.partyAffiliation =
-            Get.find<AppConfigController>().partyAffiliations.first;
       }
     } catch (e) {
       log("Exception => ${e.toString()}");

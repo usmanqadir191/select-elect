@@ -44,11 +44,10 @@ class InvitedFollowersTab extends StatelessWidget {
             onChanged: (value) {
               if (value?.isNotEmpty ?? false) {
                 eventController.searchedInvitedFollowers = eventController.invitedFollowers
-                        .where((element) => ("${element.firstName!} ${element.lastName!}")
-                            .toLowerCase()
-                            .contains(value?.toLowerCase() ?? ""))
-                        .toList() ??
-                    [];
+                    .where((element) => ("${element.firstName!} ${element.lastName!}")
+                        .toLowerCase()
+                        .contains(value?.toString().trimRight().toLowerCase() ?? ""))
+                    .toList();
               } else {
                 eventController.searchedInvitedFollowers = eventController.invitedFollowers;
               }
@@ -78,10 +77,14 @@ class InvitedFollowersTab extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
-                          eventController.searchedInvitedFollowers.removeAt(index);
-                          if (eventController.searchedInvitedFollowers.isEmpty) {
+                          eventController.invitedFollowers.removeAt(index);
+                          if (eventController.invitedFollowers.isEmpty) {
                             eventController.selectAll.value = false;
+                            eventController.searchedInvitedFollowers = [];
                           }
+                          eventController.searchedInvitedFollowers = [];
+                          eventController.searchedInvitedFollowers
+                              .addAll(eventController.invitedFollowers);
                           eventController.update();
                         },
                         child: Container(

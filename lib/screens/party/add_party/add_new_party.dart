@@ -67,26 +67,11 @@ class AddNewParty extends StatelessWidget {
                             } else if (partyController.currentStep.value == 2) {
                               if (isParty ?? false) {
                                 if (partyController.validatePartyContactInfoForm()) {
-                                  if (kDebugMode) {
-                                    print(
-                                        " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
-                                    print(
-                                        "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
-                                  }
-
                                   partyController
                                       .createPartyRequest(partyController.localAddParty.value);
                                 }
                               } else {
                                 if (partyController.validatePartyContactInfoForm()) {
-                                  if (kDebugMode) {
-                                    print(
-                                        " emails of party => ${partyController.localAddParty.value.partyContactInfo?.emails}");
-                                  }
-                                  if (kDebugMode) {
-                                    print(
-                                        "phones of party => ${partyController.localAddParty.value.partyContactInfo?.phone}");
-                                  }
                                   partyController.createOrganizationRequest(
                                       partyController.localAddParty.value);
                                 }

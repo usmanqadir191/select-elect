@@ -59,6 +59,7 @@ class ProfileScreen extends StatelessWidget {
                   Expanded(
                       child: ProfileIconText(
                           onTap: () {
+                            Get.find<HomeController>().compareList.clear();
                             if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ??
                                 true) {
                               Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);

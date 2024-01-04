@@ -19,6 +19,7 @@ import 'package:select_elect/model/local/history_models/event_details_screen_mod
 import 'package:select_elect/model/local/history_models/events_data.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
+import 'package:select_elect/statisticsReflectionFunctions/events_going_ungoing_reflection.dart';
 import 'package:select_elect/utils/util.dart';
 
 class EventController extends GetxController {
@@ -547,6 +548,7 @@ class EventController extends GetxController {
           await EventRepository().sendGoingRequestRepo(id, status);
       Util.dismiss();
       if (generalResponseModel?.status?.success == true) {
+        EventsGoingStatusUpdateFunctions.updateEventGoingStatus(id, status);
         return true;
       } else {
         return false;

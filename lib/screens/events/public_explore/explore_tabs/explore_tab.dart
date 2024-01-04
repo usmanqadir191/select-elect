@@ -154,13 +154,8 @@ class ExploreTab extends StatelessWidget {
                             },
                             isGoing: event.isGoing == true ? 1 : 0,
                             onGoingTap: () async {
-                              bool? response = await eventsController.sendEventGoingRequest(
+                              eventsController.sendEventGoingRequest(
                                   event.id!, event.isGoing == true ? 0 : 1);
-                              if (response == true) {
-                                eventsController.exploreEventsListing![index].isGoing =
-                                    event.isGoing == true ? false : true;
-                                eventsController.update();
-                              }
                             },
                             onTap: () {
                               eventsController.goToEventDetail(event.id!);
@@ -225,13 +220,8 @@ class ExploreTab extends StatelessWidget {
                             },
                             isGoing: event.isGoing == true ? 1 : 0,
                             onGoingTap: () async {
-                              bool? response = await eventsController.sendEventGoingRequest(
+                              eventsController.sendEventGoingRequest(
                                   event.id!, event.isGoing == true ? 0 : 1);
-                              if (response == true) {
-                                eventsController.exploreEventsListing![index].isGoing =
-                                    event.isGoing == true ? false : true;
-                                eventsController.update();
-                              }
                             },
                             onTap: () {
                               eventsController.goToEventDetail(event.id!);

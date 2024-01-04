@@ -41,7 +41,7 @@ class FollowersListingTab extends StatelessWidget {
                 eventController.searchedFollowers = eventController.followers
                     ?.where((element) => ("${element.firstName!} ${element.lastName!}")
                         .toLowerCase()
-                        .contains(value?.toLowerCase() ?? ""))
+                        .contains(value?.toString().trimRight().toLowerCase() ?? ""))
                     .toList();
               } else {
                 eventController.searchedFollowers = eventController.followers;
@@ -117,17 +117,19 @@ class FollowersListingTab extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
-                          if (eventController.searchedInvitedFollowers
+                          if (eventController.invitedFollowers
                               .contains(eventController.searchedFollowers![index])) {
-                            eventController.searchedInvitedFollowers
+                            eventController.invitedFollowers
                                 .remove(eventController.searchedFollowers![index]);
-                            if (eventController.searchedInvitedFollowers.isEmpty) {
+                            if (eventController.invitedFollowers.isEmpty) {
                               eventController.selectAll.value = false;
                             }
                           } else {
-                            eventController.searchedInvitedFollowers
+                            eventController.invitedFollowers
                                 .add(eventController.searchedFollowers![index]);
                           }
+                          eventController.searchedInvitedFollowers
+                              .addAll(eventController.invitedFollowers);
                           eventController.update();
                         },
                         child: Container(
@@ -135,7 +137,7 @@ class FollowersListingTab extends StatelessWidget {
                           child: Row(
                             children: [
                               CommonRadioButton(
-                                  selected: eventController.searchedInvitedFollowers
+                                  selected: eventController.invitedFollowers
                                           .contains(eventController.searchedFollowers![index])
                                       ? true
                                       : false),

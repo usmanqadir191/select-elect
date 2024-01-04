@@ -68,12 +68,10 @@ class CommonEventDetailHeader extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             decoration: BoxDecoration(
-                color: AppColors.secondary100,
-                borderRadius: BorderRadius.circular(400.r)),
+                color: AppColors.secondary100, borderRadius: BorderRadius.circular(400.r)),
             child: Text(
               tags,
-              style: AppTextStyle.captionMedium
-                  .copyWith(color: AppColors.secondary500),
+              style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
             ),
           ),
         WidgetSpacer(
@@ -122,7 +120,7 @@ class CommonEventDetailHeader extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: CommonEventButton(
-              onTap: onGoingTap,
+              onTap: goingOnTap,
               title: AppTexts.going,
               iconPath: AppAssets.checkRadioFilled,
               color: AppColors.primary100,

@@ -13,7 +13,6 @@ import 'package:select_elect/screens/components/common_search_item/common_search
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/search_text_field.dart';
-import 'package:select_elect/screens/discover/search_tabs/jobs_search.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_candidate.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_event.dart';
 import 'package:select_elect/screens/discover/search_tabs/search_people.dart';
@@ -60,7 +59,7 @@ class SearchScreen extends StatelessWidget {
                       'my-debounce', // <-- An ID for this particular debouncer
                       const Duration(seconds: 1), // <-- The debounce duration
                       () => searchController.getDiscoverMainData(
-                          searchText: value,
+                          searchText: value.trimRight(),
                           isGeneralSearch:
                               searchController.isGeneralSearch.value) // <-- The target method
                       );
@@ -77,7 +76,7 @@ class SearchScreen extends StatelessWidget {
           // bottom:
         ),
         body: DefaultTabController(
-          length: 9,
+          length: 8,
           child: searchController.searchController.text != ""
               ? Column(
                   children: [
@@ -117,7 +116,7 @@ class SearchScreen extends StatelessWidget {
                               pageType: PageTypeEnums.Issue.name,
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
-                            const JobSearch(),
+                            // const JobSearch(),
                             SearchEvent(
                               isGeneral: searchController.isGeneralSearch.value,
                             ),

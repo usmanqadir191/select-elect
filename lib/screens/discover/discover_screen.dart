@@ -868,17 +868,8 @@ class DiscoverScreen extends StatelessWidget {
                                           onGoingTap: () async {
                                             Get.put(EventController());
                                             if (Get.isRegistered<EventController>()) {
-                                              bool? response = await Get.find<EventController>()
-                                                  .sendEventGoingRequest(
-                                                      event.id!, event.isGoing == true ? 0 : 1);
-                                              if (response == true) {
-                                                discoverSearchController
-                                                    .discoverMainModel
-                                                    ?.suggestedEvent![index]
-                                                    .eventModel!
-                                                    .isGoing = event.isGoing == true ? false : true;
-                                                discoverSearchController.update();
-                                              }
+                                              Get.find<EventController>().sendEventGoingRequest(
+                                                  event.id!, event.isGoing == true ? 0 : 1);
                                             }
                                           }),
                                     );

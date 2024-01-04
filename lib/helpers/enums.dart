@@ -121,6 +121,7 @@ enum FollowablePlaces {
   pageLikesListing,
   postCommentsLikesListing,
   postSharesListing,
+  evenHost
 }
 
 ///verification documents enums
