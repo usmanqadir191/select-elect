@@ -269,21 +269,25 @@ class EditPartyDetail extends StatelessWidget {
                       },
                     );
                   },
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppAssets.deleteRedSvg,
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      Text(
-                        partyController.isParty.isTrue
-                            ? AppTexts.deletePartyPage
-                            : AppTexts.deleteOrganizationPage,
-                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
-                      )
-                    ],
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppAssets.deleteRedSvg,
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        Text(
+                          partyController.isParty.isTrue
+                              ? AppTexts.deletePartyPage
+                              : AppTexts.deleteOrganizationPage,
+                          style:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),

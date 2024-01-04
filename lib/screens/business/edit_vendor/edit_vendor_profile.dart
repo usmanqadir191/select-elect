@@ -231,19 +231,23 @@ class EditVendorProfile extends StatelessWidget {
                       },
                     );
                   },
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppAssets.deleteRedSvg,
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      Text(
-                        AppTexts.deleteVendorPage,
-                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
-                      )
-                    ],
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppAssets.deleteRedSvg,
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        Text(
+                          AppTexts.deleteVendorPage,
+                          style:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),

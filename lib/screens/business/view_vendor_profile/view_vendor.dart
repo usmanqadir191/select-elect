@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
@@ -22,6 +23,7 @@ import 'package:select_elect/screens/business/timeline.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
 import 'package:select_elect/screens/business/view_vendor_profile/vendor_view_detail.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
@@ -47,19 +49,15 @@ class ViewVendorScreen extends StatelessWidget {
           scrollUnderElevation: 0.0,
           actions: [
             if (isPrivateView == true) const BusinessDrawer(),
-            // GestureDetector(
-            //   onTap: () {
-            //     ///Todo :- uncomment -search and detailslisting implementation for business
-            //     vendorController.getAllCategoryApi();
-            //     Get.toNamed(routeProductSearch);
-            //   },
-            //   child: Padding(
-            //     padding: EdgeInsets.only(right: 4.w, left: 4.w),
-            //     child: SvgPicture.asset(
-            //       AppAssets.search,
-            //     ),
-            //   ),
-            // ),
+            CommonIconButton(
+              svg: AppAssets.search,
+              onTap: () {
+                ///Todo :- uncomment -search and detailslisting implementation for business
+                vendorController.getAllCategoryApi();
+                Get.toNamed(routeProductSearch);
+              },
+              showBorder: false,
+            ),
             CommonPopUpMenuButton(
               items: isPrivateView!
                   ? [
@@ -75,12 +73,9 @@ class ViewVendorScreen extends StatelessWidget {
                     ],
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent(
-                      vendorController.vendorOrBusinessDetail?.name ?? " ",
-                      "text");
+                  await shareIndent(vendorController.vendorOrBusinessDetail?.name ?? " ", "text");
                 } else if (value == 1) {
-                  FlutterClipboard.copy(
-                          vendorController.vendorOrBusinessDetail?.name ?? " ")
+                  FlutterClipboard.copy(vendorController.vendorOrBusinessDetail?.name ?? " ")
                       .then((value) {
                     Util.showToast("Copied");
                   });
@@ -88,24 +83,18 @@ class ViewVendorScreen extends StatelessWidget {
                   if (isPrivateView!) {
                     Get.toNamed(routeEditVendorProfile);
                   } else {
-                    Util().blockUserPageDialog(
-                        vendorController.vendorOrBusinessDetail!.page!.user!,
+                    Util().blockUserPageDialog(vendorController.vendorOrBusinessDetail!.page!.user!,
                         Get.find<UserController>().userModel.value.id!);
                   }
                 } else {
                   Get.back();
-                  Get.find<CommonApiController>().localReportModel =
-                      LocalReportModel();
-                  Get.find<CommonApiController>()
-                          .localReportModel
-                          ?.reportableId =
+                  Get.find<CommonApiController>().localReportModel = LocalReportModel();
+                  Get.find<CommonApiController>().localReportModel?.reportableId =
                       vendorController.vendorOrBusinessDetail!.page!.user!.id!;
-                  Get.find<CommonApiController>()
-                      .localReportModel
-                      ?.reportableType = ReportTypeEnums.User.name;
+                  Get.find<CommonApiController>().localReportModel?.reportableType =
+                      ReportTypeEnums.User.name;
                   Get.toNamed(routeReport);
-                  Get.toNamed(routeReport,
-                      arguments: {"reportFrom": AppTexts.vendor});
+                  Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.vendor});
                 }
               },
             ),
@@ -151,16 +140,12 @@ class ViewVendorScreen extends StatelessWidget {
                           //   ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
-                              coverImage: vendorController
-                                  .vendorOrBusinessDetail?.page?.bannerImage,
-                              profile: vendorController
-                                  .vendorOrBusinessDetail?.page?.profileImage,
+                              coverImage:
+                                  vendorController.vendorOrBusinessDetail?.page?.bannerImage,
+                              profile: vendorController.vendorOrBusinessDetail?.page?.profileImage,
                               errorImage: splitFullNameToFirstAndLastName(
-                                  vendorController.vendorOrBusinessDetail?.page
-                                          ?.displayName ??
-                                      ""),
-                              profilePicOnTap:
-                                  vendorController.pickProfilePicture,
+                                  vendorController.vendorOrBusinessDetail?.page?.displayName ?? ""),
+                              profilePicOnTap: vendorController.pickProfilePicture,
                               coverPicOnTap: vendorController.pickCoverPicture,
                               isPublicView: !(isPrivateView!),
                             ),
@@ -172,53 +157,42 @@ class ViewVendorScreen extends StatelessWidget {
                           ),
                           SliverToBoxAdapter(
                               child: VendorStats(
-                            vendorName:
-                                vendorController.vendorOrBusinessDetail?.name ??
-                                    "",
-                            followers: vendorController.vendorOrBusinessDetail
-                                    ?.page?.user?.followersCount
+                            vendorName: vendorController.vendorOrBusinessDetail?.name ?? "",
+                            followers: vendorController
+                                    .vendorOrBusinessDetail?.page?.user?.followersCount
                                     .toString() ??
                                 "0",
-                            likes: vendorController
-                                    .vendorOrBusinessDetail?.page?.likesCount
+                            likes: vendorController.vendorOrBusinessDetail?.page?.likesCount
                                     ?.toString()
                                     .toString() ??
                                 "0",
-                            isLiked: vendorController
-                                .vendorOrBusinessDetail?.page?.isLiked,
-                            isFollowed: vendorController
-                                .vendorOrBusinessDetail?.page?.user?.isFollowed,
+                            isLiked: vendorController.vendorOrBusinessDetail?.page?.isLiked,
+                            isFollowed:
+                                vendorController.vendorOrBusinessDetail?.page?.user?.isFollowed,
                             followOnTap: () {
-                              UserGlobal user = vendorController
-                                  .vendorOrBusinessDetail!.page!.user!;
-                              user.page =
-                                  vendorController.vendorOrBusinessDetail?.page;
+                              UserGlobal user =
+                                  vendorController.vendorOrBusinessDetail!.page!.user!;
+                              user.page = vendorController.vendorOrBusinessDetail?.page;
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.businessDetails,
-                                  pageType: PageTypeEnums.Business,
-                                  isGeneralSearch: false);
+                                  pageType: PageTypeEnums.Business, isGeneralSearch: false);
                             },
-                            likeOnTap: vendorController.vendorOrBusinessDetail
-                                        ?.page?.isLiked ==
-                                    true
-                                ? vendorController.unlikeButtonOnTap
-                                : vendorController.likeButtonOnTap,
+                            likeOnTap:
+                                vendorController.vendorOrBusinessDetail?.page?.isLiked == true
+                                    ? vendorController.unlikeButtonOnTap
+                                    : vendorController.likeButtonOnTap,
                             // editProfileOnTap: () {
                             //   Get.toNamed(routeEditVendorProfile);
                             // },
                             followerOnTap: () {
-                              Get.find<FollowUnFollowDataController>()
-                                  .businessFollowersCountOnTap(
-                                      vendorController
-                                          .vendorOrBusinessDetail!.page!,
-                                      isPrivate: isPrivateView);
+                              Get.find<FollowUnFollowDataController>().businessFollowersCountOnTap(
+                                  vendorController.vendorOrBusinessDetail!.page!,
+                                  isPrivate: isPrivateView);
                             },
                             likesOnTap: () {
-                              Get.find<LikeUnLikeDataController>()
-                                  .businessLikesCountOnTap(
-                                      vendorController
-                                          .vendorOrBusinessDetail!.page!,
-                                      isPrivate: isPrivateView);
+                              Get.find<LikeUnLikeDataController>().businessLikesCountOnTap(
+                                  vendorController.vendorOrBusinessDetail!.page!,
+                                  isPrivate: isPrivateView);
                             },
                             isPrivateView: isPrivateView!,
                           )),
@@ -278,8 +252,7 @@ class _SliverAppBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => math.max(maxHeight, minHeight);
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return SizedBox.expand(child: child);
   }
 

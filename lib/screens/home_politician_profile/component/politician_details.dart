@@ -14,7 +14,6 @@ import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/position_badges/elected.dart';
 import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/educational_achievement.dart';
 import 'package:select_elect/screens/home_politician_profile/component/political_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
@@ -129,8 +128,8 @@ class PoliticianDetails extends StatelessWidget {
                 )
               ],
             ),
-            if (politicianController.politicianDetailList.last.politicianDetailModel.page
-                    ?.Issues?.isNotEmpty ??
+            if (politicianController
+                    .politicianDetailList.last.politicianDetailModel.page?.Issues?.isNotEmpty ??
                 false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,40 +162,37 @@ class PoliticianDetails extends StatelessWidget {
                           onExpand: () {
                             politicianController.politicianDetailList.last.politicianDetailModel
                                     .page?.Issues![index].isOpened =
-                                !(politicianController
-                                    .politicianDetailList
-                                    .last
-                                    .politicianDetailModel
-                                    .page!
-                                    .Issues![index]
-                                    .isOpened!);
+                                !(politicianController.politicianDetailList.last
+                                    .politicianDetailModel.page!.Issues![index].isOpened!);
                             homeController.update();
                           },
                           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                           heading: politicianController.politicianDetailList.last
                                   .politicianDetailModel.page?.Issues?[index].title ??
                               "",
-                          svgImg: politicianController
-                                      .politicianDetailList
-                                      .last
-                                      .politicianDetailModel
-                                      .page
-                                      ?.Issues![index]
-                                      .isOpened ==
+                          svgImg: politicianController.politicianDetailList.last
+                                      .politicianDetailModel.page?.Issues![index].isOpened ==
                                   true
                               ? AppAssets.angleUp
                               : AppAssets.angleDown,
-                          expandData: politicianController
-                                      .politicianDetailList
-                                      .last
-                                      .politicianDetailModel
-                                      .page
-                                      ?.Issues![index]
-                                      .isOpened ==
+                          expandData: politicianController.politicianDetailList.last
+                                      .politicianDetailModel.page?.Issues![index].isOpened ==
                                   true
                               ? Container(
                                   margin: EdgeInsets.only(bottom: 16.h),
-                                  child: EducationAccordion(
+                                  child: GeneralExpandableText(
+                                    max: politicianController
+                                                .politicianDetailList
+                                                .last
+                                                .politicianDetailModel
+                                                .page!
+                                                .Issues![index]
+                                                .description!
+                                                .description!
+                                                .length <
+                                            190
+                                        ? 1
+                                        : 0.260,
                                     text: politicianController
                                             .politicianDetailList
                                             .last
@@ -205,8 +201,23 @@ class PoliticianDetails extends StatelessWidget {
                                             ?.Issues![index]
                                             .description
                                             ?.description ??
-                                        AppTexts.noInformationAvailable,
-                                  ))
+                                        "No data found",
+                                    isExpanded: politicianController
+                                        .politicianDetailList
+                                        .last
+                                        .politicianDetailModel
+                                        .page
+                                        ?.Issues![index]
+                                        .description
+                                        ?.readMore,
+                                    onTap: () {
+                                      homeController.updatePositionOnIssueSeeMoreLess(true, index);
+                                    },
+                                    lessOnTap: () {
+                                      homeController.updatePositionOnIssueSeeMoreLess(false, index);
+                                    },
+                                  ),
+                                )
                               : const SizedBox(),
                           showBorder: index ==
                                   politicianController.politicianDetailList.last

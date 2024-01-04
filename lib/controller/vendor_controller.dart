@@ -321,6 +321,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///
   addUpVendorContactInfoToLocal(dynamic value, VendorContactInfoEnums vendorContactInfoEnums) {
     localAddVendor.value.vendorContactInfo ??= PartyContactInfoModel();
+    log("value-->${value}");
     switch (vendorContactInfoEnums) {
       case VendorContactInfoEnums.officialWebsite:
         localAddVendor.value.vendorContactInfo?.officialWebsite = value;

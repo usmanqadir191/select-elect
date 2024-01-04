@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/app_barr_action_button.dart';
 import 'package:select_elect/screens/components/circle_border_box.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
+import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
@@ -341,14 +342,50 @@ class HomeBallotCompareResult extends StatelessWidget {
                                 ]),
                                 TableRow(children: [
                                   TableRowTile(
-                                    value:
-                                        "${homeController.compareResult.first.page?.about ?? AppTexts.notAvailable}",
+                                    // value:
+                                    //     "${homeController.compareResult.first.page?.about ?? AppTexts.notAvailable}",
                                     heading: AppTexts.about,
+                                    valueWidget: GeneralExpandableText(
+                                      max: homeController.compareResult.first.page?.about.length <
+                                              190
+                                          ? 1
+                                          : 0.260,
+                                      text: homeController.compareResult.first.page?.about ??
+                                          AppTexts.notAvailable,
+                                      isExpanded: homeController.compareResult.first.isReadMore,
+                                      onTap: () {
+                                        homeController.updatePoliticianFirstCompareSeeMore(
+                                          true,
+                                        );
+                                      },
+                                      lessOnTap: () {
+                                        homeController.updatePoliticianFirstCompareSeeMore(
+                                          false,
+                                        );
+                                      },
+                                    ),
                                   ),
                                   TableRowTile(
-                                    value:
-                                        "${homeController.compareResult.last.page?.about ?? AppTexts.notAvailable}",
+                                    // value:
+                                    //     "${homeController.compareResult.last.page?.about ?? AppTexts.notAvailable}",
                                     heading: AppTexts.about,
+                                    valueWidget: GeneralExpandableText(
+                                      max:
+                                          homeController.compareResult.last.page?.about.length < 190
+                                              ? 1
+                                              : 0.260,
+                                      text: homeController.compareResult.last.page?.about ??
+                                          AppTexts.notAvailable,
+                                      isExpanded: homeController.compareResult.last.isReadMore,
+                                      onTap: () {
+                                        homeController.updatePoliticianLastCompareSeeMore(true);
+                                      },
+                                      lessOnTap: () {
+                                        homeController.updatePoliticianLastCompareSeeMore(
+                                          false,
+                                        );
+                                      },
+                                    ),
                                   ),
                                 ]),
                                 TableRow(children: [
