@@ -6,6 +6,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/local/add_vendor/add_vendor_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -42,94 +43,6 @@ class IntroduceBusiness extends StatelessWidget {
               WidgetSpacer(
                 height: 24.h,
               ),
-              // if (Get.find<UserController>().userModel.value.dob == null ||
-              //     Get.find<UserController>().userModel.value.dob == "")
-              //   Column(
-              //     children: [
-              //       Padding(
-              //         padding: EdgeInsets.only(top: 8.h, bottom: 8.h),
-              //         child: Row(
-              //           children: [
-              //             CommonCheckboxButton(
-              //               onTap: () {
-              //                 vendorController.localAddVendor.value.is18YearsOld =
-              //                     !vendorController.localAddVendor.value.is18YearsOld!;
-              //                 vendorController.update();
-              //               },
-              //               svg: AppAssets.check,
-              //               showBorder:
-              //                   vendorController.localAddVendor.value.is18YearsOld!
-              //                       ? false
-              //                       : true,
-              //               fillColor: vendorController.localAddVendor.value.is18YearsOld!
-              //                   ? AppColors.primary
-              //                   : AppColors.background,
-              //               boxShape: BoxShape.circle,
-              //               splashRadius: 20,
-              //               height: 24.h,
-              //               width: 24.w,
-              //             ),
-              //             WidgetSpacer(
-              //               width: 8.w,
-              //             ),
-              //             GestureDetector(
-              //               onTap: () {
-              //                 vendorController.localAddVendor.value.is18YearsOld =
-              //                     !vendorController.localAddVendor.value.is18YearsOld!;
-              //                 vendorController.update();
-              //               },
-              //               child: Text(
-              //                 AppTexts.iAm18Years,
-              //                 style:
-              //                     AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       ),
-              //       // WidgetSpacer(
-              //       //   height: 8.h,
-              //       // ),
-              //     ],
-              //   ),
-              // Padding(
-              //   padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
-              //   child: Row(
-              //     children: [
-              //       CommonCheckboxButton(
-              //         onTap: () {
-              //           vendorController.localAddVendor.value.isAmericanCitizen =
-              //               !vendorController.localAddVendor.value.isAmericanCitizen!;
-              //           vendorController.update();
-              //         },
-              //         svg: AppAssets.check,
-              //         showBorder:
-              //             vendorController.localAddVendor.value.isAmericanCitizen! ? false : true,
-              //         fillColor: vendorController.localAddVendor.value.isAmericanCitizen!
-              //             ? AppColors.primary
-              //             : AppColors.background,
-              //         boxShape: BoxShape.circle,
-              //         splashRadius: 20,
-              //         height: 24.h,
-              //         width: 24.w,
-              //       ),
-              //       WidgetSpacer(
-              //         width: 8.w,
-              //       ),
-              //       GestureDetector(
-              //         onTap: () {
-              //           vendorController.localAddVendor.value.isAmericanCitizen =
-              //               !vendorController.localAddVendor.value.isAmericanCitizen!;
-              //           vendorController.update();
-              //         },
-              //         child: Text(
-              //           AppTexts.usaCitizen,
-              //           style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
               WidgetSpacer(
                 height: 24.h,
               ),
@@ -137,18 +50,9 @@ class IntroduceBusiness extends StatelessWidget {
                 width: double.infinity,
                 child: MainButton(
                   onTap: () {
+                    vendorController.localAddVendor.value = AddVendorModel();
+                    vendorController.update();
                     Get.toNamed(routeAddAnVendor);
-                    // if (vendorController.localAddVendor.value.is18YearsOld! ||
-                    //     (Get.find<UserController>().userModel.value.dob != null &&
-                    //         Get.find<UserController>().userModel.value.dob != "")) {
-                    // if (vendorController.localAddVendor.value.isAmericanCitizen!) {
-                    //
-                    // } else {
-                    //   Util.showToast(AppTexts.citizenCheckMark);
-                    // }
-                    // } else {
-                    //   Util.showToast(AppTexts.ageFactorCheckMark);
-                    // }
                   },
                   isActive: true,
                   title: AppTexts.getStarted,

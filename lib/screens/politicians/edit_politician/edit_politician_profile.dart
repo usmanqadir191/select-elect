@@ -154,8 +154,8 @@ class EditPoliticianProfile extends StatelessWidget {
                 items: AppTexts.yourStanceOnDifferentPoliticalIssue,
                 onTap: () {
                   Get.find<CommonApiController>().updateIssuesFunction(
-                      politicianController.politicianDetailList.last.politicianDetailModel.page
-                              ?.Issues ??
+                      politicianController
+                              .politicianDetailList.last.politicianDetailModel.page?.Issues ??
                           [],
                       PageTypeEnums.Politician,
                       politicianController
@@ -229,9 +229,7 @@ class EditPoliticianProfile extends StatelessWidget {
                     Get.toNamed(routeDocumentsVerificationScreen, arguments: true);
                   },
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
+
               Material(
                 color: Colors.white,
                 child: InkWell(
@@ -251,19 +249,23 @@ class EditPoliticianProfile extends StatelessWidget {
                       },
                     );
                   },
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppAssets.deleteRedSvg,
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      Text(
-                        AppTexts.deletePoliticalPage,
-                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
-                      )
-                    ],
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppAssets.deleteRedSvg,
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        Text(
+                          AppTexts.deletePoliticalPage,
+                          style:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.statesError500),
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),

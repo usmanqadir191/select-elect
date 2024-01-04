@@ -335,50 +335,57 @@ class ViewPartyDetailTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: AppColors.generalTertiary)),
                           child: ListView.builder(
-                            itemCount:
-                                partyController.partyDetail?.page?.Issues?.length ?? 0,
+                            itemCount: partyController.partyDetail?.page?.Issues?.length ?? 0,
                             shrinkWrap: true,
                             physics: const ClampingScrollPhysics(),
                             itemBuilder: (context, index) {
                               return CommonExpandable(
                                 isBgRequired: false,
                                 onExpand: () {
-                                  partyController
-                                          .partyDetail?.page?.Issues![index].isOpened =
+                                  partyController.partyDetail?.page?.Issues![index].isOpened =
                                       !(partyController
                                           .partyDetail!.page!.Issues![index].isOpened!);
                                   partyController.update();
                                 },
                                 padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
-                                heading: partyController
-                                        .partyDetail?.page?.Issues?[index].title ??
-                                    "",
-                                svgImg: partyController
-                                            .partyDetail?.page?.Issues![index].isOpened ==
-                                        true
-                                    ? AppAssets.angleUp
-                                    : AppAssets.angleDown,
-                                expandData: partyController
-                                            .partyDetail?.page?.Issues![index].isOpened ==
-                                        true
-                                    ? Container(
-                                        margin: EdgeInsets.only(bottom: 16.h),
-                                        child: EducationAccordion(
-                                          text: partyController
-                                                  .partyDetail
-                                                  ?.page
-                                                  ?.Issues![index]
-                                                  .description
-                                                  ?.description ??
-                                              AppTexts.noInformationAvailable,
-                                        ))
-                                    : const SizedBox(),
-                                showBorder: index ==
-                                        partyController
-                                                .partyDetail!.page!.Issues!.length -
-                                            1
-                                    ? false
-                                    : true,
+                                heading:
+                                    partyController.partyDetail?.page?.Issues?[index].title ?? "",
+                                svgImg:
+                                    partyController.partyDetail?.page?.Issues![index].isOpened ==
+                                            true
+                                        ? AppAssets.angleUp
+                                        : AppAssets.angleDown,
+                                expandData:
+                                    partyController.partyDetail?.page?.Issues![index].isOpened ==
+                                            true
+                                        ? Container(
+                                            margin: EdgeInsets.only(bottom: 16.h),
+                                            child: GeneralExpandableText(
+                                              max: partyController.partyDetail!.page!.Issues![index]
+                                                          .description!.description!.length <
+                                                      190
+                                                  ? 1
+                                                  : 0.260,
+                                              text: partyController.partyDetail?.page
+                                                      ?.Issues![index].description?.description ??
+                                                  "No data found",
+                                              isExpanded: partyController.partyDetail?.page
+                                                  ?.Issues![index].description?.readMore,
+                                              onTap: () {
+                                                partyController.updatePositionOnIssueSeeMoreLess(
+                                                    true, index);
+                                              },
+                                              lessOnTap: () {
+                                                partyController.updatePositionOnIssueSeeMoreLess(
+                                                    false, index);
+                                              },
+                                            ),
+                                          )
+                                        : const SizedBox(),
+                                showBorder:
+                                    index == partyController.partyDetail!.page!.Issues!.length - 1
+                                        ? false
+                                        : true,
                               );
                             },
                           ),

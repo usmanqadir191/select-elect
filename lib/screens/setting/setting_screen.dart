@@ -65,6 +65,14 @@ class SettingScreen extends StatelessWidget {
                 onTap: () {
                   Get.toNamed(routeReportAProblem);
                 }),
+
+            ///Todo - Delete my Account
+            // CommonSettingListTile(
+            //     title: AppTexts.deleteMyAccount,
+            //     iconUrl: AppAssets.powerSvg,
+            //     onTap: () {
+            //       Get.toNamed(routeReportAProblem);
+            //     }),
             CommonSettingListTile(
                 title: AppTexts.logout,
                 iconUrl: AppAssets.logoutIconSvg,
