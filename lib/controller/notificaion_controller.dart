@@ -33,6 +33,7 @@ class NotificationController extends GetxController implements GetxService {
   GlobalPaginationModel notificationsPagination = GlobalPaginationModel();
   ScrollController notificationsScrollController = ScrollController();
   List<GlobalNotificationModel>? notifications;
+  List<GlobalNotificationModel>? unReadNotifications;
   GlobalNotificationModel? myNotificationModel;
 
   @override
@@ -99,9 +100,30 @@ class NotificationController extends GetxController implements GetxService {
         if (notificationsPagination.currentPage != 1) {
           notifications?.addAll(List<GlobalNotificationModel>.from(
               generalResponseModel?.data.map((e) => GlobalNotificationModel.fromJson(e))).toList());
+          update();
+
+          notifications?.forEach((element) {
+            if (element.status == "unread") {
+              unReadNotifications = [];
+              update();
+              unReadNotifications?.add(element);
+              update();
+              log("-ybb--${unReadNotifications?.length}");
+            }
+          });
         } else {
           notifications = List<GlobalNotificationModel>.from(
               generalResponseModel?.data.map((e) => GlobalNotificationModel.fromJson(e))).toList();
+          update();
+          notifications?.forEach((element) {
+            if (element.status == "unread") {
+              unReadNotifications = [];
+              update();
+              unReadNotifications?.add(element);
+              update();
+              log("-ybb--${unReadNotifications?.length}");
+            }
+          });
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           notificationsPagination = generalResponseModel!.globalPaginationModel!;
@@ -150,6 +172,8 @@ class NotificationController extends GetxController implements GetxService {
           await NotificationsRepository().markAsReadOneOrAllRepo(notificationId, "read");
       if (generalResponseModel?.status?.success == true) {
         ///TODO of mark all as read success
+        unReadNotifications = null;
+        update();
         updateNotificationsStatusToRead(notificationId);
       }
     } catch (e) {

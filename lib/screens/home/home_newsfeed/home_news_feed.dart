@@ -34,227 +34,265 @@ class HomeNewsFeed extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<HomeController>(builder: (homeController) {
-      if (Get.find<UserController>().isGuest.isFalse) {
-        return Scaffold(
-          backgroundColor: AppColors.background,
-          appBar: customAppBar(
-            showBackButton: false,
-            title: AppTexts.home,
-            titleSpacing: 16.w,
-            centerTitle: false,
-            // leadingWidget: GestureDetector(
-            //   onTap: () {
-            //     _key.currentState?.openDrawer();
-            //   },
-            //   child: Row(
-            //     crossAxisAlignment: CrossAxisAlignment.center,
-            //     children: [
-            //       WidgetSpacer(
-            //         width: 3.w,
-            //       ),
-            //       IconButton(
-            //         onPressed: null,
-            //         icon: SvgPicture.asset(
-            //           AppAssets.menuBurgerSvg,
-            //           width: 16.w,
-            //           height: 20.w,
-            //           fit: BoxFit.contain,
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
-            actions: [
-              CommonIconButton(
-                onTap: () {
-                  Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
-                  Get.find<DiscoverSearchController>().searchController.clear();
-                  Get.find<DiscoverSearchController>().update();
-                  Get.toNamed(routeSearch, arguments: true);
-                },
-                svg: AppAssets.search,
-                showBorder: false,
-              ),
-
-              CommonIconButton(
-                onTap: () {
-                  Get.toNamed(routeNotificationScreen);
-                  Get.find<NotificationController>().getNotificationsListingRequest();
-                },
-                svg: AppAssets.bellDarker,
-                showBorder: false,
-              ),
-              // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
-              // WidgetSpacer(
-              //   width: 16.w,
-              // ) ///TODO for the time being we are hiding chat icon from home but in future it will be functional
-            ],
-            // bottom:
-          ),
-          body: Column(
-            children: [
-              ///TODO for now we are hiding verify email pop up in future we will show it and make it functional
-              // HomeWarningMSG(
-              //   showSecondaryText: false,
-              //   closeOnTap: () {
-              //     homeController.closeHomePopUp(true);
+    return GetBuilder<NotificationController>(builder: (notificationCon) {
+      return GetBuilder<HomeController>(builder: (homeController) {
+        if (Get.find<UserController>().isGuest.isFalse) {
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: customAppBar(
+              showBackButton: false,
+              title: AppTexts.home,
+              titleSpacing: 16.w,
+              centerTitle: false,
+              // leadingWidget: GestureDetector(
+              //   onTap: () {
+              //     _key.currentState?.openDrawer();
               //   },
+              //   child: Row(
+              //     crossAxisAlignment: CrossAxisAlignment.center,
+              //     children: [
+              //       WidgetSpacer(
+              //         width: 3.w,
+              //       ),
+              //       IconButton(
+              //         onPressed: null,
+              //         icon: SvgPicture.asset(
+              //           AppAssets.menuBurgerSvg,
+              //           width: 16.w,
+              //           height: 20.w,
+              //           fit: BoxFit.contain,
+              //         ),
+              //       ),
+              //     ],
+              //   ),
               // ),
-              Expanded(
-                  child: Container(
-                color: AppColors.generalPlaceHolder.withOpacity(0.3),
-                child: Column(
+              actions: [
+                CommonIconButton(
+                  onTap: () {
+                    Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
+                    Get.find<DiscoverSearchController>().searchController.clear();
+                    Get.find<DiscoverSearchController>().update();
+                    Get.toNamed(routeSearch, arguments: true);
+                  },
+                  svg: AppAssets.search,
+                  showBorder: false,
+                ),
+                Stack(
+                  alignment: Alignment.center,
                   children: [
-                    Container(
-                      decoration: const BoxDecoration(
-                        color: AppColors.background,
-                        boxShadow: [
-                          BoxShadow(
-                              offset: Offset(0, 1),
-                              color: AppColors.generalBG,
-                              blurRadius: 0.5,
-                              spreadRadius: 0.4)
-                        ],
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            UserAvatar(
-                              radius: 20.h,
-                              imagePath: Get.find<UserController>().userModel.value.profileImage,
-                              errorText: Get.find<UserController>().userModel.value.firstName !=
-                                      null
-                                  ? splitFullNameToFirstAndLastName(
-                                      "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}")
-                                  : null,
-                            ),
-                            WidgetSpacer(
-                              width: 12.w,
-                            ),
-                            Expanded(
-                              child: GestureDetector(
-                                onTap: () {
-                                  Util().createPostOrPoll(
-                                      Get.find<UserController>().userModel.value.id!,
-                                      PageTypeEnums.User,
-                                      TimelineTypeEnums.UserTimeline);
-                                },
-                                child: CommonTextFieldNewWithLabel(
-                                  showLabel: false,
-                                  borderRadius: 80.r,
-                                  enabled: false,
-                                  hintText: AppTexts.whatIsOnYourMind,
-                                  onSaved: (value) {
-                                    ///TODO of search on saved
-                                  },
-                                  validator: (value) {
-                                    ///TODO of search field validator
-                                    return null;
-                                  },
-                                  outerLabelText: '',
-                                ),
-                              ),
-                            )
+                    CommonIconButton(
+                      onTap: () {
+                        Get.toNamed(routeNotificationScreen);
+                        notificationCon.getNotificationsListingRequest();
+                      },
+                      svg: AppAssets.bellDarker,
+                      showBorder: false,
+                    ),
+                    if (notificationCon.unReadNotifications?.isNotEmpty ?? false)
+                      Positioned(
+                        right: 8.w,
+                        top: 20.h,
+                        child: Container(
+                          width: 8.h,
+                          height: 8.h,
+                          decoration: const BoxDecoration(
+                              color: AppColors.statesError500, shape: BoxShape.circle),
+                        ),
+                      )
+                  ],
+                )
+
+                // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
+                ///TODO for the time being we are hiding chat icon from home but in future it will be functional
+              ],
+            ),
+            body: Column(
+              children: [
+                ///TODO for now we are hiding verify email pop up in future we will show it and make it functional
+                // HomeWarningMSG(
+                //   showSecondaryText: false,
+                //   closeOnTap: () {
+                //     homeController.closeHomePopUp(true);
+                //   },
+                // ),
+                Expanded(
+                    child: Container(
+                  color: AppColors.generalPlaceHolder.withOpacity(0.3),
+                  child: Column(
+                    children: [
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: AppColors.background,
+                          boxShadow: [
+                            BoxShadow(
+                                offset: Offset(0, 1),
+                                color: AppColors.generalBG,
+                                blurRadius: 0.5,
+                                spreadRadius: 0.4)
                           ],
                         ),
-                      ),
-                    ),
-                    if (homeController.newsFeedListing == null)
-                      const Expanded(
-                        child: NewsFeedListingShimmer(
-                          totalCount: 8,
-                        ),
-                      )
-                    else if (homeController.newsFeedListing!.isEmpty)
-
-                      ///no politician
-                      ///found widget
-                      Expanded(
-                        child: Align(
-                            alignment: Alignment.center,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: NoDataFound(
-                                title: "No posts found",
-                                subTitle: "No posts found yet",
-                                showRefreshButton: true,
-                                refreshOnTap: () async {
-                                  homeController.newsFeedListing = null;
-                                  homeController.update();
-                                  await homeController.getNewsFeedListingRequest(updatePage: false);
-                                },
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              UserAvatar(
+                                radius: 20.h,
+                                imagePath: Get.find<UserController>().userModel.value.profileImage,
+                                errorText: Get.find<UserController>().userModel.value.firstName !=
+                                        null
+                                    ? splitFullNameToFirstAndLastName(
+                                        "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}")
+                                    : null,
                               ),
-                            )),
-                      )
-                    else
-                      Expanded(
-                        child: RefreshIndicator(
-                          color: AppColors.primary,
-                          onRefresh: () async {
-                            await homeController.getNewsFeedListingRequest(updatePage: false);
-                          },
-                          child: ListView.builder(
-                              controller: homeController.newsFeedScrollController,
-                              itemCount: homeController.newsFeedListing?.length ?? 0,
-                              physics: const ClampingScrollPhysics(),
-                              padding: EdgeInsets.symmetric(vertical: 4.h),
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 4.h),
-                                  child: NewsFeedWidget(
-                                    index: index,
-                                    fromProfile: false,
-                                    showCreatedBy: true,
-                                    timelineTypeEnum: TimelineTypeEnums.Newsfeed,
-                                    globalTimelineModel: homeController.newsFeedListing![index],
-                                    title: returnNameForPost(
-                                        homeController.newsFeedListing?[index].user),
-                                    isLiked: homeController.newsFeedListing?[index].isLiked,
-                                    captionReadLessOnTap: () {
-                                      homeController.readLessPostCaption(
-                                          homeController.newsFeedListing?[index]);
+                              WidgetSpacer(
+                                width: 12.w,
+                              ),
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    Util().createPostOrPoll(
+                                        Get.find<UserController>().userModel.value.id!,
+                                        PageTypeEnums.User,
+                                        TimelineTypeEnums.UserTimeline);
+                                  },
+                                  child: CommonTextFieldNewWithLabel(
+                                    showLabel: false,
+                                    borderRadius: 80.r,
+                                    enabled: false,
+                                    hintText: AppTexts.whatIsOnYourMind,
+                                    onSaved: (value) {
+                                      ///TODO of search on saved
                                     },
-                                    captionReadMoreOnTap: () {
-                                      homeController.readMorePostCaption(
-                                          homeController.newsFeedListing?[index]);
+                                    validator: (value) {
+                                      ///TODO of search field validator
+                                      return null;
                                     },
-                                    likeOnTap: () {
-                                      if (homeController.newsFeedListing?[index].isLiked == true) {
-                                        homeController.unlikeAPost(
-                                            homeController.newsFeedListing![index].id!);
-                                      } else {
-                                        homeController
-                                            .likeAPost(homeController.newsFeedListing![index].id!);
-                                      }
-                                    },
-                                    followOnTap: () async {
-                                      GeneralResponseModel? response =
-                                          await Get.find<FollowUnFollowDataController>()
-                                              .followUnFollowOnTap(
-                                                  homeController.newsFeedListing![index].user!,
-                                                  FollowablePlaces.newsFeedListing,
-                                                  pageType: PageTypeEnums.Post);
-                                      if (response?.status?.success == true) {
-                                        homeController.newsFeedListing![index].user?.isFollowed =
-                                            true;
-                                        homeController.update();
-                                      }
-                                    },
-                                    onVote: (PollOption pollOption) async {
-                                      int id = Get.find<HomeController>().findVotedAnswerId(
-                                          homeController
-                                              .newsFeedListing![index].pollModel!.poleAnswers!);
-                                      GeneralResponseModel? response =
-                                          await Get.find<CommonApiController>().voteOnPoll(
-                                              Get.find<UserController>().userModel.value.id!,
-                                              homeController.newsFeedListing![index].pollModel!.id!,
-                                              int.parse(pollOption.id.toString()));
-                                      if (id == 0) {
+                                    outerLabelText: '',
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (homeController.newsFeedListing == null)
+                        const Expanded(
+                          child: NewsFeedListingShimmer(
+                            totalCount: 8,
+                          ),
+                        )
+                      else if (homeController.newsFeedListing!.isEmpty)
+
+                        ///no politician
+                        ///found widget
+                        Expanded(
+                          child: Align(
+                              alignment: Alignment.center,
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: NoDataFound(
+                                  title: "No posts found",
+                                  subTitle: "No posts found yet",
+                                  showRefreshButton: true,
+                                  refreshOnTap: () async {
+                                    homeController.newsFeedListing = null;
+                                    homeController.update();
+                                    await homeController.getNewsFeedListingRequest(
+                                        updatePage: false);
+                                  },
+                                ),
+                              )),
+                        )
+                      else
+                        Expanded(
+                          child: RefreshIndicator(
+                            color: AppColors.primary,
+                            onRefresh: () async {
+                              await homeController.getNewsFeedListingRequest(updatePage: false);
+                            },
+                            child: ListView.builder(
+                                controller: homeController.newsFeedScrollController,
+                                itemCount: homeController.newsFeedListing?.length ?? 0,
+                                physics: const ClampingScrollPhysics(),
+                                padding: EdgeInsets.symmetric(vertical: 4.h),
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 4.h),
+                                    child: NewsFeedWidget(
+                                      index: index,
+                                      fromProfile: false,
+                                      showCreatedBy: true,
+                                      timelineTypeEnum: TimelineTypeEnums.Newsfeed,
+                                      globalTimelineModel: homeController.newsFeedListing![index],
+                                      title: returnNameForPost(
+                                          homeController.newsFeedListing?[index].user),
+                                      isLiked: homeController.newsFeedListing?[index].isLiked,
+                                      captionReadLessOnTap: () {
+                                        homeController.readLessPostCaption(
+                                            homeController.newsFeedListing?[index]);
+                                      },
+                                      captionReadMoreOnTap: () {
+                                        homeController.readMorePostCaption(
+                                            homeController.newsFeedListing?[index]);
+                                      },
+                                      likeOnTap: () {
+                                        if (homeController.newsFeedListing?[index].isLiked ==
+                                            true) {
+                                          homeController.unlikeAPost(
+                                              homeController.newsFeedListing![index].id!);
+                                        } else {
+                                          homeController.likeAPost(
+                                              homeController.newsFeedListing![index].id!);
+                                        }
+                                      },
+                                      followOnTap: () async {
+                                        GeneralResponseModel? response =
+                                            await Get.find<FollowUnFollowDataController>()
+                                                .followUnFollowOnTap(
+                                                    homeController.newsFeedListing![index].user!,
+                                                    FollowablePlaces.newsFeedListing,
+                                                    pageType: PageTypeEnums.Post);
                                         if (response?.status?.success == true) {
-                                          log("iin if");
+                                          homeController.newsFeedListing![index].user?.isFollowed =
+                                              true;
+                                          homeController.update();
+                                        }
+                                      },
+                                      onVote: (PollOption pollOption) async {
+                                        int id = Get.find<HomeController>().findVotedAnswerId(
+                                            homeController
+                                                .newsFeedListing![index].pollModel!.poleAnswers!);
+                                        GeneralResponseModel? response =
+                                            await Get.find<CommonApiController>().voteOnPoll(
+                                                Get.find<UserController>().userModel.value.id!,
+                                                homeController
+                                                    .newsFeedListing![index].pollModel!.id!,
+                                                int.parse(pollOption.id.toString()));
+                                        if (id == 0) {
+                                          if (response?.status?.success == true) {
+                                            log("iin if");
+                                            PoleAnswers poleAnswer = homeController
+                                                .newsFeedListing![index].pollModel!.poleAnswers!
+                                                .where((element) =>
+                                                    element.id.toString() == pollOption.id)
+                                                .toList()
+                                                .first;
+                                            poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                            poleAnswer.isVoted = 1;
+                                            homeController.newsFeedListing![index].votesCount =
+                                                homeController.newsFeedListing![index].votesCount! +
+                                                    1;
+                                          }
+                                        } else {
+                                          log("in else");
+                                          PoleAnswers votedAnswer = homeController
+                                              .newsFeedListing![index].pollModel!.poleAnswers!
+                                              .where((element) => element.id == id)
+                                              .toList()
+                                              .first;
+                                          votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                          votedAnswer.isVoted = 0;
                                           PoleAnswers poleAnswer = homeController
                                               .newsFeedListing![index].pollModel!.poleAnswers!
                                               .where((element) =>
@@ -263,44 +301,24 @@ class HomeNewsFeed extends StatelessWidget {
                                               .first;
                                           poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                           poleAnswer.isVoted = 1;
-                                          homeController.newsFeedListing![index].votesCount =
-                                              homeController.newsFeedListing![index].votesCount! +
-                                                  1;
                                         }
-                                      } else {
-                                        log("in else");
-                                        PoleAnswers votedAnswer = homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!
-                                            .where((element) => element.id == id)
-                                            .toList()
-                                            .first;
-                                        votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-                                        votedAnswer.isVoted = 0;
-                                        PoleAnswers poleAnswer = homeController
-                                            .newsFeedListing![index].pollModel!.poleAnswers!
-                                            .where(
-                                                (element) => element.id.toString() == pollOption.id)
-                                            .toList()
-                                            .first;
-                                        poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                                        poleAnswer.isVoted = 1;
-                                      }
-                                      homeController.update();
-                                    },
-                                  ),
-                                );
-                              }),
+                                        homeController.update();
+                                      },
+                                    ),
+                                  );
+                                }),
+                          ),
                         ),
-                      ),
-                  ],
-                ),
-              ))
-            ],
-          ),
-        );
-      } else {
-        return const NotLoggedIn();
-      }
+                    ],
+                  ),
+                ))
+              ],
+            ),
+          );
+        } else {
+          return const NotLoggedIn();
+        }
+      });
     });
   }
 }

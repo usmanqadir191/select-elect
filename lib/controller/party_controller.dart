@@ -457,8 +457,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         break;
       case PartyDetailEnums.partyAffiliation:
         localAddParty.value.partyDetails.partyAffiliation = value;
-        log("party affiliation: ${value.toJson()}");
-        log("party affiliation id: ${localAddParty.value.partyDetails.partyAffiliation?.id}");
+
         update();
         break;
       case PartyDetailEnums.organizationIdeology:
