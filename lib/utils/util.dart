@@ -2276,7 +2276,7 @@ class Util {
                             onPressed: () {
                               notificationController.updateSelectSortFilter(
                                   userController.politicianList?[index].name ?? "");
-                              log("${notificationController.selectedSortFilter.value}");
+
                               // homeController.updateEndorseSelectedIndex(index);
 
                               //log(homeController.selectedEndorseIndex.toString());

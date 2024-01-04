@@ -93,7 +93,7 @@ class NewsFeedListingShimmer extends StatelessWidget {
       itemCount: totalCount,
       shrinkWrap: true,
       itemBuilder: (context, index) {
-        return PostShimmers();
+        return const PostShimmers();
       },
     );
   }

@@ -20,8 +20,10 @@ class ProfileIconText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(8.r),
         child: Container(
           width: 171.w,
           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 16.h),

@@ -76,6 +76,7 @@ class VendorStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                     onTap: isPrivateView! ? followerOnTap : null,
+                    behavior: HitTestBehavior.opaque,
                     child: commonStateCount(AppTexts.followers, followers)),
               ),
 
@@ -83,6 +84,7 @@ class VendorStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: isPrivateView! ? likesOnTap : null,
+                  behavior: HitTestBehavior.opaque,
                   child: commonStateCount(AppTexts.likes, likes),
                 ),
               ),
@@ -120,21 +122,6 @@ class VendorStats extends StatelessWidget {
               ],
             ),
           ),
-        // if (isPrivateView == true)
-        //   Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        //     child: MainButtonWithIcon(
-        //       onTap: editProfileOnTap,
-        //       title: AppTexts.editProfile,
-        //       iconPath: AppAssets.editSvg,
-        //       isOutlined: true,
-        //       isActive: true,
-        //       isBefore: true,
-        //       iconHeight: 15.94.h,
-        //       iconWidth: 15.94.w,
-        //       mainAxisAlignment: MainAxisAlignment.center,
-        //     ),
-        //   ),
       ],
     );
   }
@@ -151,24 +138,6 @@ class VendorStats extends StatelessWidget {
         Text(
           title,
           style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///likes state button
-  likesCountStateButton() {
-    return Column(
-      children: [
-        Text(
-          likes,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.likes,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
         ),
       ],
     );

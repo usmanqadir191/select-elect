@@ -56,7 +56,7 @@ class AppAssets {
   static const copyLinkWhite = "${assetsIcon}copy_link.svg";
   static const filterSvg = "${assetsIcon}filter.svg";
   static const facebookSvg = "${assetsIcon}facebook.svg";
-  static const twitterSvg = "${assetsIcon}twitter.svg";
+  static const twitterSvg = "${assetsIcon}twitter_icon.svg";
   static const menuBurgerSvg = "${assetsIcon}menuBurger.svg";
   static const homeDrawerSvg = "${assetsIcon}home_drawer.svg";
   static const redCrossSvg = "${assetsIcon}red_cros.svg";

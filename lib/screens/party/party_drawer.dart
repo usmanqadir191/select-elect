@@ -161,7 +161,7 @@ class PartyDrawer extends StatelessWidget {
                           SizedBox(
                             width: 30.w,
                           ),
-                          Expanded(child: SizedBox())
+                          const Expanded(child: SizedBox())
                         ],
                       ),
                     ),

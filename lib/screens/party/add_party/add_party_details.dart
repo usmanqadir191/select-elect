@@ -115,7 +115,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                 ///party affiliation dropdown
                 CommonDropdownFormField(
                     label: AppTexts.addPartyAffiliation,
-                    value: partyController.localAddParty.value.partyDetails.partyAffiliation,
+                    value: partyController.localAddParty.value.partyDetails.affiliation,
                     isRequired: false,
                     hintText: Text(
                       AppTexts.partyAffiliation,

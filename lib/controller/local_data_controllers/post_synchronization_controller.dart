@@ -6,18 +6,13 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 
-class PostSynchronizationController extends GetxController
-    implements GetxService {
-  postUpdateChangeEffect(
-      CreatePostModel post,
-      TimelineTypeEnums timelineTypeEnum,
-      newPrivacyLevel,
+class PostSynchronizationController extends GetxController implements GetxService {
+  postUpdateChangeEffect(CreatePostModel post, TimelineTypeEnums timelineTypeEnum, newPrivacyLevel,
       GlobalTimelineModel updatedPost) {
     if (timelineTypeEnum == TimelineTypeEnums.PoliticianTimeline) {
       postUpdateEffectOnPoliticianTimeline(post, newPrivacyLevel, updatedPost);
@@ -40,8 +35,8 @@ class PostSynchronizationController extends GetxController
     log("in news feed privacy updation function");
     if (Get.isRegistered<HomeController>()) {
       HomeController homeController = Get.find<HomeController>();
-      int? newsFeedIndex = homeController.newsFeedListing
-          ?.indexWhere((element) => element.id == post.id);
+      int? newsFeedIndex =
+          homeController.newsFeedListing?.indexWhere((element) => element.id == post.id);
       if (newsFeedIndex != null && newsFeedIndex != -1) {
         homeController.newsFeedListing?.removeAt(newsFeedIndex);
         homeController.newsFeedListing?.insert(newsFeedIndex, updatedPost);
@@ -54,14 +49,11 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnPoliticianTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
-      int? timelineIndex = politicianController
-          .politicianDetailList.last.timelineListing
+      PoliticianController politicianController = Get.find<PoliticianController>();
+      int? timelineIndex = politicianController.politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == post.id);
       if (timelineIndex != null && timelineIndex != -1) {
-        politicianController.politicianDetailList.last.timelineListing
-            ?.removeAt(timelineIndex);
+        politicianController.politicianDetailList.last.timelineListing?.removeAt(timelineIndex);
         politicianController.politicianDetailList.last.timelineListing
             ?.insert(timelineIndex, updatedPost);
       }
@@ -75,14 +67,14 @@ class PostSynchronizationController extends GetxController
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      int? timelineIndex = partyController.timelineListing
-          ?.indexWhere((element) => element.id == post.id);
+      int? timelineIndex =
+          partyController.timelineListing?.indexWhere((element) => element.id == post.id);
       if (timelineIndex != null && timelineIndex != -1) {
         partyController.timelineListing?.removeAt(timelineIndex);
         partyController.timelineListing?.insert(timelineIndex, updatedPost);
       }
-      int? myTimelineIndex = partyController.myTimelineListing
-          ?.indexWhere((element) => element.id == post.id);
+      int? myTimelineIndex =
+          partyController.myTimelineListing?.indexWhere((element) => element.id == post.id);
       if (myTimelineIndex != null && myTimelineIndex != -1) {
         partyController.myTimelineListing?.removeAt(myTimelineIndex);
         partyController.myTimelineListing?.insert(myTimelineIndex, updatedPost);
@@ -97,18 +89,17 @@ class PostSynchronizationController extends GetxController
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<VendorController>()) {
       VendorController businessController = Get.find<VendorController>();
-      int? timelineIndex = businessController.timelinePosts
-          ?.indexWhere((element) => element.id == post.id);
+      int? timelineIndex =
+          businessController.timelinePosts?.indexWhere((element) => element.id == post.id);
       if (timelineIndex != null && timelineIndex != -1) {
         businessController.timelinePosts?.removeAt(timelineIndex);
         businessController.timelinePosts?.insert(timelineIndex, updatedPost);
       }
-      int? myTimelineIndex = businessController.myTimelineListing
-          ?.indexWhere((element) => element.id == post.id);
+      int? myTimelineIndex =
+          businessController.myTimelineListing?.indexWhere((element) => element.id == post.id);
       if (myTimelineIndex != null && myTimelineIndex != -1) {
         businessController.myTimelineListing?.removeAt(myTimelineIndex);
-        businessController.myTimelineListing
-            ?.insert(myTimelineIndex, updatedPost);
+        businessController.myTimelineListing?.insert(myTimelineIndex, updatedPost);
       }
       businessController.update();
     }
@@ -120,18 +111,17 @@ class PostSynchronizationController extends GetxController
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<VendorController>()) {
       VendorController businessController = Get.find<VendorController>();
-      int? timelineIndex = businessController.timelinePosts
-          ?.indexWhere((element) => element.id == post.id);
+      int? timelineIndex =
+          businessController.timelinePosts?.indexWhere((element) => element.id == post.id);
       if (timelineIndex != null && timelineIndex != -1) {
         businessController.timelinePosts?.removeAt(timelineIndex);
         businessController.timelinePosts?.insert(timelineIndex, updatedPost);
       }
-      int? myTimelineIndex = businessController.myTimelineListing
-          ?.indexWhere((element) => element.id == post.id);
+      int? myTimelineIndex =
+          businessController.myTimelineListing?.indexWhere((element) => element.id == post.id);
       if (myTimelineIndex != null && myTimelineIndex != -1) {
         businessController.myTimelineListing?.removeAt(myTimelineIndex);
-        businessController.myTimelineListing
-            ?.insert(myTimelineIndex, updatedPost);
+        businessController.myTimelineListing?.insert(myTimelineIndex, updatedPost);
       }
       businessController.update();
     }
@@ -142,11 +132,9 @@ class PostSynchronizationController extends GetxController
   postUpdateEffectOnUserTimeline(
       CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
     if (Get.isRegistered<ProfileViewController>()) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
+      ProfileViewController profileViewController = Get.find<ProfileViewController>();
       profileViewController.userProfileDetailsList.every((profile) {
-        int? index = profile.timelineListing
-            ?.indexWhere((postData) => postData.id == post.id);
+        int? index = profile.timelineListing?.indexWhere((postData) => postData.id == post.id);
         if (index != null && index != -1) {
           profile.timelineListing?.removeAt(index);
           profile.timelineListing?.insert(index, updatedPost);
@@ -159,8 +147,7 @@ class PostSynchronizationController extends GetxController
 
   ///comments turned on/off reflection for news and timelines
   ///
-  postCommentsOnOffChangeEffect(
-      int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) {
+  postCommentsOnOffChangeEffect(int postId, TimelineTypeEnums timelineTypeEnum, int commentStatus) {
     if (timelineTypeEnum == TimelineTypeEnums.PoliticianTimeline) {
       postCommentsOnOffEffectOnPoliticianTimeline(postId, commentStatus);
     } else if (timelineTypeEnum == TimelineTypeEnums.PartyTimeline) {
@@ -180,9 +167,7 @@ class PostSynchronizationController extends GetxController
   postCommentsOnOffEffectOnNewsFeedPosts(int postId, int commentStatus) {
     if (Get.isRegistered<HomeController>()) {
       HomeController homeController = Get.find<HomeController>();
-      homeController.newsFeedListing
-          ?.where((element) => element.id == postId)
-          .every((e) {
+      homeController.newsFeedListing?.where((element) => element.id == postId).every((e) {
         e.commentStatus = commentStatus;
         homeController.update();
         return true;
@@ -194,8 +179,7 @@ class PostSynchronizationController extends GetxController
   ///
   postCommentsOnOffEffectOnPoliticianTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
+      PoliticianController politicianController = Get.find<PoliticianController>();
       politicianController.politicianDetailList.last.timelineListing
           ?.where((element) => element.id == postId)
           .every((e) {
@@ -218,16 +202,12 @@ class PostSynchronizationController extends GetxController
   postCommentsOnOffEffectOnPartyOrgaTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
-      partyController.timelineListing
-          ?.where((element) => element.id == postId)
-          .every((e) {
+      partyController.timelineListing?.where((element) => element.id == postId).every((e) {
         e.commentStatus = commentStatus;
         partyController.update();
         return true;
       });
-      partyController.myTimelineListing
-          ?.where((element) => element.id == postId)
-          .every((e) {
+      partyController.myTimelineListing?.where((element) => element.id == postId).every((e) {
         e.commentStatus = commentStatus;
         partyController.update();
         return true;
@@ -240,16 +220,12 @@ class PostSynchronizationController extends GetxController
   postCommentsOnOffEffectOnBusinessTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<VendorController>()) {
       VendorController businessController = Get.find<VendorController>();
-      businessController.timelinePosts
-          ?.where((element) => element.id == postId)
-          .every((e) {
+      businessController.timelinePosts?.where((element) => element.id == postId).every((e) {
         e.commentStatus = commentStatus;
         businessController.update();
         return true;
       });
-      businessController.myTimelineListing
-          ?.where((element) => element.id == postId)
-          .every((e) {
+      businessController.myTimelineListing?.where((element) => element.id == postId).every((e) {
         e.commentStatus = commentStatus;
         businessController.update();
         return true;
@@ -276,12 +252,9 @@ class PostSynchronizationController extends GetxController
   ///
   postCommentsOnOffEffectOnUserTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<ProfileViewController>()) {
-      ProfileViewController profileViewController =
-          Get.find<ProfileViewController>();
+      ProfileViewController profileViewController = Get.find<ProfileViewController>();
       profileViewController.userProfileDetailsList.every((profile) {
-        profile.timelineListing
-            ?.where((postData) => postData.id == postId)
-            .every((innerLevelPost) {
+        profile.timelineListing?.where((postData) => postData.id == postId).every((innerLevelPost) {
           innerLevelPost.commentStatus = commentStatus;
           profileViewController.update();
           return true;
