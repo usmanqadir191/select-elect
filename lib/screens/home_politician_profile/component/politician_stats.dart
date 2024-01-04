@@ -150,6 +150,7 @@ class PoliticianStats extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                         onTap: isPrivateView! ? followerOnTap : null,
+                        behavior: HitTestBehavior.opaque,
                         child: commonStateCount(AppTexts.followers, followers)),
                   ),
 
@@ -157,6 +158,7 @@ class PoliticianStats extends StatelessWidget {
                   Expanded(
                     child: GestureDetector(
                         onTap: endorsementOnTap,
+                        behavior: HitTestBehavior.opaque,
                         child: commonStateCount(AppTexts.endorsements, endorsements)),
                   ),
                   if (isPrivateView!)
@@ -165,6 +167,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: endorseByOnTap,
+                          behavior: HitTestBehavior.opaque,
                           child: commonStateCount(AppTexts.endorsed, endorsedCount)),
                     ),
 
@@ -174,6 +177,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: isPrivateView! ? likesOnTap : null,
+                          behavior: HitTestBehavior.opaque,
                           child: commonStateCount(AppTexts.likes, likes)),
                     ),
 
@@ -183,6 +187,7 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: isPrivateView! ? volunteerOnTap : null,
+                          behavior: HitTestBehavior.opaque,
                           child: commonStateCount(AppTexts.volunteers, volunteers)),
                     ),
                 ],
@@ -202,15 +207,20 @@ class PoliticianStats extends StatelessWidget {
                     Expanded(
                       child: GestureDetector(
                           onTap: isPrivateView! ? likesOnTap : null,
+                          behavior: HitTestBehavior.opaque,
                           child: commonStateCount(AppTexts.likes, likes)),
                     ),
 
                     ///volunteeres private view count and on tap
+
                     Expanded(
                       child: GestureDetector(
-                          onTap: isPrivateView! ? volunteerOnTap : null,
-                          child: commonStateCount(AppTexts.volunteers, volunteers)),
+                        onTap: isPrivateView! ? volunteerOnTap : null,
+                        behavior: HitTestBehavior.opaque,
+                        child: commonStateCount(AppTexts.volunteers, volunteers),
+                      ),
                     ),
+
                     const Expanded(child: SizedBox())
                   ],
                 ),
@@ -361,63 +371,6 @@ class PoliticianStats extends StatelessWidget {
           title,
           style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
           maxLines: 1,
-        ),
-      ],
-    );
-  }
-
-  ///endorsements state button
-  ///
-  endorsementsStateButton() {
-    return Column(
-      children: [
-        Text(
-          endorsements,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.endorsed,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///likes state button
-  ///
-  likesCountStateButton() {
-    return Column(
-      children: [
-        Text(
-          likes,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.likes,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///volunteers states button
-  ///
-  volunteersStateCountButton() {
-    return Column(
-      children: [
-        Text(
-          volunteers,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.volunteers,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
         ),
       ],
     );

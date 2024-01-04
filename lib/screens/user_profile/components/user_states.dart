@@ -12,7 +12,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class UserStates extends StatelessWidget {
   final int index;
-  final String politicianName, position;
+  final String politicianName;
+  final String? position;
   final String following, followers, endorsed, volunteered;
   final Function() followingOnTap, endorsedOnTap, volunteeredOnTap, editProfileOnTap;
   final Function()? followOnTap, followersOnTap;
@@ -22,7 +23,7 @@ class UserStates extends StatelessWidget {
   const UserStates({
     super.key,
     required this.politicianName,
-    required this.position,
+    this.position,
     required this.following,
     required this.followers,
     required this.endorsed,
@@ -47,9 +48,9 @@ class UserStates extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               children: [
-                if (position != "")
+                if (position != null)
                   Text(
-                    position,
+                    position ?? "",
                     style: AppTextStyle.captionBold
                         .copyWith(fontSize: 12.sp, color: AppColors.primary),
                     maxLines: 1,
@@ -129,6 +130,7 @@ class UserStates extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: followersOnTap,
+                    behavior: HitTestBehavior.opaque,
                     child: Column(
                       children: [
                         Text(
@@ -163,6 +165,7 @@ class UserStates extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: endorsedOnTap,
+                    behavior: HitTestBehavior.opaque,
                     child: Column(
                       children: [
                         Text(
@@ -180,6 +183,7 @@ class UserStates extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: volunteeredOnTap,
+                    behavior: HitTestBehavior.opaque,
                     child: Column(
                       children: [
                         Text(

@@ -141,7 +141,7 @@ class InviteesTab extends StatelessWidget {
                                 ),
                               ),
                             )
-                          : SizedBox();
+                          : const SizedBox();
                     },
                   ),
                 ],

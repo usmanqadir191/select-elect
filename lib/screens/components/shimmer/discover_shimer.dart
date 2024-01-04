@@ -139,7 +139,7 @@ class DiscoverListingShimmer extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.only(right: 16.w, left: 16.w),
             itemBuilder: (context, index) {
-              return DiscoverShimmer();
+              return const DiscoverShimmer();
             },
           ),
         ),
@@ -159,7 +159,7 @@ class DiscoverListingShimmer extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.only(right: 16.w, left: 16.w),
             itemBuilder: (context, index) {
-              return DiscoverShimmer();
+              return const DiscoverShimmer();
             },
           ),
         ),
@@ -176,7 +176,7 @@ class DiscoverListingShimmer extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.only(right: 16.w, left: 16.w),
             itemBuilder: (context, index) {
-              return DiscoverShimmer();
+              return const DiscoverShimmer();
             },
           ),
         )

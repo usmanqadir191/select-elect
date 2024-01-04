@@ -22,34 +22,31 @@ class EventDetailTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<EventController>(builder: (eventController) {
-      List<String> dateSplit = eventController
-          .eventsDetails.last.eventDetails!.startDate!
-          .split("-");
+      List<String> dateSplit =
+          eventController.eventsDetails.last.eventDetails!.startDate!.split("-");
       List<String> endDateSplit =
           eventController.eventsDetails.last.eventDetails!.endDate!.split("-");
-      List<String> timeSplit = eventController
-          .eventsDetails.last.eventDetails!.startTime!
-          .split(":");
+      List<String> timeSplit =
+          eventController.eventsDetails.last.eventDetails!.startTime!.split(":");
       List<String> endTimeSplit =
           eventController.eventsDetails.last.eventDetails!.endTime!.split(":");
-      DateTime date = DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]),
-          int.parse(dateSplit[2]));
-      DateTime endDate = DateTime(int.parse(endDateSplit[0]),
-          int.parse(endDateSplit[1]), int.parse(endDateSplit[2]));
-      DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
-          int.parse(timeSplit[1]), int.parse(timeSplit[2]));
-      DateTime endTime = DateTime(1, 1, 1, int.parse(endTimeSplit[0]),
-          int.parse(endTimeSplit[1]), int.parse(endTimeSplit[2]));
+      DateTime date =
+          DateTime(int.parse(dateSplit[0]), int.parse(dateSplit[1]), int.parse(dateSplit[2]));
+      DateTime endDate = DateTime(
+          int.parse(endDateSplit[0]), int.parse(endDateSplit[1]), int.parse(endDateSplit[2]));
+      DateTime time = DateTime(
+          1, 1, 1, int.parse(timeSplit[0]), int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+      DateTime endTime = DateTime(1, 1, 1, int.parse(endTimeSplit[0]), int.parse(endTimeSplit[1]),
+          int.parse(endTimeSplit[2]));
       return ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
-          const CommonEventDetailTile(
-              svg: AppAssets.checkEmpty, title: "240 going"),
+          CommonEventDetailTile(
+              svg: AppAssets.checkEmpty,
+              title: "${eventController.eventsDetails.last.eventDetails?.totalGoing} going"),
           CommonEventDetailTile(
             svg: AppAssets.marker,
-            title: eventController
-                    .eventsDetails.last.eventDetails?.eventVenue?.address ??
-                "",
+            title: eventController.eventsDetails.last.eventDetails?.eventVenue?.address ?? "",
             showArrow: false,
             onTap: () {},
           ),
@@ -72,9 +69,7 @@ class EventDetailTab extends StatelessWidget {
             height: 8.h,
           ),
           GeneralExpandableText(
-            max: eventController
-                        .eventsDetails.last.eventDetails!.description!.length <
-                    150
+            max: eventController.eventsDetails.last.eventDetails!.description!.length < 150
                 ? 1
                 : 0.260,
             text: eventController.eventsDetails.last.eventDetails!.description!,
@@ -100,14 +95,13 @@ class EventDetailTab extends StatelessWidget {
           Container(
             padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
             decoration: BoxDecoration(
-                color: AppColors.primary100,
-                borderRadius: BorderRadius.circular(8.r)),
+                color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
             child: Column(
               children: [
                 ClipOval(
                   child: CommonCacheNetworkLetter(
-                    imgUrl: addBaseUrlToImagePath(eventController.eventsDetails
-                        .last.eventDetails?.eventHost?.profileImage),
+                    imgUrl: addBaseUrlToImagePath(
+                        eventController.eventsDetails.last.eventDetails?.eventHost?.profileImage),
                     width: 100.h,
                     height: 100.h,
                     errorImg: splitFullNameToFirstAndLastName(
@@ -123,8 +117,7 @@ class EventDetailTab extends StatelessWidget {
                   "${eventController.eventsDetails.last.eventDetails?.eventHost?.firstName ?? ""} ${eventController.eventsDetails.last.eventDetails?.eventHost?.lastName ?? ""}",
                   style: AppTextStyle.headingsH5,
                 ),
-                if (eventController
-                        .eventsDetails.last.eventDetails?.eventHost?.id !=
+                if (eventController.eventsDetails.last.eventDetails?.eventHost?.id !=
                     Get.find<UserController>().userModel.value.id)
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.center,

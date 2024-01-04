@@ -146,7 +146,7 @@ class BusinessSearch extends StatelessWidget {
               vendorController.myBusinessSearch == null
                   ? const CircularProgressIndicator.adaptive()
                   : vendorController.myBusinessSearch!.isEmpty
-                      ? Expanded(
+                      ? const Expanded(
                           child: NoDataFound(
                               title: AppTexts.noDataFound,
                               subTitle: AppTexts.weCannotFindForYouSearchTerm),

@@ -21,7 +21,7 @@ class CommonPopUpMenuButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopupMenuButton(
         color: AppColors.white,
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.symmetric(horizontal: 0),
         splashRadius: 1,
         icon: SvgPicture.asset(
           AppAssets.menu,

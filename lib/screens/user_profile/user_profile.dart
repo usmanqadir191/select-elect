@@ -6,7 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
@@ -152,15 +151,6 @@ class UserProfile extends StatelessWidget {
                       index: index,
                       politicianName:
                           "${profileViewCon.userProfileDetailsList[index].userGlobal?.firstName ?? ""} ${profileViewCon.userProfileDetailsList[index].userGlobal?.lastName ?? ""}",
-                      position: (profileViewCon.userProfileDetailsList[index].userGlobal
-                                      ?.partyAffiliationId !=
-                                  null &&
-                              profileViewCon.userProfileDetailsList[index].userGlobal
-                                      ?.partyAffiliationId !=
-                                  0)
-                          ? Get.find<AppConfigController>().getPartyNameFromId(profileViewCon
-                              .userProfileDetailsList[index].userGlobal!.partyAffiliationId!)
-                          : "",
                       following: profileViewCon
                               .userProfileDetailsList[index].userGlobal?.followingsCount
                               ?.toString() ??

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 
 ///base urls
-const baseUrlForStaging = "https://app.selectnelect.com/api/v1";
+const baseUrlForStaging = "https://dev.selectnelect.com/api/v1";
 const baseUrlForStateCity = "https://dev.selectnelect.com";
 const baseUrlForDevelopment = "http://dev.selectnelect.com/api/v1";
 const baseUrlForStateCityDev = "http://dev.selectnelect.com";

@@ -114,19 +114,23 @@ class OrganizationStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                     onTap: isPrivateView! ? followerOnTap : null,
+                    behavior: HitTestBehavior.opaque,
                     child: commonStateCount(AppTexts.followers, followers)),
               ),
 
               ///endorsements count and on tap
               Expanded(
                 child: GestureDetector(
-                    onTap: endorsedOnTap, child: commonStateCount(AppTexts.endorsed, endorsements)),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: endorsedOnTap,
+                    child: commonStateCount(AppTexts.endorsed, endorsements)),
               ),
 
               ///endorsed count and on tap
               Expanded(
                 child: GestureDetector(
                   onTap: isPrivateView! ? likesOnTap : null,
+                  behavior: HitTestBehavior.opaque,
                   child: commonStateCount(AppTexts.likes, likes),
                 ),
               ),
@@ -135,6 +139,7 @@ class OrganizationStats extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: isPrivateView! ? volunteerOnTap : null,
+                  behavior: HitTestBehavior.opaque,
                   child: commonStateCount(AppTexts.volunteers, volunteers),
                 ),
               ),
@@ -230,63 +235,6 @@ class OrganizationStats extends StatelessWidget {
         Text(
           title,
           style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///endorsements state button
-  ///
-  endorsementsStateButton() {
-    return Column(
-      children: [
-        Text(
-          endorsements,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.endorsed,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///likes state button
-  ///
-  likesCountStateButton() {
-    return Column(
-      children: [
-        Text(
-          likes,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.likes,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
-        ),
-      ],
-    );
-  }
-
-  ///volunteers states button
-  ///
-  volunteersStateCountButton() {
-    return Column(
-      children: [
-        Text(
-          volunteers,
-          style: AppTextStyle.bodyNormalBold
-              .copyWith(fontSize: 16.sp, color: AppColors.generalPrimary),
-        ),
-        Text(
-          AppTexts.volunteers,
-          style: AppTextStyle.captionRegular
-              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
         ),
       ],
     );

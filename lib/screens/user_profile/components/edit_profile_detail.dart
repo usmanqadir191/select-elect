@@ -7,8 +7,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class EditProfileDetail extends StatelessWidget {
   final String iconUrl, mainText;
   final double? width;
-  const EditProfileDetail(
-      {super.key, required this.iconUrl, required this.mainText, this.width});
+  const EditProfileDetail({super.key, required this.iconUrl, required this.mainText, this.width});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,6 @@ class EditProfileDetail extends StatelessWidget {
             width: 16.w,
           ),
           Expanded(
-            // width: width ?? 310.w,
             child: Text(
               mainText,
               style: AppTextStyle.bodyNormalRegular,

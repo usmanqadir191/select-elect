@@ -217,6 +217,7 @@ class CommonEventWidget extends StatelessWidget {
                       onTap: onEventEdit,
                       title: AppTexts.editEvent,
                       iconPath: AppAssets.editSvg,
+                      padding: EdgeInsets.symmetric(vertical: 6.h),
                       isOutlined: true,
                       isActive: true,
                       isBefore: true,

@@ -45,8 +45,6 @@ class PoliticianProfile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
       return GetBuilder<PoliticianController>(builder: (politicianController) {
-        log("value-->${politicianController.politicianDetailList[index].isPublicView}");
-
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: customAppBar(
@@ -77,7 +75,7 @@ class PoliticianProfile extends StatelessWidget {
                     Get.toNamed(routeProfileCompare);
                   }),
               CommonIconButton(
-                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 6.w, right: 6.w),
+                  padding: EdgeInsets.only(top: 12.h, bottom: 11.h, left: 12.w, right: 6.w),
                   svg: AppAssets.search,
                   showBorder: false,
                   onTap: () {
@@ -88,7 +86,7 @@ class PoliticianProfile extends StatelessWidget {
                     ? [
                         [AppTexts.share, AppAssets.share1],
                         [AppTexts.copyLink, AppAssets.copyLinkWhite],
-                        [AppTexts.edit, AppAssets.editSvg]
+                        [AppTexts.editProfile, AppAssets.editSvg]
                       ]
                     : [
                         [AppTexts.share, AppAssets.share1],

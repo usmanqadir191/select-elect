@@ -17,7 +17,6 @@ import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/home_politician_profile/component/education_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
 import 'package:select_elect/utils/extra_function.dart';
 

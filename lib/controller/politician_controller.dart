@@ -134,7 +134,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     addListenerToMyPoliticianTimelineScrolling(
         politicianDetailList.length - 1, isPublicView == false ? true : false);
     listenToMyPoliticianProfileScrollingState(politicianDetailList.length - 1);
-
+    getPoliticalExperienceFromList();
     Get.toNamed(routeHomePoliticianProfile, arguments: politicianDetailList.length - 1)!
         .then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
@@ -1130,6 +1130,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         currentPageId.value = politicianDetail!.page!.id!;
         currentPoliticianId.value = politicianDetail!.id!;
         update();
+        getPoliticalExperienceFromList();
 
         if (isToUpdateLastIndex == true && politicianDetail != null) {
           politicianDetailList.last.politicianDetailModel = politicianDetail!;
