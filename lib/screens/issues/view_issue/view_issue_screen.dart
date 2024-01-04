@@ -221,8 +221,8 @@ class ViewIssueScreen extends StatelessWidget {
                                     children: [
                                       Text(
                                         issueController.issueDetailsList.last
-                                            .issueDetails!.peopleCount!
-                                            .toString(),
+                                            .issueDetails!.peopleCount
+                                            ?.toString() ?? "0",
                                         style: AppTextStyle.bodyNormalBold
                                             .copyWith(
                                                 fontSize: 16.sp,

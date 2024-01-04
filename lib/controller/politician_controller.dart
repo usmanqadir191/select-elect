@@ -128,6 +128,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
           index: politicianDetailList.length));
       getPoliticiansTimelineListing(politicianDetail!.page!.user!.id!,
           isPrivate: isPublicView == false ? true : false);
+      getPoliticalExperienceFromList();
     }
 
     addListenerToMyPoliticianTimelineScrolling(
@@ -666,19 +667,20 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///get latest political experience from experiences list
   ///
   getPoliticalExperienceFromList() {
-    currentPositionStatus.value =
-        ((politicianDetailList.last.politicianDetailModel.politicalExperiences?.isNotEmpty ?? false)
-            ? politicianDetailList.last.politicianDetailModel.politicalExperiences!.first
-            : PoliticalExperienceModel());
-    for (PoliticalExperienceModel politicalExperience
-        in (politicianDetailList.last.politicianDetailModel.politicalExperiences ?? [])) {
-      if (int.parse(currentPositionStatus.value.endYear!) <
-          int.parse(politicalExperience.endYear!)) {
-        currentPositionStatus.value = politicalExperience;
-
-        update();
-
-        return currentPositionStatus.value;
+    if (politicianDetailList.isNotEmpty) {
+      politicianDetailList.last.currentPositionModel =
+          ((politicianDetailList.last.politicianDetailModel.politicalExperiences?.isNotEmpty ??
+                  false)
+              ? politicianDetailList.last.politicianDetailModel.politicalExperiences!.first
+              : PoliticalExperienceModel());
+      for (PoliticalExperienceModel politicalExperience
+          in (politicianDetailList.last.politicianDetailModel.politicalExperiences ?? [])) {
+        if (int.parse(politicianDetailList.last.currentPositionModel.endYear!) <=
+            int.parse(politicalExperience.endYear!)) {
+          politicianDetailList.last.currentPositionModel = politicalExperience;
+          update();
+          return currentPositionStatus.value;
+        }
       }
     }
     update();
@@ -1132,9 +1134,6 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         if (isToUpdateLastIndex == true && politicianDetail != null) {
           politicianDetailList.last.politicianDetailModel = politicianDetail!;
           update();
-        }
-        if (politicianDetailList.isNotEmpty) {
-          getPoliticalExperienceFromList();
         }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

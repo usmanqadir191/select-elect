@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
@@ -91,6 +90,8 @@ class ViewVendorScreen extends StatelessWidget {
                   Get.find<CommonApiController>().localReportModel = LocalReportModel();
                   Get.find<CommonApiController>().localReportModel?.reportableId =
                       vendorController.vendorOrBusinessDetail!.page!.user!.id!;
+                  Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+                      vendorController.vendorOrBusinessDetail!.page!.displayName ?? "";
                   Get.find<CommonApiController>().localReportModel?.reportableType =
                       ReportTypeEnums.User.name;
                   Get.toNamed(routeReport);

@@ -34,9 +34,7 @@ class ReportScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  Get.arguments != null
-                      ? "Report the ${Get.arguments['reportFrom']}"
-                      : "",
+                  Get.arguments != null ? "Report the ${Get.arguments['reportFrom']}" : "",
                   style: AppTextStyle.headingsH4.copyWith(fontSize: 32.sp),
                 ),
                 WidgetSpacer(
@@ -45,11 +43,11 @@ class ReportScreen extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     text: 'Tell us why you are reporting ',
-                    style: AppTextStyle.bodyNormalRegular
-                        .copyWith(color: AppColors.generalSecondary),
+                    style:
+                        AppTextStyle.bodyNormalRegular.copyWith(color: AppColors.generalSecondary),
                     children: <TextSpan>[
                       TextSpan(
-                          text: 'Joseph Biden',
+                          text: commonApiController.localReportModel?.reportedToDetails ?? "",
                           style: AppTextStyle.bodyNormalBold
                               .copyWith(color: AppColors.generalSecondary)),
                     ],
@@ -68,8 +66,7 @@ class ReportScreen extends StatelessWidget {
                   value: Get.find<AppConfigController>().reportTypes.first,
                   items: Get.find<AppConfigController>()
                       .reportTypes
-                      .map((GlobalReportTypeModel item) =>
-                          DropdownMenuItem<GlobalReportTypeModel>(
+                      .map((GlobalReportTypeModel item) => DropdownMenuItem<GlobalReportTypeModel>(
                             value: item,
                             child: Text(
                               item.title!,
@@ -79,15 +76,13 @@ class ReportScreen extends StatelessWidget {
                       .toList(),
                   onChanged: (dynamic value) {
                     commonApiController.localReportModel ??= LocalReportModel();
-                    commonApiController
-                        .localReportModel?.globalReportTypeModel = value;
+                    commonApiController.localReportModel?.globalReportTypeModel = value;
                     commonApiController.update();
                     return null;
                   },
                   onSaved: (dynamic value) {
                     commonApiController.localReportModel ??= LocalReportModel();
-                    commonApiController
-                        .localReportModel?.globalReportTypeModel = value;
+                    commonApiController.localReportModel?.globalReportTypeModel = value;
                     commonApiController.update();
                     return null;
                   },
@@ -95,30 +90,20 @@ class ReportScreen extends StatelessWidget {
                     return simpleValidator(value?.title, null);
                   },
                 ),
-                if (commonApiController
-                            .localReportModel?.globalReportTypeModel !=
-                        null &&
-                    commonApiController
-                            .localReportModel?.globalReportTypeModel?.id ==
-                        null)
+                if (commonApiController.localReportModel?.globalReportTypeModel != null &&
+                    commonApiController.localReportModel?.globalReportTypeModel?.id == null)
                   WidgetSpacer(
                     height: 16.h,
                   ),
-                if (commonApiController
-                            .localReportModel?.globalReportTypeModel !=
-                        null &&
-                    commonApiController
-                            .localReportModel?.globalReportTypeModel?.id ==
-                        null)
+                if (commonApiController.localReportModel?.globalReportTypeModel != null &&
+                    commonApiController.localReportModel?.globalReportTypeModel?.id == null)
                   CommonTextFieldNewWithLabel(
                       outerLabelText: '',
                       showLabel: false,
                       hintText: AppTexts.writeYourComplainHere,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.w, vertical: 12.h),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
-                        commonApiController.localReportModel ??=
-                            LocalReportModel();
+                        commonApiController.localReportModel ??= LocalReportModel();
                         commonApiController.localReportModel?.reason = value;
                         commonApiController.update();
                       },
@@ -126,8 +111,7 @@ class ReportScreen extends StatelessWidget {
                         return simpleValidator(value, null);
                       },
                       onChanged: (value) {
-                        commonApiController.localReportModel ??=
-                            LocalReportModel();
+                        commonApiController.localReportModel ??= LocalReportModel();
                         commonApiController.localReportModel?.reason = value;
                         commonApiController.update();
                       },
@@ -144,13 +128,10 @@ class ReportScreen extends StatelessWidget {
                     isActive: true,
                     textColor: AppColors.white,
                     onTap: () async {
-                      if (commonApiController.issueFormKey.currentState
-                              ?.validate() ??
-                          false) {
+                      if (commonApiController.issueFormKey.currentState?.validate() ?? false) {
                         commonApiController.issueFormKey.currentState?.save();
-                        GeneralResponseModel? response =
-                            await commonApiController.reportRequest(
-                                commonApiController.localReportModel!);
+                        GeneralResponseModel? response = await commonApiController
+                            .reportRequest(commonApiController.localReportModel!);
                         if (response?.status?.success == true) {
                           Get.toNamed(routeReportSuccess);
                         }

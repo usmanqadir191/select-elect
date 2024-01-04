@@ -26,8 +26,7 @@ class EventTimeLine extends StatelessWidget {
   final bool? fromProfile;
   final int index;
 
-  const EventTimeLine(
-      {super.key, this.fromProfile = false, required this.index});
+  const EventTimeLine({super.key, this.fromProfile = false, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -72,11 +71,8 @@ class EventTimeLine extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ListView.builder(
-                        controller: eventController
-                            .eventsDetails[index].timelineScrollController,
-                        itemCount: eventController
-                                .eventsDetails.last.eventTimeline?.length ??
-                            0,
+                        controller: eventController.eventsDetails[index].timelineScrollController,
+                        itemCount: eventController.eventsDetails.last.eventTimeline?.length ?? 0,
                         physics: const ClampingScrollPhysics(),
                         shrinkWrap: false,
                         padding: EdgeInsets.zero,
@@ -85,75 +81,53 @@ class EventTimeLine extends StatelessWidget {
                             padding: EdgeInsets.only(bottom: 8.h),
                             child: NewsFeedWidget(
                               index: index,
-                              fromProfile: eventController.eventsDetails.last
-                                      .eventDetails?.page?.createdBy ==
+                              showCreatedBy: true,
+                              fromProfile: eventController
+                                      .eventsDetails.last.eventDetails?.page?.createdBy ==
                                   Get.find<UserController>().userModel.value.id,
                               timelineTypeEnum: TimelineTypeEnums.EventTimeline,
-                              title: returnNameForPost(eventController
-                                  .eventsDetails
-                                  .last
-                                  .eventTimeline?[index]
-                                  .user),
-                              globalTimelineModel: eventController
-                                  .eventsDetails.last.eventTimeline?[index],
+                              title: returnNameForPost(
+                                  eventController.eventsDetails.last.eventTimeline?[index].user),
+                              globalTimelineModel:
+                                  eventController.eventsDetails.last.eventTimeline?[index],
                               captionReadMoreOnTap: () {
-                                eventController.eventsDetails.last
-                                    .eventTimeline?[index].isExpanded = true;
+                                eventController
+                                    .eventsDetails.last.eventTimeline?[index].isExpanded = true;
                                 eventController.update();
                               },
-                              isLiked: eventController.eventsDetails.last
-                                  .eventTimeline?[index].isLiked,
+                              isLiked:
+                                  eventController.eventsDetails.last.eventTimeline?[index].isLiked,
                               captionReadLessOnTap: () {
-                                eventController.eventsDetails.last
-                                    .eventTimeline?[index].isExpanded = false;
+                                eventController
+                                    .eventsDetails.last.eventTimeline?[index].isExpanded = false;
                                 eventController.update();
                               },
                               likeOnTap: () async {
-                                if (eventController.eventsDetails.last
-                                        .eventTimeline?[index].isLiked ==
+                                if (eventController
+                                        .eventsDetails.last.eventTimeline?[index].isLiked ==
                                     true) {
-                                  GeneralResponseModel? response =
-                                      await Get.find<HomeController>()
-                                          .unlikeAPost(eventController
-                                              .eventsDetails
-                                              .last
-                                              .eventTimeline![index]
-                                              .id!);
+                                  GeneralResponseModel? response = await Get.find<HomeController>()
+                                      .unlikeAPost(eventController
+                                          .eventsDetails.last.eventTimeline![index].id!);
                                   if (response?.status?.success == true) {
-                                    eventController.eventsDetails.last
-                                        .eventTimeline?[index].isLiked = false;
                                     eventController
-                                        .eventsDetails
-                                        .last
-                                        .eventTimeline?[index]
+                                        .eventsDetails.last.eventTimeline?[index].isLiked = false;
+                                    eventController.eventsDetails.last.eventTimeline?[index]
                                         .likesCount = eventController
-                                            .eventsDetails
-                                            .last
-                                            .eventTimeline![index]
-                                            .likesCount! -
+                                            .eventsDetails.last.eventTimeline![index].likesCount! -
                                         1;
                                     eventController.update();
                                   }
                                 } else {
-                                  GeneralResponseModel? response =
-                                      await Get.find<HomeController>()
-                                          .likeAPost(eventController
-                                              .eventsDetails
-                                              .last
-                                              .eventTimeline![index]
-                                              .id!);
+                                  GeneralResponseModel? response = await Get.find<HomeController>()
+                                      .likeAPost(eventController
+                                          .eventsDetails.last.eventTimeline![index].id!);
                                   if (response?.status?.success == true) {
-                                    eventController.eventsDetails.last
-                                        .eventTimeline?[index].isLiked = true;
                                     eventController
-                                        .eventsDetails
-                                        .last
-                                        .eventTimeline?[index]
+                                        .eventsDetails.last.eventTimeline?[index].isLiked = true;
+                                    eventController.eventsDetails.last.eventTimeline?[index]
                                         .likesCount = eventController
-                                            .eventsDetails
-                                            .last
-                                            .eventTimeline![index]
-                                            .likesCount! +
+                                            .eventsDetails.last.eventTimeline![index].likesCount! +
                                         1;
                                     eventController.update();
                                   }
@@ -161,83 +135,45 @@ class EventTimeLine extends StatelessWidget {
                               },
                               pageTypeEnums: PageTypeEnums.Event,
                               onVote: (PollOption pollOption) async {
-                                int id = Get.find<HomeController>()
-                                    .findVotedAnswerId(eventController
-                                        .eventsDetails
-                                        .last
-                                        .eventTimeline![index]
-                                        .pollModel!
-                                        .poleAnswers!);
+                                int id = Get.find<HomeController>().findVotedAnswerId(
+                                    eventController.eventsDetails.last.eventTimeline![index]
+                                        .pollModel!.poleAnswers!);
                                 GeneralResponseModel? response =
-                                    await Get.find<CommonApiController>()
-                                        .voteOnPoll(
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id!,
-                                            eventController
-                                                .eventsDetails
-                                                .last
-                                                .eventTimeline![index]
-                                                .pollModel!
-                                                .id!,
-                                            int.parse(
-                                                pollOption.id.toString()));
+                                    await Get.find<CommonApiController>().voteOnPoll(
+                                        Get.find<UserController>().userModel.value.id!,
+                                        eventController.eventsDetails.last.eventTimeline![index]
+                                            .pollModel!.id!,
+                                        int.parse(pollOption.id.toString()));
                                 if (id == 0) {
                                   if (response?.status?.success == true) {
                                     log("iin if");
-                                    PoleAnswers poleAnswer = eventController
-                                        .eventsDetails
-                                        .last
-                                        .eventTimeline![index]
-                                        .pollModel!
-                                        .poleAnswers!
-                                        .where((element) =>
-                                            element.id.toString() ==
-                                            pollOption.id)
+                                    PoleAnswers poleAnswer = eventController.eventsDetails.last
+                                        .eventTimeline![index].pollModel!.poleAnswers!
+                                        .where((element) => element.id.toString() == pollOption.id)
                                         .toList()
                                         .first;
-                                    poleAnswer.votesCount =
-                                        poleAnswer.votesCount! + 1;
+                                    poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                     poleAnswer.isVoted = 1;
-                                    eventController
-                                        .eventsDetails
-                                        .last
-                                        .eventTimeline![index]
+                                    eventController.eventsDetails.last.eventTimeline![index]
                                         .votesCount = eventController
-                                            .eventsDetails
-                                            .last
-                                            .eventTimeline![index]
-                                            .votesCount! +
+                                            .eventsDetails.last.eventTimeline![index].votesCount! +
                                         1;
                                   }
                                 } else {
                                   log("in else");
-                                  PoleAnswers votedAnswer = eventController
-                                      .eventsDetails
-                                      .last
-                                      .eventTimeline![index]
-                                      .pollModel!
-                                      .poleAnswers!
+                                  PoleAnswers votedAnswer = eventController.eventsDetails.last
+                                      .eventTimeline![index].pollModel!.poleAnswers!
                                       .where((element) => element.id == id)
                                       .toList()
                                       .first;
-                                  votedAnswer.votesCount =
-                                      votedAnswer.votesCount! - 1;
+                                  votedAnswer.votesCount = votedAnswer.votesCount! - 1;
                                   votedAnswer.isVoted = 0;
-                                  PoleAnswers poleAnswer = eventController
-                                      .eventsDetails
-                                      .last
-                                      .eventTimeline![index]
-                                      .pollModel!
-                                      .poleAnswers!
-                                      .where((element) =>
-                                          element.id.toString() ==
-                                          pollOption.id)
+                                  PoleAnswers poleAnswer = eventController.eventsDetails.last
+                                      .eventTimeline![index].pollModel!.poleAnswers!
+                                      .where((element) => element.id.toString() == pollOption.id)
                                       .toList()
                                       .first;
-                                  poleAnswer.votesCount =
-                                      poleAnswer.votesCount! + 1;
+                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                   poleAnswer.isVoted = 1;
                                 }
                                 eventController.update();
@@ -248,8 +184,7 @@ class EventTimeLine extends StatelessWidget {
                   ),
                 ],
               ),
-            if (eventController
-                    .eventsDetails.last.eventDetails?.page?.createdBy ==
+            if (eventController.eventsDetails.last.eventDetails?.page?.createdBy ==
                 Get.find<UserController>().userModel.value.id)
               Positioned(
                   bottom: 20.h,
@@ -259,8 +194,7 @@ class EventTimeLine extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        decoration:
-                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                           CustomBoxShadow.boxShadow(
                               color: AppColors.primary700.withOpacity(
                                 0.32,
@@ -272,8 +206,7 @@ class EventTimeLine extends StatelessWidget {
                         child: CommonIconButton(
                           onTap: () {
                             Util().createPostOrPoll(
-                                eventController.eventsDetails.last.eventDetails!
-                                    .page!.user!.id!,
+                                eventController.eventsDetails.last.eventDetails!.page!.user!.id!,
                                 PageTypeEnums.Event,
                                 TimelineTypeEnums.EventTimeline);
                           },

@@ -267,7 +267,7 @@ class PoliticianDetails extends StatelessWidget {
                                         .last
                                         .politicianDetailModel
                                         .politicalExperiences![index]
-                                        .endYear!) >
+                                        .endYear!) >=
                                     DateTime.now().year &&
                                 (politicianController
                                         .politicianDetailList

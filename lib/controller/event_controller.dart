@@ -44,7 +44,9 @@ class EventController extends GetxController {
   List<EventsData> eventsDataListing = [];
   List<EventDetailsScreenModel> eventsDetails = [];
   List<UserGlobal>? followers;
+  List<UserGlobal>? searchedFollowers;
   List<UserGlobal> invitedFollowers = [];
+  List<UserGlobal> searchedInvitedFollowers = [];
 
   /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -117,6 +119,7 @@ class EventController extends GetxController {
     });
     getEventDetails(eventId, eventsDataListing.length - 1, getRelatedData: true);
   }
+
   //       <------    End of events routing functions    ------->          \\
 
   /*
@@ -598,17 +601,21 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followers ??= [];
+          searchedFollowers ??= [];
           followers?.addAll(List<UserGlobal>.from(
               generalResponseModel!.data.map((element) => UserGlobal.fromJson(element))).toList());
+          searchedFollowers = followers;
         } else {
           followers = List<UserGlobal>.from(
               generalResponseModel!.data.map((element) => UserGlobal.fromJson(element))).toList();
+          searchedFollowers = followers;
         }
       }
     } catch (e) {
       log("exception in getting followers listing => ${e.toString()}");
     }
     followers ??= [];
+    searchedFollowers ??= [];
     update();
   }
 

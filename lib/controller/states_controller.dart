@@ -555,6 +555,7 @@ class StatesController extends GetxController {
     statisticsData.last.followings ??= [];
     statisticsData.last.likers ??= [];
     statisticsData.last.likings ??= [];
+    statisticsData.last.volunteeredListing ??= [];
     update();
   }
 

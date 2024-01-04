@@ -36,7 +36,18 @@ class FollowersListingTab extends StatelessWidget {
             capitalization: TextCapitalization.none,
             contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
-            onChanged: (value) {},
+            onChanged: (value) {
+              if (value?.isNotEmpty ?? false) {
+                eventController.searchedFollowers = eventController.followers
+                    ?.where((element) => ("${element.firstName!} ${element.lastName!}")
+                        .toLowerCase()
+                        .contains(value?.toLowerCase() ?? ""))
+                    .toList();
+              } else {
+                eventController.searchedFollowers = eventController.followers;
+              }
+              eventController.update();
+            },
             filled: true,
             fillColor: AppColors.generalBG1,
           ),
@@ -53,8 +64,10 @@ class FollowersListingTab extends StatelessWidget {
                     eventController.selectAll.toggle();
                     if (eventController.selectAll.isTrue) {
                       eventController.invitedFollowers.addAll(eventController.followers ?? []);
+                      eventController.searchedInvitedFollowers = eventController.invitedFollowers;
                     } else {
                       eventController.invitedFollowers = [];
+                      eventController.searchedInvitedFollowers = [];
                     }
                     eventController.update();
                   },
@@ -97,22 +110,23 @@ class FollowersListingTab extends StatelessWidget {
                   )
                 else
                   ListView.builder(
-                    itemCount: eventController.followers?.length,
+                    itemCount: eventController.searchedFollowers?.length ?? 0,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
-                          if (eventController.invitedFollowers
-                              .contains(eventController.followers![index])) {
-                            eventController.invitedFollowers
-                                .remove(eventController.followers![index]);
-                            if (eventController.invitedFollowers.isEmpty) {
+                          if (eventController.searchedInvitedFollowers
+                              .contains(eventController.searchedFollowers![index])) {
+                            eventController.searchedInvitedFollowers
+                                .remove(eventController.searchedFollowers![index]);
+                            if (eventController.searchedInvitedFollowers.isEmpty) {
                               eventController.selectAll.value = false;
                             }
                           } else {
-                            eventController.invitedFollowers.add(eventController.followers![index]);
+                            eventController.searchedInvitedFollowers
+                                .add(eventController.searchedFollowers![index]);
                           }
                           eventController.update();
                         },
@@ -121,8 +135,8 @@ class FollowersListingTab extends StatelessWidget {
                           child: Row(
                             children: [
                               CommonRadioButton(
-                                  selected: eventController.invitedFollowers
-                                          .contains(eventController.followers![index])
+                                  selected: eventController.searchedInvitedFollowers
+                                          .contains(eventController.searchedFollowers![index])
                                       ? true
                                       : false),
                               WidgetSpacer(
@@ -131,11 +145,11 @@ class FollowersListingTab extends StatelessWidget {
                               ClipOval(
                                 child: CommonCacheNetworkLetter(
                                   imgUrl: addBaseUrlToImagePath(
-                                      "${eventController.followers?[index].profileImage}"),
+                                      "${eventController.searchedFollowers?[index].profileImage}"),
                                   width: 40.h,
                                   height: 40.h,
                                   errorImg: splitFullNameToFirstAndLastName(
-                                      "${eventController.followers?[index].firstName ?? eventController.followers?[index].email}"),
+                                      "${eventController.searchedFollowers?[index].firstName ?? eventController.searchedFollowers?[index].email}"),
                                   isPending: false,
                                 ),
                               ),
@@ -146,12 +160,12 @@ class FollowersListingTab extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${eventController.followers?[index].firstName != null && eventController.followers![index].firstName!.isNotEmpty ? ("${eventController.followers![index].firstName} ${eventController.followers![index].lastName}") : eventController.followers?[index].email}",
+                                    "${eventController.searchedFollowers?[index].firstName != null && eventController.searchedFollowers![index].firstName!.isNotEmpty ? ("${eventController.searchedFollowers![index].firstName} ${eventController.searchedFollowers![index].lastName}") : eventController.searchedFollowers?[index].email}",
                                     style: AppTextStyle.bodySmallRegular,
                                   ),
-                                  if (eventController.followers?[index].address != null)
+                                  if (eventController.searchedFollowers?[index].address != null)
                                     Text(
-                                      eventController.followers?[index].address ?? "",
+                                      eventController.searchedFollowers?[index].address ?? "",
                                       style: AppTextStyle.bodySmallRegular
                                           .copyWith(color: AppColors.generalSecondary),
                                     ),

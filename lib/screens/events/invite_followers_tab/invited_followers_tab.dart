@@ -41,14 +41,26 @@ class InvitedFollowersTab extends StatelessWidget {
               return null;
             },
             onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
-            onChanged: (value) {},
+            onChanged: (value) {
+              if (value?.isNotEmpty ?? false) {
+                eventController.searchedInvitedFollowers = eventController.invitedFollowers
+                        .where((element) => ("${element.firstName!} ${element.lastName!}")
+                            .toLowerCase()
+                            .contains(value?.toLowerCase() ?? ""))
+                        .toList() ??
+                    [];
+              } else {
+                eventController.searchedInvitedFollowers = eventController.invitedFollowers;
+              }
+              eventController.update();
+            },
             filled: true,
             fillColor: AppColors.generalBG1,
           ),
           WidgetSpacer(
             height: 16.h,
           ),
-          if (eventController.invitedFollowers.isNotEmpty)
+          if (eventController.searchedInvitedFollowers.isNotEmpty)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -59,15 +71,15 @@ class InvitedFollowersTab extends StatelessWidget {
                     style: AppTextStyle.headingH6,
                   ),
                   ListView.builder(
-                    itemCount: eventController.invitedFollowers.length,
+                    itemCount: eventController.searchedInvitedFollowers.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
-                          eventController.invitedFollowers.removeAt(index);
-                          if (eventController.invitedFollowers.isEmpty) {
+                          eventController.searchedInvitedFollowers.removeAt(index);
+                          if (eventController.searchedInvitedFollowers.isEmpty) {
                             eventController.selectAll.value = false;
                           }
                           eventController.update();
@@ -83,11 +95,11 @@ class InvitedFollowersTab extends StatelessWidget {
                               ClipOval(
                                 child: CommonCacheNetworkLetter(
                                   imgUrl: addBaseUrlToImagePath(
-                                      "${eventController.invitedFollowers[index].profileImage}"),
+                                      "${eventController.searchedInvitedFollowers[index].profileImage}"),
                                   width: 40.h,
                                   height: 40.h,
                                   errorImg: splitFullNameToFirstAndLastName(
-                                      "${eventController.invitedFollowers[index].firstName ?? eventController.invitedFollowers[index].email}"),
+                                      "${eventController.searchedInvitedFollowers[index].firstName ?? eventController.searchedInvitedFollowers[index].email}"),
                                   isPending: false,
                                 ),
                               ),
@@ -98,12 +110,13 @@ class InvitedFollowersTab extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    "${eventController.invitedFollowers[index].firstName != null && eventController.invitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.invitedFollowers[index].firstName} ${eventController.invitedFollowers[index].lastName}") : eventController.invitedFollowers[index].email}",
+                                    "${eventController.searchedInvitedFollowers[index].firstName != null && eventController.searchedInvitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.searchedInvitedFollowers[index].firstName} ${eventController.searchedInvitedFollowers[index].lastName}") : eventController.searchedInvitedFollowers[index].email}",
                                     style: AppTextStyle.bodySmallRegular,
                                   ),
-                                  if (eventController.invitedFollowers[index].address != null)
+                                  if (eventController.searchedInvitedFollowers[index].address !=
+                                      null)
                                     Text(
-                                      eventController.invitedFollowers[index].address ?? "",
+                                      eventController.searchedInvitedFollowers[index].address ?? "",
                                       style: AppTextStyle.bodySmallRegular
                                           .copyWith(color: AppColors.generalSecondary),
                                     ),

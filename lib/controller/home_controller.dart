@@ -1345,10 +1345,7 @@ class HomeController extends GetxController
         Util.showToast(generalResponseModel!.status!.message!);
         newsFeedListing ??= [];
         Get.find<PostSynchronizationController>().postUpdateChangeEffect(
-            postModel,
-            timelineTypeEnum,
-            newPrivacyLevel,
-            GlobalTimelineModel.fromJson(generalResponseModel.data));
+            postModel, timelineTypeEnum, newPrivacyLevel, generalResponseModel.data);
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();

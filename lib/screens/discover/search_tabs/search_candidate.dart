@@ -4,10 +4,12 @@ import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -436,6 +438,89 @@ class SearchCandidate extends StatelessWidget {
                                               .user!;
                                           user.page = discoverSearchController
                                               .discoverSearchModel!.suggestedVendors![index].page!;
+                                          followUnFollowDataController.followUnFollowOnTap(
+                                              user,
+                                              isGeneral == true
+                                                  ? FollowablePlaces.generalSearch
+                                                  : FollowablePlaces.discoverSearch,
+                                              pageType: PageTypeEnums.Business,
+                                              isGeneralSearch: isGeneral);
+                                        }
+                                      : null,
+                                ),
+                              );
+                            },
+                          ),
+              ),
+            ),
+          ],
+        );
+      } else if (pageType == PageTypeEnums.Issue.name) {
+        return Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: discoverSearchController.discoverSearchModel?.suggestedIssues == null
+                    ? const ListViewShimmer(
+                        totalItems: 6,
+                      )
+                    : (discoverSearchController.discoverSearchModel?.suggestedIssues?.isEmpty ??
+                            true)
+                        ? const Align(
+                            alignment: Alignment.center,
+                            child: NoDataFound(
+                              title: AppTexts.noDataFound,
+                              subTitle: AppTexts.noIssueFound,
+                            ))
+                        : ListView.builder(
+                            itemCount: discoverSearchController
+                                    .discoverSearchModel?.suggestedIssues?.length ??
+                                0,
+                            shrinkWrap: true,
+                            physics: const ScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Container(
+                                margin: EdgeInsets.only(bottom: 12.h),
+                                child: CommonDiscoverCard(
+                                  isPolitician: false,
+                                  name: discoverSearchController.discoverSearchModel
+                                          ?.suggestedIssues?[index].page?.displayName ??
+                                      "",
+                                  followers: discoverSearchController.discoverSearchModel
+                                          ?.suggestedIssues?[index].page?.user?.followersCount
+                                          ?.toString() ??
+                                      "0",
+                                  isFollowed: discoverSearchController.discoverSearchModel
+                                              ?.suggestedIssues?[index].page?.user?.isFollowed ==
+                                          true
+                                      ? 1
+                                      : 0,
+                                  imageUrl: discoverSearchController.discoverSearchModel
+                                          ?.suggestedIssues?[index].page?.profileImage ??
+                                      "",
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      discoverSearchController.discoverSearchModel!
+                                          .suggestedIssues![index].page!.displayName!),
+                                  about: discoverSearchController
+                                      .discoverSearchModel!.suggestedIssues![index].page?.about,
+                                  onTap: () {
+                                    GlobalIssueModel issueModel = GlobalIssueModel(
+                                        page: discoverSearchController
+                                            .discoverSearchModel!.suggestedIssues![index].page);
+                                    Get.find<IssuesController>().goToIssueDetailScreen(issueModel);
+                                  },
+                                  followOnTap: discoverSearchController.discoverSearchModel!
+                                              .suggestedIssues![index].details?.createdBy !=
+                                          Get.find<UserController>().userModel.value.id
+                                      ? () {
+                                          UserGlobal user = discoverSearchController
+                                              .discoverSearchModel!
+                                              .suggestedIssues![index]
+                                              .page!
+                                              .user!;
+                                          user.page = discoverSearchController
+                                              .discoverSearchModel!.suggestedIssues![index].page!;
                                           followUnFollowDataController.followUnFollowOnTap(
                                               user,
                                               isGeneral == true

@@ -147,8 +147,7 @@ class AddPolitician extends StatelessWidget {
                                   politiciansController.localVerificationModel.value);
                             } else {
                               Get.find<AppConfigController>().clearPositionsData();
-                              politiciansController
-                                  .updateStep(politiciansController.currentStep.value + 1);
+                              Get.toNamed(routeAddPoliticianRequestSubmitted);
                             }
                           } else {
                             Get.toNamed(routeAddPoliticianRequestSubmitted);

@@ -1307,6 +1307,8 @@ class Util {
                 Get.back();
                 Get.find<CommonApiController>().localReportModel = LocalReportModel();
                 Get.find<CommonApiController>().localReportModel?.reportableId = post.id;
+                Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+                    post.description;
                 Get.find<CommonApiController>().localReportModel?.reportableType =
                     ReportTypeEnums.Post.name;
                 Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.post});
@@ -1504,6 +1506,8 @@ class Util {
                     Get.find<CommonApiController>().localReportModel = LocalReportModel();
                     Get.find<CommonApiController>().localReportModel?.reportableId =
                         commentModel.id;
+                    Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+                        commentModel.commentText;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.Comment.name;
                     Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.comment});

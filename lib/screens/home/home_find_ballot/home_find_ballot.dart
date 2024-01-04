@@ -247,6 +247,7 @@ class HomeFindBallot extends StatelessWidget {
                             titleStyle: AppTextStyle.bodyNormalBold
                                 .copyWith(fontSize: 16.sp, color: AppColors.background),
                             onTap: () {
+                              closeKeyBoard(context);
                               if (homeController.formKey.currentState!.validate()) {
                                 homeController.formKey.currentState!.save();
                                 homeController.findYourBallotListing = [];

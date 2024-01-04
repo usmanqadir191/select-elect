@@ -609,7 +609,7 @@ class AppTexts {
   static const posterType = "Poster Type";
   static const posterName = "Poster Name";
   static const deletePostConfirmation = "Delete post confirmation";
-  static const deletePostDetail = "Are you sure? you want to delete the selected post";
+  static const deletePostDetail = "Are you sure that you want to delete the post?";
   static const addToCart = "Add to Cart";
   static const hideProduct = "Hide Product";
   static const showProduct = "Show Product";

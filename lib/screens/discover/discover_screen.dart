@@ -7,6 +7,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -672,6 +673,105 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                             ],
                           ),
+                        if (Get.find<IssuesController>().issuesListing?.isNotEmpty ?? false)
+                          GetBuilder<IssuesController>(builder: (issueController) {
+                            return Column(
+                              children: [
+                                CommonDividerLightColor(
+                                  padding: 16.w,
+                                  height: 20.h,
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        AppTexts.issues,
+                                        style: AppTextStyle.headingH6,
+                                      ),
+                                      Material(
+                                        color: Colors.white,
+                                        child: InkWell(
+                                          onTap: () {
+                                            if (issueController.issuesListing?.isEmpty ?? true) {
+                                              discoverSearchController.getSuggestedSeeAllListing(
+                                                  updatePage: false,
+                                                  pageType: PageTypeEnums.Issue.name);
+                                            }
+                                            Get.toNamed(routeDiscoverMore, arguments: {
+                                              "pageType": PageTypeEnums.Issue.name,
+                                              "hideAppBar": false,
+                                            });
+                                          },
+                                          child: Text(
+                                            AppTexts.seeAll,
+                                            style: AppTextStyle.bodySmallBold
+                                                .copyWith(color: AppColors.secondary500),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                WidgetSpacer(
+                                  height: 12.h,
+                                ),
+                                SizedBox(
+                                  height: 160.h,
+                                  width: double.infinity,
+                                  child: ListView.builder(
+                                    itemCount: issueController.issuesListing!.length,
+                                    shrinkWrap: true,
+                                    scrollDirection: Axis.horizontal,
+                                    padding: EdgeInsets.only(right: 16.w),
+                                    itemBuilder: (context, index) {
+                                      return Container(
+                                        margin: EdgeInsets.only(left: 16.w),
+                                        child: CommonDiscoverCard(
+                                          isPolitician: false,
+                                          name: issueController.issuesListing?[index].title ?? "",
+                                          followers: issueController
+                                                  .issuesListing?[index].page?.user?.followersCount
+                                                  ?.toString() ??
+                                              "0",
+                                          isFollowed: issueController.issuesListing?[index].page
+                                                      ?.user?.isFollowed ==
+                                                  true
+                                              ? 1
+                                              : 0,
+                                          followOnTap: () {
+                                            UserGlobal user =
+                                                issueController.issuesListing![index].page!.user!;
+                                            user.page = issueController.issuesListing![index].page!;
+                                            followUnFollowDataController.followUnFollowOnTap(
+                                                user, FollowablePlaces.discoverMain,
+                                                pageType: PageTypeEnums.Issue,
+                                                isGeneralSearch: false);
+                                          },
+                                          imageUrl: issueController
+                                                  .issuesListing![index].page?.profileImage ??
+                                              "",
+                                          errorImage: splitFullNameToFirstAndLastName(
+                                            issueController
+                                                    .issuesListing![index].page!.displayName ??
+                                                "",
+                                          ),
+                                          about: issueController.issuesListing![index]
+                                                  .issueDescription?.description ??
+                                              "",
+                                          onTap: () {
+                                            issueController.goToIssueDetailScreen(
+                                                issueController.issuesListing![index]);
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
                         if (discoverSearchController
                                 .discoverMainModel?.suggestedEvent?.isNotEmpty ??
                             false)

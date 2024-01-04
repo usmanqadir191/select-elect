@@ -113,7 +113,10 @@ class SearchScreen extends StatelessWidget {
                               pageType: PageTypeEnums.Business.name,
                               isGeneral: searchController.isGeneralSearch.value,
                             ),
-                            Container(),
+                            SearchCandidate(
+                              pageType: PageTypeEnums.Issue.name,
+                              isGeneral: searchController.isGeneralSearch.value,
+                            ),
                             const JobSearch(),
                             SearchEvent(
                               isGeneral: searchController.isGeneralSearch.value,

@@ -20,7 +20,8 @@ class VolunteersDataController extends GetxController implements GetxService {
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Followers.name);
-    Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Likers.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.find<StatesController>().getStatesListing(page.id!, action: StatesEnums.Volunteers.name);
     Get.find<StatesController>()
         .getStatesListing(page.user!.id!, action: StatesEnums.Endorsements.name);

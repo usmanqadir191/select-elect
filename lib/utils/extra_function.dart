@@ -404,6 +404,7 @@ checkForIsContinue(String year) {
   }
 }
 
+
 ///check for correct badge according to the
 ///elected and end year of term
 ///
@@ -741,6 +742,10 @@ final calenderThemeData = ThemeData().copyWith(
         //correct
         onBackground: AppColors.white));
 
+
+
+///function to close keyboard when button is tapped
+///
 closeKeyBoard(BuildContext context) {
   FocusScope.of(context).unfocus();
 }
