@@ -243,8 +243,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                   outerLabelText: AppTexts.position,
                   isRequired: true,
                   showLabel: true,
-                  // selectedValue: politicianController
-                  //     .localPoliticalExperience.value.positionName,
                   suggestions: Get.find<AppConfigController>().positions,
                   onSaved: (String? newValue) {
                     politicianController.localPoliticalExperience.value.positionName = newValue;
@@ -261,7 +259,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                     return true;
                   },
                   validator: (value) {
-                    return null;
+                    return simpleValidator(value, null);
                   },
                   itemBuilder: (context, item) {
                     return ListTile(

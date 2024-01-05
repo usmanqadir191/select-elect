@@ -777,6 +777,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   dataAssignmentsToEditVendorOrBusinessContactInfo() {
     try {
       localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
+      localAddVendor.value.vendorDetailModel = VendorDetailModel();
       localAddVendor.value.vendorContactInfo?.officialWebsite =
           vendorOrBusinessDetail?.page?.websiteLink;
       localAddVendor.value.vendorContactInfo?.fbLink = vendorOrBusinessDetail?.page?.facebookLink;
@@ -790,6 +791,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       localAddVendor.value.vendorContactInfo?.emails = vendorOrBusinessDetail?.page?.email;
       localAddVendor.value.vendorContactInfo?.phone = vendorOrBusinessDetail?.page?.phoneNumber;
       localAddVendor.value.vendorContactInfo?.address = vendorOrBusinessDetail?.page?.address;
+      update();
     } catch (e) {
       log("exception in vendor contact info data assignment => ${e.toString()}");
     }
@@ -1358,6 +1360,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         perPage: 5,
         page: productPagination.currentPage,
         sortField: "created_at",
+        isPublic:
+            vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
+                ? 0
+                : 1,
         sortOrder: "Desc",
         inActiveProduct: inActiveProduct, //0- hidden and 1 -all
       ));

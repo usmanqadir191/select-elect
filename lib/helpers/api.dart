@@ -670,7 +670,7 @@ class ApiHelper {
       String? sortField = "created_at",
       String? businessId,
       String? productKeyword,
-      bool? isPublic,
+      int? isPublic,
       int? maxPrice,
       int? minPrice,
       int? subCategoryId,
@@ -693,8 +693,8 @@ class ApiHelper {
       params.addAll({"sortField": sortField.toString()});
     }
 
-    if (isPublic == true) {
-      params.addAll({"is_public": "1"});
+    if (isPublic != null) {
+      params.addAll({"is_public": jsonEncode(isPublic)});
     }
     if (productKeyword != null && productKeyword.isNotEmpty) {
       params.addAll({"searchKeyword": productKeyword});
@@ -718,14 +718,14 @@ class ApiHelper {
     return params;
   }
 
-  static getTopProductParam({String? businessId, bool? isPublic, String? inActiveProduct}) {
+  static getTopProductParam({String? businessId, int? isPublic, String? inActiveProduct}) {
     Map<String, dynamic> params = {};
     if (businessId != null && businessId.isNotEmpty) {
       params.addAll({"business_id": businessId});
     }
 
-    if (isPublic == true) {
-      params.addAll({"is_public": "1"});
+    if (isPublic != null) {
+      params.addAll({"is_public": jsonEncode(isPublic)});
     }
     if (inActiveProduct != null && inActiveProduct.isNotEmpty) {
       params.addAll({"inactive_products": inActiveProduct});

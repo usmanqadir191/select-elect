@@ -69,31 +69,86 @@ class VolunteerInfo extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    if (isUser!)
-                      Row(
-                        children: [
-                          Expanded(
-                            child: MainButton(
-                                title: AppTexts.alreadyVolunteering,
-                                isActive: true,
-                                isOutlined: true,
-                                titleStyle: AppTextStyle.bodySmallBold
-                                    .copyWith(color: AppColors.generalPrimary),
-                                onTap: () {}),
-                          ),
-                        ],
-                      )
-                    else
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Expanded(
-                            child: MainButton(
-                                title: statesController
-                                            .selectedVolunteer?.globalVolunteerModel?.status ==
-                                        "pending"
-                                    ? AppTexts.decline
-                                    : AppTexts.removeVolunteer,
+                    // if (isUser!)
+                    //   Row(
+                    //     children: [
+                    //       Expanded(
+                    //         child: MainButton(
+                    //             title: AppTexts.alreadyVolunteering,
+                    //             isActive: true,
+                    //             isOutlined: true,
+                    //             titleStyle: AppTextStyle.bodySmallBold
+                    //                 .copyWith(color: AppColors.generalPrimary),
+                    //             onTap: () {}),
+                    //       ),
+                    //     ],
+                    //   )
+                    // else
+                    statesController.selectedVolunteer?.globalVolunteerModel?.status == "pending"
+                        ? Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Expanded(
+                                child: MainButton(
+                                    title: AppTexts.decline,
+                                    isActive: true,
+                                    isOutlined: true,
+                                    titleStyle: AppTextStyle.bodySmallBold
+                                        .copyWith(color: AppColors.generalPrimary),
+                                    onTap: () {
+                                      Get.put(CommonApiController());
+                                      Get.find<CommonApiController>()
+                                          .acceptOrRejectVolunteerRequest(
+                                              statesController.selectedVolunteer
+                                                      ?.globalVolunteerModel?.pageId
+                                                      .toString() ??
+                                                  "",
+                                              "inactive",
+                                              statesController.selectedVolunteer?.userGlobal?.id
+                                                      ?.toString() ??
+                                                  "");
+                                    }),
+                              ),
+                              // if (statesController
+                              //         .selectedVolunteer?.globalVolunteerModel?.status !=
+                              //     "active")
+                              Expanded(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    WidgetSpacer(
+                                      width: 8.w,
+                                    ),
+                                    Expanded(
+                                      child: MainButton(
+                                          title: AppTexts.approve,
+                                          isActive: true,
+                                          titleStyle: AppTextStyle.bodySmallBold
+                                              .copyWith(color: AppColors.background),
+                                          onTap: () {
+                                            Get.put(CommonApiController());
+                                            Get.find<CommonApiController>()
+                                                .acceptOrRejectVolunteerRequest(
+                                                    statesController.selectedVolunteer
+                                                            ?.globalVolunteerModel?.pageId
+                                                            .toString() ??
+                                                        "",
+                                                    "active",
+                                                    statesController
+                                                            .selectedVolunteer?.userGlobal?.id
+                                                            ?.toString() ??
+                                                        "");
+                                          }),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          )
+                        : statesController.selectedVolunteer?.globalVolunteerModel?.status ==
+                                "active"
+                            ? MainButton(
+                                title: AppTexts.removeVolunteer,
                                 isActive: true,
                                 isOutlined: true,
                                 titleStyle: AppTextStyle.bodySmallBold
@@ -101,59 +156,33 @@ class VolunteerInfo extends StatelessWidget {
                                 onTap: () {
                                   Get.put(CommonApiController());
                                   Get.find<CommonApiController>().acceptOrRejectVolunteerRequest(
-                                      Get.find<PoliticianController>()
-                                              .politicianDetailList
-                                              .last
-                                              .politicianDetailModel
-                                              .page
-                                              ?.id
+                                      statesController
+                                              .selectedVolunteer?.globalVolunteerModel?.pageId
                                               .toString() ??
                                           "",
                                       "inactive",
                                       statesController.selectedVolunteer?.userGlobal?.id
                                               ?.toString() ??
                                           "");
+                                })
+                            : MainButton(
+                                title: AppTexts.activate,
+                                isActive: true,
+                                isOutlined: false,
+                                titleStyle:
+                                    AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                                onTap: () {
+                                  Get.put(CommonApiController());
+                                  Get.find<CommonApiController>().acceptOrRejectVolunteerRequest(
+                                      statesController
+                                              .selectedVolunteer?.globalVolunteerModel?.pageId
+                                              .toString() ??
+                                          "",
+                                      "active",
+                                      statesController.selectedVolunteer?.userGlobal?.id
+                                              ?.toString() ??
+                                          "");
                                 }),
-                          ),
-                          if (statesController.selectedVolunteer?.globalVolunteerModel?.status !=
-                              "active")
-                            Expanded(
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  WidgetSpacer(
-                                    width: 8.w,
-                                  ),
-                                  Expanded(
-                                    child: MainButton(
-                                        title: AppTexts.approve,
-                                        isActive: true,
-                                        titleStyle: AppTextStyle.bodySmallBold
-                                            .copyWith(color: AppColors.background),
-                                        onTap: () {
-                                          Get.put(CommonApiController());
-                                          Get.put(PoliticianController(isPrivateView: false.obs));
-                                          Get.find<CommonApiController>()
-                                              .acceptOrRejectVolunteerRequest(
-                                                  Get.find<PoliticianController>()
-                                                          .politicianDetailList
-                                                          .last
-                                                          .politicianDetailModel
-                                                          .page
-                                                          ?.id
-                                                          .toString() ??
-                                                      "",
-                                                  "active",
-                                                  statesController.selectedVolunteer?.userGlobal?.id
-                                                          ?.toString() ??
-                                                      "");
-                                        }),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      )
                   ],
                 ),
               ),
@@ -176,7 +205,7 @@ class VolunteerInfo extends StatelessWidget {
                     if (Get.find<UserController>().userModel.value.email != null &&
                         Get.find<UserController>().userModel.value.email!.isNotEmpty) {
                       await sendEmail(
-                          "${Get.find<UserController>().userModel.value.email}", "Subject", "");
+                          "${Get.find<UserController>().userModel.value.email}", "", "");
                     }
                   } else {
                     if (statesController.selectedVolunteer?.userGlobal?.email != null &&

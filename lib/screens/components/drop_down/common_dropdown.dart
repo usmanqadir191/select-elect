@@ -97,7 +97,7 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
             errorBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(kBorderRadius8),
               borderSide: const BorderSide(
-                color: AppColors.generalTertiary,
+                color: AppColors.statesError500,
               ),
             ),
             isDense: true,
@@ -153,8 +153,8 @@ class _CommonDropdownFormFieldState extends State<CommonDropdownFormField> {
                   ),
                   enabledBorder: const UnderlineInputBorder(
                       borderSide: BorderSide(color: AppColors.generalPlaceHolder)),
-                  focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.primary)),
+                  focusedBorder:
+                      const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primary)),
                   border: const UnderlineInputBorder(
                       borderSide: BorderSide(color: AppColors.generalPlaceHolder))),
               cursorColor: AppColors.primary,

@@ -281,6 +281,12 @@ class NotificationController extends GetxController implements GetxService {
       if (myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.modelId!);
       }
+
+      if (myNotificationModel!.title!.contains("volunteer request")) {
+        if (myNotificationModel!.entityName == PageTypeEnums.Politician.name) {
+        } else if (myNotificationModel!.entityName == PageTypeEnums.Political_Party.name) {
+        } else if (myNotificationModel!.entityName == PageTypeEnums.Organization.name) {}
+      }
     }
   }
 
@@ -329,4 +335,7 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<VendorController>().getVendorOrBusinessDetailRequest(businessId);
     Get.toNamed(routeViewVendor, arguments: true);
   }
+
+  ///Go to volunteer Screen - For Politician & Party /Org
+  routeToVolunteerInfoScreen() {}
 }

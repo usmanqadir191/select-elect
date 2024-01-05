@@ -1024,7 +1024,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
             .getOrganizationTypeFromId(int.parse(partyDetail!.type!.id.toString()));
       }
       if (partyDetail?.page?.partyAffiliationId != null) {
-        localAddParty.value.partyDetails.partyAffiliation = Get.find<AppConfigController>()
+        localAddParty.value.partyDetails.affiliation = Get.find<AppConfigController>()
             .getAffiliationObjectFromId(
                 int.parse(partyDetail!.page!.partyAffiliationId.toString()));
       } else {

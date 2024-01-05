@@ -27,7 +27,11 @@ class VendorRepository extends ApiHelper {
           : null,
       "city_id": addVendorModel.vendorDetailModel?.cityId,
       "state_id": addVendorModel.vendorDetailModel?.stateId,
-      "services": addVendorModel.vendorDetailModel?.servicesTag,
+      "services": addVendorModel.vendorDetailModel != null &&
+              addVendorModel.vendorDetailModel!.servicesTag != null &&
+              addVendorModel.vendorDetailModel!.servicesTag!.isNotEmpty
+          ? addVendorModel.vendorDetailModel?.servicesTag
+          : [],
       "address": addVendorModel.vendorContactInfo?.address,
       "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
       "facebook_link": addVendorModel.vendorContactInfo?.fbLink,

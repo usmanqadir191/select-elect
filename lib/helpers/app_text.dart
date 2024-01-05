@@ -565,6 +565,7 @@ class AppTexts {
   static const ads = "Ads";
   static const manageJob = "Manage Jobs";
   static const active = "Active";
+  static const activate = "Activate Volunteer";
   static const expired = "Expired";
   static const postJob = "Post a job";
   static const egMarketing = "e.g Marketing";
