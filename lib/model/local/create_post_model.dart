@@ -1,5 +1,6 @@
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/global_issue_model.dart';
+import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
@@ -20,6 +21,9 @@ class CreatePostModel {
   String? pollExpirationDate;
   String? pollExpirationTime;
   List<String>? pollAnswers;
+  GlobalTimelineModel? parentPost;
+  TimelineTypeEnums? parentPostTimeline;
+  bool? showCreatedBy;
 
   CreatePostModel(
       {this.id,
@@ -37,5 +41,8 @@ class CreatePostModel {
       this.globalIssueModel,
       this.pollAnswers,
       this.pollExpirationDate,
-      this.pollExpirationTime});
+      this.pollExpirationTime,
+      this.showCreatedBy,
+      this.parentPost,
+      this.parentPostTimeline});
 }

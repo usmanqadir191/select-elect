@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
 import 'package:select_elect/model/global/page.dart' as page;
-
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
@@ -53,6 +52,7 @@ class UserController extends GetxController
   List<page.Page>? organizationList;
   List<page.Page>? businessList;
   List<page.Page>? eventList;
+  List<page.Page> allPagesList = [];
 
   ///report a problem
   Rx<LocalReportProblemModel> localReportProblem = LocalReportProblemModel().obs;
@@ -672,6 +672,11 @@ class UserController extends GetxController
           generalResponseModel?.data['Event'].map((e) => page.Page.fromJson(e))).toList();
       businessList = List<page.Page>.from(
           generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
+      allPagesList.addAll(politicianList ?? []);
+      allPagesList.addAll(partyList ?? []);
+      allPagesList.addAll(organizationList ?? []);
+      allPagesList.addAll(businessList ?? []);
+      allPagesList.addAll(eventList ?? []);
       update();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {

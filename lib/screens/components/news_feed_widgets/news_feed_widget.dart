@@ -1,9 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
@@ -18,7 +22,9 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
@@ -73,7 +79,10 @@ class NewsFeedWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: postBgColor ?? AppColors.background,
+      decoration: BoxDecoration(
+          color: postBgColor ?? AppColors.background,
+          borderRadius: BorderRadius.circular(8.r),
+          border: showPostStates == false ? Border.all(color: AppColors.generalTertiary) : null),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Column(
@@ -175,15 +184,9 @@ class NewsFeedWidget extends StatelessWidget {
                                       style: AppTextStyle.captionRegular.copyWith(
                                           fontSize: 12.sp, color: AppColors.generalSecondary),
                                     ),
-                                    WidgetSpacer(
-                                      width: 4.w,
-                                    ),
-                                    Text("•",
+                                    Text(" • ",
                                         style: AppTextStyle.captionRegular.copyWith(
                                             fontSize: 12.sp, color: AppColors.generalSecondary)),
-                                    WidgetSpacer(
-                                      width: 4.w,
-                                    ),
                                     SvgDisplayComponent(
                                       iconPath: globalTimelineModel?.status ==
                                               PostPrivacyEnum.private.name
@@ -254,6 +257,8 @@ class NewsFeedWidget extends StatelessWidget {
                                 ? 12.h
                                 : 9.h,
                           ),
+                        if (globalTimelineModel?.parentPost != null)
+                          returnParentPost(globalTimelineModel!),
                         if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
                           PostMediaWidget(
                             postMedia: globalTimelineModel!.postMedia!,
@@ -278,9 +283,10 @@ class NewsFeedWidget extends StatelessWidget {
                                     .onPageViewChange(page, globalTimelineModel);
 
                                 ///TODO of party and organization timeline media page view
-                              } else if (pageTypeEnums == PageTypeEnums.Business) {
-                                // Get.find<VendorController>()
-                                //     .onPageViewChange(page, globalTimelineModel);
+                              } else if (pageTypeEnums == PageTypeEnums.Event) {
+                                Get.find<EventController>()
+                                    .onPageViewChange(page, globalTimelineModel);
+
                                 ///TODO of vendor timeline media page view
                               } else if (pageTypeEnums == PageTypeEnums.Business) {
                                 Get.find<VendorController>()
@@ -290,8 +296,6 @@ class NewsFeedWidget extends StatelessWidget {
                               } else if (pageTypeEnums == PageTypeEnums.Issue) {
                                 Get.find<IssuesController>()
                                     .onPageViewChange(page, globalTimelineModel);
-
-                                ///TODO of vendor timeline media page view
                               } else {
                                 Get.find<ProfileViewController>()
                                     .onPageViewChange(page, globalTimelineModel, index);
@@ -346,15 +350,23 @@ class NewsFeedWidget extends StatelessWidget {
                       WidgetSpacer(
                         width: 20.w,
                       ),
-                    IconButtonWithCount(
-                      textOnTap: () {
-                        Get.toNamed(routeSharePost);
+                    GestureDetector(
+                      onTap: () {
+                        if (globalTimelineModel?.status == PostPrivacyEnum.public.name) {
+                          Get.find<HomeController>()
+                              .sharePostDataAssignment(globalTimelineModel, timelineTypeEnum);
+                          Get.toNamed(routeSharePost);
+                        } else {
+                          Util.showToast(AppTexts.onlyPublicPostShare);
+                        }
                       },
-                      iconWidth: 40.w,
-                      iconHeight: 38.h,
-                      iconPath: AppAssets.share,
-                      countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
-                      color: AppColors.generalSecondary,
+                      child: IconButtonWithCount(
+                        iconWidth: 40.w,
+                        iconHeight: 38.h,
+                        iconPath: AppAssets.share,
+                        countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
+                        color: AppColors.generalSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -418,5 +430,65 @@ class NewsFeedWidget extends StatelessWidget {
             : true,
       );
     }
+  }
+
+  returnParentPost(GlobalTimelineModel globalTimelineModel) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 10.h),
+      child: NewsFeedWidget(
+        index: index,
+        fromProfile: true,
+        showCreatedBy: true,
+        timelineTypeEnum: TimelineTypeEnums.Newsfeed,
+        globalTimelineModel: globalTimelineModel.parentPost!,
+        title: returnNameForPost(globalTimelineModel.parentPost!.user),
+        isLiked: globalTimelineModel.parentPost!.isLiked,
+        captionReadLessOnTap: () {
+          globalTimelineModel.parentPost!.isExpanded = false;
+          Get.find<HomeController>().update();
+        },
+        captionReadMoreOnTap: () {
+          globalTimelineModel.parentPost!.isExpanded = true;
+          Get.find<HomeController>().update();
+        },
+        onVote: (PollOption pollOption) async {
+          int id = Get.find<HomeController>()
+              .findVotedAnswerId(globalTimelineModel.parentPost!.pollModel!.poleAnswers!);
+          GeneralResponseModel? response = await Get.find<CommonApiController>().voteOnPoll(
+              Get.find<UserController>().userModel.value.id!,
+              globalTimelineModel.parentPost!.pollModel!.id!,
+              int.parse(pollOption.id.toString()));
+          if (id == 0) {
+            if (response?.status?.success == true) {
+              log("iin if");
+              PoleAnswers poleAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
+                  .where((element) => element.id.toString() == pollOption.id)
+                  .toList()
+                  .first;
+              poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+              poleAnswer.isVoted = 1;
+              globalTimelineModel.parentPost!.votesCount =
+                  globalTimelineModel.parentPost!.votesCount! + 1;
+            }
+          } else {
+            log("in else");
+            PoleAnswers votedAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
+                .where((element) => element.id == id)
+                .toList()
+                .first;
+            votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+            votedAnswer.isVoted = 0;
+            PoleAnswers poleAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
+                .where((element) => element.id.toString() == pollOption.id)
+                .toList()
+                .first;
+            poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+            poleAnswer.isVoted = 1;
+          }
+          Get.find<HomeController>().update();
+        },
+        showPostStates: false,
+      ),
+    );
   }
 }

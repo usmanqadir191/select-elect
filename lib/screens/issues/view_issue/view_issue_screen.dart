@@ -50,8 +50,7 @@ class ViewIssueScreen extends StatelessWidget {
                 svg: AppAssets.search,
                 showBorder: false,
                 onTap: () {
-                  Get.find<DiscoverSearchController>().isGeneralSearch.value =
-                      true;
+                  Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                   Get.toNamed(routeSearch);
                 }),
             GestureDetector(
@@ -90,8 +89,7 @@ class ViewIssueScreen extends StatelessWidget {
             Get.find<HomeController>().createPostModel.value.globalIssueModel =
                 issueController.issueDetailsList[index].issueDetails;
             Util().createPostOrPoll(
-                issueController
-                    .issueDetailsList[index].issueDetails!.page!.user!.id!,
+                issueController.issueDetailsList[index].issueDetails!.page!.user!.id!,
                 PageTypeEnums.Issue,
                 TimelineTypeEnums.IssueTimeline,
                 isIssue: true);
@@ -99,17 +97,14 @@ class ViewIssueScreen extends StatelessWidget {
           child: Container(
             height: 56.w,
             width: 56.w,
-            decoration: BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.primary700.withOpacity(0.3),
-                    offset: const Offset(0, 12),
-                    blurRadius: 40,
-                    spreadRadius: 0,
-                  )
-                ]),
+            decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, boxShadow: [
+              BoxShadow(
+                color: AppColors.primary700.withOpacity(0.3),
+                offset: const Offset(0, 12),
+                blurRadius: 40,
+                spreadRadius: 0,
+              )
+            ]),
             child: SvgPicture.asset(
               AppAssets.add,
               height: 20.h,
@@ -120,20 +115,18 @@ class ViewIssueScreen extends StatelessWidget {
         ),
         body: RefreshIndicator(
           onRefresh: () async {
-            await issueController.getIssueTimeline(issueController
-                .issueDetailsList.last.issueDetails!.page!.user!.id!);
+            await issueController.getIssueTimeline(
+                issueController.issueDetailsList.last.issueDetails!.page!.user!.id!);
           },
           child: SingleChildScrollView(
-            controller:
-                issueController.issueDetailsList[index].issueTimelineScrollCon,
+            controller: issueController.issueDetailsList[index].issueTimelineScrollCon,
             child: Container(
               color: AppColors.generalPlaceHolder.withOpacity(0.3),
               child: Column(
                 children: [
                   Container(
                     color: AppColors.background,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -158,9 +151,7 @@ class ViewIssueScreen extends StatelessWidget {
                             SizedBox(
                               width: 260.w,
                               child: Text(
-                                issueController.issueDetailsList.last
-                                        .issueDetails?.title ??
-                                    "",
+                                issueController.issueDetailsList.last.issueDetails?.title ?? "",
                                 style: AppTextStyle.headingsH5,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -173,36 +164,27 @@ class ViewIssueScreen extends StatelessWidget {
                               children: [
                                 GestureDetector(
                                   onTap: () {
-                                    // issueController.updateStatInfoTab(0);
-                                    // Get.toNamed(routeViewIssueStats);
+                                    followUnFollowDataController.issueFollowersCountOnTap(
+                                        issueController.issueDetailsList.last.issueDetails!.page!,
+                                        isPrivate: false);
+                                    issueController.updateStatInfoTab(0);
+                                    Get.toNamed(routeViewIssueStats);
                                   },
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        issueController
-                                                .issueDetailsList
-                                                .last
-                                                .issueDetails
-                                                ?.page
-                                                ?.user
-                                                ?.followersCount
+                                        issueController.issueDetailsList.last.issueDetails?.page
+                                                ?.user?.followersCount
                                                 ?.toString() ??
                                             "0",
-                                        style: AppTextStyle.bodyNormalBold
-                                            .copyWith(
-                                                fontSize: 16.sp,
-                                                color:
-                                                    AppColors.generalPrimary),
+                                        style: AppTextStyle.bodyNormalBold.copyWith(
+                                            fontSize: 16.sp, color: AppColors.generalPrimary),
                                       ),
                                       Text(
                                         AppTexts.follower,
-                                        style: AppTextStyle.captionRegular
-                                            .copyWith(
-                                                fontSize: 12.sp,
-                                                color:
-                                                    AppColors.generalSecondary),
+                                        style: AppTextStyle.captionRegular.copyWith(
+                                            fontSize: 12.sp, color: AppColors.generalSecondary),
                                       ),
                                     ],
                                   ),
@@ -210,35 +192,23 @@ class ViewIssueScreen extends StatelessWidget {
                                 WidgetSpacer(
                                   width: 16.w,
                                 ),
-                                GestureDetector(
-                                  onTap: () {
-                                    // issueController.updateStatInfoTab(1);
-                                    // Get.toNamed(routeViewIssueStats);
-                                  },
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        issueController.issueDetailsList.last
-                                            .issueDetails!.peopleCount
-                                            ?.toString() ?? "0",
-                                        style: AppTextStyle.bodyNormalBold
-                                            .copyWith(
-                                                fontSize: 16.sp,
-                                                color:
-                                                    AppColors.generalPrimary),
-                                      ),
-                                      Text(
-                                        AppTexts.peopleAreTalkingAboutThis,
-                                        style: AppTextStyle.captionRegular
-                                            .copyWith(
-                                                fontSize: 12.sp,
-                                                color:
-                                                    AppColors.generalSecondary),
-                                      ),
-                                    ],
-                                  ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      issueController
+                                              .issueDetailsList.last.issueDetails!.peopleCount
+                                              ?.toString() ??
+                                          "0",
+                                      style: AppTextStyle.bodyNormalBold.copyWith(
+                                          fontSize: 16.sp, color: AppColors.generalPrimary),
+                                    ),
+                                    Text(
+                                      AppTexts.peopleAreTalkingAboutThis,
+                                      style: AppTextStyle.captionRegular.copyWith(
+                                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -257,29 +227,26 @@ class ViewIssueScreen extends StatelessWidget {
                   ),
                   Container(
                     color: AppColors.background,
-                    padding:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                    padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
                     child: Row(
                       children: [
                         Expanded(
                           child: MainButton(
-                            title: issueController.issueDetailsList.last
-                                        .issueDetails?.page?.user?.isFollowed ==
+                            title: issueController.issueDetailsList.last.issueDetails?.page?.user
+                                        ?.isFollowed ==
                                     true
                                 ? AppTexts.unfollow
                                 : AppTexts.follow,
                             isActive: true,
-                            titleStyle: AppTextStyle.bodySmallBold
-                                .copyWith(color: AppColors.background),
+                            titleStyle:
+                                AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                             onTap: () {
-                              UserGlobal user = issueController.issueDetailsList
-                                  .last.issueDetails!.page!.user!;
-                              user.page = issueController
-                                  .issueDetailsList.last.issueDetails!.page!;
+                              UserGlobal user =
+                                  issueController.issueDetailsList.last.issueDetails!.page!.user!;
+                              user.page = issueController.issueDetailsList.last.issueDetails!.page!;
                               followUnFollowDataController.followUnFollowOnTap(
                                   user, FollowablePlaces.issueDetails,
-                                  pageType: PageTypeEnums.Issue,
-                                  isGeneralSearch: false);
+                                  pageType: PageTypeEnums.Issue, isGeneralSearch: false);
                             },
                           ),
                         ),
@@ -287,57 +254,46 @@ class ViewIssueScreen extends StatelessWidget {
                           width: 8.w,
                         ),
                         CommonIconButton(
-                          svg: issueController.issueDetailsList.last
-                                      .issueDetails?.page?.isLiked ==
+                          svg: issueController.issueDetailsList.last.issueDetails?.page?.isLiked ==
                                   true
                               ? AppAssets.likedSvg
                               : AppAssets.linkSvg,
-                          onTap: issueController.issueDetailsList.last
-                                      .issueDetails?.page?.isLiked ==
-                                  true
-                              ? issueController.unlikeButtonOnTap
-                              : issueController.likeButtonOnTap,
+                          onTap:
+                              issueController.issueDetailsList.last.issueDetails?.page?.isLiked ==
+                                      true
+                                  ? issueController.unlikeButtonOnTap
+                                  : issueController.likeButtonOnTap,
                         ),
                       ],
                     ),
                   ),
-                  if (issueController.issueDetailsList[index].issueDetails
-                          ?.issueDescription?.description !=
+                  if (issueController
+                          .issueDetailsList[index].issueDetails?.issueDescription?.description !=
                       null)
                     Container(
                       width: Get.width,
                       color: AppColors.background,
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
+                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
                       child: GeneralExpandableText(
-                        max: (issueController
-                                        .issueDetailsList[index]
-                                        .issueDetails!
-                                        .issueDescription
-                                        ?.description
-                                        ?.length ??
+                        max: (issueController.issueDetailsList[index].issueDetails!.issueDescription
+                                        ?.description?.length ??
                                     0) >
                                 150
                             ? 0.4
                             : 1,
                         lessOnTap: () {
-                          issueController.issueDetailsList[index]
-                                  .isDescriptionExpended =
-                              !issueController.issueDetailsList[index]
-                                  .isDescriptionExpended!;
+                          issueController.issueDetailsList[index].isDescriptionExpended =
+                              !issueController.issueDetailsList[index].isDescriptionExpended!;
                           issueController.update();
                         },
                         onTap: () {
-                          issueController.issueDetailsList[index]
-                                  .isDescriptionExpended =
-                              !issueController.issueDetailsList[index]
-                                  .isDescriptionExpended!;
+                          issueController.issueDetailsList[index].isDescriptionExpended =
+                              !issueController.issueDetailsList[index].isDescriptionExpended!;
                           issueController.update();
                         },
-                        isExpanded: issueController
-                            .issueDetailsList[index].isDescriptionExpended,
-                        text: issueController.issueDetailsList[index]
-                                .issueDetails?.issueDescription?.description ??
+                        isExpanded: issueController.issueDetailsList[index].isDescriptionExpended,
+                        text: issueController.issueDetailsList[index].issueDetails?.issueDescription
+                                ?.description ??
                             "",
                         lineHeight: 1.5,
                         mainTextStyle: AppTextStyle.bodyNormalRegular,
@@ -350,28 +306,18 @@ class ViewIssueScreen extends StatelessWidget {
                   Container(
                     color: AppColors.background,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: 16.w, vertical: 12.h),
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           ClipOval(
                             child: UserAvatar(
-                              imagePath: Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .profileImage ??
-                                  "",
+                              imagePath:
+                                  Get.find<UserController>().userModel.value.profileImage ?? "",
                               imageType: "network",
                               errorText: getFirstLetterOfNames(
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .firstName!,
-                                  Get.find<UserController>()
-                                      .userModel
-                                      .value
-                                      .lastName!),
+                                  Get.find<UserController>().userModel.value.firstName!,
+                                  Get.find<UserController>().userModel.value.lastName!),
                               radius: 20.h,
                             ),
                           ),
@@ -386,15 +332,11 @@ class ViewIssueScreen extends StatelessWidget {
                               readOnly: true,
                               hintText: AppTexts.writeRelatedToIssue,
                               onTap: () {
-                                Get.find<HomeController>()
-                                        .createPostModel
-                                        .value
-                                        .globalIssueModel =
-                                    issueController
-                                        .issueDetailsList[index].issueDetails;
+                                Get.find<HomeController>().createPostModel.value.globalIssueModel =
+                                    issueController.issueDetailsList[index].issueDetails;
                                 Util().createPostOrPoll(
-                                    issueController.issueDetailsList[index]
-                                        .issueDetails!.page!.user!.id!,
+                                    issueController
+                                        .issueDetailsList[index].issueDetails!.page!.user!.id!,
                                     PageTypeEnums.Issue,
                                     TimelineTypeEnums.IssueTimeline,
                                     isIssue: true);
@@ -407,15 +349,12 @@ class ViewIssueScreen extends StatelessWidget {
                     ),
                   ),
                   if (issueController.issueDetailsList.isNotEmpty &&
-                      issueController.issueDetailsList.last.issueTimeline ==
-                          null)
+                      issueController.issueDetailsList.last.issueTimeline == null)
                     const NewsFeedListingShimmer(
                       totalCount: 8,
                     )
                   else if (issueController.issueDetailsList.isNotEmpty &&
-                      (issueController
-                              .issueDetailsList.last.issueTimeline?.isEmpty ??
-                          true))
+                      (issueController.issueDetailsList.last.issueTimeline?.isEmpty ?? true))
 
                     ///no posts
                     ///found widget
@@ -423,8 +362,7 @@ class ViewIssueScreen extends StatelessWidget {
                       color: AppColors.background,
                       width: Get.width,
                       child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 150.h),
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 150.h),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -433,12 +371,11 @@ class ViewIssueScreen extends StatelessWidget {
                               subTitle: AppTexts.noPostFoundOnThisIssue,
                               showRefreshButton: true,
                               refreshOnTap: () async {
-                                issueController
-                                    .issueDetailsList.last.issueTimeline = null;
+                                issueController.issueDetailsList.last.issueTimeline = null;
                                 issueController.update();
                                 await issueController.getIssueTimeline(
-                                    issueController.issueDetailsList.last
-                                        .issueDetails!.page!.user!.id!,
+                                    issueController
+                                        .issueDetailsList.last.issueDetails!.page!.user!.id!,
                                     updatePage: false);
                               },
                             ),
@@ -448,9 +385,8 @@ class ViewIssueScreen extends StatelessWidget {
                     )
                   else
                     ListView.builder(
-                        itemCount: issueController.issueDetailsList[index]
-                                .issueTimeline?.length ??
-                            0,
+                        itemCount:
+                            issueController.issueDetailsList[index].issueTimeline?.length ?? 0,
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
                         padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -465,29 +401,27 @@ class ViewIssueScreen extends StatelessWidget {
                               fromProfile: true,
                               showCreatedBy: true,
                               pageTypeEnums: PageTypeEnums.Issue,
-                              globalTimelineModel: issueController
-                                  .issueDetailsList.last.issueTimeline![index],
+                              globalTimelineModel:
+                                  issueController.issueDetailsList.last.issueTimeline![index],
                               title: issueController.getTitleForIssuePost(
-                                  issueController.issueDetailsList.last
-                                      .issueTimeline![index].user!,
-                                  issueController.issueDetailsList.last
-                                      .issueTimeline![index].issueId!),
+                                  issueController.issueDetailsList.last.issueTimeline![index].user!,
+                                  issueController
+                                      .issueDetailsList.last.issueTimeline![index].issueId!),
                               captionReadLessOnTap: () {
-                                issueController.issueDetailsList.last
-                                    .issueTimeline![index].isExpanded = false;
+                                issueController
+                                    .issueDetailsList.last.issueTimeline![index].isExpanded = false;
                                 issueController.update();
                               },
-                              isLiked: issueController.issueDetailsList.last
-                                  .issueTimeline![index].isLiked,
+                              isLiked: issueController
+                                  .issueDetailsList.last.issueTimeline![index].isLiked,
                               likeOnTap: () {
                                 issueController.likeUnlikeAPost(
-                                    issueController.issueDetailsList.last
-                                        .issueTimeline![index].id!,
+                                    issueController.issueDetailsList.last.issueTimeline![index].id!,
                                     index);
                               },
                               captionReadMoreOnTap: () {
-                                issueController.issueDetailsList.last
-                                    .issueTimeline![index].isExpanded = true;
+                                issueController
+                                    .issueDetailsList.last.issueTimeline![index].isExpanded = true;
                                 issueController.update();
                               },
                             ),

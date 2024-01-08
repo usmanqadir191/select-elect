@@ -694,7 +694,9 @@ class DiscoverScreen extends StatelessWidget {
                                         color: Colors.white,
                                         child: InkWell(
                                           onTap: () {
-                                            if (issueController.issuesListing?.isEmpty ?? true) {
+                                            if (discoverSearchController
+                                                    .suggestedIssuesListing?.isEmpty ??
+                                                true) {
                                               discoverSearchController.getSuggestedSeeAllListing(
                                                   updatePage: false,
                                                   pageType: PageTypeEnums.Issue.name);
@@ -890,7 +892,12 @@ class DiscoverScreen extends StatelessWidget {
                             (discoverSearchController
                                     .discoverMainModel?.suggestedOrganizations?.isEmpty ??
                                 true) &&
-                            (discoverSearchController.discoverMainModel?.suggestedUsers?.isEmpty ??
+                            (discoverSearchController
+                                    .discoverMainModel?.suggestedUsers?.isEmpty ??
+                                true) &&
+                            (discoverSearchController.discoverMainModel?.suggestedIssues?.isEmpty ??
+                                true) &&
+                            (discoverSearchController.discoverMainModel?.suggestedEvent?.isEmpty ??
                                 true))
                           Center(
                             child: NoDataFound(

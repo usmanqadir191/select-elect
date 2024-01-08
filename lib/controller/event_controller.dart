@@ -297,6 +297,19 @@ class EventController extends GetxController {
     }
   }
 
+  ///on page view change function
+  ///
+  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
+    if (eventsDetails.isNotEmpty && (eventsDetails.last.eventTimeline?.isNotEmpty ?? false)) {
+      int? index = eventsDetails.last.eventTimeline
+          ?.indexWhere((element) => element.id == globalTimelineModel?.id);
+      if (index != null && index != -1) {
+        eventsDetails.last.eventTimeline![index].currentVisibleMedia = page + 1;
+      }
+      update();
+    }
+  }
+
   ///function to pick events cover picker
   ///
   ///change cover picture on tap

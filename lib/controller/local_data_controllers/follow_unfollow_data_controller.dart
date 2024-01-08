@@ -5,6 +5,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -49,9 +50,7 @@ class FollowUnFollowDataController extends GetxController implements GetxService
         await Get.find<CommonApiController>().followRequest(user.id!, followerId);
     try {
       if (generalResponseModel?.status?.success == true) {
-        log("New followed status on follow => ${UserGlobal.fromJson(generalResponseModel!.data).isFollowed}");
-        log("New followers count on follow => ${UserGlobal.fromJson(generalResponseModel.data).followersCount}");
-        followEffect(followablePlace, user, type, UserGlobal.fromJson(generalResponseModel.data));
+        followEffect(followablePlace, user, type, UserGlobal.fromJson(generalResponseModel?.data));
       }
     } catch (e) {
       log("exception in follow => ${e.toString()}");
@@ -262,6 +261,31 @@ class FollowUnFollowDataController extends GetxController implements GetxService
         .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
     Get.toNamed(
       routeViewVendorStats,
+      arguments: isPrivate,
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+        }
+      }
+    });
+  }
+
+  ///
+  ///Issue's followers count On tap
+  ///
+  issueFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
+    Get.find<IssuesController>().tabController?.animateTo(0);
+    Get.put(StatesController());
+    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Business);
+    Get.find<StatesController>().statisticsData.last.pageId = page.id!;
+    Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
+    Get.find<StatesController>().getStatesListing(page.user!.id!,
+        action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);
+    Get.find<StatesController>()
+        .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
+    Get.toNamed(
+      routeViewIssueStats,
       arguments: isPrivate,
     )?.then((value) {
       if (Get.isRegistered<StatesController>()) {

@@ -107,20 +107,27 @@ class StatesController extends GetxController {
       likersScrollController: ScrollController(),
       likingsScrollController: ScrollController(),
     );
-    profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
-    profileStatisticsModel.followingsCount = page.user?.followingsCount ?? 0;
-    profileStatisticsModel.endorsedCount = page.likesCount ?? 0;
-    profileStatisticsModel.volunteeredCount = page.volunteeredCount ?? 0;
-    profileStatisticsModel.endorsementsCount = page.user?.endorsementCount ?? 0;
-    profileStatisticsModel.endorsedCount = page.user?.endorsedCount ?? 0;
-    profileStatisticsModel.volunteersCount = page.volunteersCount ?? 0;
-    statisticsData.add(profileStatisticsModel);
-    addListenerToFollowersListing(statisticsData.length - 1);
-    addListenerToEndorsementsListing(statisticsData.length);
-    addListenerToEndorsedListing(statisticsData.length);
-    addListenerToLikersListing(statisticsData.length);
-    addListenerToLikingsListing(statisticsData.length);
-    addListenerToVolunteersListing(statisticsData.length);
+    if (pageType == PageTypeEnums.Issue) {
+      profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
+      profileStatisticsModel.likesCount = page.likesCount ?? 0;
+      addListenerToFollowersListing(statisticsData.length - 1);
+      addListenerToLikersListing(statisticsData.length);
+    } else {
+      profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
+      profileStatisticsModel.followingsCount = page.user?.followingsCount ?? 0;
+      profileStatisticsModel.likesCount = page.likesCount ?? 0;
+      profileStatisticsModel.volunteeredCount = page.volunteeredCount ?? 0;
+      profileStatisticsModel.endorsementsCount = page.user?.endorsementCount ?? 0;
+      profileStatisticsModel.endorsedCount = page.user?.endorsedCount ?? 0;
+      profileStatisticsModel.volunteersCount = page.volunteersCount ?? 0;
+      statisticsData.add(profileStatisticsModel);
+      addListenerToFollowersListing(statisticsData.length - 1);
+      addListenerToEndorsementsListing(statisticsData.length);
+      addListenerToEndorsedListing(statisticsData.length);
+      addListenerToLikersListing(statisticsData.length);
+      addListenerToLikingsListing(statisticsData.length);
+      addListenerToVolunteersListing(statisticsData.length);
+    }
     update();
   }
 

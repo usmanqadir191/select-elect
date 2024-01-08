@@ -85,6 +85,28 @@ class HomeRepository extends ApiHelper {
     }
   }
 
+  ///API function to create a post
+  ///
+  Future<GeneralResponseModel?> sharePostRepoFunction(CreatePostModel createPostModel) async {
+    try {
+      final fields = <String, dynamic>{
+        "status": createPostModel.postPrivacy?.name ?? "",
+        "user_id": createPostModel.typeId.toString(),
+        "description": createPostModel.postText ?? "",
+        "parent_post_id": createPostModel.parentPost!.id,
+      };
+      if (createPostModel.globalIssueModel != null) {
+        fields.addAll({"issue_id": createPostModel.globalIssueModel!.page!.user!.id!.toString()});
+      }
+      dynamic resultData = await super
+          .post("sharePost", super.getApiUrls()[sharePost]!, super.getAuthHeader(), fields);
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("exception in share post request => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///API function to update a post
   ///
   Future<GeneralResponseModel?> updatePostRepoFunction(CreatePostModel createPostModel) async {

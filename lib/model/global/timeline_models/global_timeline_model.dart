@@ -20,14 +20,22 @@ class GlobalTimelineModel {
     this.createdBy,
     this.isLiked = false,
     this.issueId,
+    this.parentPost,
+    this.allowMultiSelect,
+    this.createdAt,
+    this.expirationDate,
+    this.expirationTime,
+    this.pollModel,
+    this.updatedAt,
+    this.userAbleId,
+    this.userAbleType,
+    this.votesCount = 0,
   });
 
   GlobalTimelineModel.fromJson(dynamic json) {
     id = json['id'];
     description = json['description'];
-    userId = json['user_id'].runtimeType == String
-        ? int.parse(json['user_id'])
-        : json['user_id'];
+    userId = json['user_id'].runtimeType == String ? int.parse(json['user_id']) : json['user_id'];
     status = json['status'];
     likesCount = json['likes_count'] ?? 0;
     commentsCount = json['comments_count'] ?? 0;
@@ -53,18 +61,15 @@ class GlobalTimelineModel {
       json['post_media'] = null;
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
-    createdBy = json['created_by'] != null
-        ? UserGlobal.fromJson(json['created_by'])
-        : null;
-    pollModel = json['pole_question'] != null
-        ? GlobalPollModel.fromJson(json['pole_question'])
-        : null;
+    createdBy = json['created_by'] != null ? UserGlobal.fromJson(json['created_by']) : null;
+    pollModel =
+        json['pole_question'] != null ? GlobalPollModel.fromJson(json['pole_question']) : null;
+    parentPost =
+        json['parent_post'] != null ? GlobalTimelineModel.fromJson(json['parent_post']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     isLiked = json['is_liked'] ?? false;
-    issueId = json['issue_id'] != null && json['issue_id'] != 0
-        ? json['issue_id']
-        : null;
+    issueId = json['issue_id'] != null && json['issue_id'] != 0 ? json['issue_id'] : null;
   }
 
   int? id;
@@ -85,6 +90,7 @@ class GlobalTimelineModel {
   int? votesCount;
   int? allowMultiSelect;
   GlobalPollModel? pollModel;
+  GlobalTimelineModel? parentPost;
   UserGlobal? user;
   UserGlobal? createdBy;
   String? createdAt;
@@ -122,6 +128,9 @@ class GlobalTimelineModel {
     }
     if (createdBy != null) {
       map['created_by'] = createdBy?.toJson();
+    }
+    if (parentPost != null) {
+      map['[parent_post]'] = parentPost?.toJson();
     }
     return map;
   }

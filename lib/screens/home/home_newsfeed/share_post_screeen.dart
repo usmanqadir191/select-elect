@@ -10,7 +10,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
-import 'package:select_elect/model/global/timeline_models/post_media.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
@@ -20,7 +20,6 @@ import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widg
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
-import 'package:select_elect/screens/home/polls/sampl_poll.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -31,6 +30,7 @@ class SharePostScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
+      GlobalTimelineModel? post = homeController.createPostModel.value.parentPost;
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -38,8 +38,8 @@ class SharePostScreen extends StatelessWidget {
             title: AppTexts.sharePost,
             centerTitle: false,
             onLeadingTap: () {
-              // homeController.createPostModel.value = CreatePostModel();
-              // homeController.update();
+              homeController.createPostModel.value = CreatePostModel();
+              homeController.update();
               Get.back();
             },
             actions: [
@@ -52,7 +52,9 @@ class SharePostScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 11.h),
                     child: Center(
                       child: MainButton(
-                        onTap: () {},
+                        onTap: () {
+                          homeController.sharePostRequest(homeController.createPostModel.value);
+                        },
                         padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
@@ -72,164 +74,137 @@ class SharePostScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Text(
-                AppTexts.originalPost,
-                style: AppTextStyle.bodySmallMedium.copyWith(
-                  fontSize: 14.sp,
-                ),
-              ),
-              WidgetSpacer(
-                height: 8.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                decoration: BoxDecoration(
-                    color: AppColors.primary100,
-                    borderRadius: BorderRadius.circular(8.r)),
-                child: Column(
+              if (post != null)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        homeController.isSharedPostOpen.toggle();
-                        homeController.update();
-                      },
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    Text(
+                      AppTexts.originalPost,
+                      style: AppTextStyle.bodySmallMedium.copyWith(
+                        fontSize: 14.sp,
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                      decoration: BoxDecoration(
+                          color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
+                      child: Column(
                         children: [
-                          Row(
-                            children: [
-                              UserAvatar(
-                                radius: 20.r,
-                              ),
-                              WidgetSpacer(
-                                width: 12.w,
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "Emma Watson",
-                                    style: AppTextStyle.bodySmallBold,
-                                  ),
-                                  Row(
-                                    children: [
-                                      Text(
-                                        "12h ·",
-                                        style: AppTextStyle.captionRegular,
-                                      ),
-                                      WidgetSpacer(
-                                        width: 3.w,
-                                      ),
-                                      SvgPicture.asset(
-                                        AppAssets.globe,
-                                        height: 12.h,
-                                        width: 12.h,
-                                        fit: BoxFit.scaleDown,
-                                        color: AppColors.generalSecondary,
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ],
+                          GestureDetector(
+                            onTap: () {
+                              homeController.isSharedPostOpen.toggle();
+                              homeController.update();
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    UserAvatar(
+                                      radius: 20.r,
+                                      showCreatedBy:
+                                          homeController.createPostModel.value.showCreatedBy,
+                                      imagePath: returnImageForTimelinePosts(post,
+                                          homeController.createPostModel.value.parentPostTimeline!),
+                                      errorText: splitFullNameToFirstAndLastName(
+                                          "${post.user!.firstName!} ${post.user?.lastName ?? ""}"),
+                                      userErrorText: post.user?.pageId != null
+                                          ? splitFullNameToFirstAndLastName(getTitleOfPoster(
+                                                  post,
+                                                  homeController
+                                                      .createPostModel.value.parentPostTimeline!) ??
+                                              "")
+                                          : null,
+                                      userImagePath: post.user?.pageId != null
+                                          ? getImageForPoster(
+                                              post,
+                                              homeController
+                                                  .createPostModel.value.parentPostTimeline!)
+                                          : null,
+                                    ),
+                                    WidgetSpacer(
+                                      width: 12.w,
+                                    ),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "${post.user!.firstName!} ${post.user?.lastName ?? ""}",
+                                          style: AppTextStyle.bodySmallBold,
+                                        ),
+                                        Row(
+                                          children: [
+                                            if (post.user?.pageId != null &&
+                                                homeController.createPostModel.value.showCreatedBy!)
+                                              Text(
+                                                "${getTitleOfPoster(post, homeController.createPostModel.value.parentPostTimeline!)!} • ",
+                                                style: AppTextStyle.captionRegular,
+                                              ),
+                                            Text(
+                                              postTimeFormat(post.updatedAt ??
+                                                  DateTime.now().toUtc().toString()),
+                                              style: AppTextStyle.captionRegular,
+                                            ),
+                                            Text(" • ", style: AppTextStyle.captionRegular),
+                                            SvgPicture.asset(
+                                              post.status == PostPrivacyEnum.private.name
+                                                  ? AppAssets.lock
+                                                  : post.status == PostPrivacyEnum.followers.name
+                                                      ? AppAssets.personSvg
+                                                      : AppAssets.global,
+                                              height: 12.h,
+                                              width: 12.h,
+                                              fit: BoxFit.contain,
+                                              color: AppColors.generalSecondary,
+                                            )
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                SvgPicture.asset(
+                                  AppAssets.angleDown,
+                                  height: 16.h,
+                                  width: 16.h,
+                                )
+                              ],
+                            ),
                           ),
-                          SvgPicture.asset(
-                            AppAssets.angleDown,
-                            height: 16.h,
-                            width: 16.h,
-                          )
+                          if (homeController.isSharedPostOpen.isTrue)
+                            NewsFeedWidget(
+                              index: 1,
+                              fromProfile: true,
+                              isIssue: true,
+                              timelineTypeEnum:
+                                  homeController.createPostModel.value.parentPostTimeline!,
+                              globalTimelineModel: post,
+                              showPostStates: false,
+                              showPostUserData: false,
+                              showCreatedBy: true,
+                              postBgColor: AppColors.primary100,
+                              title: "Ab",
+                              isLiked: false,
+                              captionReadLessOnTap: () {
+                                homeController.createPostModel.value.parentPost?.isExpanded = false;
+                                homeController.update();
+                              },
+                              captionReadMoreOnTap: () {
+                                homeController.createPostModel.value.parentPost?.isExpanded = true;
+                                homeController.update();
+                              },
+                            ),
                         ],
                       ),
                     ),
-                    if (homeController.isSharedPostOpen.isTrue)
-                      NewsFeedWidget(
-                        index: 1,
-                        fromProfile: false,
-                        // isIssue: true,
-                        // issueTxt: "issues",
-                        timelineTypeEnum: TimelineTypeEnums.Newsfeed,
-                        globalTimelineModel: GlobalTimelineModel(
-                            description:
-                                "We are introducing new construction policies w.e.f 23rd of August 2023, in Ohio. Don't forget to watch us on Youtube",
-                            likesCount: 2,
-                            commentsCount: 2,
-                            postMedia: [
-                              Medias(
-                                  mediaPath:
-                                      "https://images.unsplash.com/photo-1575936123452-b67c3203c357?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
-                            ]),
-                        showPostStates: false,
-                        showPostUserData: false,
-                        postBgColor: AppColors.primary100,
-                        title: "Ab",
-                        isLiked: false,
-                        captionReadLessOnTap: () {
-                          // homeController.readLessPostCaption(
-                          //     homeController.newsFeedListing?[index]);
-                        },
-                        captionReadMoreOnTap: () {
-                          // homeController.readMorePostCaption(
-                          //     homeController.newsFeedListing?[index]);
-                        },
-                        likeOnTap: () {
-                          // if (homeController.newsFeedListing?[index].isLiked == true) {
-                          //   homeController
-                          //       .unlikeAPost(homeController.newsFeedListing![index].id!);
-                          // } else {
-                          //   homeController
-                          //       .likeAPost(homeController.newsFeedListing![index].id!);
-                          // }
-                        },
-                        onVote: (PollOption pollOption) async {
-                          // int id = Get.find<HomeController>().findVotedAnswerId(
-                          //     homeController
-                          //         .newsFeedListing![index].pollModel!.poleAnswers!);
-                          // GeneralResponseModel? response =
-                          //     await Get.find<CommonApiController>().voteOnPoll(
-                          //         Get.find<UserController>().userModel.value.id!,
-                          //         homeController.newsFeedListing![index].pollModel!.id!,
-                          //         int.parse(pollOption.id.toString()));
-                          // if (id == 0) {
-                          //   if (response?.status?.success == true) {
-                          //     log("iin if");
-                          //     PoleAnswers poleAnswer = homeController
-                          //         .newsFeedListing![index].pollModel!.poleAnswers!
-                          //         .where(
-                          //             (element) => element.id.toString() == pollOption.id)
-                          //         .toList()
-                          //         .first;
-                          //     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                          //     poleAnswer.isVoted = 1;
-                          //     homeController.newsFeedListing![index].votesCount =
-                          //         homeController.newsFeedListing![index].votesCount! + 1;
-                          //   }
-                          // } else {
-                          //   log("in else");
-                          //   PoleAnswers votedAnswer = homeController
-                          //       .newsFeedListing![index].pollModel!.poleAnswers!
-                          //       .where((element) => element.id == id)
-                          //       .toList()
-                          //       .first;
-                          //   votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-                          //   votedAnswer.isVoted = 0;
-                          //   PoleAnswers poleAnswer = homeController
-                          //       .newsFeedListing![index].pollModel!.poleAnswers!
-                          //       .where(
-                          //           (element) => element.id.toString() == pollOption.id)
-                          //       .toList()
-                          //       .first;
-                          //   poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                          //   poleAnswer.isVoted = 1;
-                          // }
-                          // homeController.update();
-                        },
-                      ),
                   ],
                 ),
-              ),
               WidgetSpacer(
                 height: 16.h,
               ),
@@ -275,8 +250,8 @@ class SharePostScreen extends StatelessWidget {
                           ),
                           Text(
                             "Cory Skinner",
-                            style: AppTextStyle.bodyNormalRegular.copyWith(
-                                color: AppColors.generalPrimary, fontSize: 14.sp),
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(color: AppColors.generalPrimary, fontSize: 14.sp),
                           )
                         ],
                       ),
@@ -318,8 +293,7 @@ class SharePostScreen extends StatelessWidget {
                         right: 56.w,
                         content: Text(AppTexts.anIssueIsLikeATagToKeepPost,
                             softWrap: true,
-                            style: AppTextStyle.bodySmallRegular
-                                .copyWith(color: AppColors.white)),
+                            style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.white)),
                         child: Container(
                             margin: EdgeInsets.symmetric(horizontal: 4.w),
                             child: SvgPicture.asset(AppAssets.interrogationSvg)),
@@ -368,15 +342,15 @@ class SharePostScreen extends StatelessWidget {
                     : null,
                 minLines: 4,
                 onSaved: (value) {
-                  // homeController.createPostModel.value.postText = value;
-                  // homeController.update();
+                  homeController.createPostModel.value.postText = value;
+                  homeController.update();
                 },
                 validator: (value) {
                   return simpleValidator(value, "");
                 },
                 onChanged: (value) {
-                  // homeController.createPostModel.value.postText = value;
-                  // homeController.update();
+                  homeController.createPostModel.value.postText = value;
+                  homeController.update();
                 },
               ),
               WidgetSpacer(

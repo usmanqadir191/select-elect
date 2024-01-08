@@ -150,9 +150,9 @@ class ProfileScreen extends StatelessWidget {
                       child: ProfileIconText(
                           onTap: () {
                             if (Get.find<UserController>().isGuest.isTrue) {
-                              Get.find<IssuesController>().getIssuesListing();
                               Util.showErrorSnackBar(AppTexts.loginOrCreateAccountToProceed);
                             } else if (Get.find<UserController>().isLogin.isTrue) {
+                              Get.find<IssuesController>().getIssuesListing();
                               Get.toNamed(routeIssuesScreen);
                             }
                           },

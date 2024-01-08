@@ -851,4 +851,6 @@ class AppTexts {
   static const noPostFoundOnThisIssue = "Click on plus icon to add post on this issue";
 
   static const noDataAvailableToExplore = "No events are available to explore";
+  static const noIssueFoundAgainstYourSearch = "No issues found against your search";
+  static const onlyPublicPostShare = "You can only share a public post";
 }

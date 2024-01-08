@@ -182,6 +182,7 @@ class ApiHelper {
   String deleteMedia = 'delete-media';
   String changeCommentStatus = 'post-comments-status';
   String voteOnPoll = 'vote';
+  String sharePost = 'post-share';
 
   ///comments end points
   ///
@@ -371,6 +372,7 @@ class ApiHelper {
       deleteMedia: Uri.parse("$baseURL/$deleteMedia"),
       changeCommentStatus: Uri.parse("$baseURL/$changeCommentStatus"),
       voteOnPoll: Uri.parse("$baseURL/$voteOnPoll"),
+      sharePost: Uri.parse("$baseURL/$sharePost"),
 
       ///Jobs URIs
       postJob: Uri.parse("$baseURL/$postJob"),

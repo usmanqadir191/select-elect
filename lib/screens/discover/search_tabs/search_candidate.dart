@@ -471,7 +471,7 @@ class SearchCandidate extends StatelessWidget {
                             alignment: Alignment.center,
                             child: NoDataFound(
                               title: AppTexts.noDataFound,
-                              subTitle: AppTexts.noIssueFound,
+                              subTitle: AppTexts.noIssueFoundAgainstYourSearch,
                             ))
                         : ListView.builder(
                             itemCount: discoverSearchController
@@ -526,7 +526,7 @@ class SearchCandidate extends StatelessWidget {
                                               isGeneral == true
                                                   ? FollowablePlaces.generalSearch
                                                   : FollowablePlaces.discoverSearch,
-                                              pageType: PageTypeEnums.Business,
+                                              pageType: PageTypeEnums.Issue,
                                               isGeneralSearch: isGeneral);
                                         }
                                       : null,

@@ -49,6 +49,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
   List<UserGlobal>? suggestedUsersListing;
   List<String> searchQueries = [];
   List<DiscoverEventModel>? suggestedEventsListing;
+  List<DiscoverPartyModel>? suggestedIssuesListing;
 
   ///pagination models
   ///
@@ -68,6 +69,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
     addListenerToSuggestedPartiesScrollController();
     addListenerToSuggestedOrganizationsScrollController();
     addListenerToSuggestedVendorsScrollController();
+    addListenerToSuggestedUsersScrollController();
     addListenerToSuggestedUsersScrollController();
     super.onInit();
   }
@@ -308,6 +310,20 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
+  addListenerToSuggestedIssuesScrollController() {
+    suggestedIssuesScrollController.addListener(() {
+      if (suggestedIssuesScrollController.hasClients) {
+        if (suggestedIssuesScrollController.position.pixels ==
+            suggestedIssuesScrollController.position.maxScrollExtent) {
+          if ((suggestedIssuesPagination.currentPage ?? 0) <
+              (suggestedIssuesPagination.lastPage ?? 0)) {
+            getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.Issue.name);
+          }
+        }
+      }
+    });
+  }
+
   ///API request to get discover & search data
   getDiscoverMainData({String? searchText, bool? isGeneralSearch = false}) async {
     try {
@@ -335,6 +351,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
     discoverMainModel?.suggestedUsers ??= [];
     discoverMainModel?.suggestedParties ??= [];
     discoverMainModel?.suggestedOrganizations ??= [];
+    discoverMainModel?.suggestedEvent ??= [];
+    discoverMainModel?.suggestedIssues ??= [];
     discoverMainModel?.suggestedVendors ??= [];
     discoverSearchModel?.suggestedVendors ??= [];
     discoverSearchModel?.suggestedPoliticians ??= [];
@@ -343,6 +361,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
     discoverSearchModel?.suggestedOrganizations ??= [];
     discoverSearchModel?.searchedPosts ??= [];
     discoverSearchModel?.jobsSearch ??= [];
+    discoverSearchModel?.suggestedEvent ??= [];
+    discoverSearchModel?.suggestedIssues ??= [];
     update();
   }
 
@@ -385,6 +405,11 @@ class DiscoverSearchController extends GetxController implements GetxService {
         generalResponseModel = await DiscoverRepository().getDiscoverData(
           ApiHelper.getDiscoverQueryParams(
               pageType: pageType, page: suggestedEventPagination.currentPage! + 1, perPage: 10),
+        );
+      } else if (pageType == PageTypeEnums.Issue.name) {
+        generalResponseModel = await DiscoverRepository().getDiscoverData(
+          ApiHelper.getDiscoverQueryParams(
+              pageType: pageType, page: suggestedIssuesPagination.currentPage! + 1, perPage: 10),
         );
       }
     } else {
@@ -461,6 +486,17 @@ class DiscoverSearchController extends GetxController implements GetxService {
           }
           suggestedEventPagination =
               generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
+        } else if (pageType == PageTypeEnums.Issue.name) {
+          if (updatePage) {
+            suggestedIssuesListing ??= [];
+            suggestedIssuesListing!.addAll(List<DiscoverPartyModel>.from(
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList());
+          } else {
+            suggestedIssuesListing = List<DiscoverPartyModel>.from(
+                generalResponseModel?.data.map((e) => DiscoverPartyModel.fromJson(e))).toList();
+          }
+          suggestedIssuesPagination =
+              generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -484,6 +520,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedUsersListing ??= [];
     } else if (pageType == PageTypeEnums.Event.name) {
       suggestedEventsListing ??= [];
+    } else if (pageType == PageTypeEnums.Issue.name) {
+      suggestedIssuesListing ??= [];
     }
     update();
   }

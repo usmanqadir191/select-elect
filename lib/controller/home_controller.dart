@@ -221,6 +221,17 @@ class HomeController extends GetxController
     update();
   }
 
+  ///dataAssignmentToShareAPost
+  ///
+  sharePostDataAssignment(GlobalTimelineModel? timelineModel, TimelineTypeEnums timelineTypeEnum) {
+    createPostModel.value.parentPost = timelineModel;
+    createPostModel.value.showCreatedBy = true;
+    createPostModel.value.typeId = Get.find<UserController>().userModel.value.id;
+    createPostModel.value.parentPostTimeline = timelineTypeEnum;
+    createPostModel.value.timelineTypeEnum = TimelineTypeEnums.UserTimeline;
+    update();
+  }
+
   updatePoliticianLastCompareSeeMore(
     bool value,
   ) {
@@ -1224,6 +1235,39 @@ class HomeController extends GetxController
     } catch (e) {
       Util.dismiss();
       log("Exception in create post request => ${e.toString()}");
+    }
+    Util.dismiss();
+    update();
+  }
+
+  ///function to share a post
+  ///
+  sharePostRequest(CreatePostModel postModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await HomeRepository().sharePostRepoFunction(postModel);
+      if (generalResponseModel?.status?.success == true) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        newsFeedListing ??= [];
+        newsFeedListing!.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        addPostToPagesOrUserTimeline(
+            postModel, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        Util.dismiss();
+        Get.back();
+        createPostModel.value = CreatePostModel();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+      log("Exception in share post request => ${e.toString()}");
     }
     Util.dismiss();
     update();
