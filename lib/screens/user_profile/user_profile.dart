@@ -89,6 +89,7 @@ class UserProfile extends StatelessWidget {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
                           PageTypeEnums.User);
+
                       FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                         Util.showToast("Copied");
                       });

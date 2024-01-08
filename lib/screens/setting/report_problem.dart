@@ -56,7 +56,7 @@ class ReportAProblem extends StatelessWidget {
                           value, ReportProblemEnum.title);
                     },
                     validator: (value) {
-                      return null;
+                      return simpleValidator(value, null);
                     },
                     onChanged: (value) {
                       userController.addUpReportProblemDataToLocalModel(
@@ -145,7 +145,7 @@ class ReportAProblem extends StatelessWidget {
                   width: double.infinity,
                   child: MainButton(
                     onTap: () {
-                      FocusScope.of(context).unfocus();
+                      closeKeyBoard(context);
                       if (userController.reportProblemKey.currentState!.validate()) {
                         userController.reportProblemKey.currentState?.save();
                         userController.reportAppProblemRequest();

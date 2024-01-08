@@ -19,7 +19,6 @@ class PartyRepository extends ApiHelper {
   ///add politician api function
   ///
   Future<GeneralResponseModel?> createPartyRepo(AddPartyModel addPartyModel) async {
-    log("---${addPartyModel.partyDetails.affiliation?.toJson()}");
     Map<String, dynamic> body = <String, dynamic>{
       "name": addPartyModel.partyDetails.partyName,
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),

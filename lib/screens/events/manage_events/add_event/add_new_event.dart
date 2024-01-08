@@ -68,10 +68,10 @@ class AddNewEvent extends StatelessWidget {
                               if (eventController.currentStep.value == 1 ||
                                   eventController.currentStep.value == 2) {
                                 if (eventController.currentStep.value == 1) {
-                                  if (eventController.addressSearchController.text.isEmpty) {
-                                    Util.showErrorSnackBar(AppTexts.addressIsRequired);
-                                  } else {
-                                    if (eventController.validateEventDetailsForm()) {
+                                  if (eventController.validateEventDetailsForm()) {
+                                    if (eventController.addressSearchController.text.isEmpty) {
+                                      Util.showErrorSnackBar(AppTexts.addressIsRequired);
+                                    } else {
                                       eventController
                                           .updateStep(eventController.currentStep.value + 1);
                                     }

@@ -118,7 +118,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     validator: (value) {
-                      return null;
+                      return simpleValidator(value != null ? value.state.toString() : "", null);
                     },
                     isRequired: true,
                     items: Get.find<AppConfigController>()
@@ -160,7 +160,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
                     validator: (value) {
-                      return null;
+                      return simpleValidator(value != null ? value.name.toString() : "", null);
                     },
                     isRequired: true,
                     items: vendorController.cityList
