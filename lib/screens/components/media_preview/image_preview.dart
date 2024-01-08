@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/icon_button.dart';
 
 class ImagePreviewScreen extends StatelessWidget {
   const ImagePreviewScreen({Key? key}) : super(key: key);
@@ -20,19 +17,19 @@ class ImagePreviewScreen extends StatelessWidget {
             backgroundColor: Colors.black,
             backIconColor: AppColors.background,
             actions: [
-              GetBuilder<HomeController>(builder: (homeController) {
-                return CommonIconButton(
-                  svg: AppAssets.delete,
-                  onTap: () {
-                    homeController.createPostModel.value.postMedia!
-                        .remove(mediaPreviewCon.file);
-                    homeController.update();
-                    Get.back();
-                  },
-                  iconColor: AppColors.background,
-                  showBorder: false,
-                );
-              })
+              // GetBuilder<HomeController>(builder: (homeController) {
+              //   return CommonIconButton(
+              //     svg: AppAssets.delete,
+              //     onTap: () {
+              //       homeController.createPostModel.value.postMedia!
+              //           .remove(mediaPreviewCon.file);
+              //       homeController.update();
+              //       Get.back();
+              //     },
+              //     iconColor: AppColors.background,
+              //     showBorder: false,
+              //   );
+              // })
             ]),
         backgroundColor: Colors.black,
         body: SizedBox(
@@ -44,8 +41,7 @@ class ImagePreviewScreen extends StatelessWidget {
                   )
                 : mediaPreviewCon.file != null
                     ? PhotoView(
-                        imageProvider:
-                            FileImage(mediaPreviewCon.file!.mediaFile!),
+                        imageProvider: FileImage(mediaPreviewCon.file!.mediaFile!),
                       )
                     : const SizedBox()),
       );

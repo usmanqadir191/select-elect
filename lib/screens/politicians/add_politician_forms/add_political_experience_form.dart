@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -96,8 +94,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                           return simpleValidator(value, null);
                         },
                         onSearch: (item, searchValue) {
-                          log("searchValue");
-                          log(searchValue);
                           return item.value.toString().contains(searchValue);
                         },
                         onChanged: (dynamic value) {

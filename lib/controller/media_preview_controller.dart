@@ -39,8 +39,7 @@ class MediaPreviewController extends GetxController
   RxBool showControls = true.obs;
 
   initializePlayer({isFile = false}) async {
-    videoPlayerController =
-        VideoPlayerController.networkUrl(Uri.parse(videoURL.value));
+    videoPlayerController = VideoPlayerController.networkUrl(Uri.parse(videoURL.value));
     await videoPlayerController?.initialize();
     showMediaControls();
     videoPlayerListener();
@@ -124,7 +123,6 @@ class MediaPreviewController extends GetxController
   ///
   videoPlayerListener() {
     videoPlayerController!.addListener(() async {
-      log("in listener");
       videoSeekBar.value.current = videoPlayerController!.value.position;
       videoSeekBar.value.maximum = videoPlayerController!.value.duration;
       update();
@@ -154,8 +152,7 @@ class MediaPreviewController extends GetxController
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().getPostDetailsRepo(postId);
       if (generalResponseModel?.status?.success == true) {
-        globalTimelineModel =
-            GlobalTimelineModel.fromJson(generalResponseModel?.data);
+        globalTimelineModel = GlobalTimelineModel.fromJson(generalResponseModel?.data);
         postDetailsListing.add(globalTimelineModel!);
         Util.dismiss();
       } else if (generalResponseModel?.status?.success == false &&

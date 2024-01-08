@@ -242,29 +242,22 @@ String? returnImageForTimelinePosts(
     GlobalTimelineModel timelinePost, TimelineTypeEnums timelineTypeEnum) {
   if (timelineTypeEnum == TimelineTypeEnums.IssueTimeline) {
     if (timelinePost.issueId == timelinePost.user?.id) {
-      log("if => if");
       return timelinePost.user?.page?.profileImage;
     } else {
-      log("if => if => else");
       List<GlobalIssueModel>? issues = Get.find<IssuesController>()
           .issuesListing
           ?.where((element) => element.page?.user?.id == timelinePost.issueId)
           .toList();
       if (issues?.isNotEmpty ?? false) {
-        log("if => if => else => if");
         return issues?.first.page?.profileImage;
       } else {
-        log("if => if => else => else");
         return null;
       }
     }
   } else {
-    log("outer else");
     if (timelinePost.user?.page != null) {
-      log("outer else => if");
       return timelinePost.user?.page?.profileImage;
     } else {
-      log("outer else => else");
       return timelinePost.user?.profileImage;
     }
   }

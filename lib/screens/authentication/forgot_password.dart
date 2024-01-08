@@ -21,8 +21,7 @@ class ForgotPassword extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -45,8 +44,7 @@ class ForgotPassword extends StatelessWidget {
                     children: [
                       Text(
                         AppTexts.forgotPassword,
-                        style:
-                            AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
+                        style: AppTextStyle.headingsH4.copyWith(fontSize: 30.sp),
                       ),
                     ],
                   ),
@@ -57,18 +55,15 @@ class ForgotPassword extends StatelessWidget {
                       outerLabelText: AppTexts.email,
                       isRequired: true,
                       capitalization: TextCapitalization.none,
-                      contentPadding: EdgeInsets.symmetric(
-                          horizontal: 12.sp, vertical: 12.sp),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12.sp, vertical: 12.sp),
                       onSaved: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.email);
+                        authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
                       },
                       validator: (value) {
                         return emailValidator(value, "");
                       },
                       onChanged: (value) {
-                        authenticationController.updateUserLocaleModel(
-                            value, UserDataEnums.email);
+                        authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
                       },
                       filled: false),
                   WidgetSpacer(
@@ -82,22 +77,17 @@ class ForgotPassword extends StatelessWidget {
                           FocusScope.of(context).unfocus();
                           formKey!.currentState?.save();
                           Uri? link = await generateDynamicLink(
-                              authenticationController
-                                  .userLocaleModel.value.email!);
+                              authenticationController.userLocaleModel.value.email!);
                           if (link != null) {
-                            log("has empty path: ${link.hasEmptyPath}");
-                            log("link path: ${link.path}");
                             Get.find<AuthApiController>().forgotPasswordRequest(
-                                authenticationController.userLocaleModel.value,
-                                link);
+                                authenticationController.userLocaleModel.value, link);
                           } else {
                             log("link is null");
                           }
                           // Get.toNamed(routeChangePassword);
                         }
                       },
-                      isActive: (authenticationController
-                                  .userLocaleModel.value.email
+                      isActive: (authenticationController.userLocaleModel.value.email
                                   ?.trim()
                                   .isNotEmpty ??
                               false)

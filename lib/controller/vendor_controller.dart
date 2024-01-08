@@ -134,12 +134,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///
   addListenerToMyVendorsScrolling() {
     myVendorsScrollController!.addListener(() {
-      log("in listener");
       if (myVendorsScrollController!.position.maxScrollExtent ==
           myVendorsScrollController!.position.pixels) {
-        log("in if");
         if (myVendorPagination.currentPage! < myVendorPagination.lastPage!) {
-          log("in inner if");
           getVendorsListingRequest(updatePage: true);
         }
       }
@@ -151,11 +148,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///
   addListenerToMyVendorProductScrolling() {
     myProductController!.addListener(() {
-      log("in listener");
       if (myProductController!.position.maxScrollExtent == myProductController!.position.pixels) {
-        log("in if");
         if (productPagination.currentPage! < productPagination.lastPage!) {
-          log("in inner if");
           getProductListApi(updatePage: true);
         }
       }
@@ -292,7 +286,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         break;
       case VendorDetailEnums.services:
         try {
-          log("tag value => $value");
           localAddVendor.value.vendorDetailModel?.servicesTag ??= [];
           localAddVendor.value.vendorDetailModel?.servicesTag?.add(value);
         } catch (e) {
@@ -321,7 +314,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///
   addUpVendorContactInfoToLocal(dynamic value, VendorContactInfoEnums vendorContactInfoEnums) {
     localAddVendor.value.vendorContactInfo ??= PartyContactInfoModel();
-    log("value-->${value}");
+
     switch (vendorContactInfoEnums) {
       case VendorContactInfoEnums.officialWebsite:
         localAddVendor.value.vendorContactInfo?.officialWebsite = value;
@@ -595,7 +588,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     try {
       if (generalResponseModel.data['profile_image_full_url']?.toString().isNotEmpty ?? false) {
         if (fromProfile) {
-          log("fromProfile");
           vendorOrBusinessDetail?.page?.profileImage =
               generalResponseModel.data['profile_image_full_url'];
         }
@@ -663,7 +655,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   /// add data to local Create products
 
   addUpProductDetailToLocal(dynamic value, ProductDetailsEnums productDetailEnums) {
-    log("addedd");
     switch (productDetailEnums) {
       case ProductDetailsEnums.name:
         localCreateProduct.value.productName = value;
@@ -706,7 +697,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         localCreateProduct.value.productName!.isNotEmpty &&
         localCreateProduct.value.categoryName != null &&
         localCreateProduct.value.categoryName!.isNotEmpty &&
-        localCreateProduct.value.price.toString().isNotEmpty) {
+        localCreateProduct.value.price.toString().isNotEmpty &&
+        localCreateProduct.value.productMedia != null &&
+        localCreateProduct.value.productMedia!.isNotEmpty) {
       return true;
     } else {
       return false;
@@ -819,9 +812,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     localCreateProduct.value.productName = product.productTitle;
     localCreateProduct.value.price = product.price?.toString();
     localCreateProduct.value.previousMedia = product.medias;
-    log("current product status => ${product.isTopProduct}");
+
     localCreateProduct.value.isTopProduct = product.isTopProduct?.toString();
-    log("local product status => ${localCreateProduct.value.isTopProduct}");
     localCreateProduct.value.id = product.id;
     update();
 
@@ -834,7 +826,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   dataAssignmentToEditUpdateVerificationDocument(VerificationModel verificationModel) {
     try {
       localVerificationModel.value = verificationModel;
-      log("locale verification model => ${localVerificationModel.value.toJson()}");
     } catch (e) {
       log(e.toString());
     }
@@ -1369,7 +1360,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       ));
       if (generalResponseModel?.status?.success == true) {
         if (productPagination.currentPage == 1) {
-          log("getProductListing");
           globalProductList = List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
           update();
@@ -1527,8 +1517,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       if (updatePage == true) {
         productSearchPagination.currentPage = productSearchPagination.currentPage! + 1;
       }
-      // // globalSearchProductList = null;
-      // update();
+
       if (checkIfAnyProductSearchSelected() == true) {
         GeneralResponseModel? generalResponseModel = await VendorRepository().getProductListingRepo(
             queryParams: ApiHelper.getProductQueryParam(
@@ -1537,6 +1526,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           page: productSearchPagination.currentPage,
           sortOrder: "Desc",
           sortField: "created_at",
+          isPublic: vendorOrBusinessDetail!.page!.createdBy ==
+                  Get.find<UserController>().userModel.value.id
+              ? 0
+              : 1,
           productKeyword: localProductSearch.value.productName,
           maxPrice: localProductSearch.value.maxPrice != null &&
                   localProductSearch.value.maxPrice!.isNotEmpty
@@ -1551,11 +1544,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         ));
         if (generalResponseModel?.status?.success == true) {
           if (productSearchPagination.currentPage == 1) {
-            log("iff");
             globalSearchProductList = List<GlobalProductModel>.from(
                 generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
           } else {
-            log("elseeee");
             globalSearchProductList ??= [];
             globalSearchProductList?.addAll(List<GlobalProductModel>.from(
                 generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList());

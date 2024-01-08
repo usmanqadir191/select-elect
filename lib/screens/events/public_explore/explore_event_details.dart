@@ -102,11 +102,11 @@ class ExploreEventDetails extends StatelessWidget {
                             eventImage: eventController
                                     .eventsDetails.last.eventDetails?.page?.bannerImage ??
                                 "",
-                            pageTitle: eventController
-                                    .eventsDetails.last.eventDetails?.partyDetail?.name ??
-                                "",
+                            // pageTitle: eventController
+                            //         .eventsDetails.last.eventDetails?.partyDetail?.name ??
+                            //     "",
                             eventTitle: eventController.eventsDetails.last.eventDetails!.title!,
-                            level: eventController.eventsDetails.last.eventDetails!.level!.name!,
+                            //level: eventController.eventsDetails.last.eventDetails!.level!.name!,
                             isGoing: eventController.eventsDetails.last.eventDetails?.isGoing,
                             tags: eventController.eventsDetails.last.eventDetails!.category!.title!,
                             goingOnTap: eventController

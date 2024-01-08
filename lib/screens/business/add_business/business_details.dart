@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -111,7 +109,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                   CommonDropdownFormField(
                     dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
                     label: AppTexts.state,
-                    value: vendorController.localAddVendor.value.vendorDetailModel?.state ?? null,
+                    value: vendorController.localAddVendor.value.vendorDetailModel?.state,
                     hintText: Text(
                       AppTexts.egArizona,
                       style: AppTextStyle.bodyNormalRegular
@@ -332,7 +330,7 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                           },
                           onSubmitted: (v) {
                             onSubmit!(v);
-                            log(v.toString());
+
                             vendorController.addUpVendorDetailToLocal(
                                 v, VendorDetailEnums.services);
                           },

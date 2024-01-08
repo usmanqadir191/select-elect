@@ -108,7 +108,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     addListenerToOrganizationsScrolling();
     addListenerToAssociatedPoliticiansScrolling();
     addListenerToTimelineScrolling();
-    log(isParty.value.toString());
+
     if (isParty.isTrue) {
       getMyPartiesListingRequest();
       getFollowingPartiesListing(Get.find<UserController>().userModel.value.id!);
@@ -208,7 +208,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   void addNewEmailField({String? initialText}) {
     emailLists
         .add(TextEditingController(text: ((initialText?.isNotEmpty ?? false)) ? initialText : ""));
-    log(emailLists.length.toString());
     update();
   }
 
@@ -1011,7 +1010,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
             .getOrganizationIdeologyFromId(int.parse(partyDetail!.ideology!.id.toString()));
       }
       if (partyDetail?.ideologyId != null) {
-        log("in ideology data assignment => ${partyDetail?.ideologyId}");
         localAddParty.value.partyDetails.ideology = Get.find<AppConfigController>()
             .getOrganizationIdeologyFromId(int.parse(partyDetail!.ideologyId.toString()));
       }
@@ -1079,7 +1077,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       localVerificationModel.value.documentType =
           verificationModel.documentType ?? VerificationDocumentsEnums.passport_id.name;
       localVerificationModel.value.documentValue = verificationModel.documentValue;
-      log("document value => ${localVerificationModel.value.documentValue}");
       localVerificationModel.value.id = verificationModel.id;
       localVerificationModel.value.pageId = verificationModel.pageId;
       localVerificationModel.value.comment = verificationModel.comment;

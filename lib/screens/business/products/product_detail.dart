@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -31,7 +29,6 @@ class ProductDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       return GetBuilder<VendorController>(builder: (vendorController) {
-        log("category--> ${vendorController.productDetail?.subCategory?[0].title}");
         return Scaffold(
           backgroundColor: AppColors.background,
           bottomNavigationBar: fromProfile == false

@@ -185,7 +185,6 @@ class HomeController extends GetxController
         .where((politician) => politician.politicianDetail?.id == candidate.politicianDetail?.id)
         .toList()
         .isNotEmpty) {
-      log("in if");
       compareList
           .removeWhere((element) => element.politicianDetail?.id == candidate.politicianDetail?.id);
       update();
@@ -435,7 +434,7 @@ class HomeController extends GetxController
         : post.status == PostPrivacyEnum.followers.name
             ? PostPrivacyEnum.followers
             : PostPrivacyEnum.private;
-    log("post --> ${post.description}");
+
     createPostModel.value.postText = post.description;
     createPostModel.value.typeId = post.userId;
     createPostModel.value.timelineTypeEnum = timelineTypeEnum;
@@ -670,7 +669,6 @@ class HomeController extends GetxController
   ///like post effect for politician's tmeline
   ///
   likePostEffectForPoliticianTimeline(int postId) {
-    log("here");
     if (Get.isRegistered<PoliticianController>()) {
       PoliticianController politicianController = Get.find<PoliticianController>();
       int? index = politicianController.politicianDetailList.last.timelineListing
@@ -1065,7 +1063,6 @@ class HomeController extends GetxController
       ]);
       pollCalenderPicker = DateTime.now();
       update();
-      log(createPostModel.value.pollExpirationDate.toString());
     }
   }
 
@@ -1104,7 +1101,6 @@ class HomeController extends GetxController
     if (time != null) {
       pollExpireTime.text = time.format(context);
       createPostModel.value.pollExpirationTime = functionToFormatTheTime(time, context, null);
-      log(createPostModel.value.pollExpirationTime!);
       update();
     }
   }
@@ -1488,7 +1484,6 @@ class HomeController extends GetxController
         perPage: 10,
       ));
       if (generalResponseModel?.status?.success == true) {
-        log("success-->>");
         if (updatePage) {
           comparePoliticiansListing ??= [];
           comparePoliticiansListing!.addAll(List<GlobalPoliticianModel>.from(

@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/event_controller.dart';
-import 'package:select_elect/controller/local_data_controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -13,6 +12,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
+import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/event_widgets/common_detail_tile.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -47,12 +47,14 @@ class EventDetailTab extends StatelessWidget {
           CommonEventDetailTile(
               svg: AppAssets.checkEmpty,
               title: "${eventController.eventsDetails.last.eventDetails?.totalGoing} going"),
+          const CommonDividerLightColor(),
           CommonEventDetailTile(
             svg: AppAssets.marker,
             title: eventController.eventsDetails.last.eventDetails?.eventVenue?.address ?? "",
             showArrow: false,
             onTap: () {},
           ),
+          const CommonDividerLightColor(),
           CommonEventDetailTile(
               svg: AppAssets.clockSvg,
               title: "${functionToFormatTheDate(date.toString(), [
@@ -64,6 +66,7 @@ class EventDetailTab extends StatelessWidget {
                     " ",
                     M
                   ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(endTime), context, false)}"),
+          const CommonDividerLightColor(),
           Text(
             AppTexts.about,
             style: AppTextStyle.headingH6,
@@ -84,6 +87,47 @@ class EventDetailTab extends StatelessWidget {
             lessOnTap: () {
               //homeController.updatePoliticianAboutSeeMore(false);
             },
+          ),
+          WidgetSpacer(
+            height: 18.h,
+          ),
+          Text(
+            AppTexts.category,
+            style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+          ),
+          Text(
+            eventController.eventsDetails.last.eventDetails?.category?.title ?? "",
+            style: AppTextStyle.bodyNormalRegular,
+          ),
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          const CommonDividerLightColor(),
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          Text(
+            AppTexts.partyAffiliation,
+            style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+          ),
+          Text(
+            eventController.eventsDetails.last.eventDetails?.partyDetail?.name ?? "",
+            style: AppTextStyle.bodyNormalRegular,
+          ),
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          const CommonDividerLightColor(),
+          WidgetSpacer(
+            height: 12.h,
+          ),
+          Text(
+            AppTexts.level,
+            style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+          ),
+          Text(
+            eventController.eventsDetails.last.eventDetails!.level!.name ?? "",
+            style: AppTextStyle.bodyNormalRegular,
           ),
           WidgetSpacer(
             height: 16.h,

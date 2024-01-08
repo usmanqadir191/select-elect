@@ -95,7 +95,6 @@ class StatesController extends GetxController {
   ///update states total count for page
   ///
   updatePageStatesTotalCount(page.Page page, PageTypeEnums pageType) {
-    log("count--->${page.volunteersCount}");
     ProfileStatisticsModel profileStatisticsModel = ProfileStatisticsModel(
       pageType: pageType,
       index: statisticsData.length,
@@ -176,7 +175,6 @@ class StatesController extends GetxController {
       for (VolunteerWorkTypes workType in globalVolunteerModel.volunteerWorkTypes ?? []) {
         localVolunteerModel?.volunteerType?.add(workType.id!);
       }
-      log("message: ${globalVolunteerModel.message}");
       localVolunteerModel?.message = globalVolunteerModel.message;
     }
     update();
@@ -319,7 +317,6 @@ class StatesController extends GetxController {
         update();
       }
     } else {
-      log("in else");
       int? index =
           statisticsData.last.followers?.indexWhere((element) => element.id == followableId);
       if (index != null && index != -1) {
@@ -413,8 +410,6 @@ class StatesController extends GetxController {
   ///updating endorsements data
   ///
   addDataToEndorsements(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
-    log("endorsement---->>>>");
-    log("dataa---->> ${generalResponseModel?.data}");
     if (updatePage!) {
       statisticsData.last.endorsements ??= [];
       statisticsData.last.endorsements!.addAll(List<EndorsementModel>.from(
@@ -431,8 +426,6 @@ class StatesController extends GetxController {
   ///updating endorsements data
   ///
   addDataToEndorsedListing(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
-    log("endorse--> ${generalResponseModel?.data}");
-    log("statistic--> ${statisticsData[0]}");
     if (updatePage!) {
       statisticsData.last.endorsedList ??= [];
 
@@ -442,7 +435,6 @@ class StatesController extends GetxController {
       statisticsData.last.endorsedList = List<EndorsementModel>.from(
           generalResponseModel?.data.map((e) => EndorsementModel.fromJson(e))).toList();
     }
-    log("--------------->3 ${statisticsData.last.endorsedList?[0].toJson()}");
     statisticsData.last.endorsedPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
     statisticsData.last.endorsedListing ??= [];

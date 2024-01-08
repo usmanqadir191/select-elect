@@ -10,6 +10,7 @@ import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -866,7 +867,10 @@ class DiscoverScreen extends StatelessWidget {
                                           hostName:
                                               "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                                           hostImageUrl: event.eventHost?.profileImage ?? "",
-                                          isPrivate: false,
+                                          isPrivate: event.eventHost?.id ==
+                                                  Get.find<UserController>().userModel.value.id
+                                              ? true
+                                              : false,
                                           onGoingTap: () async {
                                             Get.put(EventController());
                                             if (Get.isRegistered<EventController>()) {

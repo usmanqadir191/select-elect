@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -38,7 +36,6 @@ class AddInvites extends StatelessWidget {
                           .invitationList
                           ?.add(member.id.toString());
                       Get.find<MeetingController>().update();
-                      log("length--> ${Get.find<MeetingController>().localCreateMeetingModel.value.invitationList}");
                     }
                   }
                 }
@@ -53,7 +50,6 @@ class AddInvites extends StatelessWidget {
                           .invitationList
                           ?.add(member.id.toString());
                       Get.find<MeetingController>().update();
-                      log("length--> ${Get.find<MeetingController>().localCreateMeetingModel.value.invitationList}");
                     }
                   }
                 }

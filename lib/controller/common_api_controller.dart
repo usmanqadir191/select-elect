@@ -823,12 +823,9 @@ class CommonApiController extends GetxController implements GetxService {
       }
       request.fields.addAll(fields);
       request.headers.addAll(ApiHelper().getAuthHeader());
-      log(request.method);
-      log(request.url.toString());
-      log(request.url.toString());
-      log(request.fields.toString());
+
       dynamic response = await CommonRepository().multiPartRequestRepoFunction(request);
-      log(response.toString());
+
       return GeneralResponseModel.fromJson(response);
     } catch (e) {
       log("exception in add comment request => ${e.toString()}");
@@ -869,7 +866,6 @@ class CommonApiController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await CommonRepository().getCommentListingRepo(id, page);
       if (generalResponseModel?.status?.success == true) {
-        log("comments");
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

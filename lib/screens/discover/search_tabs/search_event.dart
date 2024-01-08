@@ -48,6 +48,7 @@ class SearchEvent extends StatelessWidget {
                           int.parse(dateSplit[2]));
                       DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                           int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+
                       return CommonEventWidget(
                         eventImageHeight: 180.h,
                         margin: EdgeInsets.only(bottom: 12.h),
@@ -69,13 +70,15 @@ class SearchEvent extends StatelessWidget {
                             "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                         buttonWidth: double.infinity,
                         hostImageUrl: event.eventHost?.profileImage ?? "",
-                        isPrivate: false,
+                        isPrivate:
+                            event.eventHost?.id == Get.find<UserController>().userModel.value.id
+                                ? true
+                                : false,
                         onEventEdit: () {
                           ///TODO of event edit
                         },
                         isGoing: event.isGoing == true &&
-                                event.page?.createdBy !=
-                                    Get.find<UserController>().userModel.value.id
+                                event.eventHost?.id != Get.find<UserController>().userModel.value.id
                             ? 1
                             : 0,
                         onGoingTap: () async {

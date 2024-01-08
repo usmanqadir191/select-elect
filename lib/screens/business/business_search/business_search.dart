@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -25,7 +23,6 @@ class BusinessSearch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      log("${vendorController.myBusinessSearch}");
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(
@@ -120,7 +117,6 @@ class BusinessSearch extends StatelessWidget {
                           vendorController.businessSearchModel.value.stateName = null;
                           vendorController.cityList = [];
                           vendorController.update();
-                          log("cityList-->${vendorController.cityList}");
                         })
                   else
                     JobFilter(

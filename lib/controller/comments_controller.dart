@@ -48,8 +48,6 @@ class CommentsController extends GetxController {
   }
 
   goToCommentsScreen(GlobalTimelineModel globalTimelineModel) {
-    log("goToCommentScreen");
-    log("global-----> ${globalTimelineModel.toJson()}");
     CommentsHistoryModel commentsHistoryModel = CommentsHistoryModel(
         globalTimelineModel: globalTimelineModel,
         commentLocaleModel: CommentModel(

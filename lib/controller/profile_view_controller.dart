@@ -40,7 +40,6 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
         mediaPagination: GlobalPaginationModel(),
         index: userProfileDetailsList.length,
         userGlobal: userGlobal));
-    log("list length: ${userProfileDetailsList.length}");
     addListenerToTimelineScrollController(userProfileDetailsList.length - 1);
     addListenerToMediaScrollController(userProfileDetailsList.length - 1);
     listenToUserProfileScrollingState(userProfileDetailsList.length - 1);
@@ -122,7 +121,6 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
   ///add listener to user timeline scroll controller
   ///
   addListenerToTimelineScrollController(int index) {
-    log("called");
     userProfileDetailsList[index].timelineScrollController.addListener(() {
       if (userProfileDetailsList[index].timelineScrollController.hasClients) {
         if (userProfileDetailsList[index].timelineScrollController.position.pixels ==
