@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -30,7 +28,6 @@ class EventBasicInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<EventController>(builder: (eventController) {
-      log("nane-->${eventController.localAddEvent.value.eventName}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -259,7 +257,6 @@ class VerificationDocumentsScreen extends StatelessWidget {
                                   AppTexts.skip) {
                             politiciansController.localVerificationModel.value.pageId =
                                 politiciansController.currentPageId.value;
-                            log("page id => ${politiciansController.currentPageId.value}");
                             politiciansController.addUpdateVerificationDocumentsRequest(
                                 politiciansController.localVerificationModel.value,
                                 isUpdate: true);

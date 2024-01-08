@@ -62,15 +62,13 @@ class IssuesController extends GetxController
   ///function to get title for issue post
   ///
   String getTitleForIssuePost(UserGlobal user, int issueId) {
-    List<GlobalIssueModel>? issueModels = issuesListing
-        ?.where((element) => element.page?.user?.id == user.id)
-        .toList();
+    List<GlobalIssueModel>? issueModels =
+        issuesListing?.where((element) => element.page?.user?.id == user.id).toList();
     if ((issueModels?.isNotEmpty ?? false)) {
       return user.firstName!;
     } else {
-      List<GlobalIssueModel>? issueModels = issuesListing
-          ?.where((element) => element.page?.user?.id == issueId)
-          .toList();
+      List<GlobalIssueModel>? issueModels =
+          issuesListing?.where((element) => element.page?.user?.id == issueId).toList();
       if ((issueModels?.isNotEmpty ?? false)) {
         return issueModels!.first.title!;
       } else {
@@ -96,8 +94,7 @@ class IssuesController extends GetxController
     int? index = issueDetailsList.last.issueTimeline!
         .indexWhere((element) => element.id == globalTimelineModel?.id);
     if (index != -1) {
-      issueDetailsList.last.issueTimeline?[index].currentVisibleMedia =
-          page + 1;
+      issueDetailsList.last.issueTimeline?[index].currentVisibleMedia = page + 1;
     }
     update();
   }
@@ -110,8 +107,7 @@ class IssuesController extends GetxController
         issueDetails: globalIssueModel,
         issueTimelineScrollCon: ScrollController(),
         issueTimelinePagination: GlobalPaginationModel()));
-    Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!
-        .then((value) {
+    Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!.then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
         issueDetailsList.removeLast();
         update();
@@ -126,10 +122,7 @@ class IssuesController extends GetxController
   ///
   addListenerToPoliticiansScrolling(int index, int issueId) {
     issueDetailsList[index].issueTimelineScrollCon.addListener(() {
-      if (issueDetailsList[index]
-              .issueTimelineScrollCon
-              .position
-              .maxScrollExtent ==
+      if (issueDetailsList[index].issueTimelineScrollCon.position.maxScrollExtent ==
           issueDetailsList[index].issueTimelineScrollCon.position.pixels) {
         if (issueDetailsList[index].issueTimelinePagination.currentPage! <
             issueDetailsList[index].issueTimelinePagination.lastPage!) {
@@ -142,12 +135,11 @@ class IssuesController extends GetxController
   ///like/unlike an issue post
   ///
   likeUnlikeAPost(int postId, int index) async {
-    GeneralResponseModel? response =
-        issueDetailsList.last.issueTimeline![index].isLiked == true
-            ? await Get.find<HomeController>()
-                .unlikeAPost(issueDetailsList.last.issueTimeline![index].id!)
-            : await Get.find<HomeController>()
-                .likeAPost(issueDetailsList.last.issueTimeline![index].id!);
+    GeneralResponseModel? response = issueDetailsList.last.issueTimeline![index].isLiked == true
+        ? await Get.find<HomeController>()
+            .unlikeAPost(issueDetailsList.last.issueTimeline![index].id!)
+        : await Get.find<HomeController>()
+            .likeAPost(issueDetailsList.last.issueTimeline![index].id!);
     if (response?.status?.success == true) {
       if (issueDetailsList.last.issueTimeline![index].isLiked == true) {
         issueDetailsList.last.issueTimeline![index].isLiked = false;
@@ -165,11 +157,10 @@ class IssuesController extends GetxController
   ///like button On tap
   ///
   likeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().likeRequest(
-            PageTypeEnums.Page.name,
-            issueDetailsList.last.issueDetails!.page!.id!,
-            Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().likeRequest(
+        PageTypeEnums.Page.name,
+        issueDetailsList.last.issueDetails!.page!.id!,
+        Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       issueDetailsList.last.issueDetails?.page?.isLiked = true;
       issueDetailsList.last.issueDetails?.page?.likesCount =
@@ -181,11 +172,10 @@ class IssuesController extends GetxController
   ///unlike button On tap
   ///
   unlikeButtonOnTap() async {
-    GeneralResponseModel? generalResponse =
-        await Get.find<CommonApiController>().unlikeRequest(
-            PageTypeEnums.Page.name,
-            issueDetailsList.last.issueDetails!.page!.id!,
-            Get.find<UserController>().userModel.value.id!);
+    GeneralResponseModel? generalResponse = await Get.find<CommonApiController>().unlikeRequest(
+        PageTypeEnums.Page.name,
+        issueDetailsList.last.issueDetails!.page!.id!,
+        Get.find<UserController>().userModel.value.id!);
     if (generalResponse?.status?.success == true) {
       issueDetailsList.last.issueDetails?.page?.isLiked = false;
       issueDetailsList.last.issueDetails?.page?.likesCount =
@@ -197,18 +187,16 @@ class IssuesController extends GetxController
   ///vote on an issue's timeline poll
   ///
   voteOnAnIssueTimelinePost(int index, PollOption pollOption) async {
-    GeneralResponseModel? response = await Get.find<CommonApiController>()
-        .voteOnPoll(
-            Get.find<UserController>().userModel.value.id!,
-            issueDetailsList.last.issueTimeline![index].pollModel!.id!,
-            int.parse(pollOption.id.toString()));
-    int id = Get.find<HomeController>().findVotedAnswerId(
-        issueDetailsList.last.issueTimeline![index].pollModel!.poleAnswers!);
+    GeneralResponseModel? response = await Get.find<CommonApiController>().voteOnPoll(
+        Get.find<UserController>().userModel.value.id!,
+        issueDetailsList.last.issueTimeline![index].pollModel!.id!,
+        int.parse(pollOption.id.toString()));
+    int id = Get.find<HomeController>()
+        .findVotedAnswerId(issueDetailsList.last.issueTimeline![index].pollModel!.poleAnswers!);
 
     if (id == 0) {
       if (response?.status?.success == true) {
-        PoleAnswers poleAnswer = issueDetailsList
-            .last.issueTimeline![index].pollModel!.poleAnswers!
+        PoleAnswers poleAnswer = issueDetailsList.last.issueTimeline![index].pollModel!.poleAnswers!
             .where((element) => element.id.toString() == pollOption.id)
             .toList()
             .first;
@@ -218,16 +206,13 @@ class IssuesController extends GetxController
             issueDetailsList.last.issueTimeline![index].votesCount! + 1;
       }
     } else {
-      log("in else");
-      PoleAnswers votedAnswer = issueDetailsList
-          .last.issueTimeline![index].pollModel!.poleAnswers!
+      PoleAnswers votedAnswer = issueDetailsList.last.issueTimeline![index].pollModel!.poleAnswers!
           .where((element) => element.id == id)
           .toList()
           .first;
       votedAnswer.votesCount = votedAnswer.votesCount! - 1;
       votedAnswer.isVoted = 0;
-      PoleAnswers poleAnswer = issueDetailsList
-          .last.issueTimeline![index].pollModel!.poleAnswers!
+      PoleAnswers poleAnswer = issueDetailsList.last.issueTimeline![index].pollModel!.poleAnswers!
           .where((element) => element.id.toString() == pollOption.id)
           .toList()
           .first;
@@ -240,8 +225,7 @@ class IssuesController extends GetxController
   ///get issue timeline listing
   ///
   getIssueTimeline(int userId, {bool? updatePage = false}) async {
-    GeneralResponseModel? generalResponseModel = await Get.find<
-            CommonApiController>()
+    GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
         .getTimelineRequestForAllTypeOfPages(userId,
             pageNumber: updatePage!
                 ? issueDetailsList.last.issueTimelinePagination.currentPage! + 1
@@ -250,14 +234,12 @@ class IssuesController extends GetxController
     if (generalResponseModel?.status?.success == true) {
       if (updatePage) {
         issueDetailsList.last.issueTimeline ??= [];
-        issueDetailsList.last.issueTimeline!.addAll(
-            List<GlobalTimelineModel>.from(generalResponseModel?.data
-                    .map((element) => GlobalTimelineModel.fromJson(element)))
-                .toList());
+        issueDetailsList.last.issueTimeline!.addAll(List<GlobalTimelineModel>.from(
+                generalResponseModel?.data.map((element) => GlobalTimelineModel.fromJson(element)))
+            .toList());
       } else {
         issueDetailsList.last.issueTimeline = List<GlobalTimelineModel>.from(
-                generalResponseModel?.data
-                    .map((element) => GlobalTimelineModel.fromJson(element)))
+                generalResponseModel?.data.map((element) => GlobalTimelineModel.fromJson(element)))
             .toList();
         issueDetailsList.last.issueTimelinePagination =
             generalResponseModel!.globalPaginationModel!;
@@ -271,11 +253,10 @@ class IssuesController extends GetxController
   ///
   Future<GeneralResponseModel?> getIssuesListing() async {
     try {
-      GeneralResponseModel? generalResponseModel =
-          await IssuesRepository().getIssuesListing();
+      GeneralResponseModel? generalResponseModel = await IssuesRepository().getIssuesListing();
       if (generalResponseModel?.status?.success == true) {
-        issuesListing = List<GlobalIssueModel>.from(generalResponseModel?.data
-            .map((e) => GlobalIssueModel.fromJson(e))).toList();
+        issuesListing = List<GlobalIssueModel>.from(
+            generalResponseModel?.data.map((e) => GlobalIssueModel.fromJson(e))).toList();
         issuesDropDownListing = issuesListing!;
         update();
         return generalResponseModel;

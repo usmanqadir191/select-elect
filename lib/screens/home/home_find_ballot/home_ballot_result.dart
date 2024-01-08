@@ -147,7 +147,7 @@ class HomeBallotResult extends StatelessWidget {
                           ),
                           Text(
                             homeController.compareList.length < 2
-                                ? "@second candidate"
+                                ? ""
                                 : (homeController
                                         .compareList.last.politicianDetail?.page?.displayName ??
                                     ""),

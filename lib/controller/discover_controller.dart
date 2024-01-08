@@ -35,6 +35,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
       suggestedOrganizationsScrollController = ScrollController(),
       suggestedVendorsScrollController = ScrollController(),
       suggestedIssuesScrollController = ScrollController(),
+      suggestedEventScrollController = ScrollController(),
       suggestedUsersScrollController = ScrollController();
 
   DiscoverMainModel? discoverMainModel;
@@ -71,6 +72,8 @@ class DiscoverSearchController extends GetxController implements GetxService {
     addListenerToSuggestedVendorsScrollController();
     addListenerToSuggestedUsersScrollController();
     addListenerToSuggestedUsersScrollController();
+    addListenerToSuggestedIssuesScrollController();
+    addListenerToSuggestedEventScrollController();
     super.onInit();
   }
 
@@ -310,6 +313,20 @@ class DiscoverSearchController extends GetxController implements GetxService {
     });
   }
 
+  addListenerToSuggestedEventScrollController() {
+    suggestedEventScrollController.addListener(() {
+      if (suggestedEventScrollController.hasClients) {
+        if (suggestedEventScrollController.position.pixels ==
+            suggestedEventScrollController.position.maxScrollExtent) {
+          if ((suggestedEventPagination.currentPage ?? 0) <
+              (suggestedEventPagination.lastPage ?? 0)) {
+            getSuggestedSeeAllListing(updatePage: true, pageType: PageTypeEnums.Event.name);
+          }
+        }
+      }
+    });
+  }
+
   addListenerToSuggestedIssuesScrollController() {
     suggestedIssuesScrollController.addListener(() {
       if (suggestedIssuesScrollController.hasClients) {
@@ -378,7 +395,6 @@ class DiscoverSearchController extends GetxController implements GetxService {
                 page: suggestedPoliticiansPagination.currentPage! + 1,
                 perPage: 10));
       } else if (pageType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
-        log(suggestedPartiesPagination.currentPage.toString());
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
                 pageType: pageType,

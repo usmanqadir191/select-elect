@@ -168,7 +168,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               Get.put(PoliticianController(isPrivateView: RxBool(false)));
               Get.put(HomeController());
               try {
-                log("id ${queryParams?['id']}");
                 await Get.find<PoliticianController>()
                     .getPoliticianDetailRequest(int.parse(queryParams!['id']!), isPrivate: false);
                 Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])

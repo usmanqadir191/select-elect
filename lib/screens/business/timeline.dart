@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -71,8 +69,7 @@ class BusinessTimeLine extends StatelessWidget {
                   Expanded(
                     child: ListView.builder(
                         controller: businessController.timelineScrollController,
-                        itemCount:
-                            businessController.timelinePosts?.length ?? 0,
+                        itemCount: businessController.timelinePosts?.length ?? 0,
                         physics: const ClampingScrollPhysics(),
                         shrinkWrap: false,
                         padding: EdgeInsets.zero,
@@ -82,96 +79,62 @@ class BusinessTimeLine extends StatelessWidget {
                             child: NewsFeedWidget(
                               index: index,
                               fromProfile: true,
-                              timelineTypeEnum:
-                                  TimelineTypeEnums.BusinessTimeline,
-                              title: returnNameForPost(businessController
-                                  .timelinePosts?[index].createdBy),
-                              globalTimelineModel:
-                                  businessController.timelinePosts?[index],
+                              timelineTypeEnum: TimelineTypeEnums.BusinessTimeline,
+                              title: returnNameForPost(
+                                  businessController.timelinePosts?[index].createdBy),
+                              globalTimelineModel: businessController.timelinePosts?[index],
                               captionReadMoreOnTap: () {
-                                businessController.readMorePostCaption(
-                                    businessController.timelinePosts?[index]);
+                                businessController
+                                    .readMorePostCaption(businessController.timelinePosts?[index]);
                               },
-                              isLiked: businessController
-                                  .timelinePosts?[index].isLiked,
+                              isLiked: businessController.timelinePosts?[index].isLiked,
                               captionReadLessOnTap: () {
-                                businessController.readLessPostCaption(
-                                    businessController.timelinePosts?[index]);
+                                businessController
+                                    .readLessPostCaption(businessController.timelinePosts?[index]);
                               },
                               likeOnTap: () {
-                                businessController
-                                            .timelinePosts?[index].isLiked ==
-                                        true
-                                    ? Get.find<HomeController>().unlikeAPost(
-                                        businessController
-                                            .timelinePosts![index].id!)
-                                    : Get.find<HomeController>().likeAPost(
-                                        businessController
-                                            .timelinePosts![index].id!);
+                                businessController.timelinePosts?[index].isLiked == true
+                                    ? Get.find<HomeController>()
+                                        .unlikeAPost(businessController.timelinePosts![index].id!)
+                                    : Get.find<HomeController>()
+                                        .likeAPost(businessController.timelinePosts![index].id!);
                               },
                               pageTypeEnums: PageTypeEnums.Business,
                               onVote: (PollOption pollOption) async {
-                                int id = Get.find<HomeController>()
-                                    .findVotedAnswerId(businessController
-                                        .timelinePosts![index]
-                                        .pollModel!
-                                        .poleAnswers!);
+                                int id = Get.find<HomeController>().findVotedAnswerId(
+                                    businessController
+                                        .timelinePosts![index].pollModel!.poleAnswers!);
                                 GeneralResponseModel? response =
-                                    await Get.find<CommonApiController>()
-                                        .voteOnPoll(
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id!,
-                                            businessController
-                                                .timelinePosts![index]
-                                                .pollModel!
-                                                .id!,
-                                            int.parse(
-                                                pollOption.id.toString()));
+                                    await Get.find<CommonApiController>().voteOnPoll(
+                                        Get.find<UserController>().userModel.value.id!,
+                                        businessController.timelinePosts![index].pollModel!.id!,
+                                        int.parse(pollOption.id.toString()));
                                 if (id == 0) {
                                   if (response?.status?.success == true) {
-                                    log("iin if");
                                     PoleAnswers poleAnswer = businessController
-                                        .timelinePosts![index]
-                                        .pollModel!
-                                        .poleAnswers!
-                                        .where((element) =>
-                                            element.id.toString() ==
-                                            pollOption.id)
+                                        .timelinePosts![index].pollModel!.poleAnswers!
+                                        .where((element) => element.id.toString() == pollOption.id)
                                         .toList()
                                         .first;
-                                    poleAnswer.votesCount =
-                                        poleAnswer.votesCount! + 1;
+                                    poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                     poleAnswer.isVoted = 1;
-                                    businessController.timelinePosts![index]
-                                        .votesCount = businessController
-                                            .timelinePosts![index].votesCount! +
-                                        1;
+                                    businessController.timelinePosts![index].votesCount =
+                                        businessController.timelinePosts![index].votesCount! + 1;
                                   }
                                 } else {
-                                  log("in else");
                                   PoleAnswers votedAnswer = businessController
-                                      .timelinePosts![index]
-                                      .pollModel!
-                                      .poleAnswers!
+                                      .timelinePosts![index].pollModel!.poleAnswers!
                                       .where((element) => element.id == id)
                                       .toList()
                                       .first;
-                                  votedAnswer.votesCount =
-                                      votedAnswer.votesCount! - 1;
+                                  votedAnswer.votesCount = votedAnswer.votesCount! - 1;
                                   votedAnswer.isVoted = 0;
                                   PoleAnswers poleAnswer = businessController
-                                      .timelinePosts![index]
-                                      .pollModel!
-                                      .poleAnswers!
-                                      .where((element) =>
-                                          element.id.toString() ==
-                                          pollOption.id)
+                                      .timelinePosts![index].pollModel!.poleAnswers!
+                                      .where((element) => element.id.toString() == pollOption.id)
                                       .toList()
                                       .first;
-                                  poleAnswer.votesCount =
-                                      poleAnswer.votesCount! + 1;
+                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                   poleAnswer.isVoted = 1;
                                 }
                                 businessController.update();
@@ -191,8 +154,7 @@ class BusinessTimeLine extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        decoration:
-                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                           CustomBoxShadow.boxShadow(
                               color: AppColors.primary700.withOpacity(
                                 0.32,
@@ -204,8 +166,7 @@ class BusinessTimeLine extends StatelessWidget {
                         child: CommonIconButton(
                           onTap: () {
                             Util().createPostOrPoll(
-                                businessController
-                                    .vendorOrBusinessDetail!.page!.user!.id!,
+                                businessController.vendorOrBusinessDetail!.page!.user!.id!,
                                 PageTypeEnums.Business,
                                 TimelineTypeEnums.BusinessTimeline);
                           },

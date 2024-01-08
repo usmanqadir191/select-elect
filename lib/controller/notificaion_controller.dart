@@ -108,7 +108,6 @@ class NotificationController extends GetxController implements GetxService {
               update();
               unReadNotifications?.add(element);
               update();
-              log("-ybb--${unReadNotifications?.length}");
             }
           });
         } else {
@@ -121,7 +120,6 @@ class NotificationController extends GetxController implements GetxService {
               update();
               unReadNotifications?.add(element);
               update();
-              log("-ybb--${unReadNotifications?.length}");
             }
           });
         }
@@ -247,7 +245,6 @@ class NotificationController extends GetxController implements GetxService {
 */
 
   routeNotificationBasesOnType() async {
-    log("routeNotificationBasesOnType");
     if (myNotificationModel != null) {
       if (myNotificationModel?.resourceName == "CommentResource") {
         Get.put(MediaPreviewController());
@@ -283,9 +280,14 @@ class NotificationController extends GetxController implements GetxService {
       }
 
       if (myNotificationModel!.title!.contains("volunteer request")) {
+        log('Volunteer Data');
         if (myNotificationModel!.entityName == PageTypeEnums.Politician.name) {
         } else if (myNotificationModel!.entityName == PageTypeEnums.Political_Party.name) {
         } else if (myNotificationModel!.entityName == PageTypeEnums.Organization.name) {}
+      }
+
+      if (myNotificationModel!.title!.contains("Liked your Post")) {
+        log('Post Like');
       }
     }
   }

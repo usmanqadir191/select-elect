@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -129,9 +127,6 @@ class CartController extends GetxController implements GetxService {
       localCreateOrder.value.totalItems = myCartList.length.toString();
       localCreateOrder.value.amount = calculateTotalPrice()?.round().toString();
       update();
-
-      log("--> ${localCreateOrder.value.amount}");
-      log("--> ${localCreateOrder.value.orderItem}");
     }
   }
 
@@ -150,7 +145,6 @@ class CartController extends GetxController implements GetxService {
         localCreateOrder.value,
         Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString() ?? "");
     if (generalResponseModel?.status?.success == true) {
-      // Util.showToast(generalResponseModel!.status!.message!);
       myCartList.clear();
       localCreateOrder.value = LocalCreateOrderModel();
       Util.dismiss();

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -22,8 +20,6 @@ class AddNewMember extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MemberController>(builder: (memberController) {
-      log("${Get.find<PartyController>().myPartyDetails?.page?.id.toString()}");
-      log("${Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString()}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(),
@@ -96,18 +92,15 @@ class AddNewMember extends StatelessWidget {
                     isRequired: true,
                     hintText: "johndoe@gmail.com",
                     enabled: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
-                      memberController.addUpMemberDetailToLocalModel(
-                          value, AddNewMemberEnum.email);
+                      memberController.addUpMemberDetailToLocalModel(value, AddNewMemberEnum.email);
                     },
                     validator: (value) {
                       return emailValidator(value, null);
                     },
                     onChanged: (value) {
-                      memberController.addUpMemberDetailToLocalModel(
-                          value, AddNewMemberEnum.email);
+                      memberController.addUpMemberDetailToLocalModel(value, AddNewMemberEnum.email);
                       memberController.update();
                     },
                     filled: false),
@@ -119,8 +112,7 @@ class AddNewMember extends StatelessWidget {
                     isRequired: false,
                     hintText: "Address",
                     enabled: true,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       memberController.addUpMemberDetailToLocalModel(
                           value, AddNewMemberEnum.address);
@@ -161,12 +153,8 @@ class AddNewMember extends StatelessWidget {
                     onTap: () async {
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
-                        await memberController.addNewMemberApi(Get.find<PartyController>()
-                                .myPartyDetails
-                                ?.page
-                                ?.id
-                                .toString() ??
-                            "");
+                        await memberController.addNewMemberApi(
+                            Get.find<PartyController>().myPartyDetails?.page?.id.toString() ?? "");
                       }
                     },
                   ),

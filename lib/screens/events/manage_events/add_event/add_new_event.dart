@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -88,12 +86,10 @@ class AddNewEvent extends StatelessWidget {
                                     }
                                   }
                                 } else {
-                                  log("here");
                                   eventController.updateStep(eventController.currentStep.value + 1);
                                 }
                               }
                             } else {
-                              log("submit");
                               GeneralResponseModel? response =
                                   await eventController.uploadProfileAndBannerImagesRequest(
                                       eventController.localAddEvent.value);

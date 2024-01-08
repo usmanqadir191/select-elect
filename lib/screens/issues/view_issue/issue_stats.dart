@@ -7,8 +7,6 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_followers.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_likes.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_follower.dart';
-import 'package:select_elect/screens/party/view_party/party_state_pages/party_like.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class IssueStats extends StatelessWidget {

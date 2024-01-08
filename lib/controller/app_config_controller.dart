@@ -122,13 +122,10 @@ class AppConfigController extends GetxController implements GetxService {
   }
 
   GlobalCityModel? getCityObjectFromStateFromId(int statId, cityId) {
-    log("called");
     for (GlobalStateModel state in states) {
       if (statId == state.id) {
         for (GlobalCityModel city in state.stateCities!) {
           if (city.id == cityId) {
-            log("called4");
-            log('id is -> ${city.toJson()}');
             return city;
           }
         }

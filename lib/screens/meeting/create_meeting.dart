@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -44,34 +42,11 @@ class CreateMeeting extends StatelessWidget {
                     onTap: () async {
                       if (meetingController.createMeetingFormKey.currentState!.validate()) {
                         meetingController.createMeetingFormKey.currentState!.save();
-                        if (meetingController.localCreateMeetingModel.value.type == "Physical") {
-                          if (meetingController.localCreateMeetingModel.value.venue!.isNotEmpty) {
-                            Get.put(MemberController()).getMemberVolunteerListApi(
-                                pageId: Get.find<PartyController>()
-                                    .myPartyDetails
-                                    ?.page
-                                    ?.id
-                                    ?.toString());
-                            Get.toNamed(routeAddInvitees);
-                          } else {
-                            Util.showErrorSnackBar("Venue is required");
-                          }
-                        } else if (meetingController.localCreateMeetingModel.value.type ==
-                            "Online") {
-                          log("jere");
-                          if (meetingController
-                              .localCreateMeetingModel.value.meetingLink!.isNotEmpty) {
-                            Get.put(MemberController()).getMemberVolunteerListApi(
-                                pageId: Get.find<PartyController>()
-                                    .myPartyDetails
-                                    ?.page
-                                    ?.id
-                                    ?.toString());
-                            Get.toNamed(routeAddInvitees);
-                          } else {
-                            Util.showErrorSnackBar("Meeting link is required");
-                          }
-                        }
+
+                        Get.put(MemberController()).getMemberVolunteerListApi(
+                            pageId:
+                                Get.find<PartyController>().myPartyDetails?.page?.id?.toString());
+                        Get.toNamed(routeAddInvitees);
                       }
                     },
                     padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
@@ -236,7 +211,9 @@ class CreateMeeting extends StatelessWidget {
                             value, AddMeetingEnums.venue);
                       },
                       validator: (value) {
-                        return null;
+                        return meetingController.localCreateMeetingModel.value.type == "Physical"
+                            ? simpleValidator(value, null)
+                            : null;
                       },
                       onChanged: (value) {
                         meetingController.addUpMeetingDataToLocalModel(
@@ -272,7 +249,9 @@ class CreateMeeting extends StatelessWidget {
                             value, AddMeetingEnums.meetingLink);
                       },
                       validator: (value) {
-                        return null;
+                        return meetingController.localCreateMeetingModel.value.type == "Online"
+                            ? simpleValidator(value, null)
+                            : null;
                       },
                       onChanged: (value) {
                         meetingController.addUpMeetingDataToLocalModel(

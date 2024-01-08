@@ -14,16 +14,15 @@ import 'package:select_elect/utils/extra_function.dart';
 import '../../../helpers/app_assets.dart';
 
 class CommonEventDetailHeader extends StatelessWidget {
-  final String eventImage, pageTitle, eventTitle, level, tags;
+  final String eventImage, eventTitle, tags;
+
   final bool? isGoing, isPrivate;
   final Function()? goingOnTap, onGoingTap, onEventEdit;
 
   const CommonEventDetailHeader(
       {super.key,
       required this.eventImage,
-      required this.pageTitle,
       required this.eventTitle,
-      required this.level,
       required this.tags,
       this.isGoing = false,
       this.goingOnTap,
@@ -64,30 +63,26 @@ class CommonEventDetailHeader extends StatelessWidget {
         WidgetSpacer(
           height: 16.h,
         ),
-        if (tags.isNotEmpty)
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            decoration: BoxDecoration(
-                color: AppColors.secondary100, borderRadius: BorderRadius.circular(400.r)),
-            child: Text(
-              tags,
-              style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
-            ),
-          ),
-        WidgetSpacer(
-          height: 8.h,
-        ),
-        Text(
-          pageTitle,
-          style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
-        ),
+        // if (tags.isNotEmpty)
+        //   Container(
+        //     padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+        //     decoration: BoxDecoration(
+        //         color: AppColors.secondary100, borderRadius: BorderRadius.circular(400.r)),
+        //     child: Text(
+        //       tags,
+        //       style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
+        //     ),
+        //   ),
+        // WidgetSpacer(
+        //   height: 8.h,
+        // ),
+        // Text(
+        //   pageTitle,
+        //   style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+        // ),
         Text(
           eventTitle,
           style: AppTextStyle.headingsH5,
-        ),
-        Text(
-          level,
-          style: AppTextStyle.bodyNormalMedium,
         ),
         WidgetSpacer(
           height: 16.h,

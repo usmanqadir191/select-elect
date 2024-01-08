@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -68,7 +66,6 @@ class PoliticianStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log("${!isPrivateView!}");
     return Column(
       children: [
         Padding(

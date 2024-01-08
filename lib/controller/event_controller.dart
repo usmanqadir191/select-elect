@@ -136,7 +136,6 @@ class EventController extends GetxController {
     eventsDetails[index].timelineScrollController.addListener(() {
       if (eventsDetails[index].timelineScrollController.position.maxScrollExtent ==
           eventsDetails[index].timelineScrollController.position.pixels) {
-        log("listening to timeline scrolling");
         if (eventsDetails[index].timelinePagination.currentPage! <
             eventsDetails[index].timelinePagination.lastPage!) {
           getEventTimeline(id, updatePage: true);
@@ -152,7 +151,6 @@ class EventController extends GetxController {
     goingEventsScrollController.addListener(() {
       if (goingEventsScrollController.position.maxScrollExtent ==
           goingEventsScrollController.position.pixels) {
-        log("listening to timeline scrolling");
         if (goingEventsListingPagination.currentPage! < goingEventsListingPagination.lastPage!) {
           getEventsListingRequest(
             null,
@@ -168,7 +166,6 @@ class EventController extends GetxController {
     exploreEventsScrollController.addListener(() {
       if (exploreEventsScrollController.position.maxScrollExtent ==
           exploreEventsScrollController.position.pixels) {
-        log("listening to explore events scrolling");
         if (exploreEventsListingPagination.currentPage! <
             exploreEventsListingPagination.lastPage!) {
           getEventsListingRequest(null, isPublic: 1, updatePage: true);

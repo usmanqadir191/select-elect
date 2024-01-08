@@ -213,7 +213,6 @@ class MeetingController extends GetxController {
     );
     if (time != null) {
       if (isStart) {
-        log("--->$time");
         startTime.text = time.format(context);
         addUpMeetingDataToLocalModel(
             functionToFormatTheTime(time, context, null), AddMeetingEnums.startTime);
@@ -266,7 +265,6 @@ class MeetingController extends GetxController {
   }
 
   addListenerToManageScrolling({String? userId}) {
-    log("in listener");
     meetingScrollController.addListener(() {
       if (meetingScrollController.position.maxScrollExtent ==
           meetingScrollController.position.pixels) {

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -271,7 +269,6 @@ class HomeNewsFeed extends StatelessWidget {
                                                 int.parse(pollOption.id.toString()));
                                         if (id == 0) {
                                           if (response?.status?.success == true) {
-                                            log("iin if");
                                             PoleAnswers poleAnswer = homeController
                                                 .newsFeedListing![index].pollModel!.poleAnswers!
                                                 .where((element) =>
@@ -285,7 +282,6 @@ class HomeNewsFeed extends StatelessWidget {
                                                     1;
                                           }
                                         } else {
-                                          log("in else");
                                           PoleAnswers votedAnswer = homeController
                                               .newsFeedListing![index].pollModel!.poleAnswers!
                                               .where((element) => element.id == id)

@@ -608,7 +608,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         localPoliticalExperience.value.endYear != null &&
         localPoliticalExperience.value.typeOfElection != null &&
         localPoliticalExperience.value.state != null &&
-        localPoliticalExperience.value.positionName != null) {
+        localPoliticalExperience.value.positionName != null &&
+        localPoliticalExperience.value.positionName.toString().isNotEmpty) {
       return true;
     } else {
       return false;

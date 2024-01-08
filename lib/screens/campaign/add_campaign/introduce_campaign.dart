@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -41,8 +39,8 @@ class IntroduceCampaign extends StatelessWidget {
               ),
               Text(
                 AppTexts.createCampaignGuideLine,
-                style: AppTextStyle.bodyNormalRegular.copyWith(
-                    fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
+                style: AppTextStyle.bodyNormalRegular
+                    .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary, height: 1.5),
               ),
               WidgetSpacer(
                 height: 20.h,
@@ -63,9 +61,7 @@ class IntroduceCampaign extends StatelessWidget {
                         },
                         svg: AppAssets.check,
                         showBorder:
-                            campaignController.localAddCampaign.value.is18YearsOld!
-                                ? false
-                                : true,
+                            campaignController.localAddCampaign.value.is18YearsOld! ? false : true,
                         fillColor: campaignController.localAddCampaign.value.is18YearsOld!
                             ? AppColors.primary
                             : AppColors.background,
@@ -102,14 +98,12 @@ class IntroduceCampaign extends StatelessWidget {
                         campaignController.update();
                       },
                       svg: AppAssets.check,
-                      showBorder:
-                          campaignController.localAddCampaign.value.isAmericanCitizen!
-                              ? false
-                              : true,
-                      fillColor:
-                          campaignController.localAddCampaign.value.isAmericanCitizen!
-                              ? AppColors.primary
-                              : AppColors.background,
+                      showBorder: campaignController.localAddCampaign.value.isAmericanCitizen!
+                          ? false
+                          : true,
+                      fillColor: campaignController.localAddCampaign.value.isAmericanCitizen!
+                          ? AppColors.primary
+                          : AppColors.background,
                       boxShape: BoxShape.circle,
                       splashRadius: 20,
                       height: 24.h,
@@ -152,7 +146,7 @@ class IntroduceCampaign extends StatelessWidget {
                         //   partyController.prefillOrganizationDetailFromDropdownFields();
                         // }
                         // partyController.prefillPartyDetailFormDropdownFields();
-                        log("here q");
+
                         Get.toNamed(
                           routeAddNewCampaign,
                         );

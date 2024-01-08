@@ -121,7 +121,6 @@ class UserController extends GetxController
     String tempToken,
   ) async {
     if (kDebugMode) {
-      print("userModel.toJson()");
       print(userModel.toJson());
     }
     await saveLoginUserInHive(userModel, tempToken);
@@ -733,7 +732,6 @@ class UserController extends GetxController
 
       currentAddress.value =
           '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
-      log("address==>> ${currentAddress.value}");
       update();
     }).catchError((e) {
       debugPrint(e.toString());

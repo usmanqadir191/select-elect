@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -62,6 +63,7 @@ class DiscoverEventMore extends StatelessWidget {
                         child: ListView.builder(
                           itemCount: discoverSearchController.suggestedEventsListing?.length ?? 0,
                           shrinkWrap: true,
+                          controller: discoverSearchController.suggestedEventScrollController,
                           physics: const ScrollPhysics(),
                           padding: EdgeInsets.symmetric(horizontal: 16.w),
                           itemBuilder: (context, index) {
@@ -94,7 +96,10 @@ class DiscoverEventMore extends StatelessWidget {
                                   "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                               buttonWidth: double.infinity,
                               hostImageUrl: event.eventHost?.profileImage ?? "",
-                              isPrivate: false,
+                              isPrivate: event.eventHost?.id ==
+                                      Get.find<UserController>().userModel.value.id
+                                  ? true
+                                  : false,
                               onEventEdit: () {
                                 ///TODO of event edit
                               },
