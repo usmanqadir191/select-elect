@@ -41,7 +41,7 @@ class CommentWidget extends StatelessWidget {
               child: GestureDetector(
                 onTap: () {
                   Get.put(ProfileViewController());
-                  Get.find<ProfileViewController>().goToUserDetailsScreen(data![index!].user!,
+                  Get.find<ProfileViewController>().goToUserDetailsScreen(data![index!].user!.id!,
                       isPublicView:
                           data[index!].user?.id != Get.find<UserController>().userModel.value.id
                               ? true

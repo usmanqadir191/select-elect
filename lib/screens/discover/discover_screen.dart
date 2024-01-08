@@ -281,7 +281,7 @@ class DiscoverScreen extends StatelessWidget {
                                         Get.put(ProfileViewController());
                                         Get.find<ProfileViewController>().goToUserDetailsScreen(
                                             discoverSearchController
-                                                .discoverMainModel!.suggestedUsers![index],
+                                                .discoverMainModel!.suggestedUsers![index].id!,
                                             isPublicView: true);
                                       },
                                     );

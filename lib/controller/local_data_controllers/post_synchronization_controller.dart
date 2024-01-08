@@ -9,6 +9,7 @@ import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 
 class PostSynchronizationController extends GetxController implements GetxService {
@@ -137,7 +138,31 @@ class PostSynchronizationController extends GetxController implements GetxServic
           profile.timelineListing?.removeAt(index);
           profile.timelineListing?.insert(index, updatedPost);
         }
-        profileViewController.update();
+
+        ///setting updated post media
+
+        if (Get.find<ProfileViewController>()
+                .userProfileDetailsList
+                .last
+                .mediaListing
+                ?.isNotEmpty ??
+            false) {
+          Get.find<ProfileViewController>()
+              .userProfileDetailsList
+              .last
+              .mediaListing
+              ?.removeWhere((element) => element.mediaableId == post.id);
+        }
+        Get.find<ProfileViewController>().userProfileDetailsList.last.mediaListing ??= [];
+        if (updatedPost.postMedia != null) {
+          Get.find<ProfileViewController>()
+              .userProfileDetailsList
+              .last
+              .mediaListing!
+              .addAll(updatedPost.postMedia as Iterable<Medias>);
+          profileViewController.update();
+          return true;
+        }
         return true;
       });
     }

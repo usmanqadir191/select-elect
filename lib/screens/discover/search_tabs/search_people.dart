@@ -67,14 +67,14 @@ class SearchPeople extends StatelessWidget {
                               Get.put(ProfileViewController());
                               Get.find<ProfileViewController>().goToUserDetailsScreen(
                                 discoverSearchController
-                                    .discoverSearchModel!.suggestedUsers![index],
+                                    .discoverSearchModel!.suggestedUsers![index].id!,
                                 isPublicView: true,
                               );
                             } else {
                               Get.put(ProfileViewController());
                               Get.find<ProfileViewController>().goToUserDetailsScreen(
                                 discoverSearchController
-                                    .discoverSearchModel!.suggestedUsers![index],
+                                    .discoverSearchModel!.suggestedUsers![index].id!,
                                 isPublicView: false,
                               );
                             }

@@ -300,7 +300,7 @@ class NotificationController extends GetxController implements GetxService {
   routeToUserProfile() {
     Get.put(ProfileViewController());
     Get.find<ProfileViewController>()
-        .goToUserDetailsScreen(Get.find<UserController>().userModel.value, isPublicView: false);
+        .goToUserDetailsScreen(Get.find<UserController>().userModel.value.id!, isPublicView: false);
   }
 
   ///follow politician - endorse politician

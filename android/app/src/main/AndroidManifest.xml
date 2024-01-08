@@ -15,7 +15,6 @@
         tools:targetApi="m">
 
 
-
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU" />
@@ -56,7 +55,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="selectelectstagging.page.link"
+                    android:host="selectnelect.page.link"
                     android:scheme="https" />
             </intent-filter>
             <intent-filter>

@@ -27,8 +27,7 @@ class ProfileGuestUser extends StatelessWidget {
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-            color: AppColors.primary100,
-            borderRadius: BorderRadius.circular(kBorderRadius8)),
+            color: AppColors.primary100, borderRadius: BorderRadius.circular(kBorderRadius8)),
         child: Column(
           children: [
             Get.find<UserController>().isGuest.isTrue
@@ -39,14 +38,10 @@ class ProfileGuestUser extends StatelessWidget {
                       children: [
                         ClipOval(
                             child: CommonCacheNetworkLetter(
-                                imgUrl: userController
-                                        .userModel.value.profileImage ??
-                                    "",
+                                imgUrl: userController.userModel.value.profileImage ?? "",
                                 errorImg: getFirstLetterOfNames(
-                                    userController.userModel.value.firstName ??
-                                        "",
-                                    userController.userModel.value.lastName ??
-                                        ""),
+                                    userController.userModel.value.firstName ?? "",
+                                    userController.userModel.value.lastName ?? ""),
                                 errorImageSize: 35.sp,
                                 height: 100.h,
                                 width: 100.h)),
@@ -71,17 +66,12 @@ class ProfileGuestUser extends StatelessWidget {
                                 isActive: true,
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
                                 titleStyle: AppTextStyle.bodyNormalBold
-                                    .copyWith(
-                                        fontSize: 16.sp,
-                                        color: AppColors.background),
+                                    .copyWith(fontSize: 16.sp, color: AppColors.background),
                                 onTap: () {
                                   Get.put(ProfileViewController());
-                                  Get.find<ProfileViewController>()
-                                      .goToUserDetailsScreen(
-                                          Get.find<UserController>()
-                                              .userModel
-                                              .value,
-                                          isPublicView: false);
+                                  Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                      Get.find<UserController>().userModel.value.id!,
+                                      isPublicView: false);
                                 },
                               ),
                             ),

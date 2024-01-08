@@ -1100,123 +1100,127 @@ class Util {
               Radius.circular(8.r),
             ),
           ),
-          content: GetBuilder<UserController>(builder: (userController) {
-            return Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: 0.h),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(kBorderRadius8),
-              ),
-              child: GetBuilder<HomeController>(builder: (homeController) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      AppTexts.chooseAccountToPost,
-                      style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
-                    ),
-                    WidgetSpacer(
-                      height: 12.h,
-                    ),
-                    SizedBox(
-                      height: 70.h *
-                          (userController.allPagesList.length > 3
-                              ? 4
-                              : userController.allPagesList.length),
-                      width: Get.width,
-                      child: ListView.builder(
-                        physics: const ScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  homeController.createPostModel.value.typeId =
-                                      userController.allPagesList[index].user!.id!;
-                                },
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          CommonCacheNetworkLetter(
-                                            imgUrl:
-                                                userController.allPagesList[index].profileImage ??
-                                                    "",
-                                            height: 40.w,
-                                            width: 40.w,
-                                            errorImg: splitFullNameToFirstAndLastName(
-                                                userController.allPagesList[index].displayName ??
-                                                    ""),
-                                            isPending: index == 1 ? true : false,
-                                            secImage: index == 1 ? AppAssets.commentSvg : null,
-                                          ),
-                                          WidgetSpacer(
-                                            width: 16.w,
-                                          ),
-                                          Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                userController.allPagesList[index].displayName ??
-                                                    "",
-                                                style: AppTextStyle.bodyNormalRegular
-                                                    .copyWith(fontSize: 16.sp),
-                                              ),
-                                              if (userController
-                                                      .allPagesList[index].address?.isNotEmpty ??
-                                                  false)
-                                                SizedBox(
-                                                  width: Get.width / 2.3,
-                                                  child: Text(
-                                                    userController.allPagesList[index].address!,
-                                                    style: AppTextStyle.bodySmallRegular.copyWith(
-                                                        color: AppColors.generalSecondary),
-                                                    overflow: TextOverflow.ellipsis,
-                                                    maxLines: 1,
-                                                  ),
+          content: StatefulBuilder(builder: (context, setState) {
+            return GetBuilder<UserController>(builder: (userController) {
+              return Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(vertical: 0.h),
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(kBorderRadius8),
+                ),
+                child: GetBuilder<HomeController>(builder: (homeController) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        AppTexts.chooseAccountToPost,
+                        style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
+                      ),
+                      WidgetSpacer(
+                        height: 12.h,
+                      ),
+                      SizedBox(
+                        height: 70.h *
+                            (userController.allPagesList.length > 3
+                                ? 4
+                                : userController.allPagesList.length),
+                        width: Get.width,
+                        child: ListView.builder(
+                          physics: const ScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    homeController
+                                        .shareAsDataSetter(userController.allPagesList[index]);
+                                    setState(() {});
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            CommonCacheNetworkLetter(
+                                              imgUrl:
+                                                  userController.allPagesList[index].profileImage ??
+                                                      "",
+                                              height: 40.w,
+                                              width: 40.w,
+                                              errorImg: splitFullNameToFirstAndLastName(
+                                                  userController.allPagesList[index].displayName ??
+                                                      ""),
+                                              isPending: index == 1 ? true : false,
+                                              secImage: index == 1 ? AppAssets.commentSvg : null,
+                                            ),
+                                            WidgetSpacer(
+                                              width: 16.w,
+                                            ),
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              mainAxisAlignment: MainAxisAlignment.center,
+                                              children: [
+                                                Text(
+                                                  userController.allPagesList[index].displayName ??
+                                                      "",
+                                                  style: AppTextStyle.bodyNormalRegular
+                                                      .copyWith(fontSize: 16.sp),
                                                 ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                      CommonCheckboxButton(
-                                        svg: homeController.createPostModel.value.typeId !=
-                                                userController.allPagesList[index].user?.id
-                                            ? AppAssets.check
-                                            : AppAssets.checkEmpty,
-                                        showBorder: false,
-                                        fillColor: homeController.createPostModel.value.typeId !=
-                                                userController.allPagesList[index].user?.id
-                                            ? Colors.transparent
-                                            : AppColors.primary,
-                                        boxShape: BoxShape.circle,
-                                        splashRadius: 20,
-                                        height: 24.h,
-                                        width: 24.w,
-                                      )
-                                    ],
+                                                if (userController
+                                                        .allPagesList[index].address?.isNotEmpty ??
+                                                    false)
+                                                  SizedBox(
+                                                    width: Get.width / 2.3,
+                                                    child: Text(
+                                                      userController.allPagesList[index].address!,
+                                                      style: AppTextStyle.bodySmallRegular.copyWith(
+                                                          color: AppColors.generalSecondary),
+                                                      overflow: TextOverflow.ellipsis,
+                                                      maxLines: 1,
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                        CommonCheckboxButton(
+                                          svg: homeController.createPostModel.value.typeId !=
+                                                  userController.allPagesList[index].user?.id
+                                              ? AppAssets.checkEmpty
+                                              : AppAssets.check,
+                                          showBorder: false,
+                                          fillColor: homeController.createPostModel.value.typeId !=
+                                                  userController.allPagesList[index].user?.id
+                                              ? Colors.transparent
+                                              : AppColors.primary,
+                                          boxShape: BoxShape.circle,
+                                          splashRadius: 20,
+                                          height: 24.h,
+                                          width: 24.w,
+                                        )
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                              const CommonDivider(),
-                            ],
-                          );
-                        },
-                        itemCount: userController.allPagesList.length,
-                      ),
-                    )
-                  ],
-                );
-              }),
-            );
+                                const CommonDivider(),
+                              ],
+                            );
+                          },
+                          itemCount: userController.allPagesList.length,
+                        ),
+                      )
+                    ],
+                  );
+                }),
+              );
+            });
           }),
         ),
         barrierColor: AppColors.generalPrimary.withOpacity(0.6),

@@ -11,13 +11,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/profile_view_controller.dart';
+import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/helpers/hive_boxes.dart';
 import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/states_models/volunteer_work_types.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -157,7 +164,6 @@ isExpired(String? date, String? time) {
   if (time != null) {
     hM = time.split(":");
   }
-
   DateTime? expirationDate = DateTime(
       int.parse(yMD.isNotEmpty ? yMD.first : DateTime.now().year.toString()),
       int.parse(yMD.length > 1 ? yMD[1] : DateTime.now().month.toString()),
@@ -180,12 +186,13 @@ Future<Uri?> generateDynamicLink(String email) async {
       uriPrefix: "https://selectnelect.page.link",
       androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
-          appStoreId: "6451142362",
+          appStoreId: "6471562386",
           bundleId: "com.app.selectnelect",
           customScheme: "https://selectnelect.page.link/resetPassword",
           minimumVersion: "1"),
     );
-    final dynamicLink = await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
+    final dynamicLink = await FirebaseDynamicLinks.instance
+        .buildShortLink(dynamicLinkParams, shortLinkType: ShortDynamicLinkType.unguessable);
     log("dynamicLink.path => ${dynamicLink.shortUrl.path}");
     log("preview.path => ${dynamicLink.previewLink?.path}");
     if (kDebugMode) {
@@ -331,12 +338,13 @@ Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) a
       uriPrefix: "https://selectnelect.page.link",
       androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
-          appStoreId: "6451142362",
+          appStoreId: "6471562386",
           bundleId: "com.app.selectnelect",
           customScheme: "https://selectnelect.page.link/shareProfile",
           minimumVersion: "1"),
     );
-    final dynamicLink = await FirebaseDynamicLinks.instance.buildShortLink(dynamicLinkParams);
+    final dynamicLink = await FirebaseDynamicLinks.instance
+        .buildShortLink(dynamicLinkParams, shortLinkType: ShortDynamicLinkType.unguessable);
     log("dynamicLink.path => ${dynamicLink.shortUrl.path}");
     log("preview.path => ${dynamicLink.previewLink?.path}");
     if (kDebugMode) {
@@ -353,43 +361,138 @@ Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) a
 
 ///handle link data
 ///
-String? handleLinkData(PendingDynamicLinkData? data) {
-  final Uri? uri = data?.link;
-  if (uri != null) {
-    final queryParams = uri.queryParameters;
-    if (queryParams.isNotEmpty) {
-      String? userName = queryParams["email"];
-      // verify the username is parsed correctly
-      log("My users username is: $userName");
-      return userName;
-    }
-    return null;
+handleLinkData() async {
+  log("out if the if");
+  try {
+    await FirebaseDynamicLinks.instance.onLink.forEach((element) async {
+      log("getting dynamic data");
+      log("link => ${element.link.toString()}");
+      PendingDynamicLinkData? data = element;
+      final queryParams = data.link.queryParameters;
+      log("in else route of splash");
+      log("QUERY PARAMS => ${queryParams.toString()}");
+      log("QUERY PARAMS => ${data.link.queryParameters.toString()}");
+      log("QUERY PARAMS => ${data.link.queryParameters.toString()}");
+      if (queryParams['email'] != null) {
+        Get.offAllNamed(routeChangePassword, arguments: queryParams['email']);
+      } else if (queryParams['id'] != null && queryParams['pageType'] != null) {
+        switch (queryParams['pageType']) {
+          case "Politician":
+            {
+              Get.put(PoliticianController(isPrivateView: RxBool(false)));
+              Get.put(HomeController());
+              try {
+                log("id ${queryParams['id']}");
+                await Get.find<PoliticianController>()
+                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
+                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
+                    ?.then((value) => Get.toNamed(routeOnBoarding));
+              } catch (e) {
+                log("Exception in profile routing");
+              }
+              break;
+            }
+          case "Political Party":
+            {
+              Get.put(PoliticianController(isPrivateView: RxBool(false)));
+              Get.put(HomeController());
+              try {
+                log("id ${queryParams['id']}");
+                await Get.find<PoliticianController>()
+                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
+                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
+                    ?.then((value) => Get.toNamed(routeOnBoarding));
+              } catch (e) {
+                log("Exception in profile routing");
+              }
+              break;
+            }
+          case "Business":
+            {
+              Get.put(PoliticianController(isPrivateView: RxBool(false)));
+              Get.put(HomeController());
+              try {
+                log("id ${queryParams['id']}");
+                await Get.find<PoliticianController>()
+                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
+                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
+                    ?.then((value) => Get.toNamed(routeOnBoarding));
+              } catch (e) {
+                log("Exception in profile routing");
+              }
+              break;
+            }
+
+          case "User":
+            {
+              try {
+                Get.put(ProfileViewController());
+                await Get.find<ProfileViewController>().goToUserDetailsScreen(
+                    int.parse(queryParams['id']!),
+                    isPublicView: Get.isRegistered<UserController>() &&
+                        Get.find<UserController>().userModel.value.id.toString() !=
+                            queryParams['id']);
+              } catch (e) {
+                log("Exception in profile routing");
+              }
+              break;
+            }
+
+          case "Organization":
+            {
+              Get.put(PoliticianController(isPrivateView: RxBool(false)));
+              Get.put(HomeController());
+              try {
+                log("id ${queryParams['id']}");
+                await Get.find<PoliticianController>()
+                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
+                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
+                    ?.then((value) => Get.toNamed(routeOnBoarding));
+              } catch (e) {
+                log("Exception in profile routing");
+              }
+              break;
+            }
+        }
+      }
+    });
+  } catch (e) {
+    log("exception in dynamic link data => ${e.toString()}");
   }
-  return null;
 }
 
-///get dynamic link
+///check for user initial routing
 ///
-Future<String?> getDynamicLink() async {
-  PendingDynamicLinkData? data = await FirebaseDynamicLinks.instance.getInitialLink();
-  if (data != null) {
-    final queryParams = data.link.queryParameters;
-    if (queryParams.isNotEmpty) {
-      if (queryParams["email"] != null) {
-        String? userName = queryParams["email"];
-        log("My users username is: $userName");
-        return userName;
-      } else if (queryParams["id"] != null && queryParams["pagType"] != null) {
-        String? id = queryParams["id"];
-        String? pageType = queryParams["pageType"];
-        log("My users username is: $id");
-        log("My users username is: $pageType");
-        return id;
+checkForUserLoginRouting() {
+  Future.delayed(const Duration(milliseconds: 1000), () async {
+    final box = Boxes.getIsLogin();
+    bool? isLogin = box.get(AppTexts.hiveIsLogin);
+    if (isLogin != null && isLogin == true) {
+      bool navCheck = await Get.find<SplashController>().userIsLogin();
+      if (navCheck) {
+        Get.find<AppConfigController>().getCandidacyRelatedData();
+        Get.offAllNamed(routeDashboard);
+        if (Get.context != null) {
+          // await checkVersion(Get.context!);
+        }
+      }
+    } else {
+      final guestBox = Boxes.getIsGuest();
+      bool? isGuest = guestBox.get(AppTexts.hiveIsGuest);
+      if (isGuest != null && isGuest == true) {
+        bool navCheck = await Get.find<SplashController>().guestIsLogin();
+        if (navCheck) {
+          Get.find<AppConfigController>().getCandidacyRelatedData();
+          Get.offAllNamed(routeDashboard);
+          if (Get.context != null) {
+            // await checkVersion(Get.context!);
+          }
+        }
+      } else {
+        Get.offAllNamed(routeOnBoarding);
       }
     }
-    return null;
-  }
-  return null;
+  });
 }
 
 ///phone input formatters

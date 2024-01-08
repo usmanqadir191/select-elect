@@ -370,7 +370,7 @@ class FollowUnFollowDataController extends GetxController implements GetxService
     if (fromFollowers!) {
       Get.put(ProfileViewController());
       Get.find<ProfileViewController>().goToUserDetailsScreen(
-        following,
+        following.id!,
         isPublicView: true,
       );
     } else {
@@ -400,7 +400,7 @@ class FollowUnFollowDataController extends GetxController implements GetxService
       } else {
         Get.put(ProfileViewController());
         Get.find<ProfileViewController>().goToUserDetailsScreen(
-          following,
+          following.id!,
           isPublicView: true,
         );
       }

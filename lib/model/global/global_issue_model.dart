@@ -26,16 +26,11 @@ class GlobalIssueModel {
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     peopleCount = json['users_count'] ?? 0;
-    if (json['position_description'] != null && json['position_description'].runtimeType == List) {
-      issueDescription = IssueDescription.fromJson(json['position_description']);
-    } else if (json['position_issue_description'] != null &&
-        json['position_issue_description'].runtimeType == List) {
-      if (json['position_issue_description'].isNotEmpty) {
-        issueDescription = IssueDescription.fromJson(json['position_issue_description'][0]);
-      }
+    if (json['general_issue_description'] != null) {
+      issueDescription = IssueDescription.fromJson(json['general_issue_description']);
     }
-    if (json['position_issue_order'] != null) {
-      positionIssueOrder = PositionIssueOrder.fromJson(json['position_issue_order']);
+    if (json['general_issue_order'] != null) {
+      positionIssueOrder = PositionIssueOrder.fromJson(json['general_issue_order']);
     }
   }
 

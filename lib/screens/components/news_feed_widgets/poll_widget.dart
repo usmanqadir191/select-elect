@@ -7,8 +7,7 @@ class PollWidget extends StatelessWidget {
   final GlobalTimelineModel globalTimelineModel;
   final Function(PollOption) onVote;
 
-  const PollWidget(
-      {super.key, required this.globalTimelineModel, required this.onVote});
+  const PollWidget({super.key, required this.globalTimelineModel, required this.onVote});
 
   @override
   Widget build(BuildContext context) {

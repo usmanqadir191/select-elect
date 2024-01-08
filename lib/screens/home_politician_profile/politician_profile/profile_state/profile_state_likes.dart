@@ -92,7 +92,7 @@ class ProfileStateLikes extends StatelessWidget {
                             Get.find<ProfileViewController>()
                                 .goToUserDetailsScreen(
                               statesController.statisticsData.last
-                                  .likers![index].followerable!,
+                                  .likers![index].followerable!.id!,
                               isPublicView: true,
                             );
                           },

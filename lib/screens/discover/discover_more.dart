@@ -621,7 +621,7 @@ class DiscoverMore extends StatelessWidget {
                                                               .goToUserDetailsScreen(
                                                                   discoverSearchController
                                                                           .suggestedUsersListing![
-                                                                      index],
+                                                                      index].id!,
                                                                   isPublicView: true);
                                                         },
                                                         followOnTap: () {

@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
@@ -46,8 +49,7 @@ class LikedListing extends StatelessWidget {
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController.postStatisticsData.last.likers?.isEmpty ??
-                true)
+            else if (postStatisticsController.postStatisticsData.last.likers?.isEmpty ?? true)
               const Expanded(
                 child: Center(
                   child: NoDataFound(
@@ -56,16 +58,12 @@ class LikedListing extends StatelessWidget {
                   ),
                 ),
               )
-            else if (postStatisticsController
-                    .postStatisticsData.last.likers?.isNotEmpty ??
-                false)
+            else if (postStatisticsController.postStatisticsData.last.likers?.isNotEmpty ?? false)
               Expanded(
                 child: ListView.builder(
-                    controller: postStatisticsController
-                        .postStatisticsData.last.likersScrollController,
-                    itemCount: postStatisticsController
-                            .postStatisticsData.last.likers?.length ??
-                        0,
+                    controller:
+                        postStatisticsController.postStatisticsData.last.likersScrollController,
+                    itemCount: postStatisticsController.postStatisticsData.last.likers?.length ?? 0,
                     shrinkWrap: false,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -82,23 +80,38 @@ class LikedListing extends StatelessWidget {
                               .postStatisticsData.last.likers?[index].address,
                           onPressed: () {
                             Get.put(ProfileViewController());
-                            Get.find<ProfileViewController>()
-                                .goToUserDetailsScreen(
-                                    postStatisticsController
-                                        .postStatisticsData.last.likers![index],
-                                    isPublicView: postStatisticsController
-                                                .postStatisticsData
-                                                .last
-                                                .likers![index]
-                                                .id !=
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id
-                                        ? true
-                                        : false);
+                            Get.find<ProfileViewController>().goToUserDetailsScreen(
+                                postStatisticsController.postStatisticsData.last.likers![index].id!,
+                                isPublicView: postStatisticsController
+                                            .postStatisticsData.last.likers![index].id !=
+                                        Get.find<UserController>().userModel.value.id
+                                    ? true
+                                    : false);
                           },
-                          onFollowTap: () {},
+                          unfollowOnTap:
+                              postStatisticsController.postStatisticsData.last.likers![index].id !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? () {
+                                      followUnFollowDataController.followUnFollowOnTap(
+                                          postStatisticsController
+                                              .postStatisticsData.last.likers![index],
+                                          FollowablePlaces.postCommentsLikesListing,
+                                          pageType: PageTypeEnums.User,
+                                          isGeneralSearch: false);
+                                    }
+                                  : null,
+                          onFollowTap:
+                              postStatisticsController.postStatisticsData.last.likers![index].id !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? () {
+                                      followUnFollowDataController.followUnFollowOnTap(
+                                          postStatisticsController
+                                              .postStatisticsData.last.likers![index],
+                                          FollowablePlaces.postCommentsLikesListing,
+                                          pageType: PageTypeEnums.User,
+                                          isGeneralSearch: false);
+                                    }
+                                  : null,
                         ),
                       );
                     }),

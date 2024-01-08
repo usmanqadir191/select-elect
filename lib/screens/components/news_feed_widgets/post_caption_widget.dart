@@ -29,34 +29,30 @@ class PostCaptionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (isIssue == true)
-          WidgetSpacer(
-            height: 4.h,
-          ),
         if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
-          GestureDetector(
-            onTap: issue != null
-                ? () {
-                    Get.find<IssuesController>().goToIssueDetailScreen(issue!);
-                  }
-                : null,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
-              decoration: BoxDecoration(
-                color: AppColors.stateWarning500,
-                borderRadius: BorderRadius.circular(100.r),
-              ),
-              child: Text(
-                issue?.title ?? "",
-                style: AppTextStyle.captionMedium,
+          Padding(
+            padding: EdgeInsets.only(bottom: (description?.isNotEmpty ?? false) ? 8.h : 0),
+            child: GestureDetector(
+              onTap: issue != null
+                  ? () {
+                      Get.find<IssuesController>().goToIssueDetailScreen(issue!);
+                    }
+                  : null,
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+                decoration: BoxDecoration(
+                  color: AppColors.stateWarning500,
+                  borderRadius: BorderRadius.circular(100.r),
+                ),
+                child: Text(
+                  issue?.title ?? "",
+                  style: AppTextStyle.captionMedium,
+                ),
               ),
             ),
-          ),
-        if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
-          WidgetSpacer(
-            height: 8.h,
           ),
         Row(
           mainAxisAlignment: MainAxisAlignment.start,

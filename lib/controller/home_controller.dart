@@ -29,6 +29,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
@@ -221,14 +222,46 @@ class HomeController extends GetxController
     update();
   }
 
+  ///share as setter function
+  ///
+  shareAsDataSetter(page.Page page) {
+    createPostModel.value.postAs = page;
+    createPostModel.value.typeId = page.user!.id!;
+    update();
+    if (page.pageableType == PageTypeEnums.Politician.name) {
+      createPostModel.value.pageType = PageTypeEnums.Politician;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.PoliticianTimeline;
+    } else if (page.pageableType == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+      createPostModel.value.pageType = PageTypeEnums.Political_Party;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.PartyTimeline;
+    } else if (page.pageableType == PageTypeEnums.Business.name) {
+      createPostModel.value.pageType = PageTypeEnums.Business;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.BusinessTimeline;
+    } else if (page.pageableType == PageTypeEnums.Organization.name) {
+      createPostModel.value.pageType = PageTypeEnums.Organization;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.PartyTimeline;
+    } else if (page.pageableType == PageTypeEnums.User.name) {
+      createPostModel.value.pageType = PageTypeEnums.User;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.PoliticianTimeline;
+    } else if (page.pageableType == PageTypeEnums.Event.name) {
+      createPostModel.value.pageType = PageTypeEnums.Event;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.EventTimeline;
+    } else if (page.pageableType == PageTypeEnums.Issue.name) {
+      createPostModel.value.pageType = PageTypeEnums.Issue;
+      createPostModel.value.timelineTypeEnum = TimelineTypeEnums.IssueTimeline;
+    }
+  }
+
   ///dataAssignmentToShareAPost
   ///
   sharePostDataAssignment(GlobalTimelineModel? timelineModel, TimelineTypeEnums timelineTypeEnum) {
+    createPostModel.value = CreatePostModel();
     createPostModel.value.parentPost = timelineModel;
     createPostModel.value.showCreatedBy = true;
     createPostModel.value.typeId = Get.find<UserController>().userModel.value.id;
     createPostModel.value.parentPostTimeline = timelineTypeEnum;
     createPostModel.value.timelineTypeEnum = TimelineTypeEnums.UserTimeline;
+    createPostModel.value.pageType = PageTypeEnums.User;
     update();
   }
 
@@ -1276,7 +1309,8 @@ class HomeController extends GetxController
   ///add created post to news feed and creator's timeline
   ///
   addPostToPagesOrUserTimeline(CreatePostModel postModel, GlobalTimelineModel globalTimelineModel) {
-    if (postModel.pageType == PageTypeEnums.Politician) {
+    if (postModel.pageType == PageTypeEnums.Politician &&
+        Get.isRegistered<PoliticianController>()) {
       Get.find<PoliticianController>().politicianDetailList.last.timelineListing ??= [];
       Get.find<PoliticianController>()
           .politicianDetailList
@@ -1286,22 +1320,25 @@ class HomeController extends GetxController
       Get.find<PoliticianController>().update();
 
       ///adding post to politician details
-    } else if (postModel.pageType == PageTypeEnums.Political_Party ||
-        postModel.pageType == PageTypeEnums.Organization) {
+    } else if ((postModel.pageType == PageTypeEnums.Political_Party ||
+            postModel.pageType == PageTypeEnums.Organization) &&
+        Get.isRegistered<PartyController>()) {
       Get.find<PartyController>().timelineListing ??= [];
       Get.find<PartyController>().timelineListing?.insert(0, globalTimelineModel);
       Get.find<PartyController>().myTimelineListing?.insert(0, globalTimelineModel);
       Get.find<PartyController>().update();
 
       ///adding post to politician details
-    } else if (postModel.pageType == PageTypeEnums.Business) {
+    } else if (postModel.pageType == PageTypeEnums.Business &&
+        Get.isRegistered<VendorController>()) {
       Get.find<VendorController>().timelinePosts ??= [];
       Get.find<VendorController>().timelinePosts?.insert(0, globalTimelineModel);
       Get.find<VendorController>().myTimelineListing?.insert(0, globalTimelineModel);
       Get.find<VendorController>().update();
 
       ///adding post to politician details
-    } else if (postModel.pageType == PageTypeEnums.User) {
+    } else if (postModel.pageType == PageTypeEnums.User &&
+        Get.isRegistered<ProfileViewController>()) {
       ///adding post to user details
       if (Get.isRegistered<ProfileViewController>() &&
           Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
@@ -1319,10 +1356,9 @@ class HomeController extends GetxController
               .mediaListing!
               .addAll(globalTimelineModel.postMedia as Iterable<Medias>);
         }
-
         Get.find<ProfileViewController>().update();
       }
-    } else if (postModel.pageType == PageTypeEnums.Event) {
+    } else if (postModel.pageType == PageTypeEnums.Event && Get.isRegistered<EventController>()) {
       ///adding post to event timeline
       if (Get.isRegistered<EventController>() &&
           Get.find<EventController>().eventsDetails.isNotEmpty) {
@@ -1331,7 +1367,7 @@ class HomeController extends GetxController
         eventController.eventsDetails.last.eventTimeline!.insert(0, globalTimelineModel);
         eventController.update();
       }
-    } else if (postModel.pageType == PageTypeEnums.Issue) {
+    } else if (postModel.pageType == PageTypeEnums.Issue && Get.isRegistered<IssuesController>()) {
       ///adding post to event timeline
       if (Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
         IssuesController issuesController = Get.find<IssuesController>();

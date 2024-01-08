@@ -145,8 +145,9 @@ class ProfileStateFollowers extends StatelessWidget {
                                     ? statesController.statisticsData.last.followers![index]
                                     : statesController.statisticsData.last.followings![index]);
                           },
-                          onFollowTap: statesController.statisticsData.last.followers![index].id !=
-                                  Get.find<UserController>().userModel.value.id
+                          onFollowTap: isFollowers! &&
+                                  statesController.statisticsData.last.followers![index].id !=
+                                      Get.find<UserController>().userModel.value.id
                               ? () {
                                   if (isFollowers!) {
                                     UserGlobal user =
@@ -157,21 +158,26 @@ class ProfileStateFollowers extends StatelessWidget {
                                   }
                                 }
                               : null,
-                          unfollowOnTap:
-                              statesController.statisticsData.last.followers![index].id !=
+                          unfollowOnTap: isFollowers! &&
+                                  statesController.statisticsData.last.followers![index].id !=
                                       Get.find<UserController>().userModel.value.id
+                              ? () {
+                                  followUnFollowDataController.followUnFollowOnTap(
+                                      statesController.statisticsData.last.followers![index],
+                                      FollowablePlaces.userFollowersListing,
+                                      pageType: PageTypeEnums.User,
+                                      isGeneralSearch: false);
+                                }
+                              : (statesController.statisticsData.last.followings?.isNotEmpty ??
+                                          false) &&
+                                      statesController.statisticsData.last.followings![index].id !=
+                                          Get.find<UserController>().userModel.value.id
                                   ? () {
-                                      if (isFollowers!) {
-                                        UserGlobal user =
-                                            statesController.statisticsData.last.followers![index];
-                                        followUnFollowDataController.followUnFollowOnTap(
-                                            user, FollowablePlaces.userFollowersListing,
-                                            pageType: PageTypeEnums.User, isGeneralSearch: false);
-                                      } else {
+                                      {
                                         followUnFollowDataController.followUnFollowOnTap(
                                             statesController.statisticsData.last.followings![index],
                                             FollowablePlaces.userFollowersListing,
-                                            pageType: PageTypeEnums.Politician,
+                                            pageType: PageTypeEnums.User,
                                             isGeneralSearch: false);
                                       }
                                     }

@@ -4,11 +4,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
@@ -243,13 +246,18 @@ class SharePostScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           UserAvatar(
-                            radius: 20.r,
-                          ),
+                              radius: 20.r,
+                              imagePath: homeController.createPostModel.value.postAs == null
+                                  ? Get.find<UserController>().userModel.value.profileImage
+                                  : (homeController.createPostModel.value.postAs?.profileImage ??
+                                      "")),
                           WidgetSpacer(
                             width: 16.w,
                           ),
                           Text(
-                            "Cory Skinner",
+                            homeController.createPostModel.value.postAs == null
+                                ? ("${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName ?? ""}")
+                                : homeController.createPostModel.value.postAs?.displayName ?? "",
                             style: AppTextStyle.bodyNormalRegular
                                 .copyWith(color: AppColors.generalPrimary, fontSize: 14.sp),
                           )
@@ -268,36 +276,57 @@ class SharePostScreen extends StatelessWidget {
                 height: 16.h,
               ),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    AppTexts.associateWithIssue,
-                    style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppTexts.associateWithIssue,
+                        style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                      ),
+                      GestureDetector(
+                          onTap: () async {
+                            await homeController.toolTipController.showTooltip();
+                          },
+                          child: SuperTooltip(
+                            popupDirection: TooltipDirection.up,
+                            backgroundColor: AppColors.generalPrimary,
+                            controller: homeController.toolTipController,
+                            sigmaX: 0.0,
+                            sigmaY: 0.0,
+                            barrierColor: Colors.transparent,
+                            shadowColor: Colors.transparent,
+                            borderRadius: 8.r,
+                            arrowLength: 10.h,
+                            arrowTipDistance: 16.h,
+                            arrowBaseWidth: 18.w,
+                            left: 16.w,
+                            right: 56.w,
+                            content: Text(AppTexts.anIssueIsLikeATagToKeepPost,
+                                softWrap: true,
+                                style:
+                                    AppTextStyle.bodySmallRegular.copyWith(color: AppColors.white)),
+                            child: Container(
+                                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                                child: SvgPicture.asset(AppAssets.interrogationSvg)),
+                          )),
+                    ],
                   ),
-                  GestureDetector(
-                      onTap: () async {
-                        await homeController.toolTipController.showTooltip();
-                      },
-                      child: SuperTooltip(
-                        popupDirection: TooltipDirection.up,
-                        backgroundColor: AppColors.generalPrimary,
-                        controller: homeController.toolTipController,
-                        sigmaX: 0.0,
-                        sigmaY: 0.0,
-                        barrierColor: Colors.transparent,
-                        shadowColor: Colors.transparent,
-                        borderRadius: 8.r,
-                        arrowLength: 10.h,
-                        arrowTipDistance: 16.h,
-                        arrowBaseWidth: 18.w,
-                        left: 16.w,
-                        right: 56.w,
-                        content: Text(AppTexts.anIssueIsLikeATagToKeepPost,
-                            softWrap: true,
-                            style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.white)),
-                        child: Container(
-                            margin: EdgeInsets.symmetric(horizontal: 4.w),
-                            child: SvgPicture.asset(AppAssets.interrogationSvg)),
-                      )),
+                  if (homeController.createPostModel.value.pageType != PageTypeEnums.Issue)
+                    if (homeController.createPostModel.value.globalIssueModel != null)
+                      SizedBox(
+                        height: 22.h,
+                        width: 22.w,
+                        child: IconButton(
+                          icon: SvgPicture.asset(AppAssets.cross),
+                          onPressed: () {
+                            homeController.createPostModel.value.globalIssueModel = null;
+                            homeController.update();
+                          },
+                          padding: EdgeInsets.zero,
+                        ),
+                      )
                 ],
               ),
               WidgetSpacer(
@@ -315,19 +344,31 @@ class SharePostScreen extends StatelessWidget {
                   style: AppTextStyle.bodyNormalRegular
                       .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                 ),
-                items: issueDummy.map((key) {
-                  return DropdownMenuItem<String>(
-                    value: key,
+                items: (homeController.createPostModel.value.timelineTypeEnum ==
+                                TimelineTypeEnums.IssueTimeline &&
+                            homeController.createPostModel.value.globalIssueModel != null
+                        ? [homeController.createPostModel.value.globalIssueModel!]
+                        : Get.find<IssuesController>().issuesDropDownListing)
+                    .map((value) {
+                  return DropdownMenuItem<GlobalIssueModel>(
+                    value: value,
                     child: Text(
-                      key,
+                      value.title!,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTextStyle.bodyNormalRegular,
                     ),
                   );
                 }).toList(),
-                onChanged: (dynamic value) {
-                  return null;
+                onChanged: (value) {
+                  homeController.createPostModel.value.globalIssueModel = value;
+                  homeController.update();
+                  return;
+                },
+                onSaved: (value) {
+                  homeController.createPostModel.value.globalIssueModel = value;
+                  homeController.update();
+                  return;
                 },
               ),
               WidgetSpacer(

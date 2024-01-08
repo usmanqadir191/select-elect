@@ -39,8 +39,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FirebaseDynamicLinksCustomDomains</key>
 	<array>
-		<string>https://selectelectstagging.page.link</string>
-		<string>https://selectelectstagging.page.link</string>
+		<string>https://selectnelect.page.link</string>
+		<string>http://selectnelect.page.link</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

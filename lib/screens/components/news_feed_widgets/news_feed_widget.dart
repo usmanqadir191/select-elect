@@ -221,42 +221,38 @@ class NewsFeedWidget extends StatelessWidget {
                         )
                       ],
                     ),
+                  WidgetSpacer(
+                    height: 12.h,
+                  ),
                   if (globalTimelineModel?.pollModel != null)
-                    Column(
-                      children: [
-                        WidgetSpacer(
-                          height: globalTimelineModel?.user?.page != null ? 4.h : 6.h,
-                        ),
-                        PollWidget(
-                          globalTimelineModel: globalTimelineModel!,
-                          onVote: onVote!,
-                        ),
-                      ],
+                    PollWidget(
+                      globalTimelineModel: globalTimelineModel!,
+                      onVote: onVote!,
                     )
                   else
                     Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (globalTimelineModel?.description?.isNotEmpty ?? false)
-                          WidgetSpacer(
-                            height: globalTimelineModel?.pollModel != null ? 12.h : 9.h,
+                        Padding(
+                          padding: EdgeInsets.only(
+                              bottom: ((globalTimelineModel?.postMedia?.isNotEmpty ?? false) &&
+                                      (globalTimelineModel?.description?.isNotEmpty ?? false))
+                                  ? 12.h
+                                  : 0),
+                          child: PostCaptionWidget(
+                            isIssue: globalTimelineModel?.issueId != null && isIssue!,
+                            issue: globalTimelineModel?.issueId != null
+                                ? Get.find<IssuesController>()
+                                    .getIssueObjectFromIssueId(globalTimelineModel!.issueId!)
+                                : null,
+                            description: globalTimelineModel?.description,
+                            readLessOnTap: captionReadLessOnTap,
+                            isExpanded: globalTimelineModel?.isExpanded,
+                            readMoreOnTap: captionReadMoreOnTap,
                           ),
-                        PostCaptionWidget(
-                          isIssue: globalTimelineModel?.issueId != null && isIssue!,
-                          issue: globalTimelineModel?.issueId != null
-                              ? Get.find<IssuesController>()
-                                  .getIssueObjectFromIssueId(globalTimelineModel!.issueId!)
-                              : null,
-                          description: globalTimelineModel?.description,
-                          readLessOnTap: captionReadLessOnTap,
-                          isExpanded: globalTimelineModel?.isExpanded,
-                          readMoreOnTap: captionReadMoreOnTap,
                         ),
-                        if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-                          WidgetSpacer(
-                            height: (globalTimelineModel?.description?.isNotEmpty ?? false)
-                                ? 12.h
-                                : 9.h,
-                          ),
                         if (globalTimelineModel?.parentPost != null)
                           returnParentPost(globalTimelineModel!),
                         if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
@@ -382,7 +378,7 @@ class NewsFeedWidget extends StatelessWidget {
   goToProfileDetailsFromPosts() {
     if (globalTimelineModel?.user?.pageId == null) {
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!,
+      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!.id!,
           isPublicView:
               globalTimelineModel!.user!.id != Get.find<UserController>().userModel.value.id!
                   ? true
@@ -434,7 +430,7 @@ class NewsFeedWidget extends StatelessWidget {
 
   returnParentPost(GlobalTimelineModel globalTimelineModel) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10.h),
+      padding: EdgeInsets.only(bottom: 3.h,top: 12.h),
       child: NewsFeedWidget(
         index: index,
         fromProfile: true,
