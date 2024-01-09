@@ -697,6 +697,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         localCreateProduct.value.productName!.isNotEmpty &&
         localCreateProduct.value.categoryName != null &&
         localCreateProduct.value.categoryName!.isNotEmpty &&
+        localCreateProduct.value.price != null &&
         localCreateProduct.value.price.toString().isNotEmpty &&
         localCreateProduct.value.productMedia != null &&
         localCreateProduct.value.productMedia!.isNotEmpty) {

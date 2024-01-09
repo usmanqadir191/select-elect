@@ -45,6 +45,7 @@ class MeetingController extends GetxController {
   GlobalKey<FormState> createMeetingFormKey = GlobalKey();
   RxBool isPrivate = false.obs;
   TextEditingController searchKeyword = TextEditingController();
+  RxBool meetingDetailSeeMore = false.obs;
 
   @override
   void onInit() {
@@ -286,6 +287,11 @@ class MeetingController extends GetxController {
     });
   }
 
+  updateMeetingDetailSeeMore(bool value) {
+    meetingDetailSeeMore.value = value;
+    update();
+  }
+
 /*
 
 \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
@@ -329,6 +335,7 @@ class MeetingController extends GetxController {
     String? userId,
   }) async {
     try {
+      log("asas");
       if (updatePage == true) {
         meetingPagination.currentPage = meetingPagination.currentPage! + 1;
       }

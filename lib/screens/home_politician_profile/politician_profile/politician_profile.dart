@@ -15,7 +15,6 @@ import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_d
 import 'package:select_elect/controller/local_data_Controllers/like_unlike_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/volunteers_data_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';

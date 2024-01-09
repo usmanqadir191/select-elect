@@ -1,6 +1,4 @@
-import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -29,7 +27,6 @@ class DetailScreenTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MeetingController>(builder: (meetingController) {
-      log("--->${meetingController.meetingDetails!.attachments}");
       return SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -222,13 +219,13 @@ class DetailScreenTab extends StatelessWidget {
                             ? 1
                             : 0.260,
                         text: meetingController.meetingDetails?.description,
-                        isExpanded: false,
+                        isExpanded: meetingController.meetingDetailSeeMore.value,
                         mainTextStyle: AppTextStyle.bodyNormalRegular,
                         onTap: () {
-                          //homeController.updatePoliticianAboutSeeMore(true);
+                          meetingController.updateMeetingDetailSeeMore(true);
                         },
                         lessOnTap: () {
-                          //homeController.updatePoliticianAboutSeeMore(false);
+                          meetingController.updateMeetingDetailSeeMore(false);
                         },
                       ),
                     WidgetSpacer(
@@ -260,7 +257,11 @@ class DetailScreenTab extends StatelessWidget {
                               previewOnTap: () {
                                 ///TODO of meeting media preview
                               },
-                              onTap: () async {},
+                              onTap: () async {
+                                downloadMediaToDevice(meetingController.meetingDetails!.attachments!
+                                    .map((e) => addBaseUrlToImagePath(e.mediaPath.toString()))
+                                    .toList());
+                              },
                             );
                           },
                           itemCount: meetingController.meetingDetails?.attachments?.length ?? 0),

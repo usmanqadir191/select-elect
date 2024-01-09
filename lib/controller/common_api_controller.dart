@@ -911,6 +911,11 @@ class CommonApiController extends GetxController implements GetxService {
       if (generalResponseModel?.status?.success == true) {
         Get.find<PostSynchronizationController>()
             .postCommentsOnOffChangeEffect(postId, timelineTypeEnum, commentStatus);
+        if (commentStatus == 0) {
+          Util.showToast(AppTexts.commentsTurnedOff);
+        } else {
+          Util.showToast(AppTexts.commentTurnOn);
+        }
         Util.dismiss();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&

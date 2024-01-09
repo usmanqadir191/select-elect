@@ -369,10 +369,11 @@ class FollowUnFollowDataController extends GetxController implements GetxService
   ///
   goToDetailsScreens(bool? fromFollowers, UserGlobal following) {
     if (fromFollowers!) {
+      ///Todo :- following.id == Get.find<UserController>().userModel.value.id (verify this)
       Get.put(ProfileViewController());
       Get.find<ProfileViewController>().goToUserDetailsScreen(
         following.id!,
-        isPublicView: true,
+        isPublicView: following.id == Get.find<UserController>().userModel.value.id ? false : true,
       );
     } else {
       if (following.pageId != null && following.page?.pageableId != null) {

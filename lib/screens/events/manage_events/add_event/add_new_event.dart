@@ -13,6 +13,7 @@ import 'package:select_elect/screens/components/custom_stepper.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_basic_info.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_cover.dart';
 import 'package:select_elect/screens/events/manage_events/add_event/event_schedule.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class AddNewEvent extends StatelessWidget {
@@ -67,6 +68,7 @@ class AddNewEvent extends StatelessWidget {
                                   eventController.currentStep.value == 2) {
                                 if (eventController.currentStep.value == 1) {
                                   if (eventController.validateEventDetailsForm()) {
+                                    closeKeyBoard(context);
                                     if (eventController.addressSearchController.text.isEmpty) {
                                       Util.showErrorSnackBar(AppTexts.addressIsRequired);
                                     } else {
@@ -75,6 +77,7 @@ class AddNewEvent extends StatelessWidget {
                                     }
                                   }
                                 } else if (eventController.currentStep.value == 2) {
+                                  closeKeyBoard(context);
                                   if (eventController.validateEventScheduleForm()) {
                                     GeneralResponseModel? response =
                                         await eventController.createNewEvent(
@@ -90,6 +93,7 @@ class AddNewEvent extends StatelessWidget {
                                 }
                               }
                             } else {
+                              closeKeyBoard(context);
                               GeneralResponseModel? response =
                                   await eventController.uploadProfileAndBannerImagesRequest(
                                       eventController.localAddEvent.value);

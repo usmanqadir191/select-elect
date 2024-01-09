@@ -6,7 +6,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PostCaptionWidget extends StatelessWidget {
   final bool? isIssue;

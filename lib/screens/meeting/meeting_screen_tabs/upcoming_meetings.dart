@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/meeting_widget/common_meeting_tile.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -39,7 +40,9 @@ class UpcomingMeeting extends StatelessWidget {
                   refreshOnTap: () async {
                     meetingController.upComingMeetings = null;
                     meetingController.update();
-                    await meetingController.getUserInvitedMeetingsListing();
+                    await meetingController.getMeetingListApi(
+                        userId:
+                            Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString());
                   },
                 ),
               )

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -64,7 +62,6 @@ class UserProfileStateEndorsed extends StatelessWidget {
                             : (statesController.statisticsData.last.endorsedList?.length ?? 0),
                         physics: const BouncingScrollPhysics(),
                         itemBuilder: (context, index) {
-                          log("dataa->${statesController.statisticsData.last.endorsedList?[index].endorsedTo?[0].pivot?.toJson()}");
                           if (index == statesController.statisticsData.last.endorsedList?.length) {
                             return Padding(
                               padding: EdgeInsets.only(bottom: 40.h),
@@ -104,7 +101,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                         PageTypeEnums.Politician.name) {
                                       Get.put(PoliticianController(isPrivateView: false.obs));
                                       Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
-                                        false,
+                                        true,
                                         statesController.statisticsData.last.endorsedList![index]
                                             .page!.pageableId!,
                                       );

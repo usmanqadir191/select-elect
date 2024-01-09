@@ -16,6 +16,7 @@ class CommonDiscoverCard extends StatelessWidget {
   final Function()? onTap;
   final int? isFollowed;
   final Function()? followOnTap;
+  final bool? showFollowButton;
 
   const CommonDiscoverCard({
     super.key,
@@ -29,6 +30,7 @@ class CommonDiscoverCard extends StatelessWidget {
     this.onTap,
     this.followOnTap,
     this.isFollowed = 0,
+    this.showFollowButton = true,
   });
 
   @override
@@ -72,13 +74,10 @@ class CommonDiscoverCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (isPolitician &&
-                                partyName != "" &&
-                                partyName != null)
+                            if (isPolitician && partyName != "" && partyName != null)
                               Text(
                                 partyName ?? "",
-                                style: AppTextStyle.captionBold
-                                    .copyWith(color: AppColors.primary),
+                                style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -100,17 +99,15 @@ class CommonDiscoverCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (followOnTap != null)
-                  MainButton(
-                    title:
-                        isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
-                    isActive: true,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                    titleStyle: AppTextStyle.bodySmallBold
-                        .copyWith(color: AppColors.background),
-                    onTap: followOnTap,
-                  ),
+                if (showFollowButton == true)
+                  if (followOnTap != null)
+                    MainButton(
+                      title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
+                      isActive: true,
+                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                      titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
+                      onTap: followOnTap,
+                    ),
               ],
             ),
             if (about != null)

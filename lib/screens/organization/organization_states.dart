@@ -119,12 +119,13 @@ class OrganizationStats extends StatelessWidget {
               ),
 
               ///endorsements count and on tap
-              Expanded(
-                child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: endorsedOnTap,
-                    child: commonStateCount(AppTexts.endorsed, endorsements)),
-              ),
+              ///Todo --- Endorsed Remove
+              // Expanded(
+              //   child: GestureDetector(
+              //       behavior: HitTestBehavior.opaque,
+              //       onTap: endorsedOnTap,
+              //       child: commonStateCount(AppTexts.endorsed, endorsements)),
+              // ),
 
               ///endorsed count and on tap
               Expanded(

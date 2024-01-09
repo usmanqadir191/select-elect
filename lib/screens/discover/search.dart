@@ -66,6 +66,11 @@ class SearchScreen extends StatelessWidget {
                 }
               },
               filled: true),
+          onLeadingTap: () {
+            searchController.searchController.clear();
+            searchController.update();
+            Get.back();
+          },
           elevation: 0,
           scrollUnderElevation: 3.0,
           actions: [

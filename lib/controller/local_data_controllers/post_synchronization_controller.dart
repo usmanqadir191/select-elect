@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -181,6 +182,8 @@ class PostSynchronizationController extends GetxController implements GetxServic
       postCommentsOnOffEffectOnBusinessTimeline(postId, commentStatus);
     } else if (timelineTypeEnum == TimelineTypeEnums.EventTimeline) {
       postCommentsOnOffEffectOnEventTimeline(postId, commentStatus);
+    } else if (timelineTypeEnum == TimelineTypeEnums.IssueTimeline) {
+      postCommentsOnOffEffectOnIssuesTimeline(postId, commentStatus);
     }
     postCommentsOnOffEffectOnNewsFeedPosts(postId, commentStatus);
   }
@@ -282,6 +285,20 @@ class PostSynchronizationController extends GetxController implements GetxServic
           profileViewController.update();
           return true;
         });
+        return true;
+      });
+    }
+  }
+
+  postCommentsOnOffEffectOnIssuesTimeline(int postId, int commentStatus) {
+    if (Get.isRegistered<IssuesController>()) {
+      IssuesController issuesController = Get.find<IssuesController>();
+      issuesController.issueDetailsList.last.issueTimeline
+          ?.where((postData) => postData.id == postId)
+          .every((innerLevelPost) {
+        innerLevelPost.commentStatus = commentStatus;
+        issuesController.update();
+
         return true;
       });
     }

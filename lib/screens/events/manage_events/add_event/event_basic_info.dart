@@ -192,6 +192,7 @@ class EventBasicInfo extends StatelessWidget {
                               TextPosition(offset: prediction.description?.length ?? 0));
                       eventController.update();
                     },
+
                     showError: true,
                     itemBuilder: (context, index, Prediction prediction) {
                       return Container(

@@ -158,14 +158,21 @@ class PoliticianStats extends StatelessWidget {
                         behavior: HitTestBehavior.opaque,
                         child: commonStateCount(AppTexts.endorsements, endorsements)),
                   ),
+                  // if (isPrivateView!)
+                  //
+                  //   ///endorsed count and on tap
+                  //   Expanded(
+                  //     child: GestureDetector(
+                  //         onTap: endorseByOnTap,
+                  //         behavior: HitTestBehavior.opaque,
+                  //         child: commonStateCount(AppTexts.endorsed, endorsedCount)),
+                  //   ),
                   if (isPrivateView!)
-
-                    ///endorsed count and on tap
                     Expanded(
                       child: GestureDetector(
-                          onTap: endorseByOnTap,
+                          onTap: isPrivateView! ? likesOnTap : null,
                           behavior: HitTestBehavior.opaque,
-                          child: commonStateCount(AppTexts.endorsed, endorsedCount)),
+                          child: commonStateCount(AppTexts.likes, likes)),
                     ),
 
                   if (!isPrivateView!)
@@ -201,12 +208,12 @@ class PoliticianStats extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     ///likes private view count and on tap
-                    Expanded(
-                      child: GestureDetector(
-                          onTap: isPrivateView! ? likesOnTap : null,
-                          behavior: HitTestBehavior.opaque,
-                          child: commonStateCount(AppTexts.likes, likes)),
-                    ),
+                    // Expanded(
+                    //   child: GestureDetector(
+                    //       onTap: isPrivateView! ? likesOnTap : null,
+                    //       behavior: HitTestBehavior.opaque,
+                    //       child: commonStateCount(AppTexts.likes, likes)),
+                    // ),
 
                     ///volunteeres private view count and on tap
 
@@ -218,6 +225,7 @@ class PoliticianStats extends StatelessWidget {
                       ),
                     ),
 
+                    const Expanded(child: SizedBox()),
                     const Expanded(child: SizedBox())
                   ],
                 ),
