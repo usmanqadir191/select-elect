@@ -182,6 +182,6 @@ enum CategoryType { product, event }
 
 enum ReportProblemEnum { title, description }
 
-enum ReportTypeEnums { Comment, Post, User }
+enum ReportTypeEnums { Comment, Post, User, Event}
 
 enum IssueTypeEnums { general, custom, report }

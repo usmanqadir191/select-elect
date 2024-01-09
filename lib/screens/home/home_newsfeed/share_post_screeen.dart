@@ -227,6 +227,7 @@ class SharePostScreen extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
+                  Get.find<UserController>().getUserAllPagesRequest();
                   Util.chooseAccountForPost();
                 },
                 child: Container(
@@ -246,11 +247,20 @@ class SharePostScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           UserAvatar(
-                              radius: 20.r,
-                              imagePath: homeController.createPostModel.value.postAs == null
-                                  ? Get.find<UserController>().userModel.value.profileImage
-                                  : (homeController.createPostModel.value.postAs?.profileImage ??
-                                      "")),
+                            radius: 20.r,
+                            imagePath: homeController.createPostModel.value.postAs == null
+                                ? Get.find<UserController>().userModel.value.profileImage
+                                : (homeController.createPostModel.value.postAs?.profileImage ?? ""),
+                            errorText: homeController.createPostModel.value.postAs == null
+                                ? getFirstLetterOfNames(
+                                    Get.find<UserController>().userModel.value.firstName!,
+                                    Get.find<UserController>().userModel.value.lastName ?? "")
+                                : getFirstLetterOfNames(
+                                    homeController.createPostModel.value.postAs?.user?.firstName ??
+                                        "",
+                                    homeController.createPostModel.value.postAs?.user?.lastName ??
+                                        ""),
+                          ),
                           WidgetSpacer(
                             width: 16.w,
                           ),

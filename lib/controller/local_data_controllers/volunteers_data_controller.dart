@@ -11,9 +11,9 @@ import 'package:select_elect/model/global/user_global.dart';
 class VolunteersDataController extends GetxController implements GetxService {
   ///politician volunteers count On tap
   ///
-  politicianVolunteersCountOnTap(Page page, {isPrivate = false, bool? isFromDrawer = false}) {
+  politicianVolunteersCountOnTap(Page page, {isPrivate = false, bool? isFromDrawer = false}) async {
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
+    await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     if (isFromDrawer == false) {
       Get.find<HomeController>().tabController.animateTo(4);
     }
@@ -38,7 +38,7 @@ class VolunteersDataController extends GetxController implements GetxService {
   ///party's organization's volunteers count on tap
   ///
   partyOrganizationVolunteersCountOnTap(Page page,
-      {bool? isPrivateView = false, isFromDrawer = false}) {
+      {bool? isPrivateView = false, isFromDrawer = false}) async {
     if (isFromDrawer == false) {
       Get.find<PartyController>().isParty.isTrue
           ? Get.find<PartyController>().tabController?.animateTo(4)
@@ -46,7 +46,8 @@ class VolunteersDataController extends GetxController implements GetxService {
     }
 
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
+    await Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
         .getStatesListing(page.id!, action: StatesEnums.Likers.name, type: PageTypeEnums.Page.name);
@@ -72,10 +73,10 @@ class VolunteersDataController extends GetxController implements GetxService {
 
   ///User's volunteered count on tap
   ///
-  userVolunteeredCountOnTap(UserGlobal userGlobal) {
+  userVolunteeredCountOnTap(UserGlobal userGlobal) async {
     Get.find<UserController>().timelineInfoTabController.animateTo(3);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
+    await Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
     Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Volunteered.name, type: PageTypeEnums.User.name);
@@ -87,6 +88,13 @@ class VolunteersDataController extends GetxController implements GetxService {
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
     Get.toNamed(
       routeMyInfo,
-    );
+    )?.then((value) {
+      if (Get.isRegistered<StatesController>()) {
+        if (Get.find<StatesController>().statisticsData.isNotEmpty) {
+          Get.find<StatesController>().statisticsData.removeLast();
+          Get.find<StatesController>().update();
+        }
+      }
+    });
   }
 }

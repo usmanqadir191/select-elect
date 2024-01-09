@@ -109,7 +109,7 @@ class StatesController extends GetxController {
     if (pageType == PageTypeEnums.Issue) {
       profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
       profileStatisticsModel.likesCount = page.likesCount ?? 0;
-      addListenerToFollowersListing(statisticsData.length - 1);
+      addListenerToFollowersListing(statisticsData.length);
       addListenerToLikersListing(statisticsData.length);
     } else {
       profileStatisticsModel.followersCount = page.user?.followersCount ?? 0;
@@ -121,11 +121,11 @@ class StatesController extends GetxController {
       profileStatisticsModel.volunteersCount = page.volunteersCount ?? 0;
       statisticsData.add(profileStatisticsModel);
       addListenerToFollowersListing(statisticsData.length - 1);
-      addListenerToEndorsementsListing(statisticsData.length);
-      addListenerToEndorsedListing(statisticsData.length);
-      addListenerToLikersListing(statisticsData.length);
-      addListenerToLikingsListing(statisticsData.length);
-      addListenerToVolunteersListing(statisticsData.length);
+      addListenerToEndorsementsListing(statisticsData.length - 1);
+      addListenerToEndorsedListing(statisticsData.length - 1);
+      addListenerToLikersListing(statisticsData.length - 1);
+      addListenerToLikingsListing(statisticsData.length - 1);
+      addListenerToVolunteersListing(statisticsData.length - 1);
     }
     update();
   }

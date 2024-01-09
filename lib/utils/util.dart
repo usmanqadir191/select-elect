@@ -1167,11 +1167,15 @@ class Util {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               mainAxisAlignment: MainAxisAlignment.center,
                                               children: [
-                                                Text(
-                                                  userController.allPagesList[index].displayName ??
-                                                      "",
-                                                  style: AppTextStyle.bodyNormalRegular
-                                                      .copyWith(fontSize: 16.sp),
+                                                SizedBox(
+                                                  width: Get.width / 2.3,
+                                                  child: Text(
+                                                    userController
+                                                            .allPagesList[index].displayName ??
+                                                        "",
+                                                    style: AppTextStyle.bodyNormalRegular
+                                                        .copyWith(fontSize: 16.sp),
+                                                  ),
                                                 ),
                                                 if (userController
                                                         .allPagesList[index].address?.isNotEmpty ??

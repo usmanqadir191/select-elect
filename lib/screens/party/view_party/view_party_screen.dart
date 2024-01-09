@@ -78,9 +78,20 @@ class ViewPartyScreen extends StatelessWidget {
                     ],
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent(partyController.partyDetail?.name ?? "", "text");
+                  Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                      partyController.partyDetail?.id ?? 0,
+                      partyController.isParty.isTrue
+                          ? PageTypeEnums.Political_Party
+                          : PageTypeEnums.Organization);
+                  await shareIndent(
+                      partyController.partyDetail?.page?.displayName, "${profileUrl?.toString()}");
                 } else if (value == 1) {
-                  FlutterClipboard.copy(partyController.partyDetail?.name ?? "").then((value) {
+                  Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                      partyController.partyDetail?.id ?? 0,
+                      partyController.isParty.isTrue
+                          ? PageTypeEnums.Political_Party
+                          : PageTypeEnums.Organization);
+                  FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                     Util.showToast("Copied");
                   });
                 } else if (value == 2) {

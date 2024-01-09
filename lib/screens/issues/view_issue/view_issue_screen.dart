@@ -71,9 +71,17 @@ class ViewIssueScreen extends StatelessWidget {
               ],
               onSelected: (value) async {
                 if (value == 0) {
-                  await shareIndent("Joseph R.Biden", "text");
+                  Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                      issueController.issueDetailsList[index].issueDetails!.id?.toInt() ?? 0,
+                      PageTypeEnums.Issue);
+                  await shareIndent(issueController.issueDetailsList[index].issueDetails!.title,
+                      "${profileUrl?.toString()}");
                 } else if (value == 1) {
-                  FlutterClipboard.copy('Joseph R.Biden').then((value) {
+                  Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                      issueController.issueDetailsList[index].issueDetails?.id?.toInt() ?? 0,
+                      PageTypeEnums.Issue);
+
+                  FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                     Util.showToast("Copied");
                   });
                 }

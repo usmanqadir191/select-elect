@@ -660,17 +660,32 @@ class UserController extends GetxController
   Future<GeneralResponseModel?> getUserAllPagesRequest() async {
     GeneralResponseModel? generalResponseModel = await UserRepository().getUserPagesRepo();
     if (generalResponseModel?.status?.success == true) {
-      partyList = List<page.Page>.from(
-          generalResponseModel?.data['Political Party'].map((e) => page.Page.fromJson(e))).toList();
-      politicianList = List<page.Page>.from(
-          generalResponseModel?.data['Politician'].map((e) => page.Page.fromJson(e))).toList();
-
-      organizationList = List<page.Page>.from(
-          generalResponseModel?.data['Organization'].map((e) => page.Page.fromJson(e))).toList();
-      eventList = List<page.Page>.from(
-          generalResponseModel?.data['Event'].map((e) => page.Page.fromJson(e))).toList();
-      businessList = List<page.Page>.from(
-          generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
+      if (generalResponseModel?.data['Political Party'] != null &&
+          generalResponseModel?.data['Political Party'].isNotEmpty) {
+        partyList = List<page.Page>.from(
+                generalResponseModel?.data['Political Party'].map((e) => page.Page.fromJson(e)))
+            .toList();
+      }
+      if (generalResponseModel?.data['Politician'] != null &&
+          generalResponseModel?.data['Politician'].isNotEmpty) {
+        politicianList = List<page.Page>.from(
+            generalResponseModel?.data['Politician'].map((e) => page.Page.fromJson(e))).toList();
+      }
+      if (generalResponseModel?.data['Organization'] != null &&
+          generalResponseModel?.data['Organization'].isNotEmpty) {
+        organizationList = List<page.Page>.from(
+            generalResponseModel?.data['Organization'].map((e) => page.Page.fromJson(e))).toList();
+      }
+      if (generalResponseModel?.data['Event'] != null &&
+          generalResponseModel?.data['Event'].isNotEmpty) {
+        eventList = List<page.Page>.from(
+            generalResponseModel?.data['Event'].map((e) => page.Page.fromJson(e))).toList();
+      }
+      if (generalResponseModel?.data['Business'] != null &&
+          generalResponseModel?.data['Business'].isNotEmpty) {
+        businessList = List<page.Page>.from(
+            generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
+      }
       allPagesList.addAll(politicianList ?? []);
       allPagesList.addAll(partyList ?? []);
       allPagesList.addAll(organizationList ?? []);

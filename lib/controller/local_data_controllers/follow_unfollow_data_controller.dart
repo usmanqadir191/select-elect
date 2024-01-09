@@ -187,10 +187,10 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///politicians followers count On tap
   ///
-  politicianFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
+  politicianFollowersCountOnTap(Page page, {bool? isPrivate = false}) async {
     Get.find<HomeController>().tabController.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
+    await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -215,10 +215,11 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///party of organization's followers count On tap
   ///
-  partyOrganizationFollowersCountOnTap(Page page, {isPrivate = false}) {
+  partyOrganizationFollowersCountOnTap(Page page, {isPrivate = false}) async {
     Get.find<PartyController>().tabController?.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
+    await Get.find<StatesController>()
+        .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -249,10 +250,10 @@ class FollowUnFollowDataController extends GetxController implements GetxService
   ///
   ///business(vendor) followers count On tap
   ///
-  businessFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
+  businessFollowersCountOnTap(Page page, {bool? isPrivate = false}) async {
     Get.find<VendorController>().tabController?.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Business);
+    await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Business);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -274,10 +275,10 @@ class FollowUnFollowDataController extends GetxController implements GetxService
   ///
   ///Issue's followers count On tap
   ///
-  issueFollowersCountOnTap(Page page, {bool? isPrivate = false}) {
+  issueFollowersCountOnTap(Page page, {bool? isPrivate = false}) async {
     Get.find<IssuesController>().tabController?.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Business);
+    await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Business);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>().statisticsData.last.userId = page.user!.id!;
     Get.find<StatesController>().getStatesListing(page.user!.id!,
@@ -298,10 +299,10 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///user followings count on tap
   ///
-  userFollowingsCountOnTap(UserGlobal userGlobal) {
+  userFollowingsCountOnTap(UserGlobal userGlobal) async {
     Get.find<UserController>().timelineInfoTabController.animateTo(1);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
+    await Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
     Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followings.name, type: PageTypeEnums.User.name);
@@ -324,10 +325,10 @@ class FollowUnFollowDataController extends GetxController implements GetxService
 
   ///user's followers count On tap
   ///
-  userFollowersCountOnTap(UserGlobal userGlobal) {
+  userFollowersCountOnTap(UserGlobal userGlobal) async {
     Get.find<UserController>().timelineInfoTabController.animateTo(0);
     Get.put(StatesController());
-    Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
+    await Get.find<StatesController>().updateUserStatesTotalCount(userGlobal, PageTypeEnums.User);
     Get.find<StatesController>().statisticsData.last.userId = userGlobal.id!;
     Get.find<StatesController>().getStatesListing(userGlobal.id!,
         action: StatesEnums.Followers.name, type: PageTypeEnums.User.name);

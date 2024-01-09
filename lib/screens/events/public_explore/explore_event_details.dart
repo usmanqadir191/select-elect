@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -21,6 +22,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/events/event_timeline.dart';
 import 'package:select_elect/screens/events/public_explore/explore_event_details_tab/event_detail_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 import '../../components/common_tabbar/coomon_tabbar.dart';
 
@@ -53,16 +55,37 @@ class ExploreEventDetails extends StatelessWidget {
                       ],
                 onSelected: (value) async {
                   if (value == 0) {
-                    eventController.getFollowersListingRequest(
-                        eventController.eventsDataListing.last.userId,
-                        updatePage: false,
-                        type: eventController.eventsDetails.last.eventDetails?.user?.pageId != null
-                            ? PageTypeEnums.Page.name
-                            : PageTypeEnums.User.name);
-                    Get.toNamed(routeInviteFollowers);
+                    if (eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                        Get.find<UserController>().userModel.value.id) {
+                      eventController.getFollowersListingRequest(
+                          eventController.eventsDataListing.last.userId,
+                          updatePage: false,
+                          type: PageTypeEnums.Event.name);
+                      Get.toNamed(routeInviteFollowers);
+                    } else {
+                      Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                          eventController.eventsDetails.last.eventDetails?.id ?? 0,
+                          PageTypeEnums.Event);
+                      await shareIndent(eventController.eventsDetails.last.eventDetails?.title,
+                          "${profileUrl?.toString()}");
+                    }
                   }
                   if (value == 1) {
-                    ///TODO of share event
+                    if (eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                        Get.find<UserController>().userModel.value.id) {
+                      Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                          eventController.eventsDetails.last.eventDetails?.id ?? 0,
+                          PageTypeEnums.Event);
+                      await shareIndent(eventController.eventsDetails.last.eventDetails?.title,
+                          "${profileUrl?.toString()}");
+                    } else {
+                      Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                          eventController.eventsDetails.last.eventDetails?.id ?? 0,
+                          PageTypeEnums.Event);
+                      FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+                        Util.showToast("Copied");
+                      });
+                    }
                   }
                   if (value == 2 &&
                       eventController.eventsDetails.last.eventDetails!.eventHost?.id !=
@@ -72,9 +95,18 @@ class ExploreEventDetails extends StatelessWidget {
                     Get.find<CommonApiController>().localReportModel?.reportableId =
                         eventController.eventsDetails.last.eventDetails!.page!.user!.id!;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
-                        ReportTypeEnums.User.name;
+                        ReportTypeEnums.Event.name;
                     Get.toNamed(routeReport);
                     Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
+                  } else if (value == 2 &&
+                      eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
+                          Get.find<UserController>().userModel.value.id) {
+                    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+                        eventController.eventsDetails.last.eventDetails?.id ?? 0,
+                        PageTypeEnums.Event);
+                    FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+                      Util.showToast("Copied");
+                    });
                   }
                   if (value == 3) {
                     //TODO of edit event
