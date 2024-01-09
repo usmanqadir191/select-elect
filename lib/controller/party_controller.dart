@@ -1018,6 +1018,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
             .getOrganizationTypeFromId(int.parse(partyDetail!.type!.id.toString()));
       }
       if (partyDetail?.page?.partyAffiliationId != null) {
+        localAddParty.value.partyDetails.partyAffiliation = Get.find<AppConfigController>()
+            .getAffiliationObjectFromId(
+                int.parse(partyDetail!.page!.partyAffiliationId.toString()));
         localAddParty.value.partyDetails.affiliation = Get.find<AppConfigController>()
             .getAffiliationObjectFromId(
                 int.parse(partyDetail!.page!.partyAffiliationId.toString()));
@@ -1582,8 +1585,10 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       if (partyDetailModel?.type != null) {
         detailList.add([AppTexts.typeOfOrganization, partyDetailModel?.type?.name ?? ""]);
       }
-      if (partyDetailModel?.page != null) {
-        detailList.add([AppTexts.address, partyDetailModel?.page?.address ?? ""]);
+      if (partyDetailModel?.page != null &&
+          partyDetailModel!.page!.address != null &&
+          partyDetailModel.page!.address!.isNotEmpty) {
+        detailList.add([AppTexts.address, partyDetailModel.page?.address ?? ""]);
       }
     }
 

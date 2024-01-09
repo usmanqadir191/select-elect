@@ -76,17 +76,14 @@ class BusinessLocationSearch extends StatelessWidget {
                   .toList(),
               onChanged: (dynamic value) {
                 for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
-                  if (Get.find<AppConfigController>().states[i].state ==
-                      value.state.toString()) {
+                  if (Get.find<AppConfigController>().states[i].state == value.state.toString()) {
                     vendorController.cityList =
                         Get.find<AppConfigController>().states[i].stateCities ?? [];
                     vendorController.update();
-                    log(vendorController.cityList.toString());
                   }
                 }
                 vendorController.businessSearchModel.value.stateId = value.id;
-                vendorController.businessSearchModel.value.stateName =
-                    value.state.toString();
+                vendorController.businessSearchModel.value.stateName = value.state.toString();
                 vendorController.update();
                 return null;
               },
@@ -117,8 +114,7 @@ class BusinessLocationSearch extends StatelessWidget {
                   .toList(),
               onChanged: (dynamic value) {
                 vendorController.businessSearchModel.value.cityId = value.id;
-                vendorController.businessSearchModel.value.cityName =
-                    value.name.toString();
+                vendorController.businessSearchModel.value.cityName = value.name.toString();
                 vendorController.update();
                 return null;
               },
@@ -141,6 +137,8 @@ class BusinessLocationSearch extends StatelessWidget {
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
+                    vendorController.myBusinessSearch = null;
+                    vendorController.update();
                     vendorController.getBusinessSearchListingRequest();
                     Get.back();
                   }

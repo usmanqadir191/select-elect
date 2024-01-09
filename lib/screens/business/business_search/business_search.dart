@@ -91,7 +91,9 @@ class BusinessSearch extends StatelessWidget {
                         isShowIcon: false,
                         onTap: () {
                           vendorController.businessSearchModel.value.isUnionShop = null;
+                          vendorController.myBusinessSearch = null;
                           vendorController.update();
+                          vendorController.getBusinessSearchListingRequest();
                         })
                   else
                     JobFilter(
@@ -115,7 +117,9 @@ class BusinessSearch extends StatelessWidget {
                           vendorController.businessSearchModel.value.cityId = null;
                           vendorController.businessSearchModel.value.cityName = null;
                           vendorController.businessSearchModel.value.stateName = null;
+
                           vendorController.cityList = [];
+                          vendorController.getBusinessSearchListingRequest();
                           vendorController.update();
                         })
                   else
@@ -166,8 +170,7 @@ class BusinessSearch extends StatelessWidget {
                                       "${vendorController.myBusinessSearch?[index].page?.profileImage}",
                                   errorImage: splitFullNameToFirstAndLastName(
                                       "${vendorController.myBusinessSearch?[index].name}"),
-                                  about:
-                                      "${vendorController.myBusinessSearch?[index].page?.about} ",
+                                  about: vendorController.myBusinessSearch?[index].page?.about,
                                   followOnTap: () {
                                     ///TODO -Follow On Tap
                                   },
