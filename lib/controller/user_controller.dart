@@ -274,9 +274,6 @@ class UserController extends GetxController
           if (coverImage != null && coverImage!.path.isNotEmpty) {
             uploadProfileAndBannerImagesRequest(null, coverImage);
           }
-
-          //  coverImage = File(value[0].path);
-          //
         }
         Get.back();
         return null;
@@ -395,11 +392,12 @@ class UserController extends GetxController
       userModel.value.profileImage = profile;
       update();
     }
-    if (cover != null) {
+    if (coverImage != null) {
       userModel.value.coverImage = cover;
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
       Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage = cover;
+      Get.find<ProfileViewController>().update();
     }
     update();
   }

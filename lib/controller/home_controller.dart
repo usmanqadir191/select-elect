@@ -837,9 +837,18 @@ class HomeController extends GetxController
                   children: [
                     GeneralExpandableText(
                       max: 0.5,
+                      isExpanded: compareResult.last.page?.Issues?[i].description?.readMore,
                       text: compareResult.last.page?.Issues?[i].description?.description ?? "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
+                      onTap: () {
+                        compareResult.last.page?.Issues?[i].description?.readMore = true;
+                        update();
+                      },
+                      lessOnTap: () {
+                        compareResult.last.page?.Issues?[i].description?.readMore = false;
+                        update();
+                      },
                     ),
                   ],
                 ),

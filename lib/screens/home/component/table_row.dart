@@ -32,10 +32,12 @@ class TableRowTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
-                "$heading ",
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(color: AppColors.generalSecondary),
+              Expanded(
+                child: Text(
+                  "$heading ",
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(color: AppColors.generalSecondary),
+                ),
               ),
               if (showBadge == true)
                 Container(

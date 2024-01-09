@@ -225,9 +225,12 @@ class CommentsController extends GetxController {
             ?.indexWhere((element) => element.id.toString() == commentModel.id);
         if (index != null && index != -1) {
           commentsHistoryListing.last.commentsListing ??= [];
+          GlobalCommentModel? comment = GlobalCommentModel.fromJson(generalResponse!.data);
+          comment.replies
+              ?.addAll(commentsHistoryListing.last.commentsListing![index].replies ?? []);
           commentsHistoryListing.last.commentsListing!.removeAt(index);
           commentsHistoryListing.last.commentsListing!
-              .insert(index, GlobalCommentModel.fromJson(generalResponse!.data));
+              .insert(index, GlobalCommentModel.fromJson(generalResponse.data));
         }
       } else {
         int? index = commentsHistoryListing.last.commentsListing
@@ -336,6 +339,8 @@ class CommentsController extends GetxController {
   ///add comment effect on timelines
   ///
   commentEffectOnTimelines(int profileId) {
+    commentEffectOnNewsFeedTimeline(
+        commentsHistoryListing[profileId].commentLocaleModel.value.postId);
     commentEffectOnPoliticianTimeline(
         commentsHistoryListing[profileId].commentLocaleModel.value.postId);
     commentEffectOnPartyOrgaTimeline(
