@@ -205,20 +205,21 @@ class NewsFeedWidget extends StatelessWidget {
                             ),
                           ],
                         ),
-                        CommonIconButton(
-                          onTap: () {
-                            Util.feedPostActionButtonSheet(
-                              context,
-                              globalTimelineModel!,
-                              timelineTypeEnum,
-                              fromProfile: fromProfile,
-                              isPoll: globalTimelineModel?.pollModel != null ? true : false,
-                            );
-                          },
-                          svg: AppAssets.menu,
-                          showBorder: false,
-                          splashRadius: 0.1,
-                        )
+                        if (showPostStates == true)
+                          CommonIconButton(
+                            onTap: () {
+                              Util.feedPostActionButtonSheet(
+                                context,
+                                globalTimelineModel!,
+                                timelineTypeEnum,
+                                fromProfile: fromProfile,
+                                isPoll: globalTimelineModel?.pollModel != null ? true : false,
+                              );
+                            },
+                            svg: AppAssets.menu,
+                            showBorder: false,
+                            splashRadius: 0.1,
+                          )
                       ],
                     ),
                   WidgetSpacer(
@@ -430,7 +431,7 @@ class NewsFeedWidget extends StatelessWidget {
 
   returnParentPost(GlobalTimelineModel globalTimelineModel) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 3.h,top: 12.h),
+      padding: EdgeInsets.only(bottom: 3.h, top: 12.h),
       child: NewsFeedWidget(
         index: index,
         fromProfile: true,

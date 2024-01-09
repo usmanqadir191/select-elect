@@ -642,6 +642,8 @@ class UserController extends GetxController
       Util.showToast(generalResponseModel!.status!.message!);
 
       localReportProblem.value = LocalReportProblemModel();
+      localReportProblem.value.problemMedia = null;
+      update();
       Util.dismiss();
       Get.toNamed(routeReportAProblemSuccess);
       update();

@@ -40,9 +40,8 @@ class ProductsSearch extends StatelessWidget {
               onFieldSubmit: (value) async {
                 await vendorController.searchFromProducts();
               },
-              suffixSvg: vendorController.productSearchText.text.isNotEmpty
-                  ? AppAssets.cross
-                  : null,
+              suffixSvg:
+                  vendorController.productSearchText.text.isNotEmpty ? AppAssets.cross : null,
               suffixOnTap: () {
                 vendorController.productSearchText.clear();
                 vendorController.localProductSearch.value.productName = null;
@@ -88,11 +87,11 @@ class ProductsSearch extends StatelessWidget {
                               "${vendorController.localProductSearch.value.categoryName ?? ""} ${vendorController.localProductSearch.value.categoryName != null && vendorController.localProductSearch.value.categoryName!.isNotEmpty && vendorController.localProductSearch.value.subCategoryName != null && vendorController.localProductSearch.value.subCategoryName!.isNotEmpty ? "," : ""} ${vendorController.localProductSearch.value.subCategoryName ?? ""}",
                           onTap: () {
                             vendorController.localProductSearch.value.categoryName = null;
-                            vendorController.localProductSearch.value.subCategoryName =
-                                null;
+                            vendorController.localProductSearch.value.subCategoryName = null;
                             vendorController.localProductSearch.value.categoryId = null;
-                            vendorController.localProductSearch.value.subCategoryId =
-                                null;
+                            vendorController.localProductSearch.value.subCategoryId = null;
+                            vendorController.globalSearchProductList!.clear();
+                            vendorController.update();
                             vendorController.searchFromProducts();
                             vendorController.update();
                           })
@@ -113,6 +112,8 @@ class ProductsSearch extends StatelessWidget {
                           onTap: () {
                             vendorController.localProductSearch.value.maxPrice = null;
                             vendorController.localProductSearch.value.minPrice = null;
+                            vendorController.globalSearchProductList!.clear();
+                            vendorController.update();
                             vendorController.searchFromProducts();
                             vendorController.update();
                           })
@@ -142,8 +143,7 @@ class ProductsSearch extends StatelessWidget {
                         )
                       : Expanded(
                           child: GridView.builder(
-                              itemCount:
-                                  vendorController.globalSearchProductList?.length ?? 0,
+                              itemCount: vendorController.globalSearchProductList?.length ?? 0,
                               gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                                   maxCrossAxisExtent: 220.w,
                                   mainAxisExtent: 288.h,
@@ -152,8 +152,7 @@ class ProductsSearch extends StatelessWidget {
                               physics: const ScrollPhysics(),
                               shrinkWrap: true,
                               controller: vendorController.myProductSearchController,
-                              padding:
-                                  EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
+                              padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 70.h),
                               itemBuilder: (context, index) {
                                 return CommonProductCard(
                                   isAddToCart: false,
@@ -161,9 +160,7 @@ class ProductsSearch extends StatelessWidget {
                                           .globalSearchProductList?[index].productTitle ??
                                       "",
                                   imageUrl: vendorController
-                                          .globalSearchProductList?[index]
-                                          .medias?[0]
-                                          .mediaPath ??
+                                          .globalSearchProductList?[index].medias?[0].mediaPath ??
                                       "",
                                   price:
                                       "${vendorController.globalSearchProductList?[index].price}",
@@ -171,9 +168,7 @@ class ProductsSearch extends StatelessWidget {
                                   onTap: () {
                                     Get.toNamed(routeProductDetail, arguments: false);
                                     vendorController.getProductDetailRequest(
-                                        vendorController
-                                                .globalSearchProductList?[index].id ??
-                                            1);
+                                        vendorController.globalSearchProductList?[index].id ?? 1);
                                   },
                                   orderOnTap: () {},
                                 );
