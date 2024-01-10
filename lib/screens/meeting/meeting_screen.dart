@@ -63,7 +63,9 @@ class MeetingScreen extends StatelessWidget {
                   children: [
                     ManageMeeting(),
                     UpcomingMeeting(),
-                    PastMeetings(),
+                    PastMeetings(
+                      isPrivate: true,
+                    ),
                   ],
                 ),
               ),

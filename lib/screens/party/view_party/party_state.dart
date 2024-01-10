@@ -12,7 +12,6 @@ import 'package:select_elect/screens/home_politician_profile/politician_profile/
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_followers.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_likes.dart';
 import 'package:select_elect/screens/home_politician_profile/politician_profile/profile_state/profile_state_volunteer.dart';
-import 'package:select_elect/screens/user_profile/components/user_profile_state_endorsed.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PartyStates extends StatelessWidget {
@@ -28,8 +27,7 @@ class PartyStates extends StatelessWidget {
         backgroundColor: AppColors.background,
         appBar: customAppBar(
             showBackButton: true,
-            title:
-                !isPrivateView! ? null : partyController.partyDetail?.page?.displayName,
+            title: !isPrivateView! ? null : partyController.partyDetail?.page?.displayName,
             titleWidget: title == null
                 ? RichText(
                     text: TextSpan(
@@ -62,9 +60,7 @@ class PartyStates extends StatelessWidget {
                 child: Column(
                   children: [
                     commonTabBar(
-                        partyController.isParty.isTrue
-                            ? homePoliticianStatsTab
-                            : organizationTab,
+                        partyController.isParty.isTrue ? homePoliticianStatsTab : organizationTab,
                         controller: partyController.tabController,
                         isScrollable: true,
                         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
@@ -80,9 +76,9 @@ class PartyStates extends StatelessWidget {
                                   title: AppTexts.endorsements,
                                   isPrivateView: isPrivateView,
                                 )),
-                          Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: const UserProfileStateEndorsed()),
+                          // Padding(
+                          //     padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          //     child: const UserProfileStateEndorsed()),
                           const ProfileStateLikes(),
                           const ProfileStateVolunteer(
                             isFromDrawer: false,

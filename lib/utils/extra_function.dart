@@ -910,10 +910,10 @@ List<Tab> homePoliticianStatsTab = [
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.endorsements),
   ),
-  const Tab(
-    iconMargin: EdgeInsets.zero,
-    child: Text(AppTexts.endorsed),
-  ),
+  // const Tab(
+  //   iconMargin: EdgeInsets.zero,
+  //   child: Text(AppTexts.endorsed),
+  // ),
   const Tab(
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.likes),
@@ -929,10 +929,10 @@ List<Tab> organizationTab = [
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.follower),
   ),
-  const Tab(
-    iconMargin: EdgeInsets.zero,
-    child: Text(AppTexts.endorsed),
-  ),
+  // const Tab(
+  //   iconMargin: EdgeInsets.zero,
+  //   child: Text(AppTexts.endorsed),
+  // ),
   const Tab(
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.likes),
