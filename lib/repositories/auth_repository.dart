@@ -172,6 +172,22 @@ class AuthenticationRepository extends ApiHelper {
     }
   }
 
+  ///apple login
+  ///
+  Future<GeneralResponseModel?> signInWithApple(String name, String email, String token) async {
+    try {
+      dynamic resultData = await super.post(
+          "apple login",
+          super.getApiUrls()[appleLogin]!,
+          super.defaultHeader,
+          <String, dynamic>{"name": name, "email": email, "identity_token": token});
+      GeneralResponseModel.fromJson(resultData);
+      return resultData;
+    } catch (e) {
+      return null;
+    }
+  }
+
   ///function to send reset password request
   ///
   Future<GeneralResponseModel?> resetPasswordRepo(UserLocalModel userLocalModel) async {
@@ -207,19 +223,24 @@ class AuthenticationRepository extends ApiHelper {
   appleAuthenticator() async {
     try {
       final credential = await SignInWithApple.getAppleIDCredential(
-          scopes: [
-            AppleIDAuthorizationScopes.email,
-            AppleIDAuthorizationScopes.fullName,
-          ],
-          webAuthenticationOptions: WebAuthenticationOptions(
-              clientId: "com.app.selectnelect",
-              redirectUri: Uri.parse("https://com.app.selectnelect/signin-apple/callback")));
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        // webAuthenticationOptions: WebAuthenticationOptions(
+        //     clientId: "com.app.selectnelect",
+        //     redirectUri: Uri.parse("https://com.app.selectnelect/signin-apple/callback"))
+      );
 
       final oauthCredential = OAuthProvider("apple.com")
           .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);
       // Sign in the user with Firebase. If the nonce we generated earlier does
       // not match the nonce in `appleCredential.identityToken`, sign in will fail.
       final user = await FirebaseAuth.instance.signInWithCredential(oauthCredential);
+      log("user.user data => ${user.user}");
+      log("user data => ${user}");
+      AuthenticationRepository().signInWithApple(user.user?.displayName ?? user.user!.email!,
+          user.user!.email!, user.credential!.accessToken!);
       if (kDebugMode) {
         print(credential);
       }

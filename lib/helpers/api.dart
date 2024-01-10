@@ -33,6 +33,7 @@ class ApiHelper {
   String loginWithGoogle = "auth/social_login";
   String forgotPassword = "auth/forgot";
   String changePassword = "auth/change_password";
+  String appleLogin = "auth/apple-login";
   String isPhoneSignedUp = "auth/verify_phone_number";
   String resetPassword = "auth/password_reset";
   String uploadProfileBannerImages = "auth/upload-user-images";
@@ -260,6 +261,7 @@ class ApiHelper {
       loginWithPhone: Uri.parse("$baseURL/$loginWithPhone"),
       forgotPassword: Uri.parse("$baseURL/$forgotPassword"),
       changePassword: Uri.parse("$baseURL/$changePassword"),
+      appleLogin: Uri.parse("$baseURL/$appleLogin"),
       resetPassword: Uri.parse("$baseURL/$resetPassword"),
       isPhoneSignedUp: Uri.parse("$baseURL/$isPhoneSignedUp"),
       uploadProfileBannerImages: Uri.parse("$baseURL/$uploadProfileBannerImages"),
