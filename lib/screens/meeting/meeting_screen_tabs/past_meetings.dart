@@ -12,7 +12,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class PastMeetings extends StatelessWidget {
-  const PastMeetings({super.key});
+  final bool isPrivate;
+  const PastMeetings({super.key, required this.isPrivate});
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +38,17 @@ class PastMeetings extends StatelessWidget {
                 subTitle: AppTexts.noMeetingsDescription,
                 showRefreshButton: true,
                 refreshOnTap: () async {
-                  meetingController.pastMeetings = null;
-                  meetingController.update();
-                  await meetingController.getMeetingListApi(
-                      userId:
-                          Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString());
+                  if (isPrivate == true) {
+                    meetingController.pastMeetings = null;
+                    meetingController.update();
+                    await meetingController.getMeetingListApi(
+                        userId:
+                            Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString());
+                  } else {
+                    meetingController.pastMeetings = null;
+                    meetingController.update();
+                    await meetingController.getUserInvitedMeetingsListing();
+                  }
                 },
               ))
             else
