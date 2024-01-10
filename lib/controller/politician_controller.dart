@@ -235,6 +235,55 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     }
   }
 
+  createPoliticianLeadingOnTap() {
+    if (currentStep.value == 1 || currentStep.value == 3 || currentStep.value == 4) {
+      if (currentStep.value == 1) {
+        updateStep(1);
+        Get.back();
+      } else if (currentStep.value == 4) {
+        updateStep(currentStep.value - 1);
+      } else {
+        if (currentStep.value == 3) {
+          if (localPoliticianModel.value.isAddingPoliticalExperience == true) {
+            localPoliticianModel.value.isAddingPoliticalExperience = false;
+            update();
+          } else {
+            updateStep(1);
+            Get.back();
+            Get.back();
+          }
+        } else {
+          updateStep(1);
+          Get.back();
+          Get.back();
+        }
+      }
+    } else if (currentStep.value == 5) {
+      if (localPoliticianModel.value.isAddingProfessionalExp == true) {
+        localPoliticianModel.value.isAddingProfessionalExp = false;
+        update();
+      } else {
+        updateStep(currentStep.value - 1);
+      }
+    } else if (currentStep.value == 6) {
+      if (localPoliticianModel.value.isAddingVolunteerExp == true) {
+        localPoliticianModel.value.isAddingVolunteerExp = false;
+        update();
+      } else {
+        updateStep(currentStep.value - 1);
+      }
+    } else if (currentStep.value == 7) {
+      if (localPoliticianModel.value.isAddingEducation == true) {
+        localPoliticianModel.value.isAddingEducation = false;
+        update();
+      } else {
+        updateStep(currentStep.value - 1);
+      }
+    } else {
+      updateStep(currentStep.value - 1);
+    }
+  }
+
   ///update is profile underReview
   ///
   closeUnderReviewMessage() {
@@ -370,7 +419,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
         '-',
         dd,
       ]);
-      dobController.text = selectDateOfBirth.value;
+      dobController.text =
+          functionToFormatTheDate(selectDateOfBirth.value, [M, " ", dd, ", ", yyyy]);
       update();
       addUpPoliticianOfficialInfo(selectDateOfBirth.value, PoliticianOfficialInfoEnums.dateOfBirth);
       log(selectDateOfBirth.value);
@@ -1011,7 +1061,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
               ? globalPoliticianModel.page?.phoneNumber![0]
               : null;
       localPoliticianModel.value.officialInfo?.dateOfBirth = globalPoliticianModel.dob;
-      dobController.text = globalPoliticianModel.dob ?? "";
+      dobController.text =
+          functionToFormatTheDate(globalPoliticianModel.dob ?? "", [M, " ", dd, ", ", yyyy]);
       localPoliticianModel.value.officialInfo?.streetAddress = globalPoliticianModel.page?.address;
       localPoliticianModel.value.officialInfo?.gender = globalPoliticianModel.gender;
       localPoliticianModel.value.officialInfo?.officialWebsite =

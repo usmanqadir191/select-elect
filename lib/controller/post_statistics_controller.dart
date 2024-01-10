@@ -25,25 +25,21 @@ class PostStatisticsController extends GetxController {
   }
 
   ///function to initialize the new data
-  dataInitializer(
-      GlobalTimelineModel? postModel, GlobalCommentModel? commentModel) {
-    PostStatisticsHistoryModel postStatisticsHistoryModel =
-        PostStatisticsHistoryModel(
-            commentModel: commentModel,
-            postModel: postModel,
-            likesCount: postModel != null
-                ? postModel.likesCount
-                : commentModel?.likesCount,
-            currentId: postModel != null ? postModel.id! : commentModel!.id!,
-            sharesPagination: GlobalPaginationModel(),
-            likersPagination: GlobalPaginationModel(),
-            likersScrollController: ScrollController(),
-            sharesScrollController: ScrollController());
+  dataInitializer(GlobalTimelineModel? postModel, GlobalCommentModel? commentModel) {
+    PostStatisticsHistoryModel postStatisticsHistoryModel = PostStatisticsHistoryModel(
+        commentModel: commentModel,
+        postModel: postModel,
+        likesCount: postModel != null ? postModel.likesCount : commentModel?.likesCount,
+        sharesCount: postModel?.sharesCount ?? 0,
+        currentId: postModel != null ? postModel.id! : commentModel!.id!,
+        sharesPagination: GlobalPaginationModel(),
+        likersPagination: GlobalPaginationModel(),
+        likersScrollController: ScrollController(),
+        sharesScrollController: ScrollController());
     postStatisticsData.add(postStatisticsHistoryModel);
     addListenerToLikesListing();
     addListenerToSharesListing();
-    getLikesListing(postStatisticsHistoryModel.commentModel,
-        postStatisticsHistoryModel.postModel);
+    getLikesListing(postStatisticsHistoryModel.commentModel, postStatisticsHistoryModel.postModel);
     getSharesListing(postStatisticsHistoryModel.postModel);
 
     update();
@@ -53,8 +49,25 @@ class PostStatisticsController extends GetxController {
   ///
   postLikesCountOnTap(GlobalTimelineModel globalTimelineModel) {
     Get.put(PostStatisticsController());
-    Get.find<PostStatisticsController>()
-        .dataInitializer(globalTimelineModel, null);
+    Get.find<PostStatisticsController>().dataInitializer(globalTimelineModel, null);
+    Get.toNamed(routePostInfo)?.then((value) {
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<PostStatisticsController>()) {
+          Get.find<PostStatisticsController>().postStatisticsData.removeLast();
+          Get.find<PostStatisticsController>().update();
+          if (Get.find<PostStatisticsController>().postStatisticsData.isEmpty) {
+            Get.delete<PostStatisticsController>();
+          }
+        }
+      });
+    });
+  }
+
+  ///post shares count on tap
+  ///
+  postSharesCountOnTap(GlobalTimelineModel globalTimelineModel) {
+    Get.put(PostStatisticsController());
+    Get.find<PostStatisticsController>().dataInitializer(globalTimelineModel, null);
     Get.toNamed(routePostInfo)?.then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
         if (Get.isRegistered<PostStatisticsController>()) {
@@ -86,8 +99,7 @@ class PostStatisticsController extends GetxController {
     });
   }
 
-  getLikesListing(
-      GlobalCommentModel? commentModel, GlobalTimelineModel? postModel) {
+  getLikesListing(GlobalCommentModel? commentModel, GlobalTimelineModel? postModel) {
     if (commentModel != null) {
       postStatisticsData.last.likesCount = commentModel.likesCount ?? 0;
       getPostOrCommentLikesListing(commentModel.id!,
@@ -95,8 +107,7 @@ class PostStatisticsController extends GetxController {
     } else if (postModel != null) {
       postStatisticsData.last.likesCount = postModel.likesCount ?? 0;
       postStatisticsData.last.sharesCount = postModel.sharesCount ?? 0;
-      getPostOrCommentLikesListing(postModel.id!,
-          type: PageTypeEnums.Post.name, updatePage: false);
+      getPostOrCommentLikesListing(postModel.id!, type: PageTypeEnums.Post.name, updatePage: false);
     }
     update();
   }
@@ -115,8 +126,7 @@ class PostStatisticsController extends GetxController {
   ///
   addListenerToLikesListing() {
     postStatisticsData.last.likersScrollController.addListener(() {
-      if (postStatisticsData
-              .last.likersScrollController.position.maxScrollExtent ==
+      if (postStatisticsData.last.likersScrollController.position.maxScrollExtent ==
           postStatisticsData.last.likersScrollController.position.pixels) {
         if ((postStatisticsData.last.likersPagination.currentPage ?? 0) <
             (postStatisticsData.last.likersPagination.lastPage ?? 0)) {
@@ -134,8 +144,7 @@ class PostStatisticsController extends GetxController {
   ///
   addListenerToSharesListing() {
     postStatisticsData.last.sharesScrollController.addListener(() {
-      if (postStatisticsData
-              .last.sharesScrollController.position.maxScrollExtent ==
+      if (postStatisticsData.last.sharesScrollController.position.maxScrollExtent ==
           postStatisticsData.last.sharesScrollController.position.pixels) {
         if ((postStatisticsData.last.sharesPagination.currentPage ?? 0) <
             (postStatisticsData.last.sharesPagination.lastPage ?? 0)) {
@@ -148,36 +157,34 @@ class PostStatisticsController extends GetxController {
 
   ///updating followers data
   ///
-  addDataToLikers(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToLikers(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       postStatisticsData.last.likers ??= [];
-      postStatisticsData.last.likers!.addAll(List<UserGlobal>.from(
-              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
-          .toList());
+      postStatisticsData.last.likers!.addAll(
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList());
     } else {
-      postStatisticsData.last.likers = List<UserGlobal>.from(
-              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
-          .toList();
+      postStatisticsData.last.likers =
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
     postStatisticsData.last.likersPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
     update();
   }
 
-  ///updating followers data
+  ///updating post sharers data
   ///
-  addDataToShares(GeneralResponseModel? generalResponseModel,
-      {bool? updatePage = false}) {
+  addDataToShares(GeneralResponseModel? generalResponseModel, {bool? updatePage = false}) {
     if (updatePage!) {
       postStatisticsData.last.shares ??= [];
-      postStatisticsData.last.shares!.addAll(List<UserGlobal>.from(
-              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
-          .toList());
+      postStatisticsData.last.shares!.addAll(
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList());
     } else {
-      postStatisticsData.last.shares = List<UserGlobal>.from(
-              generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
-          .toList();
+      postStatisticsData.last.shares =
+          List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+              .toList();
     }
     postStatisticsData.last.sharesPagination =
         generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
@@ -186,18 +193,15 @@ class PostStatisticsController extends GetxController {
 
   ///get likes listing of a post or comment
   ///
-  getPostOrCommentLikesListing(int id,
-      {String? type = "Post", bool? updatePage = false}) async {
+  getPostOrCommentLikesListing(int id, {String? type = "Post", bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
-      currentPage =
-          (postStatisticsData.last.likersPagination.currentPage ?? 0) + 1;
+      currentPage = (postStatisticsData.last.likersPagination.currentPage ?? 0) + 1;
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .getPostCommentsLikesListing(ApiHelper()
-              .getPostCommentsLikesQueryParams(id,
-                  type: type, page: currentPage, perPage: 15));
+              .getPostCommentsLikesQueryParams(id, type: type, page: currentPage, perPage: 15));
       if (generalResponseModel?.status?.success == true) {
         addDataToLikers(generalResponseModel, updatePage: updatePage);
       } else if (generalResponseModel?.status?.success == false &&
@@ -215,22 +219,19 @@ class PostStatisticsController extends GetxController {
 
   ///get shares listing of post
   ///
-  getSharesListingOfAPostRequest(int id,
-      {String? type = "Post", bool? updatePage = false}) async {
+  getSharesListingOfAPostRequest(int id, {String? type = "Post", bool? updatePage = false}) async {
     int currentPage = 1;
     postStatisticsData.last.shares ??= null;
     if (updatePage!) {
-      currentPage =
-          (postStatisticsData.last.sharesPagination.currentPage ?? 0) + 1;
+      currentPage = (postStatisticsData.last.sharesPagination.currentPage ?? 0) + 1;
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .getStatesListingRepoFunction(ApiHelper()
-              .getCustomStatesListingParams(
-                  type: type, id: id, page: currentPage, perPage: 15));
+              .getCustomStatesListingParams(type: type, id: id, page: currentPage, perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
-        // addDataToLikers(generalResponseModel, updatePage: updatePage);
+        addDataToShares(generalResponseModel, updatePage: updatePage);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

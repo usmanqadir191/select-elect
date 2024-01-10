@@ -1,3 +1,4 @@
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/timeline_models/global_poll.dart';
 import 'package:select_elect/model/global/user_global.dart';
 
@@ -8,7 +9,7 @@ class GlobalTimelineModel {
     this.id,
     this.description,
     this.userId,
-    this.status,
+    this.status = "public",
     this.likesCount,
     this.commentsCount,
     this.sharesCount,
@@ -36,7 +37,7 @@ class GlobalTimelineModel {
     id = json['id'];
     description = json['description'];
     userId = json['user_id'].runtimeType == String ? int.parse(json['user_id']) : json['user_id'];
-    status = json['status'];
+    status = json['status'] ?? PostPrivacyEnum.public.name;
     likesCount = json['likes_count'] ?? 0;
     commentsCount = json['comments_count'] ?? 0;
     sharesCount = json['shares_count'] ?? 0;
@@ -91,6 +92,7 @@ class GlobalTimelineModel {
   int? allowMultiSelect;
   GlobalPollModel? pollModel;
   GlobalTimelineModel? parentPost;
+  TimelineTypeEnums? timelineTypeEnums;
   UserGlobal? user;
   UserGlobal? createdBy;
   String? createdAt;

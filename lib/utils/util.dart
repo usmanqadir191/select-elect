@@ -1149,9 +1149,9 @@ class Util {
                                         Row(
                                           children: [
                                             CommonCacheNetworkLetter(
-                                              imgUrl:
+                                              imgUrl: addBaseUrlToImagePath(
                                                   userController.allPagesList[index].profileImage ??
-                                                      "",
+                                                      ""),
                                               height: 40.w,
                                               width: 40.w,
                                               errorImg: splitFullNameToFirstAndLastName(

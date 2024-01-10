@@ -64,8 +64,7 @@ class Page {
         phoneNumber ??= [];
         phoneNumber?.add(json['phone_number']);
       } else {
-        phoneNumber =
-            List<String>.from(json['phone_number'].map((e) => e)).toList();
+        phoneNumber = List<String>.from(json['phone_number'].map((e) => e)).toList();
       }
     }
     if (json['page_document'] != null) {
@@ -99,8 +98,7 @@ class Page {
       Issues = List<PositionOnIssueLocal>.from(
           json['issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
       if (Issues?.isNotEmpty ?? false) {
-        Issues!.sort((issueFirst, issueSecond) => issueFirst
-            .positionIssueOrder!.orderId!
+        Issues!.sort((issueFirst, issueSecond) => issueFirst.positionIssueOrder!.orderId!
             .compareTo(issueSecond.positionIssueOrder!.orderId!));
         Issues?.first.isOpened = true;
       }
@@ -180,9 +178,10 @@ class Page {
     map['pageable_type'] = pageableType;
     map['pageable_id'] = pageableId;
     map['page_document'] = pageDocument?.toJson();
+    map['is_liked'] = isLiked;
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
-    map['user'] = user;
+    map['user'] = user?.toJson();
     map['tags'] = tags;
 
     map['created_by'] = createdBy;

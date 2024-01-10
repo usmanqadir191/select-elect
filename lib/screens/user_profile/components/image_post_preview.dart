@@ -3,19 +3,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ImagePostPreviewScreen extends StatelessWidget {
   const ImagePostPreviewScreen({Key? key}) : super(key: key);
@@ -210,15 +214,26 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             ),
                             IconButtonWithCount(
                               textOnTap: () {
-                                // if ( mediaPreviewCon.globalTimelineModel?.status == PostPrivacyEnum.public.name) {
-                                //   Get.find<HomeController>()
-                                //       .sharePostDataAssignment( mediaPreviewCon.globalTimelineModel, timelineTypeEnum);
-                                //   Get.toNamed(routeSharePost);
-                                // } else {
-                                //   Util.showToast(AppTexts.onlyPublicPostShare);
-                                // }
-
-                                ///  Get.toNamed(routePostInfo);
+                                if (mediaPreviewCon.postDetailsListing.last.status ==
+                                    PostPrivacyEnum.public.name) {
+                                  Get.find<HomeController>().sharePostDataAssignment(
+                                      mediaPreviewCon.postDetailsListing.last,
+                                      mediaPreviewCon.postDetailsListing.last.timelineTypeEnums!);
+                                  Get.toNamed(routeSharePost);
+                                } else {
+                                  Util.showToast(AppTexts.onlyPublicPostShare);
+                                }
+                              },
+                              iconOnTap: () {
+                                if (mediaPreviewCon.postDetailsListing.last.status ==
+                                    PostPrivacyEnum.public.name) {
+                                  Get.find<HomeController>().sharePostDataAssignment(
+                                      mediaPreviewCon.postDetailsListing.last,
+                                      mediaPreviewCon.postDetailsListing.last.timelineTypeEnums!);
+                                  Get.toNamed(routeSharePost);
+                                } else {
+                                  Util.showToast(AppTexts.onlyPublicPostShare);
+                                }
                               },
                               iconWidth: 30.w,
                               iconHeight: 30.h,

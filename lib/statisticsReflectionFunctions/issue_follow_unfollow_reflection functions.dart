@@ -14,6 +14,7 @@ class IssuesFollowUnfollowReflectionFunctions {
     followUnfollowEffectOnIssuesSearch(user, response);
     followUnfollowEffectOnDiscoverSeeAll(user, response);
     followUnfollowEffectOnDiscoverIssue(user, response);
+    followUnfollowEffectOnIssuesDetails(user, response);
     UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsList(user, response,
         isUnfollow: isUnfollow);
     UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsCount(user, response,
