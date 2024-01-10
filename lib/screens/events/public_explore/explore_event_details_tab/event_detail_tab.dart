@@ -79,13 +79,15 @@ class EventDetailTab extends StatelessWidget {
                 ? 1
                 : 0.260,
             text: eventController.eventsDetails.last.eventDetails!.description!,
-            isExpanded: false,
+            isExpanded: eventController.eventsDetails.last.eventDetails!.isExpanded,
             mainTextStyle: AppTextStyle.bodyNormalRegular,
             onTap: () {
-              //homeController.updatePoliticianAboutSeeMore(true);
+              eventController.eventsDetails.last.eventDetails!.isExpanded = true;
+              eventController.update();
             },
             lessOnTap: () {
-              //homeController.updatePoliticianAboutSeeMore(false);
+              eventController.eventsDetails.last.eventDetails!.isExpanded = false;
+              eventController.update();
             },
           ),
           WidgetSpacer(
@@ -189,7 +191,10 @@ class EventDetailTab extends StatelessWidget {
                   )
               ],
             ),
-          )
+          ),
+          WidgetSpacer(
+            height: 30.h,
+          ),
         ],
       );
     });

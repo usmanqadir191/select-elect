@@ -7,6 +7,7 @@ import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -206,6 +207,7 @@ class CommentsController extends GetxController {
         commentsHistoryListing.last.commentsListing?[index].replies!
             .add(GlobalCommentModel.fromJson(generalResponse!.data));
       }
+      commentEffectOnTimelines(commentModel.postId!);
       isLoading = false;
       resetLocalCommentModel();
       update();
@@ -214,7 +216,7 @@ class CommentsController extends GetxController {
     }
   }
 
-  ///add reply to a comment
+  ///update a comment
   ///
   updateCommentRequest(CommentModel commentModel) async {
     GeneralResponseModel? generalResponse =
@@ -338,17 +340,15 @@ class CommentsController extends GetxController {
 
   ///add comment effect on timelines
   ///
-  commentEffectOnTimelines(int profileId) {
-    commentEffectOnNewsFeedTimeline(
-        commentsHistoryListing[profileId].commentLocaleModel.value.postId);
-    commentEffectOnPoliticianTimeline(
-        commentsHistoryListing[profileId].commentLocaleModel.value.postId);
-    commentEffectOnPartyOrgaTimeline(
-        commentsHistoryListing[profileId].commentLocaleModel.value.postId);
-    commentEffectOnUsersTimeline(commentsHistoryListing[profileId].commentLocaleModel.value.postId);
-    commentEffectOnBusinessTimeline(
-        commentsHistoryListing[profileId].commentLocaleModel.value.postId);
-    commentEffectOnEventTimeline(commentsHistoryListing[profileId].commentLocaleModel.value.postId);
+  commentEffectOnTimelines(int postId) {
+    commentEffectOnNewsFeedTimeline(postId);
+    commentEffectOnPoliticianTimeline(postId);
+    commentEffectOnPartyOrgaTimeline(postId);
+    commentEffectOnUsersTimeline(postId);
+    commentEffectOnBusinessTimeline(postId);
+    commentEffectOnEventTimeline(postId);
+    commentEffectOnIssueTimeline(postId);
+    commentEffectOnPostDetails(postId);
   }
 
   deleteCommentEffectForNewsFeedANDTimelines(int postId) {
@@ -360,6 +360,7 @@ class CommentsController extends GetxController {
     deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
     deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
     deleteCommentEffectOnIssueTimeline(postId, isDeleted: true);
+    commentEffectOnPostDetails(postId, isDeleted: true);
   }
 
   ///add comment effect on politician timeline's post
@@ -512,9 +513,9 @@ class CommentsController extends GetxController {
     }
   }
 
-  ///add comment effect on event's timeline's post
+  ///add comment effect on issue's timeline's post
   ///
-  commentEffectOnEventTimeline(postId, {bool? isDeleted = false}) {
+  commentEffectOnIssueTimeline(postId, {bool? isDeleted = false}) {
     if (Get.isRegistered<IssuesController>() &&
         Get.find<IssuesController>().issueDetailsList.isNotEmpty) {
       IssuesController issuesController = Get.find<IssuesController>();
@@ -530,6 +531,53 @@ class CommentsController extends GetxController {
         }
       }
       issuesController.update();
+    }
+  }
+
+  ///add comment effect on event's timeline's post
+  ///
+  commentEffectOnEventTimeline(postId, {bool? isDeleted = false}) {
+    log("in event timeline comment effect");
+    if (Get.isRegistered<EventController>() &&
+        Get.find<EventController>().eventsDetails.isNotEmpty) {
+      EventController eventController = Get.find<EventController>();
+      eventController.eventsDetails.every((eventDetail) {
+        int? index = eventDetail.eventTimeline?.indexWhere((element) => element.id == postId);
+        if (index != null && index != -1) {
+          if (isDeleted == true) {
+            eventDetail.eventTimeline![index].commentsCount =
+                (eventDetail.eventTimeline?[index].commentsCount ?? 0) - 1;
+          } else {
+            eventDetail.eventTimeline?[index].commentsCount =
+                (eventDetail.eventTimeline?[index].commentsCount ?? 0) + 1;
+          }
+        }
+        return true;
+      });
+      eventController.update();
+    }
+  }
+
+  ///add comment effect on post's details list
+  ///
+  commentEffectOnPostDetails(postId, {bool? isDeleted = false}) {
+    log("in update comments count on details");
+    if (Get.isRegistered<MediaPreviewController>() &&
+        Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      int? index =
+          mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
+      if (index != -1) {
+        log("in second if");
+        if (isDeleted == true) {
+          mediaPreviewController.postDetailsListing[index].commentsCount =
+              (mediaPreviewController.postDetailsListing[index].commentsCount ?? 0) - 1;
+        } else {
+          mediaPreviewController.postDetailsListing[index].commentsCount =
+              (mediaPreviewController.postDetailsListing[index].commentsCount ?? 0) + 1;
+        }
+      }
+      mediaPreviewController.update();
     }
   }
 }

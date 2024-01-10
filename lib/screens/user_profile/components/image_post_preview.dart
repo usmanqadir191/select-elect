@@ -37,32 +37,36 @@ class ImagePostPreviewScreen extends StatelessWidget {
                       width: Get.width,
                       height: Get.height,
                       alignment: Alignment.center,
-                      child: (mediaPreviewCon.globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-                          ? SizedBox(
-                              width: double.infinity,
-                              height: Get.height,
-                              child: PageView(
-                                scrollDirection: Axis.horizontal,
-                                children: mediaPreviewCon.globalTimelineModel!.postMedia!
-                                    .map((e) => PhotoView(
-                                          imageProvider: NetworkImage(addBaseUrlToImagePath(
-                                              mediaPreviewCon
-                                                  .globalTimelineModel!
-                                                  .postMedia![(mediaPreviewCon.globalTimelineModel
-                                                              ?.currentVisibleMedia ??
-                                                          1) -
-                                                      1]
-                                                  .mediaPath!)),
-                                        ))
-                                    .toList(),
-                                onPageChanged: (int page) {
-                                  ///TODO of on page changed
-                                },
-                              ),
-                            )
-                          : const Center(
-                              child: Text(""),
-                            ),
+                      child:
+                          (mediaPreviewCon.postDetailsListing.last.postMedia?.isNotEmpty ?? false)
+                              ? SizedBox(
+                                  width: double.infinity,
+                                  height: Get.height,
+                                  child: PageView(
+                                    scrollDirection: Axis.horizontal,
+                                    children: mediaPreviewCon.postDetailsListing.last.postMedia!
+                                        .map((e) => PhotoView(
+                                              imageProvider: NetworkImage(addBaseUrlToImagePath(
+                                                  mediaPreviewCon
+                                                      .postDetailsListing
+                                                      .last
+                                                      .postMedia![(mediaPreviewCon
+                                                                  .postDetailsListing
+                                                                  .last
+                                                                  .currentVisibleMedia ??
+                                                              1) -
+                                                          1]
+                                                      .mediaPath!)),
+                                            ))
+                                        .toList(),
+                                    onPageChanged: (int page) {
+                                      ///TODO of on page changed
+                                    },
+                                  ),
+                                )
+                              : const Center(
+                                  child: Text(""),
+                                ),
                     ),
                   ),
                 ],
@@ -107,7 +111,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
-                              returnNameForPost(mediaPreviewCon.globalTimelineModel?.user),
+                              returnNameForPost(mediaPreviewCon.postDetailsListing.last.user),
                               style: AppTextStyle.bodyNormalBold
                                   .copyWith(fontSize: 14.sp, color: AppColors.white),
                             )
@@ -128,7 +132,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                 expandableTextColor: AppColors.white,
                                 actionTextColor: AppColors.white,
                                 isExpanded: mediaPreviewCon.isReadMoreCaption.value,
-                                text: mediaPreviewCon.globalTimelineModel?.description ?? "",
+                                text: mediaPreviewCon.postDetailsListing.last.description ?? "",
                               ),
                             ),
                           ],
@@ -136,7 +140,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            postTimeFormat(mediaPreviewCon.globalTimelineModel?.updatedAt ??
+                            postTimeFormat(mediaPreviewCon.postDetailsListing.last.updatedAt ??
                                 DateTime.now().toUtc().toString()),
                             style: AppTextStyle.captionRegular
                                 .copyWith(fontSize: 12.sp, color: AppColors.white.withOpacity(0.5)),
@@ -160,27 +164,27 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                   EdgeInsets.only(left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
                               textPadding:
                                   EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                              iconPath: mediaPreviewCon.globalTimelineModel?.isLiked == true
+                              iconPath: mediaPreviewCon.postDetailsListing.last.isLiked == true
                                   ? AppAssets.likedSvg
                                   : AppAssets.like,
                               countWithUnit:
-                                  mediaPreviewCon.globalTimelineModel?.likesCount?.toString() ??
+                                  mediaPreviewCon.postDetailsListing.last.likesCount?.toString() ??
                                       "0",
                               color: AppColors.white,
                               iconOnTap: () async {
-                                if (mediaPreviewCon.globalTimelineModel?.isLiked == true) {
+                                if (mediaPreviewCon.postDetailsListing.last.isLiked == true) {
                                   await Get.find<HomeController>()
-                                      .unlikeAPost(mediaPreviewCon.globalTimelineModel!.id!);
+                                      .unlikeAPost(mediaPreviewCon.postDetailsListing.last.id!);
                                 } else {
                                   await Get.find<HomeController>()
-                                      .likeAPost(mediaPreviewCon.globalTimelineModel!.id!);
+                                      .likeAPost(mediaPreviewCon.postDetailsListing.last.id!);
                                 }
                                 mediaPreviewCon.update();
                               },
                               textOnTap: () {
                                 Get.put(PostStatisticsController());
                                 Get.find<PostStatisticsController>()
-                                    .postLikesCountOnTap(mediaPreviewCon.globalTimelineModel!);
+                                    .postLikesCountOnTap(mediaPreviewCon.postDetailsListing.last);
                                 // Get.toNamed(routePostInfo);
                               },
                             ),
@@ -188,7 +192,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                               onTap: () {
                                 Get.put(CommentsController());
                                 Get.find<CommentsController>()
-                                    .goToCommentsScreen(mediaPreviewCon.globalTimelineModel!);
+                                    .goToCommentsScreen(mediaPreviewCon.postDetailsListing.last);
                               },
                               child: IconButtonWithCount(
                                 iconWidth: 20.w,
@@ -198,7 +202,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                 textPadding:
                                     EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
                                 iconPath: AppAssets.comment,
-                                countWithUnit: mediaPreviewCon.globalTimelineModel?.commentsCount
+                                countWithUnit: mediaPreviewCon.postDetailsListing.last.commentsCount
                                         ?.toString() ??
                                     "0",
                                 color: AppColors.white,
@@ -224,7 +228,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                   EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
                               iconPath: AppAssets.share,
                               countWithUnit:
-                                  mediaPreviewCon.globalTimelineModel?.sharesCount?.toString() ??
+                                  mediaPreviewCon.postDetailsListing.last.sharesCount?.toString() ??
                                       "0",
                               color: AppColors.white,
                             ),

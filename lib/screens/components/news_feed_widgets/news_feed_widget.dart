@@ -86,6 +86,7 @@ class NewsFeedWidget extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 12.h),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.h),
@@ -110,12 +111,16 @@ class NewsFeedWidget extends StatelessWidget {
                                 imagePath: returnImageForTimelinePosts(
                                     globalTimelineModel!, timelineTypeEnum),
                                 errorText: splitFullNameToFirstAndLastName(title ?? ""),
-                                userErrorText: globalTimelineModel?.user?.pageId != null
+                                userErrorText: globalTimelineModel?.user?.pageId != null ||
+                                        (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                            timelineTypeEnum != TimelineTypeEnums.Newsfeed)
                                     ? splitFullNameToFirstAndLastName(
                                         getTitleOfPoster(globalTimelineModel!, timelineTypeEnum) ??
                                             "")
                                     : null,
-                                userImagePath: globalTimelineModel?.user?.pageId != null
+                                userImagePath: globalTimelineModel?.user?.pageId != null ||
+                                        (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                            timelineTypeEnum != TimelineTypeEnums.Newsfeed)
                                     ? getImageForPoster(globalTimelineModel!, timelineTypeEnum)
                                     : null,
                               ),
@@ -172,7 +177,10 @@ class NewsFeedWidget extends StatelessWidget {
                                   mainAxisSize: MainAxisSize.min,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    if (globalTimelineModel?.user?.pageId != null && showCreatedBy!)
+                                    if (globalTimelineModel?.user?.pageId != null &&
+                                            showCreatedBy! ||
+                                        (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                            timelineTypeEnum != TimelineTypeEnums.Newsfeed))
                                       Text(
                                         "${getTitleOfPoster(globalTimelineModel!, timelineTypeEnum)!} • ",
                                         style: AppTextStyle.captionRegular.copyWith(
@@ -222,13 +230,13 @@ class NewsFeedWidget extends StatelessWidget {
                           )
                       ],
                     ),
-                  WidgetSpacer(
-                    height: 12.h,
-                  ),
                   if (globalTimelineModel?.pollModel != null)
-                    PollWidget(
-                      globalTimelineModel: globalTimelineModel!,
-                      onVote: onVote!,
+                    Padding(
+                      padding: EdgeInsets.only(top: 12.h),
+                      child: PollWidget(
+                        globalTimelineModel: globalTimelineModel!,
+                        onVote: onVote!,
+                      ),
                     )
                   else
                     Column(
@@ -236,68 +244,63 @@ class NewsFeedWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: EdgeInsets.only(
-                              bottom: ((globalTimelineModel?.postMedia?.isNotEmpty ?? false) &&
-                                      (globalTimelineModel?.description?.isNotEmpty ?? false))
-                                  ? 12.h
-                                  : 0),
-                          child: PostCaptionWidget(
-                            isIssue: globalTimelineModel?.issueId != null && isIssue!,
-                            issue: globalTimelineModel?.issueId != null
-                                ? Get.find<IssuesController>()
-                                    .getIssueObjectFromIssueId(globalTimelineModel!.issueId!)
-                                : null,
-                            description: globalTimelineModel?.description,
-                            readLessOnTap: captionReadLessOnTap,
-                            isExpanded: globalTimelineModel?.isExpanded,
-                            readMoreOnTap: captionReadMoreOnTap,
-                          ),
+                        PostCaptionWidget(
+                          isIssue: globalTimelineModel?.issueId != null && isIssue!,
+                          issue: globalTimelineModel?.issueId != null
+                              ? Get.find<IssuesController>()
+                                  .getIssueObjectFromIssueId(globalTimelineModel!.issueId!)
+                              : null,
+                          description: globalTimelineModel?.description,
+                          readLessOnTap: captionReadLessOnTap,
+                          isExpanded: globalTimelineModel?.isExpanded,
+                          readMoreOnTap: captionReadMoreOnTap,
                         ),
                         if (globalTimelineModel?.parentPost != null)
                           returnParentPost(globalTimelineModel!),
                         if (globalTimelineModel?.postMedia?.isNotEmpty ?? false)
-                          PostMediaWidget(
-                            postMedia: globalTimelineModel!.postMedia!,
-                            globalTimelineModel: globalTimelineModel,
-                            mediaOnTap: () {
-                              Get.put(MediaPreviewController());
-                              Get.find<MediaPreviewController>()
-                                  .updateGlobalTimelineModel(globalTimelineModel!);
-                              Get.find<MediaPreviewController>().update();
-                              Get.toNamed(routeImagePostPreview);
-                            },
-                            onPageChanged: (int page) {
-                              if (pageTypeEnums == null) {
-                                Get.find<HomeController>()
-                                    .onPageViewChange(page, globalTimelineModel);
-                              } else if (pageTypeEnums == PageTypeEnums.Politician) {
-                                Get.find<PoliticianController>()
-                                    .onPageViewChange(page, globalTimelineModel);
-                              } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
-                                  pageTypeEnums == PageTypeEnums.Organization) {
-                                Get.find<PartyController>()
-                                    .onPageViewChange(page, globalTimelineModel);
+                          Padding(
+                            padding: EdgeInsets.only(top: 12.h),
+                            child: PostMediaWidget(
+                              postMedia: globalTimelineModel!.postMedia!,
+                              globalTimelineModel: globalTimelineModel,
+                              mediaOnTap: () {
+                                Get.put(MediaPreviewController());
+                                Get.find<MediaPreviewController>()
+                                    .updateGlobalTimelineModel(globalTimelineModel!);
+                                Get.find<MediaPreviewController>().update();
+                              },
+                              onPageChanged: (int page) {
+                                if (pageTypeEnums == null) {
+                                  Get.find<HomeController>()
+                                      .onPageViewChange(page, globalTimelineModel);
+                                } else if (pageTypeEnums == PageTypeEnums.Politician) {
+                                  Get.find<PoliticianController>()
+                                      .onPageViewChange(page, globalTimelineModel);
+                                } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
+                                    pageTypeEnums == PageTypeEnums.Organization) {
+                                  Get.find<PartyController>()
+                                      .onPageViewChange(page, globalTimelineModel);
 
-                                ///TODO of party and organization timeline media page view
-                              } else if (pageTypeEnums == PageTypeEnums.Event) {
-                                Get.find<EventController>()
-                                    .onPageViewChange(page, globalTimelineModel);
+                                  ///TODO of party and organization timeline media page view
+                                } else if (pageTypeEnums == PageTypeEnums.Event) {
+                                  Get.find<EventController>()
+                                      .onPageViewChange(page, globalTimelineModel);
 
-                                ///TODO of vendor timeline media page view
-                              } else if (pageTypeEnums == PageTypeEnums.Business) {
-                                Get.find<VendorController>()
-                                    .onPageViewChange(page, globalTimelineModel);
+                                  ///TODO of vendor timeline media page view
+                                } else if (pageTypeEnums == PageTypeEnums.Business) {
+                                  Get.find<VendorController>()
+                                      .onPageViewChange(page, globalTimelineModel);
 
-                                ///TODO of vendor timeline media page view
-                              } else if (pageTypeEnums == PageTypeEnums.Issue) {
-                                Get.find<IssuesController>()
-                                    .onPageViewChange(page, globalTimelineModel);
-                              } else {
-                                Get.find<ProfileViewController>()
-                                    .onPageViewChange(page, globalTimelineModel, index);
-                              }
-                            },
+                                  ///TODO of vendor timeline media page view
+                                } else if (pageTypeEnums == PageTypeEnums.Issue) {
+                                  Get.find<IssuesController>()
+                                      .onPageViewChange(page, globalTimelineModel);
+                                } else {
+                                  Get.find<ProfileViewController>()
+                                      .onPageViewChange(page, globalTimelineModel, index);
+                                }
+                              },
+                            ),
                           ),
                       ],
                     ),

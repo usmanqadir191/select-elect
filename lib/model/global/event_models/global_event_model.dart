@@ -27,6 +27,7 @@ class GlobalEventModel {
     this.endTime,
     this.isGoing,
     this.page,
+    this.isExpanded = false,
     this.eventHost,
     this.totalGoing,
     this.createdBy,
@@ -86,6 +87,7 @@ class GlobalEventModel {
   String? endTime;
   Page? page;
   bool? isGoing;
+  bool? isExpanded;
   UserGlobal? eventHost;
   int? createdBy;
   int? updatedBy;

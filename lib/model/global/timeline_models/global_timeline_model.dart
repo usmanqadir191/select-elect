@@ -108,7 +108,9 @@ class GlobalTimelineModel {
     map['user_id'] = userId;
     map['status'] = status;
     map['likes_count'] = likesCount;
+    map['is_liked'] = isLiked;
     map['comments_count'] = commentsCount;
+    map['comment_status'] = commentStatus;
     map['shares_count'] = sharesCount;
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
@@ -117,14 +119,17 @@ class GlobalTimelineModel {
     map['expiration_time'] = expirationTime;
     map['votes_count'] = votesCount;
     map['allow_multiselect'] = allowMultiSelect;
-    map['pole_question'] = pollModel?.toJson();
     map['issue_id'] = issueId;
 
     if (user != null) {
-      map['userable_object'] = user?.toJson();
+      map['user'] = user?.toJson();
     }
     if (postMedia != null) {
       map['post_media'] = postMedia?.map((v) => v.toJson()).toList();
+      map['post_medias'] = postMedia?.map((v) => v.toJson()).toList();
+    }
+    if (pollModel != null) {
+      map['pole_question'] = pollModel?.toJson();
     }
     if (createdBy != null) {
       map['created_by'] = createdBy?.toJson();

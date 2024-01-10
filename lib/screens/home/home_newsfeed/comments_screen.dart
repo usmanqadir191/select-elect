@@ -261,7 +261,6 @@ class CommentsScreen extends StatelessWidget {
                                                       .commentsHistoryListing[profileId]
                                                       .commentLocaleModel
                                                       .value);
-                                                  commentsCon.commentEffectOnTimelines(profileId);
                                                 } else {
                                                   commentsController.isLoading = true;
                                                   commentsController.update();
@@ -283,7 +282,6 @@ class CommentsScreen extends StatelessWidget {
                                                         .commentsListing
                                                         ?.add(GlobalCommentModel.fromJson(
                                                             generaLResponse.data));
-                                                    commentsCon.commentEffectOnTimelines(profileId);
                                                     commentsCon.update();
                                                   }
                                                 }
@@ -291,7 +289,6 @@ class CommentsScreen extends StatelessWidget {
                                                 await commentsController.updateCommentRequest(
                                                     commentsCon.commentsHistoryListing[profileId]
                                                         .commentLocaleModel.value);
-                                                commentsCon.commentEffectOnTimelines(profileId);
                                               }
                                             }
                                           : () {},

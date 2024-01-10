@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -55,8 +56,18 @@ class MediaPreviewController extends GetxController
   ///update global timeline model
   ///
   updateGlobalTimelineModel(GlobalTimelineModel timelinePost) {
-    globalTimelineModel = timelinePost;
-    postDetailsListing.add(timelinePost);
+    globalTimelineModel = GlobalTimelineModel.fromJson(timelinePost.toJson());
+    postDetailsListing.add(GlobalTimelineModel.fromJson(timelinePost.toJson()));
+    Get.toNamed(routeImagePostPreview)?.then((value) {
+      Future.delayed(const Duration(seconds: 1), () {
+        if (postDetailsListing.isNotEmpty) {
+          postDetailsListing.removeLast();
+          update();
+        } else {
+          Get.delete<MediaPreviewController>();
+        }
+      });
+    });
     update();
   }
 
@@ -153,7 +164,7 @@ class MediaPreviewController extends GetxController
           await HomeRepository().getPostDetailsRepo(postId);
       if (generalResponseModel?.status?.success == true) {
         globalTimelineModel = GlobalTimelineModel.fromJson(generalResponseModel?.data);
-        postDetailsListing.add(globalTimelineModel!);
+        postDetailsListing.add(GlobalTimelineModel.fromJson(generalResponseModel?.data));
         Util.dismiss();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -25,6 +26,7 @@ class UserFollowUnfollowReflectionFunctions {
     followUnFollowEffectOnUserFollowingsCount(user, response, isUnfollow: isUnfollow);
     followUnFollowEffectOnFollowersList(user, response, isUnfollow: isUnfollow);
     reflectFollowFromPostSharersListing(user, response);
+    followUnfollowEffectOnEventHost(user, response);
   }
 
   ///functions to reflect user's unfollow action
@@ -263,6 +265,22 @@ class UserFollowUnfollowReflectionFunctions {
         return true;
       });
       postStatisticsController.update();
+    }
+  }
+
+  ///function to reflect follow effect from post sharers listing
+  ///
+  static followUnfollowEffectOnEventHost(UserGlobal user, UserGlobal response) {
+    if (Get.isRegistered<EventController>()) {
+      EventController eventController = Get.find<EventController>();
+      eventController.eventsDetails.every((eventDetails) {
+        if (eventDetails.eventDetails?.eventHost?.id == user.id) {
+          eventDetails.eventDetails?.eventHost?.isFollowed = response.isFollowed;
+          eventDetails.eventDetails?.eventHost?.followersCount = response.followersCount ?? 0;
+        }
+        return true;
+      });
+      eventController.update();
     }
   }
 }

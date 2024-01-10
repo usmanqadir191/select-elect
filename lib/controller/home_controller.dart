@@ -16,6 +16,7 @@ import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -615,6 +616,23 @@ class HomeController extends GetxController
     }
   }
 
+  ///like post effect on post details screen
+  ///
+  likePostEffectOnPostDetails(int postId) {
+    if (Get.isRegistered<MediaPreviewController>() &&
+        Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      int? index =
+          mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
+      if (index != -1) {
+        mediaPreviewController.postDetailsListing[index].likesCount =
+            (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) + 1;
+        mediaPreviewController.postDetailsListing[index].isLiked = true;
+      }
+      mediaPreviewController.update();
+    }
+  }
+
   ///like post effect for post search
   ///
   likePostEffectForSearch(int postId) {
@@ -709,10 +727,7 @@ class HomeController extends GetxController
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = newsFeedListing?.indexWhere((element) => element.id == commentModel.postId);
-      if (index != null && index != -1) {
-        newsFeedListing?[index].commentsCount = (newsFeedListing?[index].commentsCount ?? 0) + 1;
-      }
+      Get.find<CommentsController>().commentEffectOnTimelines(commentModel.postId!);
       resetLocalCommentModel();
       update();
       return generalResponse;

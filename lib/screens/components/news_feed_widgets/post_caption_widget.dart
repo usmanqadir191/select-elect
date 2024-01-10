@@ -33,7 +33,7 @@ class PostCaptionWidget extends StatelessWidget {
       children: [
         if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
           Padding(
-            padding: EdgeInsets.only(bottom: (description?.isNotEmpty ?? false) ? 8.h : 0),
+            padding: EdgeInsets.only(top: 12.h),
             child: GestureDetector(
               onTap: issue != null
                   ? () {
@@ -53,21 +53,25 @@ class PostCaptionWidget extends StatelessWidget {
               ),
             ),
           ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Expanded(
-              child: GeneralExpandableText(
-                onTap: readMoreOnTap,
-                max: (description?.length ?? 0) > 150 ? 0.4 : 1,
-                lessOnTap: readLessOnTap,
-                isExpanded: isExpanded,
-                text: description ?? "",
-                lineHeight: 1.5,
-              ),
+        if (description?.isNotEmpty ?? false)
+          Padding(
+            padding: EdgeInsets.only(top: 10.h),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: GeneralExpandableText(
+                    onTap: readMoreOnTap,
+                    max: (description?.length ?? 0) > 150 ? 0.4 : 1,
+                    lessOnTap: readLessOnTap,
+                    isExpanded: isExpanded,
+                    text: description ?? "",
+                    lineHeight: 1.5,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
       ],
     );
   }

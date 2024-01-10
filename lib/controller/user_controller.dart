@@ -658,6 +658,12 @@ class UserController extends GetxController
 
   ///get user all pages
   Future<GeneralResponseModel?> getUserAllPagesRequest() async {
+    partyList = [];
+    politicianList = [];
+    politicianList = [];
+    eventList = [];
+    businessList = [];
+    update();
     GeneralResponseModel? generalResponseModel = await UserRepository().getUserPagesRepo();
     if (generalResponseModel?.status?.success == true) {
       if (generalResponseModel?.data['Political Party'] != null &&
@@ -686,6 +692,7 @@ class UserController extends GetxController
         businessList = List<page.Page>.from(
             generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
       }
+      allPagesList = [];
       allPagesList.addAll(politicianList ?? []);
       allPagesList.addAll(partyList ?? []);
       allPagesList.addAll(organizationList ?? []);

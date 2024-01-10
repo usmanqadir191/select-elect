@@ -232,18 +232,22 @@ class AuthenticationRepository extends ApiHelper {
         //     redirectUri: Uri.parse("https://com.app.selectnelect/signin-apple/callback"))
       );
 
-      final oauthCredential = OAuthProvider("apple.com")
+      final authCredential = OAuthProvider("apple.com")
+          .addScope(AppleIDAuthorizationScopes.email.name)
+          .addScope(AppleIDAuthorizationScopes.fullName.name)
           .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);
-      // Sign in the user with Firebase. If the nonce we generated earlier does
-      // not match the nonce in `appleCredential.identityToken`, sign in will fail.
-      final user = await FirebaseAuth.instance.signInWithCredential(oauthCredential);
-      log("user.user data => ${user.user}");
-      log("user data => ${user}");
-      AuthenticationRepository().signInWithApple(user.user?.displayName ?? user.user!.email!,
-          user.user!.email!, user.credential!.accessToken!);
+      final user = await FirebaseAuth.instance.signInWithCredential(authCredential);
       if (kDebugMode) {
-        print(credential);
+        print("credential => ${credential}");
+        print("o auth credential => $authCredential");
+        print("firebase user => $user");
       }
+
+      AuthenticationRepository().signInWithApple(
+          credential.familyName ??
+              " ${credential.givenName != null ? credential.givenName ?? " " : ""}",
+          credential.email!,
+          credential.identityToken!);
     } catch (e) {
       log("in exception => ${e.toString()}");
       if (kDebugMode) {
@@ -251,9 +255,6 @@ class AuthenticationRepository extends ApiHelper {
       }
       return null;
     }
-
-    // Now send the credential (especially `credential.authorizationCode`) to your server to create a session
-    // after they have been validated with Apple (see `Integration` section for more information on how to do this)
   }
 
   ///send OTP to phone number
