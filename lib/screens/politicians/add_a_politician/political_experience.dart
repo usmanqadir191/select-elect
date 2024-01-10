@@ -39,6 +39,7 @@ class PoliticalExperienceScreen extends StatelessWidget {
                     politiciansController.localPoliticianModel.value = AddPoliticianMD();
                     politiciansController.localPoliticalExperience.value =
                         PoliticalExperienceModel();
+                    politiciansController.positionController.clear();
                     politiciansController.update();
                     Get.back();
                   }
@@ -138,6 +139,9 @@ class PoliticalExperienceScreen extends StatelessWidget {
                     onPressed: () {
                       politiciansController.localPoliticianModel.value.isAddingPoliticalExperience =
                           true;
+                      politiciansController.localPoliticalExperience.value =
+                          PoliticalExperienceModel();
+                      politiciansController.positionController.clear();
                       politiciansController.update();
                     },
                     title: AppTexts.addPositions,

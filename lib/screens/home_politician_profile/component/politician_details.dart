@@ -1,3 +1,4 @@
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ import 'package:select_elect/screens/home_politician_profile/component/political
 import 'package:select_elect/screens/home_politician_profile/component/professional_experience.dart';
 import 'package:select_elect/screens/home_politician_profile/component/social_media_accordion.dart';
 import 'package:select_elect/screens/home_politician_profile/component/volunteer_experience.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianDetails extends StatelessWidget {
   const PoliticianDetails({super.key});
@@ -111,6 +113,16 @@ class PoliticianDetails extends StatelessWidget {
                     svg: AppAssets.globe,
                     data: politicianController
                         .politicianDetailList.last.politicianDetailModel.page!.websiteLink!,
+                    showAngleRight: false,
+                  ),
+                if (politicianController
+                        .politicianDetailList.last.politicianDetailModel.dob?.isNotEmpty ??
+                    false)
+                  CommonInfoTile(
+                    svg: AppAssets.globe,
+                    data: functionToFormatTheDate(
+                        politicianController.politicianDetailList.last.politicianDetailModel.dob!,
+                        [M, " ", dd, ", ", yyyy]),
                     showAngleRight: false,
                   ),
                 Padding(

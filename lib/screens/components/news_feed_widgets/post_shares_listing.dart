@@ -8,6 +8,7 @@ import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 ///post sharers listing widget
 ///
@@ -44,8 +45,7 @@ class PostSharersListing extends StatelessWidget {
                   totalItems: 10,
                 ),
               )
-            else if (postStatisticsController.postStatisticsData.last.shares?.isEmpty ??
-                true)
+            else if (postStatisticsController.postStatisticsData.last.shares?.isEmpty ?? true)
               const Expanded(
                 child: Center(
                   child: NoDataFound(
@@ -54,22 +54,20 @@ class PostSharersListing extends StatelessWidget {
                   ),
                 ),
               )
-            else if (postStatisticsController
-                    .postStatisticsData.last.likers?.isNotEmpty ??
-                false)
+            else if (postStatisticsController.postStatisticsData.last.likers?.isNotEmpty ?? false)
               Expanded(
                 child: ListView.builder(
-                    controller: postStatisticsController
-                        .postStatisticsData.last.sharesScrollController,
-                    itemCount: postStatisticsController
-                            .postStatisticsData.last.shares?.length ??
-                        0,
+                    controller:
+                        postStatisticsController.postStatisticsData.last.sharesScrollController,
+                    itemCount: postStatisticsController.postStatisticsData.last.shares?.length ?? 0,
                     shrinkWrap: false,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.h),
                         child: UsersListItemWidget(
+                          imagePath: addBaseUrlToImagePath(postStatisticsController
+                              .postStatisticsData.last.shares![index].profileImage),
                           title:
                               "${postStatisticsController.postStatisticsData.last.shares![index].firstName!} ${postStatisticsController.postStatisticsData.last.shares![index].lastName!}",
                           isFollowed: postStatisticsController

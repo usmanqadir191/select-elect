@@ -47,6 +47,7 @@ import 'package:select_elect/repositories/home_repository.dart';
 import 'package:select_elect/repositories/politician_repository.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/home/component/table_row.dart';
+import 'package:select_elect/statisticsReflectionFunctions/share_post_reflection_functions/share_post_reflection_functions.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -1306,6 +1307,8 @@ class HomeController extends GetxController
         newsFeedListing!.insert(0, GlobalTimelineModel.fromJson(generalResponseModel.data));
         addPostToPagesOrUserTimeline(
             postModel, GlobalTimelineModel.fromJson(generalResponseModel.data));
+        SharePostReflectionFunction()
+            .sharePostReflectionForAllTypeOfTimelines(postModel.parentPost!.id!);
         Util.dismiss();
         Get.back();
         createPostModel.value = CreatePostModel();

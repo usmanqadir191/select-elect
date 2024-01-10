@@ -63,8 +63,15 @@ class CreatePostScreen extends StatelessWidget {
                                       TimelineTypeEnums.UserTimeline,
                                   null);
                             } else {
-                              homeController
-                                  .createPostRequest(homeController.createPostModel.value);
+                              if ((homeController.createPostModel.value.postText?.isEmpty ??
+                                      false) &&
+                                  (homeController.createPostModel.value.postMedia?.isEmpty ??
+                                      false)) {
+                                Util.showToast("Description and media both cannot be empty");
+                              } else {
+                                homeController
+                                    .createPostRequest(homeController.createPostModel.value);
+                              }
                             }
                           },
                           padding: EdgeInsets.symmetric(vertical: 0.h, horizontal: 12.w),

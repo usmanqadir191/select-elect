@@ -129,6 +129,7 @@ class NewsFeedWidget extends StatelessWidget {
                               width: 8.w,
                             ),
                             Column(
+                              mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
@@ -265,8 +266,8 @@ class NewsFeedWidget extends StatelessWidget {
                               globalTimelineModel: globalTimelineModel,
                               mediaOnTap: () {
                                 Get.put(MediaPreviewController());
-                                Get.find<MediaPreviewController>()
-                                    .updateGlobalTimelineModel(globalTimelineModel!);
+                                Get.find<MediaPreviewController>().updateGlobalTimelineModel(
+                                    globalTimelineModel!, timelineTypeEnum);
                                 Get.find<MediaPreviewController>().update();
                               },
                               onPageChanged: (int page) {
@@ -350,8 +351,8 @@ class NewsFeedWidget extends StatelessWidget {
                       WidgetSpacer(
                         width: 20.w,
                       ),
-                    GestureDetector(
-                      onTap: () {
+                    IconButtonWithCount(
+                      iconOnTap: () {
                         if (globalTimelineModel?.status == PostPrivacyEnum.public.name) {
                           Get.find<HomeController>()
                               .sharePostDataAssignment(globalTimelineModel, timelineTypeEnum);
@@ -360,13 +361,16 @@ class NewsFeedWidget extends StatelessWidget {
                           Util.showToast(AppTexts.onlyPublicPostShare);
                         }
                       },
-                      child: IconButtonWithCount(
-                        iconWidth: 40.w,
-                        iconHeight: 38.h,
-                        iconPath: AppAssets.share,
-                        countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
-                        color: AppColors.generalSecondary,
-                      ),
+                      textOnTap: () {
+                        Get.put(PostStatisticsController());
+                        Get.find<PostStatisticsController>()
+                            .postSharesCountOnTap(globalTimelineModel!);
+                      },
+                      iconWidth: 40.w,
+                      iconHeight: 38.h,
+                      iconPath: AppAssets.share,
+                      countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
+                      color: AppColors.generalSecondary,
                     ),
                   ],
                 ),

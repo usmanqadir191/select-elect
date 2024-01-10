@@ -78,6 +78,7 @@ class HomeRepository extends ApiHelper {
       log("fields-->${fields.toString()}");
       var data = await CommonRepository().createPostMultiPartRequest(
           super.getApiUrls()[createPost]!, super.getAuthHeader(), files, fields);
+      log("post data-->${data.toString()}");
       return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create post request => ${e.toString()}");

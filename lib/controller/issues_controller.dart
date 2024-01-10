@@ -104,7 +104,7 @@ class IssuesController extends GetxController
   goToIssueDetailScreen(GlobalIssueModel globalIssueModel) {
     issueDetailsList.add(IssueDetailHistoryModel(
         index: issueDetailsList.length,
-        issueDetails: globalIssueModel,
+        issueDetails: GlobalIssueModel.fromJson(globalIssueModel.toJson()),
         issueTimelineScrollCon: ScrollController(),
         issueTimelinePagination: GlobalPaginationModel()));
     Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!.then((value) {
@@ -165,6 +165,11 @@ class IssuesController extends GetxController
       issueDetailsList.last.issueDetails?.page?.isLiked = true;
       issueDetailsList.last.issueDetails?.page?.likesCount =
           issueDetailsList.last.issueDetails?.page?.likesCount + 1;
+      issuesListing?.every((element) {
+        element.page?.isLiked = true;
+        element.page?.likesCount = element.page?.likesCount + 1;
+        return true;
+      });
       update();
     }
   }
@@ -180,6 +185,11 @@ class IssuesController extends GetxController
       issueDetailsList.last.issueDetails?.page?.isLiked = false;
       issueDetailsList.last.issueDetails?.page?.likesCount =
           issueDetailsList.last.issueDetails?.page?.likesCount - 1;
+      issuesListing?.every((element) {
+        element.page?.isLiked = false;
+        element.page?.likesCount = element.page?.likesCount - 1;
+        return true;
+      });
       update();
     }
   }

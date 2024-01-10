@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
@@ -55,9 +56,10 @@ class MediaPreviewController extends GetxController
 
   ///update global timeline model
   ///
-  updateGlobalTimelineModel(GlobalTimelineModel timelinePost) {
+  updateGlobalTimelineModel(GlobalTimelineModel timelinePost, TimelineTypeEnums timelineTypeEnums) {
     globalTimelineModel = GlobalTimelineModel.fromJson(timelinePost.toJson());
     postDetailsListing.add(GlobalTimelineModel.fromJson(timelinePost.toJson()));
+    postDetailsListing.last.timelineTypeEnums = timelineTypeEnums;
     Get.toNamed(routeImagePostPreview)?.then((value) {
       Future.delayed(const Duration(seconds: 1), () {
         if (postDetailsListing.isNotEmpty) {

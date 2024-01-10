@@ -93,6 +93,8 @@ class VolunteerExperienceScreen extends StatelessWidget {
                             onPressed: () {
                               politiciansController
                                   .localPoliticianModel.value.isAddingVolunteerExp = true;
+                              politiciansController.localVolunteerExperienceModel.value =
+                                  VolunteerWorkExpModel();
                               politiciansController.update();
                             },
                           );
@@ -127,6 +129,8 @@ class VolunteerExperienceScreen extends StatelessWidget {
                   AddDetailPlaceHolder(
                     onPressed: () {
                       politiciansController.localPoliticianModel.value.isAddingVolunteerExp = true;
+                      politiciansController.localVolunteerExperienceModel.value =
+                          VolunteerWorkExpModel();
                       politiciansController.update();
                     },
                     title: AppTexts.addYourVolunteerExperience,
