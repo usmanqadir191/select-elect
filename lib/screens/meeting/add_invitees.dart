@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart
 import 'package:select_elect/screens/meeting/add_invitees_tabs/invitees_tab.dart';
 import 'package:select_elect/screens/meeting/add_invitees_tabs/persons_tab.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class AddInvites extends StatelessWidget {
   const AddInvites({super.key});
@@ -61,6 +62,8 @@ class AddInvites extends StatelessWidget {
                         .invitationList!
                         .isNotEmpty) {
                   await Get.find<MeetingController>().createNewMeetingApi();
+                } else {
+                  Util.showToast(AppTexts.selectInviteesFirst);
                 }
               },
               padding: EdgeInsets.only(bottom: 3.h, left: 12.w, right: 12.w),
