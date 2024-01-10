@@ -854,4 +854,5 @@ class AppTexts {
   static const noIssueFoundAgainstYourSearch = "No issues found against your search";
   static const onlyPublicPostShare = "You can only share a public post";
   static const commentTurnOn = "Comments has been turned on for this post";
+  static const selectInviteesFirst = "Please select the invitees first";
 }
