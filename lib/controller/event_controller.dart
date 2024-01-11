@@ -107,18 +107,25 @@ class EventController extends GetxController {
   ///Function to open the event details
   ///
   goToEventDetail(int eventId, {int isPublic = 1}) {
+    log("hiii");
+    log("-->event-->${eventsDetails.length}");
+
     eventsDetails.add(EventDetailsScreenModel(
         eventId: eventId,
-        index: eventsDataListing.length,
+        index: eventsDetails.length,
         timelinePagination: GlobalPaginationModel(),
         timelineScrollController: ScrollController()));
-    Get.toNamed(routeExploreEventDetail, arguments: eventsDataListing.length - 1)?.then((value) {
+    update();
+    log("hiii");
+    log("-->event-->${eventsDetails.length}");
+
+    Get.toNamed(routeExploreEventDetail, arguments: eventsDetails.length - 1)?.then((value) {
       Future.delayed(const Duration(milliseconds: 400), () {
         eventsDetails.removeLast();
       });
       update();
     });
-    getEventDetails(eventId, eventsDataListing.length - 1, getRelatedData: true);
+    getEventDetails(eventId, eventsDetails.length - 1, getRelatedData: true);
   }
 
   //       <------    End of events routing functions    ------->          \\
@@ -473,8 +480,9 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         eventsDetails.last.eventDetails = GlobalEventModel.fromJson(generalResponseModel!.data);
         if (getRelatedData == true) {
+          log("true-> getRelatedDAT");
           addListenerToEventsTimeline(
-              eventsDetails.last.eventDetails!.page!.user!.id!, eventsDataListing.length - 1);
+              eventsDetails.last.eventDetails!.page!.user!.id!, eventsDetails.length - 1);
           getEventTimeline(eventsDetails.last.eventDetails!.page!.user!.id!);
         }
       } else if (generalResponseModel?.status?.success == false &&
@@ -522,6 +530,7 @@ class EventController extends GetxController {
   ///
   /// Controller function to get events timeline
   getEventTimeline(int id, {bool? updatePage = false}) async {
+    log("eventTimeLINE");
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,

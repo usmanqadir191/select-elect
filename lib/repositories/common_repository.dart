@@ -22,7 +22,6 @@ class CommonRepository extends ApiHelper {
   ///function to upload banner or profile images for any type of page
   Future<GeneralResponseModel?>? uploadProfileOrBannerImagesRepo(
       String userId, File? profileImage, File? bannerImage, String type) async {
-    log("userId--> $userId");
     try {
       dynamic resultData = await super.profileBannerImageUpload(
           super.getApiUrls()[uploadProfileOrBannerImage]!,

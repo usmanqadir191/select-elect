@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -87,7 +89,10 @@ class SearchEvent extends StatelessWidget {
                               .sendEventGoingRequest(event.id!, event.isGoing == true ? 0 : 1);
                         },
                         onTap: () {
-                          discoverSearchController.goToEventDetailScreen(event.id!);
+                          log("hoiii");
+                          Get.put(EventController());
+                          Get.find<EventController>().goToEventDetail(event.id!);
+                          // discoverSearchController.goToEventDetailScreen(event.id!);
                         },
                       );
                     },

@@ -6,6 +6,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
@@ -465,105 +466,100 @@ class DiscoverMore extends StatelessWidget {
                                           ),
                               )
                             : (type == PageTypeEnums.Issue.name)
-                                ? Expanded(
-                                    child: discoverSearchController.suggestedIssuesListing == null
-                                        ? const ListViewShimmer(
-                                            totalItems: 5,
-                                          )
-                                        : (discoverSearchController
-                                                    .suggestedIssuesListing?.isEmpty ??
-                                                true)
-                                            ? const Center(
-                                                child: NoDataFound(
-                                                    title: AppTexts.noDataFound,
-                                                    subTitle:
-                                                        AppTexts.noIssueFoundAgainstYourSearch),
-                                              )
-                                            : Padding(
-                                                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                                child: RefreshIndicator(
-                                                  color: AppColors.primary,
-                                                  onRefresh: () async {
-                                                    await discoverSearchController
-                                                        .getSuggestedSeeAllListing(
-                                                            updatePage: false,
-                                                            pageType: PageTypeEnums.Business.name);
-                                                  },
-                                                  child: ListView.builder(
-                                                    controller: discoverSearchController
-                                                        .suggestedIssuesScrollController,
-                                                    itemCount: discoverSearchController
-                                                            .suggestedIssuesListing?.length ??
-                                                        0,
-                                                    // shrinkWrap: true,
-                                                    physics: const BouncingScrollPhysics(),
-                                                    itemBuilder: (context, index) {
-                                                      return Container(
-                                                        margin: EdgeInsets.only(bottom: 12.h),
-                                                        child: CommonDiscoverCard(
-                                                          isPolitician: false,
-                                                          name: discoverSearchController
-                                                                  .suggestedIssuesListing?[index]
-                                                                  .page
-                                                                  ?.displayName ??
-                                                              "",
-                                                          followers:
-                                                              '${discoverSearchController.suggestedIssuesListing?[index].page?.user?.followersCount}',
-                                                          imageUrl:
-                                                              "${discoverSearchController.suggestedIssuesListing?[index].page?.profileImage}",
-                                                          errorImage: 'AC',
-                                                          about: discoverSearchController
-                                                                  .suggestedIssuesListing?[index]
-                                                                  .page
-                                                                  ?.about ??
-                                                              "",
-                                                          onTap: () {
-                                                            discoverSearchController
-                                                                .goToVendorDetailsScreen(
-                                                                    discoverSearchController
-                                                                        .suggestedIssuesListing![
-                                                                            index]
-                                                                        .details!
-                                                                        .id!,
-                                                                    discoverSearchController
-                                                                        .suggestedIssuesListing![
-                                                                            index]
-                                                                        .page!
-                                                                        .id!,
-                                                                    isPrivate: false);
-                                                          },
-                                                          isFollowed: discoverSearchController
-                                                                      .suggestedIssuesListing?[
-                                                                          index]
-                                                                      .page
-                                                                      ?.user
-                                                                      ?.isFollowed ==
-                                                                  true
-                                                              ? 1
-                                                              : 0,
-                                                          followOnTap: () {
-                                                            UserGlobal user =
-                                                                discoverSearchController
-                                                                    .suggestedIssuesListing![index]
-                                                                    .page!
-                                                                    .user!;
-                                                            user.page = discoverSearchController
-                                                                .suggestedIssuesListing![index]
-                                                                .page;
-                                                            followUnFollowDataController
-                                                                .followUnFollowOnTap(user,
-                                                                    FollowablePlaces.discoverSeeAll,
-                                                                    pageType:
-                                                                        PageTypeEnums.Business,
-                                                                    isGeneralSearch: false);
-                                                          },
-                                                        ),
-                                                      );
+                                ? GetBuilder<IssuesController>(builder: (issueController) {
+                                    return Expanded(
+                                      child: issueController.issuesListing == null
+                                          ? const ListViewShimmer(
+                                              totalItems: 5,
+                                            )
+                                          : (issueController.issuesListing?.isEmpty ?? true)
+                                              ? const Center(
+                                                  child: NoDataFound(
+                                                      title: AppTexts.noDataFound,
+                                                      subTitle:
+                                                          AppTexts.noIssueFoundAgainstYourSearch),
+                                                )
+                                              : Padding(
+                                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                                  child: RefreshIndicator(
+                                                    color: AppColors.primary,
+                                                    onRefresh: () async {
+                                                      await discoverSearchController
+                                                          .getSuggestedSeeAllListing(
+                                                              updatePage: false,
+                                                              pageType: PageTypeEnums.Issue.name);
                                                     },
+                                                    child: ListView.builder(
+                                                      itemCount:
+                                                          issueController.issuesListing?.length ??
+                                                              0,
+                                                      physics: const BouncingScrollPhysics(),
+                                                      itemBuilder: (context, index) {
+                                                        return Container(
+                                                          margin: EdgeInsets.only(bottom: 12.h),
+                                                          child: CommonDiscoverCard(
+                                                            isPolitician: false,
+                                                            name: issueController
+                                                                    .issuesListing?[index].title ??
+                                                                "",
+                                                            followers: issueController
+                                                                    .issuesListing?[index]
+                                                                    .page
+                                                                    ?.user
+                                                                    ?.followersCount
+                                                                    ?.toString() ??
+                                                                "0",
+                                                            imageUrl: issueController
+                                                                    .issuesListing![index]
+                                                                    .page
+                                                                    ?.profileImage ??
+                                                                "",
+                                                            errorImage:
+                                                                splitFullNameToFirstAndLastName(
+                                                              issueController.issuesListing![index]
+                                                                      .page!.displayName ??
+                                                                  "",
+                                                            ),
+                                                            about: issueController
+                                                                    .issuesListing![index]
+                                                                    .issueDescription
+                                                                    ?.description ??
+                                                                "",
+                                                            onTap: () {
+                                                              Get.put(IssuesController());
+                                                              issueController.goToIssueDetailScreen(
+                                                                  issueController
+                                                                      .issuesListing![index]);
+                                                            },
+                                                            isFollowed: issueController
+                                                                        .issuesListing?[index]
+                                                                        .page
+                                                                        ?.user
+                                                                        ?.isFollowed ==
+                                                                    true
+                                                                ? 1
+                                                                : 0,
+                                                            followOnTap: () {
+                                                              UserGlobal user = issueController
+                                                                  .issuesListing![index]
+                                                                  .page!
+                                                                  .user!;
+                                                              user.page = issueController
+                                                                  .issuesListing![index].page!;
+                                                              followUnFollowDataController
+                                                                  .followUnFollowOnTap(user,
+                                                                      FollowablePlaces.discoverMain,
+                                                                      pageType: PageTypeEnums.Issue,
+                                                                      isGeneralSearch: false);
+                                                            },
+                                                          ),
+                                                        );
+                                                      },
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                  )
+                                    );
+                                  })
                                 : discoverSearchController.suggestedUsersListing == null
                                     ? const Expanded(
                                         child: ListViewShimmer(
