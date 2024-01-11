@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
@@ -12,9 +14,12 @@ class EventsGoingStatusUpdateFunctions {
   }
 
   static updateStatusInSearchAndDiscover(int id, int status) {
+    log("update going in discover");
+    log("id => $id");
     DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
     discoverSearchController.discoverSearchModel?.suggestedEvent?.every((element) {
-      if (element.page?.pageableId == id) {
+      log("in if id => ${element.eventModel?.id}");
+      if (element.eventModel?.id == id) {
         element.eventModel?.isGoing = status == 1 ? true : false;
       }
       return true;
@@ -22,7 +27,8 @@ class EventsGoingStatusUpdateFunctions {
 
     ///updating going status in discover
     discoverSearchController.discoverMainModel?.suggestedEvent?.every((element) {
-      if (element.page?.pageableId == id) {
+      log("in if id => ${element.eventModel?.id}");
+      if (element.eventModel?.id == id) {
         element.eventModel?.isGoing = status == 1 ? true : false;
       }
       return true;

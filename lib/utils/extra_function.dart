@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
@@ -164,6 +165,8 @@ isExpired(String? date, String? time) {
   if (time != null) {
     hM = time.split(":");
   }
+  log("expire date => $date");
+  log("expire time => $time");
   DateTime? expirationDate = DateTime(
       int.parse(yMD.isNotEmpty ? yMD.first : DateTime.now().year.toString()),
       int.parse(yMD.length > 1 ? yMD[1] : DateTime.now().month.toString()),
@@ -171,8 +174,10 @@ isExpired(String? date, String? time) {
       int.parse(hM.isNotEmpty ? hM.first : DateTime.now().hour.toString()),
       int.parse(hM.length > 1 ? hM[1] : DateTime.now().minute.toString()));
   if (DateTime.now().toLocal().isBefore(expirationDate)) {
+    log("not expired ");
     return false;
   } else {
+    log("expired");
     return true;
   }
 }
@@ -312,7 +317,7 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
         return false;
       }
     } else {
-      return false;
+      return !(timeline.user!.isFollowed!);
     }
   } else if (timeline.user?.id != Get.find<UserController>().userModel.value.id) {
     return !(timeline.user!.isFollowed!);
@@ -497,6 +502,60 @@ List<TextInputFormatter> phoneInputFormatters() {
       RegExp("[0-9]"),
     ),
   ];
+}
+
+///handle permissions for user current location
+///
+Future<bool> _handleLocationPermission() async {
+  bool serviceEnabled;
+  LocationPermission permission;
+
+  serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  if (!serviceEnabled) {
+    Util.showErrorSnackBar("Location services are disabled. Please enable the services");
+    return false;
+  }
+  permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.denied) {
+      Util.showErrorSnackBar("Location permissions are denied");
+      return false;
+    }
+  }
+  if (permission == LocationPermission.deniedForever) {
+    Util.showErrorSnackBar(
+        "Location permissions are permanently denied, we cannot request permissions.");
+    return false;
+  }
+  return true;
+}
+
+///get current user position
+///
+Future<String?>? getCurrentPosition() async {
+  final hasPermission = await _handleLocationPermission();
+
+  if (!hasPermission) return null;
+  return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+      .then((Position position) async {
+    String? address = await _getAddressFromLatLng(position);
+    return address;
+  }).catchError((e) {
+    debugPrint(e.toString());
+    return null;
+  });
+}
+
+Future<String?>? _getAddressFromLatLng(Position position) async {
+  return await placemarkFromCoordinates(position.latitude, position.longitude)
+      .then((List<Placemark> placemarks) {
+    Placemark place = placemarks[0];
+    return '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
+  }).catchError((e) {
+    debugPrint(e.toString());
+    return null;
+  });
 }
 
 ///check for is continue or completed

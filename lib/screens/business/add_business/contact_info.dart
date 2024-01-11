@@ -1,10 +1,10 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -123,16 +123,26 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
+                    controller:
+                        vendorController.localAddVendor.value.vendorContactInfo?.textController,
                     outerLabelText: AppTexts.address,
                     hintText: "Arizona, USA",
                     isRequired: true,
-                    initialText: showAppBar == true
-                        ? vendorController.localAddVendor.value.vendorContactInfo?.address
-                        : "",
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     suffixSvg: AppAssets.marker,
-                    suffixOnTap: () {
-                      Get.find<UserController>().getCurrentPosition();
+                    suffixOnTap: () async {
+                      try {
+                        vendorController.localAddVendor.value.vendorContactInfo?.address =
+                            await getCurrentPosition();
+                        log("addresssssssss => ${await getCurrentPosition()}");
+                        vendorController
+                                .localAddVendor.value.vendorContactInfo?.textController?.text =
+                            vendorController.localAddVendor.value.vendorContactInfo?.address ?? "";
+                        log("address => ${vendorController.localAddVendor.value.vendorContactInfo?.address ?? ""}");
+                        vendorController.update();
+                      } catch (e) {
+                        log("exception in current position => ${e.toString()}");
+                      }
                     },
                     onSaved: (value) {
                       vendorController.addUpVendorContactInfoToLocal(

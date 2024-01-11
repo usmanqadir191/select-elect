@@ -15,7 +15,7 @@ class VolunteersDataController extends GetxController implements GetxService {
     Get.put(StatesController());
     await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     if (isFromDrawer == false) {
-      Get.find<HomeController>().tabController.animateTo(4);
+      Get.find<HomeController>().tabController.animateTo(3);
     }
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
     Get.find<StatesController>()
@@ -41,8 +41,8 @@ class VolunteersDataController extends GetxController implements GetxService {
       {bool? isPrivateView = false, isFromDrawer = false}) async {
     if (isFromDrawer == false) {
       Get.find<PartyController>().isParty.isTrue
-          ? Get.find<PartyController>().tabController?.animateTo(4)
-          : Get.find<PartyController>().tabController?.animateTo(3);
+          ? Get.find<PartyController>().tabController?.animateTo(3)
+          : Get.find<PartyController>().tabController?.animateTo(2);
     }
 
     Get.put(StatesController());

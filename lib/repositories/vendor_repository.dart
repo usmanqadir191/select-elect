@@ -107,6 +107,7 @@ class VendorRepository extends ApiHelper {
           "youtube_link": addVendorModel.vendorContactInfo?.ytLink,
           "state_id": addVendorModel.vendorDetailModel?.stateId,
           "city_id": addVendorModel.vendorDetailModel?.cityId,
+          "address": addVendorModel.vendorContactInfo?.address,
           "page_type": PageTypeEnums.Business.name
         });
     return GeneralResponseModel.fromJson(resultData);

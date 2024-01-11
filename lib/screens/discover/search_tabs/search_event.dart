@@ -68,6 +68,8 @@ class SearchEvent extends StatelessWidget {
                               " ",
                               M
                             ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                        endDate: event.endDate,
+                        endTime: event.endTime,
                         hostName:
                             "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                         buttonWidth: double.infinity,

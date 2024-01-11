@@ -25,6 +25,9 @@ class CommonEventWidget extends StatelessWidget {
   final double? minusWidth;
   final int? isGoing;
 
+  final String? endDate;
+  final String? endTime;
+
   const CommonEventWidget(
       {super.key,
       required this.imageUrl,
@@ -44,7 +47,9 @@ class CommonEventWidget extends StatelessWidget {
       this.isPrivate = false,
       this.onTap,
       this.minusWidth,
-      this.isGoing = 0});
+      this.isGoing = 0,
+      this.endDate,
+      this.endTime});
 
   @override
   Widget build(BuildContext context) {
@@ -194,32 +199,37 @@ class CommonEventWidget extends StatelessWidget {
                     if (isGoing == 0)
                       MainButton(
                         width: Get.width,
-                        padding: EdgeInsets.symmetric(vertical: 6.h),
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
                         onTap: onGoingTap,
-                        title: AppTexts.going,
-                        isActive: true,
+                        title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
+                        isActive: isExpired(endDate, endTime) ? false : true,
                       )
                     else
                       CommonEventButton(
-                        onTap: onGoingTap,
-                        title: AppTexts.going,
+                        onTap: isExpired(endDate, endTime) ? null : onGoingTap,
+                        title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
                         iconPath: AppAssets.checkRadioFilled,
-                        color: AppColors.primary100,
-                        isActive: true,
+                        color: isExpired(endDate, endTime)
+                            ? AppColors.generalDisabled
+                            : AppColors.primary100,
+                        isActive: isExpired(endDate, endTime) ? false : true,
                         isBefore: true,
                         iconHeight: 15.94.h,
                         iconWidth: 15.94.w,
-                        padding: EdgeInsets.symmetric(vertical: 6.h),
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
                         mainAxisAlignment: MainAxisAlignment.center,
                       )
                   else
                     MainButtonWithIcon(
-                      onTap: onEventEdit,
+                      onTap: isExpired(endDate, endTime) ? null : onEventEdit,
                       title: AppTexts.editEvent,
                       iconPath: AppAssets.editSvg,
-                      padding: EdgeInsets.symmetric(vertical: 6.h),
+                      padding: EdgeInsets.symmetric(vertical: 8.h),
                       isOutlined: true,
-                      isActive: true,
+                      color: isExpired(endDate, endTime) ? AppColors.generalDisabled : null,
+                      isActive: isExpired(endDate, endTime) ? false : true,
+                      textColor: isExpired(endDate, endTime) ? AppColors.generalOnDisabled : null,
+                      iconColor: isExpired(endDate, endTime) ? AppColors.generalOnDisabled : null,
                       isBefore: true,
                       iconHeight: 15.94.h,
                       iconWidth: 15.94.w,

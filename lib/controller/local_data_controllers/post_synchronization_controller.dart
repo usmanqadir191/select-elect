@@ -28,6 +28,8 @@ class PostSynchronizationController extends GetxController implements GetxServic
       postUpdateEffectOnBusinessTimeline(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
     } else if (timelineTypeEnum == TimelineTypeEnums.EventTimeline) {
       postUpdateEffectOnEventTimeline(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
+    } else if (timelineTypeEnum == TimelineTypeEnums.IssueTimeline) {
+      postUpdateEffectOnIssueTimeline(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
     }
     postUpdateEffectOnNewsFeedPosts(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
   }
@@ -124,6 +126,24 @@ class PostSynchronizationController extends GetxController implements GetxServic
         }
       }
       eventController.update();
+    }
+  }
+
+  /// updation effect on Issue's timeline
+  ///
+  postUpdateEffectOnIssueTimeline(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
+    if (Get.isRegistered<IssuesController>()) {
+      IssuesController issuesController = Get.find<IssuesController>();
+      if (issuesController.issueDetailsList.isNotEmpty) {
+        int? timelineIndex = issuesController.issueDetailsList.last.issueTimeline
+            ?.indexWhere((element) => element.id == post.id);
+        if (timelineIndex != null && timelineIndex != -1) {
+          issuesController.issueDetailsList.last.issueTimeline?.removeAt(timelineIndex);
+          issuesController.issueDetailsList.last.issueTimeline?.insert(timelineIndex, updatedPost);
+        }
+      }
+      issuesController.update();
     }
   }
 

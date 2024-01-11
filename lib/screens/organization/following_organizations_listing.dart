@@ -50,68 +50,52 @@ class FollowingOrganizationsListing extends StatelessWidget {
                             subTitle: AppTexts.goToDiscoverToFollowOrganization,
                           ))
                       : ListView.builder(
-                          controller:
-                              partyController.followingOrgScrollController,
-                          itemCount:
-                              partyController.followingOrganizations?.length ??
-                                  0,
+                          controller: partyController.followingOrgScrollController,
+                          itemCount: partyController.followingOrganizations?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
                               margin: EdgeInsets.only(bottom: 12.h),
                               child: CommonDiscoverCard(
                                   isPolitician: true,
-                                  partyName: partyController
-                                      .checkForPartyAffiliationName(partyController
-                                          .followingOrganizations![index]),
+                                  partyName: partyController.checkForPartyAffiliationName(
+                                      partyController.followingOrganizations![index]),
                                   name: partyController
-                                          .followingOrganizations?[index]
-                                          .page
-                                          ?.displayName ??
+                                          .followingOrganizations?[index].page?.displayName ??
                                       "",
                                   isFollowed:
                                       partyController.followingOrganizations?[index].isFollowed == true
                                           ? 1
                                           : 0,
                                   followers: partyController
-                                          .followingOrganizations?[index]
-                                          .followersCount
+                                          .followingOrganizations?[index].followersCount
                                           ?.toString() ??
                                       "0",
                                   imageUrl: partyController
-                                          .followingOrganizations?[index]
-                                          .page
-                                          ?.profileImage ??
+                                          .followingOrganizations?[index].page?.profileImage ??
                                       "",
-                                  errorImage: splitFullNameToFirstAndLastName(partyController.followingOrganizations![index].page!.displayName!),
+                                  errorImage: splitFullNameToFirstAndLastName(
+                                      partyController.followingOrganizations![index].page!.displayName!),
                                   about: partyController.followingOrganizations?[index].page?.about,
                                   onTap: () {
                                     partyController.partyDetail = null;
-                                    partyController
-                                        .getOrganizationDetailRequest(
-                                            partyController
-                                                .followingOrganizations![index]
-                                                .page!
-                                                .pageableId!,
-                                            isPrivate: false);
+                                    partyController.getOrganizationDetailRequest(
+                                        partyController
+                                            .followingOrganizations![index].page!.pageableId!,
+                                        isPrivate: false);
                                     partyController.isPublic.value = true;
                                     partyController.update();
-                                    Get.toNamed(routeViewPartyScreen,
-                                        arguments: false);
+                                    Get.toNamed(routeViewPartyScreen, arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user = partyController
-                                        .followingOrganizations![index];
-                                    user.page = partyController
-                                        .followingOrganizations![index].page!;
-                                    followUnFollowDataController
-                                        .followUnFollowOnTap(
-                                            user,
-                                            FollowablePlaces
-                                                .organizationDetails,
-                                            pageType:
-                                                PageTypeEnums.Organization,
-                                            isGeneralSearch: false);
+                                    UserGlobal user =
+                                        partyController.followingOrganizations![index];
+                                    user.page =
+                                        partyController.followingOrganizations![index].page!;
+                                    followUnFollowDataController.followUnFollowOnTap(
+                                        user, FollowablePlaces.organizationDetails,
+                                        pageType: PageTypeEnums.Organization,
+                                        isGeneralSearch: false);
                                   }),
                             );
                           }),

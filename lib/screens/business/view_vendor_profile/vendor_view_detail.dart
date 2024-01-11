@@ -227,6 +227,12 @@ class VendorViewDetailTab extends StatelessWidget {
                       data: vendorController.vendorOrBusinessDetail!.page!.websiteLink!,
                       showAngleRight: false,
                     ),
+                  if (vendorController.vendorOrBusinessDetail?.page?.address != null)
+                    CommonInfoTile(
+                      svg: AppAssets.marker,
+                      data: vendorController.vendorOrBusinessDetail!.page!.address!,
+                      showAngleRight: false,
+                    ),
                   // if (vendorController.vendorOrBusinessDetail?.page?.address !=
                   //     null)
                   //   CommonInfoTile(

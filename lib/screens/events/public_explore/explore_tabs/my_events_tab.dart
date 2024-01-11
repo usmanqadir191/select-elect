@@ -74,7 +74,10 @@ class MyEventTabs extends StatelessWidget {
                               " ",
                               M
                             ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                        hostName: "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
+                        endDate: event.endDate,
+                        endTime: event.endTime,
+                        hostName:
+                            "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                         buttonWidth: double.infinity,
                         hostImageUrl: event.eventHost?.profileImage ?? "",
                         isPrivate: event.user?.id == eventsController.eventsDataListing.last.userId,

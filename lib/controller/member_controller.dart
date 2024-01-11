@@ -162,12 +162,11 @@ class MemberController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         globalMemberList ??= [];
         globalMemberList = List<GlobalMemberModel>.from(
-                generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
+                generalResponseModel?.data['members'].map((e) => GlobalMemberModel.fromJson(e)))
             .where((element) => element.membersPivot != null)
             .toList();
         volunteersList = List<GlobalMemberModel>.from(
-                generalResponseModel?.data.map((e) => GlobalMemberModel.fromJson(e)))
-            .where((element) => element.membersPivot == null)
+                generalResponseModel?.data['volunteers'].map((e) => GlobalMemberModel.fromJson(e)))
             .toList();
         update();
 
