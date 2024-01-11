@@ -36,7 +36,7 @@ class AddPolitician extends StatelessWidget {
         child: Scaffold(
             backgroundColor: AppColors.background,
             appBar: customAppBar(
-                onLeadingTap: politiciansController.createPoliticianLeadingOnTap(),
+                onLeadingTap: politiciansController.createPoliticianLeadingOnTap,
                 showBackButton: true,
                 centerTitle: false,
                 actions: [

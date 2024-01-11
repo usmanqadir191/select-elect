@@ -296,7 +296,7 @@ class CreateNewProduct extends StatelessWidget {
                         Get.back();
                         vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                       },
-                      closeText: AppTexts.close,
+                      closeText: AppTexts.remove,
                     );
                   },
                   height: 160.h,
@@ -343,7 +343,7 @@ class CreateNewProduct extends StatelessWidget {
                                 Get.back();
                                 vendorController.addedSelectedImagesToCreatePostModel(images ?? []);
                               },
-                              closeText: AppTexts.close,
+                              closeText: AppTexts.remove,
                             );
                           },
                           height: 160.h,

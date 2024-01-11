@@ -637,7 +637,7 @@ class ApiHelper {
   }
 
   static getMeetingQueryParam({
-    int? perPage = 5,
+    int? perPage = 15,
     int? page = 1,
     String? sortOrder = "Desc",
     String? sortField = "created_at",

@@ -106,7 +106,10 @@ class UploadVendorImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                                Util.editProfilePicture(
+                                    showAppBar == true
+                                        ? AppTexts.editProfilePicture
+                                        : AppTexts.uploadProfilePictures, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
@@ -150,7 +153,10 @@ class UploadVendorImages extends StatelessWidget {
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                          Util.editProfilePicture(
+                              showAppBar == true
+                                  ? AppTexts.editCoverPicture
+                                  : AppTexts.uploadBannerPicture, () async {
                             List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {

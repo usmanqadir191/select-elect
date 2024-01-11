@@ -258,6 +258,8 @@ class AppTexts {
   static const String school = "School";
   static const String addEducation = "Add Education";
   static const String uploadPictures = "Upload Pictures";
+  static const String uploadProfilePictures = "Upload Profile Picture";
+  static const String uploadBannerPicture = "Upload Cover Picture";
   static const String verifyDocuments = "Verify Documents (Optional)";
   static const String verifyDocumentsChooseOne = "Verify Documents (Choose one)";
   static const String verifyDocument = "Verify Documents";

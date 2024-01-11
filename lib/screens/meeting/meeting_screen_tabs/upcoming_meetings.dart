@@ -12,7 +12,8 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class UpcomingMeeting extends StatelessWidget {
-  const UpcomingMeeting({super.key});
+  final bool isPrivate;
+  const UpcomingMeeting({super.key, required this.isPrivate});
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +39,21 @@ class UpcomingMeeting extends StatelessWidget {
                   subTitle: AppTexts.noMeetingsDescription,
                   showRefreshButton: true,
                   refreshOnTap: () async {
-                    meetingController.upComingMeetings = null;
-                    meetingController.update();
-                    await meetingController.getMeetingListApi(
-                        userId:
-                            Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString());
+                    if (isPrivate == true) {
+                      meetingController.upComingMeetings = null;
+                      meetingController.update();
+                      await meetingController.getMeetingListApi(
+                          userId: Get.find<PartyController>()
+                              .myPartyDetails
+                              ?.page
+                              ?.user
+                              ?.id
+                              .toString());
+                    } else {
+                      meetingController.pastMeetings = null;
+                      meetingController.update();
+                      await meetingController.getUserInvitedMeetingsListing();
+                    }
                   },
                 ),
               )
@@ -50,8 +61,10 @@ class UpcomingMeeting extends StatelessWidget {
               Expanded(
                 child: ListView.builder(
                   itemCount: meetingController.upComingMeetings?.length,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
+                  physics: const ClampingScrollPhysics(),
+                  controller: isPrivate == true
+                      ? meetingController.meetingScrollController
+                      : meetingController.invitedMeetingsScrollController,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {

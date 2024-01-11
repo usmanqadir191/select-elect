@@ -263,19 +263,23 @@ class NotificationController extends GetxController implements GetxService {
         }
       }
 
-      if (myNotificationModel?.entityName == PageTypeEnums.Politician.name) {
+      if (myNotificationModel!.title!.contains("followed") &&
+          myNotificationModel?.entityName == PageTypeEnums.Politician.name) {
         routeToPoliticianProfile(myNotificationModel!.modelId!);
       }
 
-      if (myNotificationModel?.entityName == PageTypeEnums.Organization.name) {
+      if (myNotificationModel!.title!.contains("followed") &&
+          myNotificationModel?.entityName == PageTypeEnums.Organization.name) {
         routeToOrganizationProfile(myNotificationModel!.modelId!);
       }
 
-      if (myNotificationModel?.entityName ==
-          PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+      if (myNotificationModel!.title!.contains("followed") &&
+          myNotificationModel?.entityName ==
+              PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         routeToPartyProfile(myNotificationModel!.modelId!);
       }
-      if (myNotificationModel?.entityName == PageTypeEnums.Business.name) {
+      if (myNotificationModel!.title!.contains("followed") &&
+          myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.modelId!);
       }
 
@@ -288,6 +292,26 @@ class NotificationController extends GetxController implements GetxService {
 
       if (myNotificationModel!.title!.contains("Liked your Post")) {
         log('Post Like');
+      }
+
+      ///page likes
+      if (myNotificationModel!.modelName == "Like" &&
+          myNotificationModel?.entityName == PageTypeEnums.Politician.name) {
+        routeToPoliticianProfile(myNotificationModel!.entityId!);
+      }
+
+      if (myNotificationModel!.modelName == "Like" &&
+          myNotificationModel?.entityName == PageTypeEnums.Organization.name) {
+        routeToOrganizationProfile(myNotificationModel!.entityId!);
+      }
+      if (myNotificationModel!.modelName == "Like" &&
+          myNotificationModel?.entityName ==
+              PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+        routeToPartyProfile(myNotificationModel!.entityId!);
+      }
+      if (myNotificationModel!.modelName == "Like" &&
+          myNotificationModel?.entityName == PageTypeEnums.Business.name) {
+        routeToBusinessProfile(myNotificationModel!.entityId!);
       }
     }
   }
@@ -317,7 +341,9 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<PartyController>().isPublic.value = false;
     Get.find<PartyController>().update();
     Get.find<PartyController>().getOrganizationDetailRequest(orgId, isPrivate: true);
-    Get.toNamed(routeViewPartyScreen, arguments: true);
+    Get.toNamed(routeViewPartyScreen, arguments: true)!.then((value) {
+      Get.delete<PartyController>();
+    });
     Get.find<PartyController>().updateIsParty(false);
   }
 
@@ -327,7 +353,9 @@ class NotificationController extends GetxController implements GetxService {
     Get.find<PartyController>().isPublic.value = false;
     Get.find<PartyController>().update();
     Get.find<PartyController>().getPartyDetailRequest(partyId, isPrivate: true);
-    Get.toNamed(routeViewPartyScreen, arguments: true);
+    Get.toNamed(routeViewPartyScreen, arguments: true)!.then((value) {
+      Get.delete<PartyController>();
+    });
     Get.find<PartyController>().updateIsParty(true);
   }
 
@@ -335,7 +363,9 @@ class NotificationController extends GetxController implements GetxService {
   routeToBusinessProfile(int businessId) {
     Get.put(VendorController());
     Get.find<VendorController>().getVendorOrBusinessDetailRequest(businessId);
-    Get.toNamed(routeViewVendor, arguments: true);
+    Get.toNamed(routeViewVendor, arguments: true)!.then((value) {
+      Get.delete<VendorController>();
+    });
   }
 
   ///Go to volunteer Screen - For Politician & Party /Org
