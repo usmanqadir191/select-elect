@@ -239,17 +239,19 @@ class CommonRepository extends ApiHelper {
       PositionOnIssueLocal positionOnIssueLocal) async {
     log(positionOnIssueLocal.orderId.toString());
     try {
-      dynamic resultData = await super.put(
-          "updatePositionOnIssue",
-          Uri.parse("${super.getApiUrls()[updatePositionOnIssue]!}${positionOnIssueLocal.id}"),
-          super.getAuthHeader(), <String, dynamic>{
+      dynamic resultData = await super.post("updatePositionOnIssue",
+          super.getApiUrls()[createIssue]!, super.getAuthHeader(), <String, dynamic>{
         "page_id": positionOnIssueLocal.pageId,
+        "title": positionOnIssueLocal.title,
+        "description": positionOnIssueLocal.description?.description,
         "order_id": positionOnIssueLocal.orderId,
-        "description": positionOnIssueLocal.description?.description
+        "type": positionOnIssueLocal.isGeneral == 1
+            ? IssueTypeEnums.general.name
+            : IssueTypeEnums.custom.name,
       });
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
-      log("Exception in update position on issue in repo=> ${e.toString()}");
+      log("Exception in update position on issue in repo =>  ${e.toString()}");
       return null;
     }
   }
