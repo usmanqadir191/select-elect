@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -9,6 +10,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/politicians/politicians_screen.dart';
 
 class AddPoliticianRequestSubmitted extends StatelessWidget {
   final bool? showAppBar;
@@ -36,14 +38,12 @@ class AddPoliticianRequestSubmitted extends StatelessWidget {
               ),
               Text(
                 AppTexts.applicationSubmitted,
-                style: AppTextStyle.headingsH5
-                    .copyWith(fontSize: 24.sp, height: 1.9),
+                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
                 textAlign: TextAlign.center,
               ),
               Text(
                 AppTexts.applicationSubmittedDetail,
-                style: AppTextStyle.bodySmallRegular
-                    .copyWith(fontSize: 14.sp, height: 1.6),
+                style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
                 textAlign: TextAlign.center,
               ),
               WidgetSpacer(
@@ -51,14 +51,11 @@ class AddPoliticianRequestSubmitted extends StatelessWidget {
               ),
               MainButton(
                   onTap: () {
-                    politicianController.currentStep.value = 1;
-                    politicianController.update();
                     Get.back();
                     Get.back();
                     Get.back();
                   },
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                   isActive: true,
                   title: AppTexts.goToPoliticians)
             ],

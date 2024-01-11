@@ -267,8 +267,9 @@ class OrganizationDetailPage extends StatelessWidget {
                   onChanged: (value) {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);
                   },
-                  suffixOnTap: () {
-                    Get.find<UserController>().getCurrentPosition();
+                  suffixOnTap: () async {
+                    partyController.localAddParty.value.partyContactInfo?.address =
+                        await getCurrentPosition();
                   },
                   suffixSvg: AppAssets.marker,
                 ),

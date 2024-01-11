@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -9,7 +10,7 @@ class IssuesFollowUnfollowReflectionFunctions {
   static followUnfollowEffectOnIssues(
       FollowablePlaces followablePlace, UserGlobal user, UserGlobal response,
       {bool? isUnfollow = false}) {
-    followUnfollowEffectOnIssuesListing(user, response);
+    followUnfollowEffectOnNewsFeedListing(user, response);
     followUnfollowEffectOnIssuesListing(user, response);
     followUnfollowEffectOnIssuesSearch(user, response);
     followUnfollowEffectOnDiscoverSeeAll(user, response);
@@ -19,6 +20,21 @@ class IssuesFollowUnfollowReflectionFunctions {
         isUnfollow: isUnfollow);
     UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsCount(user, response,
         isUnfollow: isUnfollow);
+  }
+
+  ///check for follow/unfollowEffect on newsfeed
+  ///
+  static followUnfollowEffectOnNewsFeedListing(UserGlobal user, UserGlobal response) {
+    if (Get.find<HomeController>().newsFeedListing?.isNotEmpty ?? false) {
+      Get.find<HomeController>().newsFeedListing?.every((element) {
+        if (element.user?.page?.user?.id == user.id) {
+          element.user?.page?.user?.isFollowed = response.isFollowed;
+          element.user?.page?.user?.followersCount = response.followersCount;
+        }
+        return true;
+      });
+      Get.find<HomeController>().update();
+    }
   }
 
   ///check for follow/unfollowEffect on issues listing

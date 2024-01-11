@@ -14,7 +14,7 @@ import 'package:select_elect/utils/extra_function.dart';
 import '../../../helpers/app_assets.dart';
 
 class CommonEventDetailHeader extends StatelessWidget {
-  final String eventImage, eventTitle, tags;
+  final String eventImage, eventTitle, tags, endDate, endTime;
 
   final bool? isGoing, isPrivate;
   final Function()? goingOnTap, onGoingTap, onEventEdit;
@@ -28,7 +28,9 @@ class CommonEventDetailHeader extends StatelessWidget {
       this.goingOnTap,
       this.onGoingTap,
       this.isPrivate,
-      this.onEventEdit});
+      this.onEventEdit,
+      required this.endDate,
+      required this.endTime});
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +110,7 @@ class CommonEventDetailHeader extends StatelessWidget {
             child: MainButton(
               title: AppTexts.going,
               onTap: goingOnTap,
-              isActive: true,
+              isActive: isExpired(endDate, endTime) ? false : true,
             ),
           )
         else
@@ -119,7 +121,7 @@ class CommonEventDetailHeader extends StatelessWidget {
               title: AppTexts.going,
               iconPath: AppAssets.checkRadioFilled,
               color: AppColors.primary100,
-              isActive: true,
+              isActive: isExpired(endDate, endTime) ? false : true,
               isBefore: true,
               iconHeight: 15.94.h,
               iconWidth: 15.94.w,

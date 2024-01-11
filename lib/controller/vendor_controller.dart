@@ -757,7 +757,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       localAddVendor.value.vendorDetailModel?.cityId = vendorOrBusinessDetail?.cityId;
       localAddVendor.value.vendorDetailModel?.servicesTag =
           vendorOrBusinessDetail?.page?.tags?.map((e) => e.name ?? "").toList();
-      localAddVendor.value.vendorContactInfo?.address = vendorOrBusinessDetail?.page?.address;
       localAddVendor.value.vendorDetailModel?.about = vendorOrBusinessDetail?.page?.about;
     } catch (e) {
       log("exception in vendor details data assignment => ${e.toString()}");
@@ -813,7 +812,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     localCreateProduct.value.productName = product.productTitle;
     localCreateProduct.value.price = product.price?.toString();
     localCreateProduct.value.previousMedia = product.medias;
-
     localCreateProduct.value.isTopProduct = product.isTopProduct?.toString();
     localCreateProduct.value.id = product.id;
     update();

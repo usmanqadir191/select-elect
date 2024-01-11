@@ -288,6 +288,7 @@ class PersonsTabs extends StatelessWidget {
                                         width: 16.w,
                                       ),
                                       Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             "${memberController.volunteersList![index].firstName} ${memberController.volunteersList![index].lastName}",

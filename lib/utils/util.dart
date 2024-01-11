@@ -1348,7 +1348,7 @@ class Util {
                 Get.find<CommonApiController>().localReportModel = LocalReportModel();
                 Get.find<CommonApiController>().localReportModel?.reportableId = post.id;
                 Get.find<CommonApiController>().localReportModel?.reportedToDetails =
-                    post.description;
+                    post.pollModel != null ? post.pollModel?.question : post.description;
                 Get.find<CommonApiController>().localReportModel?.reportableType =
                     ReportTypeEnums.Post.name;
                 Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.post});

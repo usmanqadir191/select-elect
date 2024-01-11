@@ -49,11 +49,9 @@ class MainButton extends StatelessWidget {
             elevation: 0,
             padding: padding ?? EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
             // minimumSize: Size(width ?? MediaQuery.of(context).size.width, height ?? 48.h),
-            backgroundColor:
-                isOutlined == true ? AppColors.background : color ?? AppColors.primary,
-            foregroundColor: isOutlined == true
-                ? AppColors.generalDisabled
-                : color ?? AppColors.primary,
+            backgroundColor: isOutlined == true ? AppColors.background : color ?? AppColors.primary,
+            foregroundColor:
+                isOutlined == true ? AppColors.generalDisabled : color ?? AppColors.primary,
             disabledForegroundColor: AppColors.generalDisabled,
             side: isOutlined == true
                 ? BorderSide(color: borderColor ?? AppColors.generalTertiary, width: 1.w)
@@ -91,6 +89,8 @@ class MainButton extends StatelessWidget {
             if (icon != null && !isIconLeft!)
               Row(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
                     width: 8.w,

@@ -19,6 +19,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_icon.dart';
+import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -138,14 +139,19 @@ class ViewIssueScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CommonCacheNetworkIcon(
-                          imgUrl: '',
-                          height: 48.h,
-                          width: 32.h,
-                          bgHeight: 64.w,
-                          bgWidth: 64.w,
-                          boxFit: BoxFit.contain,
-                          errorImg: "assets/images/issue.png",
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(kBorderRadius400),
+                          child: CommonCacheNetworkLetter(
+                            imgUrl: issueController
+                                    .issueDetailsList[index].issueDetails?.page?.profileImage ??
+                                "",
+                            height: 65.h,
+                            width: 65.h,
+                            borderRadius: kBorderRadius400,
+                            boxFit: BoxFit.cover,
+                            errorImg: splitFullNameToFirstAndLastName(
+                                issueController.issueDetailsList[index].issueDetails?.title ?? ""),
+                          ),
                         ),
                         WidgetSpacer(
                           width: 16.w,

@@ -80,8 +80,8 @@ class BusinessTimeLine extends StatelessWidget {
                               index: index,
                               fromProfile: true,
                               timelineTypeEnum: TimelineTypeEnums.BusinessTimeline,
-                              title: returnNameForPost(
-                                  businessController.timelinePosts?[index].createdBy),
+                              title:
+                                  returnNameForPost(businessController.timelinePosts?[index].user),
                               globalTimelineModel: businessController.timelinePosts?[index],
                               captionReadMoreOnTap: () {
                                 businessController

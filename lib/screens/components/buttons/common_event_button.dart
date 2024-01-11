@@ -70,7 +70,9 @@ class CommonEventButton extends StatelessWidget {
                   width: iconWidth,
                 )
               else
-                const SizedBox(),
+                const SizedBox(
+                  height: 0,
+                ),
               if (mainAxisAlignment != null)
                 WidgetSpacer(
                   width: 8.w,
@@ -93,7 +95,9 @@ class CommonEventButton extends StatelessWidget {
                   width: iconWidth,
                 )
               else
-                const SizedBox(),
+                const SizedBox(
+                  height: 0,
+                ),
             ],
           ),
         ),

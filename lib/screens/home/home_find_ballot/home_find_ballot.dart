@@ -132,8 +132,9 @@ class HomeFindBallot extends StatelessWidget {
                                 border: InputBorder.none,
                                 errorBorder: InputBorder.none,
                                 suffixIcon: GestureDetector(
-                                  onTap: () {
-                                    Get.find<UserController>().getCurrentPosition();
+                                  onTap: () async {
+                                    homeController.findYourBallotAddress.value =
+                                        await getCurrentPosition() ?? "";
                                   },
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,

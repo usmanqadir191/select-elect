@@ -65,7 +65,6 @@ class AddPolitician extends StatelessWidget {
                                       null ||
                                   politiciansController.localPoliticianModel.value.coverPhoto !=
                                       null) {
-                                log("in upload images function");
                                 GeneralResponseModel? generalResponseModel =
                                     await politiciansController.uploadProfileAndBannerImagesRequest(
                                         politiciansController.localPoliticianModel.value,
