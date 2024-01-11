@@ -699,8 +699,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         localCreateProduct.value.categoryName!.isNotEmpty &&
         localCreateProduct.value.price != null &&
         localCreateProduct.value.price.toString().isNotEmpty &&
-        localCreateProduct.value.productMedia != null &&
-        localCreateProduct.value.productMedia!.isNotEmpty) {
+        ((localCreateProduct.value.productMedia?.isNotEmpty ?? false) ||
+            (localCreateProduct.value.previousMedia?.isNotEmpty ?? false))) {
       return true;
     } else {
       return false;
@@ -1354,7 +1354,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         sortField: "created_at",
         isPublic:
             vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
-                ? 0
+                ? null
                 : 1,
         sortOrder: "Desc",
         inActiveProduct: inActiveProduct, //0- hidden and 1 -all
@@ -1529,7 +1529,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           sortField: "created_at",
           isPublic: vendorOrBusinessDetail!.page!.createdBy ==
                   Get.find<UserController>().userModel.value.id
-              ? 0
+              ? null
               : 1,
           productKeyword: localProductSearch.value.productName,
           maxPrice: localProductSearch.value.maxPrice != null &&

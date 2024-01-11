@@ -125,7 +125,7 @@ class HomeController extends GetxController
 
   @override
   Future<void> onInit() async {
-    tabController = TabController(length: 5, vsync: this);
+    tabController = TabController(length: 4, vsync: this);
     getNewsFeedListingRequest();
     addListenerToNewsFeedScrolling();
     addListenerToComparePoliticiansScrolling();

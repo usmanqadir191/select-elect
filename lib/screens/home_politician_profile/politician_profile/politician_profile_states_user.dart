@@ -77,13 +77,13 @@ class PoliticianProfileStatesUser extends StatelessWidget {
                               isPrivateView: true,
                             ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const ProfileStateEndorsement(
-                              isPrivateView: true,
-                              title: AppTexts.endorsed,
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          //   child: const ProfileStateEndorsement(
+                          //     isPrivateView: true,
+                          //     title: AppTexts.endorsed,
+                          //   ),
+                          // ),
                           const ProfileStateLikes(),
                           const ProfileStateVolunteer(
                             isFromDrawer: false,
