@@ -48,7 +48,7 @@ class OrderDetails extends StatelessWidget {
                               " · ",
                               "hh",
                               ":",
-                              "m",
+                              "nn",
                               " ",
                               "am",
                             ])}"),

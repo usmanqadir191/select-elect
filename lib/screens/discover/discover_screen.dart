@@ -840,10 +840,8 @@ class DiscoverScreen extends StatelessWidget {
 
                                     return GestureDetector(
                                       onTap: () {
-                                        discoverSearchController.goToEventDetailScreen(
-                                          discoverSearchController.discoverMainModel!
-                                              .suggestedEvent![index].eventModel!.id!,
-                                        );
+                                        Get.put(EventController());
+                                        Get.find<EventController>().goToEventDetail(event.id!);
                                       },
                                       child: CommonEventWidget(
                                           minusWidth: Get.width - 130.w,

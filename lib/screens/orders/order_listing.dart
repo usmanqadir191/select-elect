@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:avatar_stack/avatar_stack.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -78,6 +80,7 @@ class OrderListing extends StatelessWidget {
                               itemCount: orderController.globalOrderList?.length,
                               physics: const ScrollPhysics(),
                               itemBuilder: (context, index) {
+                                log("-->${orderController.globalOrderList?[index].createdBy}");
                                 return GestureDetector(
                                   onTap: () {
                                     Get.toNamed(routeOrderDetails, arguments: fromBusinessDrawer);
@@ -106,7 +109,7 @@ class OrderListing extends StatelessWidget {
                                                     "\n",
                                                     "hh",
                                                     ":",
-                                                    "m",
+                                                    "nn",
                                                     " ",
                                                     "am",
                                                   ])}",

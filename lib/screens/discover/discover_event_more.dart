@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -75,6 +77,7 @@ class DiscoverEventMore extends StatelessWidget {
                                 int.parse(dateSplit[1]), int.parse(dateSplit[2]));
                             DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                                 int.parse(timeSplit[1]), int.parse(timeSplit[2]));
+                            log("event-->${event.isGoing}");
                             return CommonEventWidget(
                               eventImageHeight: 180.h,
                               margin: EdgeInsets.only(bottom: 12.h),
@@ -107,18 +110,25 @@ class DiscoverEventMore extends StatelessWidget {
                               onGoingTap: () async {
                                 Get.put(EventController());
                                 if (Get.isRegistered<EventController>()) {
-                                  bool? response = await Get.find<EventController>()
-                                      .sendEventGoingRequest(
-                                          event.id!, event.isGoing == true ? 0 : 1);
-                                  if (response == true) {
-                                    discoverSearchController.suggestedEventsListing?[index]
-                                        .eventModel!.isGoing = event.isGoing == true ? false : true;
-                                    discoverSearchController.update();
-                                  }
+                                  Get.find<EventController>().sendEventGoingRequest(
+                                      event.id!, event.isGoing == true ? 0 : 1);
+
+                                  // Get.put(EventController());
+                                  // if (Get.isRegistered<EventController>()) {
+                                  //   bool? response = await Get.find<EventController>()
+                                  //       .sendEventGoingRequest(
+                                  //           event.id!, event.isGoing == true ? 0 : 1);
+                                  //   if (response == true) {
+                                  //     log("goinggg true");
+                                  //     discoverSearchController.suggestedEventsListing?[index]
+                                  //         .eventModel!.isGoing = event.isGoing == true ? false : true;
+                                  //     discoverSearchController.update();
+                                  //   }
                                 }
                               },
                               onTap: () {
-                                discoverSearchController.goToEventDetailScreen(event.id!);
+                                Get.put(EventController());
+                                Get.find<EventController>().goToEventDetail(event.id!);
                               },
                             );
                           },

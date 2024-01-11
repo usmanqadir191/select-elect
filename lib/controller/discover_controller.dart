@@ -157,25 +157,25 @@ class DiscoverSearchController extends GetxController implements GetxService {
         ?.then((value) => Get.delete<VendorController>());
   }
 
-  goToEventDetailScreen(int eventId) {
-    Get.put(EventController());
-
-    Get.find<EventController>().eventsDetails.add(EventDetailsScreenModel(
-        eventId: eventId,
-        index: discoverMainModel!.suggestedEvent!.length,
-        timelinePagination: GlobalPaginationModel(),
-        timelineScrollController: ScrollController()));
-    Get.toNamed(routeExploreEventDetail, arguments: discoverMainModel!.suggestedEvent!.length - 1)
-        ?.then((value) {
-      Future.delayed(const Duration(milliseconds: 150), () {
-        Get.find<EventController>().eventsDetails.removeLast();
-      });
-      update();
-    });
-    Get.find<EventController>().getEventDetails(
-        eventId, discoverMainModel!.suggestedEvent!.length - 1,
-        getRelatedData: true);
-  }
+  // goToEventDetailScreen(int eventId) {
+  //   Get.put(EventController());
+  //
+  //   Get.find<EventController>().eventsDetails.add(EventDetailsScreenModel(
+  //       eventId: eventId,
+  //       index: discoverMainModel!.suggestedEvent!.length,
+  //       timelinePagination: GlobalPaginationModel(),
+  //       timelineScrollController: ScrollController()));
+  //   Get.toNamed(routeExploreEventDetail, arguments: discoverMainModel!.suggestedEvent!.length - 1)
+  //       ?.then((value) {
+  //     Future.delayed(const Duration(milliseconds: 150), () {
+  //       Get.find<EventController>().eventsDetails.removeLast();
+  //     });
+  //     update();
+  //   });
+  //   Get.find<EventController>().getEventDetails(
+  //       eventId, discoverMainModel!.suggestedEvent!.length - 1,
+  //       getRelatedData: true);
+  // }
 
   ///post caption read more on tap to read the complete caption of post
   ///

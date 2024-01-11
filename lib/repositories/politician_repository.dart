@@ -250,8 +250,8 @@ class PoliticianRepository extends ApiHelper {
           "updatePoliticianOfficialInfo",
           Uri.parse("${super.getApiUrls()[updatePoliticianDetail]!}${addPoliticianMD.id}"),
           super.getAuthHeader(), <String, dynamic>{
-        "first_name": addPoliticianMD.politicianNames?.firstName,
-        "last_name": addPoliticianMD.politicianNames?.lastName,
+        // "first_name": addPoliticianMD.politicianNames?.firstName,
+        // "last_name": addPoliticianMD.politicianNames?.lastName,
         "about": addPoliticianMD.officialInfo!.about,
         "email": addPoliticianMD.officialInfo!.email,
         "dob": addPoliticianMD.officialInfo!.dateOfBirth,
