@@ -30,7 +30,9 @@ class GeneralUserMeetings extends StatelessWidget {
                   color: AppColors.background,
                   child: const TabBarView(
                     children: [
-                      UpcomingMeeting(),
+                      UpcomingMeeting(
+                        isPrivate: false,
+                      ),
                       PastMeetings(
                         isPrivate: false,
                       ),

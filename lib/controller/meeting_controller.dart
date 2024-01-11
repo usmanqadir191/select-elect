@@ -418,7 +418,7 @@ class MeetingController extends GetxController {
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
         page: invitedMeetingsPagination.currentPage,
-        perPage: 5,
+        perPage: 15,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (updatePage == false) {

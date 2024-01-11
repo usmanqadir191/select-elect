@@ -56,6 +56,9 @@ class PastMeetings extends StatelessWidget {
                 child: ListView.builder(
                   itemCount: meetingController.pastMeetings?.length,
                   physics: const ClampingScrollPhysics(),
+                  controller: isPrivate == true
+                      ? meetingController.meetingScrollController
+                      : meetingController.invitedMeetingsScrollController,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {

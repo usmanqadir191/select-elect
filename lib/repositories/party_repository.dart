@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -42,11 +40,11 @@ class PartyRepository extends ApiHelper {
     } else if (addPartyModel.partyDetails.partyLevel?.name?.toLowerCase() == "municipal") {
       body.addAll({
         "county_id": addPartyModel.partyDetails.county?.id.toString(),
+        "state_id": addPartyModel.partyDetails.state?.id.toString()
       });
     }
     dynamic resultData = await super
         .post("create party", super.getApiUrls()[createParty]!, super.getAuthHeader(), body);
-    log("createPartyDATAAAAA--->${resultData.toString()}");
     return GeneralResponseModel.fromJson(resultData);
   }
 

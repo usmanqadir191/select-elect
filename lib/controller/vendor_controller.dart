@@ -471,7 +471,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///
   pickProfilePicture() {
     localAddVendor.value = AddVendorModel();
-    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+    Util.editProfilePicture(AppTexts.editProfilePicture, () async {
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
           localAddVendor.value.profilePhoto = await Util().cropImage(value[0], false, true);
@@ -1021,7 +1021,12 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           getProductListApi(
             businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
           );
-          getTopProductListApi();
+          if (vendorOrBusinessDetail!.page!.createdBy ==
+              Get.find<UserController>().userModel.value.id) {
+            log("publicBusiness");
+            getTopProductListApi();
+          }
+
           getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!, isPrivate: isPrivate);
         }
         update();
@@ -1086,7 +1091,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   ///upload vendor profile and banner images
   ///
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(AddVendorModel addVendorModel,
-      {String type = "Vendor", bool? fromProfile = false}) async {
+      {String type = "Business", bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -1391,6 +1396,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           queryParams: ApiHelper.getTopProductParam(
         businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "0",
         inActiveProduct: inActiveProduct,
+        // isPublic:
+        //     vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
+        //         ? null
+        //         : 1,
       ));
       if (generalResponseModel?.status?.success == true) {
         globalTopProductList.value = List<GlobalProductModel>.from(

@@ -68,7 +68,7 @@ class EventCoverPhoto extends StatelessWidget {
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
+                          Util.editProfilePicture(AppTexts.uploadBannerPicture, () async {
                             List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
