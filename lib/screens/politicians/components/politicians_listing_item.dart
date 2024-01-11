@@ -57,7 +57,7 @@ class PoliticiansListingItem extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                title!,
+                title ?? "",
                 style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp, height: 1.6),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

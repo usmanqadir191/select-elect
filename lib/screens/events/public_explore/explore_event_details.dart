@@ -153,6 +153,10 @@ class ExploreEventDetails extends StatelessWidget {
                                             : 1);
                                   }
                                 : null,
+                            endDate: eventController.eventsDetails.last.eventDetails?.endDate ??
+                                DateTime.now().toString(),
+                            endTime: eventController.eventsDetails.last.eventDetails?.endTime ??
+                                TimeOfDay.fromDateTime(DateTime.now()).toString(),
                             isPrivate:
                                 eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
                                     Get.find<UserController>().userModel.value.id,

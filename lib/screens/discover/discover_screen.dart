@@ -487,8 +487,11 @@ class DiscoverScreen extends StatelessWidget {
                                         partyName: discoverSearchController.discoverMainModel
                                                 ?.suggestedOrganizations?[index].details?.name ??
                                             "",
-                                        name: discoverSearchController.discoverMainModel
-                                                ?.suggestedOrganizations?[index].details?.name ??
+                                        name: discoverSearchController
+                                                .discoverMainModel
+                                                ?.suggestedOrganizations?[index]
+                                                .page
+                                                ?.displayName ??
                                             "",
                                         followers: discoverSearchController
                                                 .discoverMainModel
@@ -861,6 +864,8 @@ class DiscoverScreen extends StatelessWidget {
                                                 " ",
                                                 M
                                               ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                                          endTime: event.endTime,
+                                          endDate: event.endDate,
                                           isGoing: event.isGoing == true ? 1 : 0,
                                           hostName:
                                               "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",

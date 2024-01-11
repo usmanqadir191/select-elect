@@ -11,7 +11,7 @@ class LikeUnLikeDataController extends GetxController implements GetxService {
   ///go to politicians likes listing
   ///
   politicianLikesCountOnTap(Page page, {bool? isPrivate = false}) async {
-    Get.find<HomeController>().tabController.animateTo(3);
+    Get.find<HomeController>().tabController.animateTo(2);
     Get.put(StatesController());
     await Get.find<StatesController>().updatePageStatesTotalCount(page, PageTypeEnums.Politician);
     Get.find<StatesController>().statisticsData.last.pageId = page.id!;
@@ -41,8 +41,8 @@ class LikeUnLikeDataController extends GetxController implements GetxService {
   ///
   partyOrgaLikesCountOnTap(Page page, {bool? isPrivateView = false}) async {
     Get.find<PartyController>().isParty.isTrue
-        ? Get.find<PartyController>().tabController?.animateTo(3)
-        : Get.find<PartyController>().tabController?.animateTo(2);
+        ? Get.find<PartyController>().tabController?.animateTo(2)
+        : Get.find<PartyController>().tabController?.animateTo(1);
     Get.put(StatesController());
     await Get.find<StatesController>()
         .updatePageStatesTotalCount(page, PageTypeEnums.Political_Party);

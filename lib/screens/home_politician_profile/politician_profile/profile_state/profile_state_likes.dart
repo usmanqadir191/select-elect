@@ -82,17 +82,17 @@ class ProfileStateLikes extends StatelessWidget {
                       return Container(
                         margin: EdgeInsets.only(bottom: 22.h),
                         child: UsersListItemWidget(
-                          imagePath: statesController.statisticsData.last.likers?[index]
-                              .followerable?.profileImage,
+                          imagePath: statesController
+                              .statisticsData.last.likers?[index].followerable?.profileImage,
                           title:
                               "${statesController.statisticsData.last.likers?[index].followerable?.firstName ?? ""} ${statesController.statisticsData.last.likers?[index].followerable?.lastName ?? ""}",
+                          subTitle: statesController
+                              .statisticsData.last.likers?[index].followerable?.address,
                           isFollowed: index % 2 == 0 ? false : true,
                           onPressed: () {
                             Get.put(ProfileViewController());
-                            Get.find<ProfileViewController>()
-                                .goToUserDetailsScreen(
-                              statesController.statisticsData.last
-                                  .likers![index].followerable!.id!,
+                            Get.find<ProfileViewController>().goToUserDetailsScreen(
+                              statesController.statisticsData.last.likers![index].followerable!.id!,
                               isPublicView: true,
                             );
                           },

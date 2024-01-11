@@ -106,7 +106,7 @@ class IssueScreen extends StatelessWidget {
                               return PoliticiansListingItem(
                                 imagePath: issueController.issuesListing?[index].page?.profileImage,
                                 title: issueController.issuesListing?[index].title,
-                                isImage: false,
+                                isImage: true,
                                 onPressed: () {
                                   Get.find<IssuesController>()
                                       .goToIssueDetailScreen(issueController.issuesListing![index]);

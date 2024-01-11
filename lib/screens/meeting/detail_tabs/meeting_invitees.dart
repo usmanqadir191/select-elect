@@ -57,8 +57,14 @@ class MeetingDetailInvitees extends StatelessWidget {
                                 imgUrl: addBaseUrlToImagePath(""),
                                 width: 40.h,
                                 height: 40.h,
-                                errorImg: splitFullNameToFirstAndLastName(
-                                    "${meetingController.meetingDetails!.meetingMembers![index].firstName ?? ""} ${meetingController.meetingDetails?.meetingMembers![index].lastName ?? ""}"),
+                                errorImg: meetingController
+                                            .meetingDetails!.meetingMembers![index].firstName !=
+                                        null
+                                    ? splitFullNameToFirstAndLastName(
+                                        "${meetingController.meetingDetails!.meetingMembers![index].firstName ?? ""} ${meetingController.meetingDetails?.meetingMembers![index].lastName ?? ""}")
+                                    : splitFullNameToFirstAndLastName(meetingController
+                                            .meetingDetails?.meetingMembers![index].email ??
+                                        ""),
                                 isPending: false,
                               ),
                             ),
@@ -69,7 +75,13 @@ class MeetingDetailInvitees extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "${meetingController.meetingDetails!.meetingMembers![index].firstName ?? ""} ${meetingController.meetingDetails?.meetingMembers![index].lastName ?? ""}",
+                                  meetingController
+                                              .meetingDetails!.meetingMembers![index].firstName !=
+                                          null
+                                      ? "${meetingController.meetingDetails!.meetingMembers![index].firstName ?? ""} ${meetingController.meetingDetails?.meetingMembers![index].lastName ?? ""}"
+                                      : meetingController
+                                              .meetingDetails?.meetingMembers![index].email ??
+                                          "",
                                   style: AppTextStyle.bodySmallRegular,
                                 ),
                                 Text(

@@ -6,7 +6,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -706,58 +705,6 @@ class UserController extends GetxController
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
-  }
-
-  Future<bool> _handleLocationPermission() async {
-    bool serviceEnabled;
-    LocationPermission permission;
-
-    serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) {
-      Util.showErrorSnackBar("Location services are disabled. Please enable the services");
-      return false;
-    }
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        Util.showErrorSnackBar("Location permissions are denied");
-        return false;
-      }
-    }
-    if (permission == LocationPermission.deniedForever) {
-      Util.showErrorSnackBar(
-          "Location permissions are permanently denied, we cannot request permissions.");
-      return false;
-    }
-    return true;
-  }
-
-  Future<void> getCurrentPosition() async {
-    final hasPermission = await _handleLocationPermission();
-
-    if (!hasPermission) return;
-    await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
-        .then((Position position) {
-      currentPosition = position;
-      update();
-      _getAddressFromLatLng(position);
-    }).catchError((e) {
-      debugPrint(e.toString());
-    });
-  }
-
-  Future<void> _getAddressFromLatLng(Position position) async {
-    await placemarkFromCoordinates(currentPosition!.latitude, currentPosition!.longitude)
-        .then((List<Placemark> placemarks) {
-      Placemark place = placemarks[0];
-
-      currentAddress.value =
-          '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
-      update();
-    }).catchError((e) {
-      debugPrint(e.toString());
-    });
   }
 
   ///API function to logout the user

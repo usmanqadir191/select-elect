@@ -209,8 +209,9 @@ class PoliticianOfficialInfo extends StatelessWidget {
                         return simpleValidator(value, null);
                       }
                     },
-                    suffixOnTap: () {
-                      Get.find<UserController>().getCurrentPosition();
+                    suffixOnTap: () async {
+                      politiciansController.localPoliticianModel.value.officialInfo?.streetAddress =
+                          await getCurrentPosition();
                     },
                     onChanged: (value) {
                       politiciansController.addUpPoliticianOfficialInfo(
