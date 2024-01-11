@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -64,6 +65,7 @@ class BottomNavBarState extends State<BottomNavBar> {
   checkNotification() async {
     if (Get.find<DashboardController>().foregroundNotificationListenerCalled.isFalse) {
       onFgNotification(context);
+      log("checkNotification");
       Get.find<DashboardController>().updateForegroundNotificationListenerCalled(true);
       await handleInitialFcmMessage(context);
     }

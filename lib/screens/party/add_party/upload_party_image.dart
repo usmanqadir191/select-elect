@@ -89,15 +89,12 @@ class UploadPartyImages extends StatelessWidget {
                                     width: 100.w,
                                     height: 100.w,
                                     decoration: const BoxDecoration(
-                                        color: AppColors.secondary100,
-                                        shape: BoxShape.circle),
+                                        color: AppColors.secondary100, shape: BoxShape.circle),
                                     child: Center(
                                         child: Text(
-                                      partyCon.localAddParty.value.partyDetails
-                                              .partyName ??
-                                          "PP",
-                                      style: AppTextStyle.headingsH4.copyWith(
-                                          color: AppColors.secondary500, fontSize: 32.sp),
+                                      partyCon.localAddParty.value.partyDetails.partyName ?? "PP",
+                                      style: AppTextStyle.headingsH4
+                                          .copyWith(color: AppColors.secondary500, fontSize: 32.sp),
                                     )),
                                   ),
                           ),
@@ -107,8 +104,10 @@ class UploadPartyImages extends StatelessWidget {
                             right: 1.w,
                             child: CommonIconButton(
                               onTap: () {
-                                Util.editProfilePicture(AppTexts.editProfilePicture,
-                                    () async {
+                                Util.editProfilePicture(
+                                    showAppBar == true
+                                        ? AppTexts.editProfilePicture
+                                        : AppTexts.uploadProfilePictures, () async {
                                   List<XFile>? images =
                                       await Util.pickImage(source: ImageSource.camera);
                                   Get.back();
@@ -127,15 +126,13 @@ class UploadPartyImages extends StatelessWidget {
                                     partyCon.update();
                                   }
                                 },
-                                    removeOnTap:
-                                        partyCon.localAddParty.value.profilePhoto != null
-                                            ? () {
-                                                partyCon.localAddParty.value
-                                                    .profilePhoto = null;
-                                                Get.back();
-                                                partyCon.update();
-                                              }
-                                            : null);
+                                    removeOnTap: partyCon.localAddParty.value.profilePhoto != null
+                                        ? () {
+                                            partyCon.localAddParty.value.profilePhoto = null;
+                                            Get.back();
+                                            partyCon.update();
+                                          }
+                                        : null);
                               },
                               svg: AppAssets.camera,
                               boxShape: BoxShape.circle,
@@ -144,8 +141,7 @@ class UploadPartyImages extends StatelessWidget {
                               isCenterAligned: true,
                               fillColor: AppColors.primary,
                               iconColor: AppColors.white,
-                              padding:
-                                  EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                             ))
                       ],
                     ),
@@ -155,9 +151,11 @@ class UploadPartyImages extends StatelessWidget {
                       right: 12.w,
                       child: CommonIconButton(
                         onTap: () {
-                          Util.editProfilePicture(AppTexts.editProfilePicture, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.camera);
+                          Util.editProfilePicture(
+                              showAppBar == true
+                                  ? AppTexts.editCoverPicture
+                                  : AppTexts.uploadBannerPicture, () async {
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               partyCon.localAddParty.value.coverPhoto =
@@ -165,8 +163,7 @@ class UploadPartyImages extends StatelessWidget {
                               partyCon.update();
                             }
                           }, () async {
-                            List<XFile>? images =
-                                await Util.pickImage(source: ImageSource.gallery);
+                            List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                             Get.back();
                             if (images != null && images.isNotEmpty) {
                               partyCon.localAddParty.value.coverPhoto =

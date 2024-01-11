@@ -674,6 +674,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         if (value != null) {
           localAddParty.value.profilePhoto = await Util().cropImage(value[0], false, true);
           localAddParty.value.currentPartyId = selectedPartyId.value;
+
           if (localAddParty.value.profilePhoto != null &&
               localAddParty.value.profilePhoto!.path.isNotEmpty) {
             uploadProfileAndBannerImagesRequest(localAddParty.value, fromProfile: true, type: type);
@@ -1123,6 +1124,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         selectedPartyId.value = generalResponseModel!.data['id'];
         currentPageId.value = generalResponseModel.data['page']['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
+
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyDetails = PartyDetailModel();
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
@@ -1464,6 +1466,8 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         selectedPartyId.value = generalResponseModel!.data['id'];
         currentPageId.value = generalResponseModel.data['page']['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
+        log("currentPartyID--->${selectedPartyId.value}");
+        log("currentPartyID1--->${localAddParty.value.currentPartyId}");
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         localAddParty.value.is18YearsOld = false;

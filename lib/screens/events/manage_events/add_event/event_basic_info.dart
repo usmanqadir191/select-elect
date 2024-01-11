@@ -190,6 +190,7 @@ class EventBasicInfo extends StatelessWidget {
                       eventController.addressSearchController.selection =
                           TextSelection.fromPosition(
                               TextPosition(offset: prediction.description?.length ?? 0));
+
                       eventController.update();
                     },
 

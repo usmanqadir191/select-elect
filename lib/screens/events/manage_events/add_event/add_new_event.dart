@@ -69,7 +69,9 @@ class AddNewEvent extends StatelessWidget {
                                 if (eventController.currentStep.value == 1) {
                                   if (eventController.validateEventDetailsForm()) {
                                     closeKeyBoard(context);
-                                    if (eventController.addressSearchController.text.isEmpty) {
+                                    if (eventController.addressSearchController.text
+                                        .trim()
+                                        .isEmpty) {
                                       Util.showErrorSnackBar(AppTexts.addressIsRequired);
                                     } else {
                                       eventController

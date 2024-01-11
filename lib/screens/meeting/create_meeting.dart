@@ -298,7 +298,7 @@ class CreateMeeting extends StatelessWidget {
                         true))
                   AddMediaPlaceholder(
                     onPressed: () async {
-                      Util.editProfilePicture(AppTexts.pickImage, () async {
+                      Util.editProfilePicture(AppTexts.uploadPictures, () async {
                         List<XFile>? images = await Util.pickImage(source: ImageSource.camera);
                         Get.back();
                         meetingController.addedSelectedImagesToCreateMeetingModel(images ?? []);
@@ -306,7 +306,7 @@ class CreateMeeting extends StatelessWidget {
                         List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                         Get.back();
                         meetingController.addedSelectedImagesToCreateMeetingModel(images ?? []);
-                      }, closeText: "Close");
+                      }, closeText: "Remove");
 
                       // List<XFile>? images =
                       //     await Util.pickImage(source: ImageSource.gallery);

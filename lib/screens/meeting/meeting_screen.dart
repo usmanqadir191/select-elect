@@ -62,7 +62,9 @@ class MeetingScreen extends StatelessWidget {
                 child: const TabBarView(
                   children: [
                     ManageMeeting(),
-                    UpcomingMeeting(),
+                    UpcomingMeeting(
+                      isPrivate: true,
+                    ),
                     PastMeetings(
                       isPrivate: true,
                     ),
