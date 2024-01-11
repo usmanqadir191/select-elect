@@ -516,6 +516,7 @@ class HomeController extends GetxController
     likePostEffectForBusinessTimeline(postId);
     likePostEffectForUserTimeline(postId);
     likePostEffectForSearch(postId);
+    likePostEffectOnPostDetails(postId);
   }
 
   ///unlike post reflection for all type of timelines
@@ -526,6 +527,7 @@ class HomeController extends GetxController
     unlikePostEffectForBusinessTimeline(postId);
     unlikePostEffectForUserTimeline(postId);
     unlikePostEffectForSearch(postId);
+    unlikePostEffectOnPostDetails(postId);
   }
 
   ///like post effect for party and organization timeline
@@ -629,6 +631,23 @@ class HomeController extends GetxController
         mediaPreviewController.postDetailsListing[index].likesCount =
             (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) + 1;
         mediaPreviewController.postDetailsListing[index].isLiked = true;
+      }
+      mediaPreviewController.update();
+    }
+  }
+
+  ///like post effect on post details screen
+  ///
+  unlikePostEffectOnPostDetails(int postId) {
+    if (Get.isRegistered<MediaPreviewController>() &&
+        Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      int? index =
+          mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
+      if (index != -1) {
+        mediaPreviewController.postDetailsListing[index].likesCount =
+            (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) - 1;
+        mediaPreviewController.postDetailsListing[index].isLiked = false;
       }
       mediaPreviewController.update();
     }

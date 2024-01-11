@@ -38,8 +38,7 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                 ),
               if (commonAPiController.positionOnIssues.isNotEmpty)
                 Container(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                   decoration: BoxDecoration(
                     border: Border.all(color: AppColors.generalTertiary),
                     borderRadius: BorderRadius.circular(8),
@@ -56,105 +55,66 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                         padding: EdgeInsets.only(top: 8.h, bottom: 16.h),
                         onExpand: () {
                           commonAPiController.positionOnIssues[index].isOpened =
-                              !(commonAPiController
-                                      .positionOnIssues[index].isOpened ??
-                                  false);
+                              !(commonAPiController.positionOnIssues[index].isOpened ?? false);
                           commonAPiController.update();
                         },
-                        heading:
-                            commonAPiController.positionOnIssues[index].title ??
-                                "",
-                        svgImg: commonAPiController
-                                .positionOnIssues[index].isOpened!
+                        heading: commonAPiController.positionOnIssues[index].title ?? "",
+                        svgImg: commonAPiController.positionOnIssues[index].isOpened!
                             ? AppAssets.angleUp
                             : AppAssets.angleDown,
-                        expandData: commonAPiController
-                                .positionOnIssues[index].isOpened!
-                            ? commonAPiController.positionOnIssues[index]
-                                            .description !=
-                                        null &&
-                                    (commonAPiController
-                                            .positionOnIssues[index]
-                                            .description
-                                            ?.description
-                                            ?.isNotEmpty ??
+                        expandData: commonAPiController.positionOnIssues[index].isOpened!
+                            ? commonAPiController.positionOnIssues[index].description != null &&
+                                    (commonAPiController.positionOnIssues[index].description
+                                            ?.description?.isNotEmpty ??
                                         false)
                                 ? Padding(
                                     padding: EdgeInsets.only(top: 12.h),
                                     child: PositionComment(
                                       comment: commonAPiController
-                                              .positionOnIssues[index]
-                                              .description
-                                              ?.description ??
+                                              .positionOnIssues[index].description?.description ??
                                           "",
                                       editOnTap: () {
                                         FocusScope.of(context).unfocus();
-                                        commonAPiController
-                                                .positionOnIssueLocal?.value =
-                                            PositionOnIssueLocal(
-                                                description:
-                                                    IssueDescription());
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.id =
-                                            commonAPiController
-                                                .positionOnIssues[index].id;
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.orderId =
-                                            commonAPiController
-                                                .positionOnIssues[index]
-                                                .positionIssueOrder
-                                                ?.orderId;
-                                        commonAPiController.positionOnIssueLocal
-                                            ?.value.pageId = commonAPiController
-                                                .positionOnIssues[index]
-                                                .pageId ??
-                                            commonAPiController.pageId;
-                                        commonAPiController
-                                            .positionOnIssueLocal
-                                            ?.value
-                                            .description
+                                        commonAPiController.positionOnIssueLocal?.value =
+                                            PositionOnIssueLocal(description: IssueDescription());
+                                        commonAPiController.positionOnIssueLocal?.value.id =
+                                            commonAPiController.positionOnIssues[index].id;
+                                        commonAPiController.positionOnIssueLocal?.value.orderId =
+                                            commonAPiController.positionOnIssues[index]
+                                                .positionIssueOrder?.orderId;
+                                        commonAPiController.positionOnIssueLocal?.value.pageId =
+                                            commonAPiController.positionOnIssues[index].pageId ??
+                                                commonAPiController.pageId;
+                                        commonAPiController.positionOnIssueLocal?.value.description
                                             ?.description = commonAPiController
-                                                .positionOnIssues[index]
-                                                .description
-                                                ?.description ??
-                                            commonAPiController
-                                                .generalIssueDescription.value;
+                                                .positionOnIssues[index].description?.description ??
+                                            commonAPiController.generalIssueDescription.value;
+                                        commonAPiController.positionOnIssueLocal?.value.title =
+                                            commonAPiController.positionOnIssues[index].title!;
                                         Util.addGeneralPositionComment(
-                                            commonAPiController
-                                                .positionOnIssues[index].title!,
-                                            commonAPiController
-                                                .positionOnIssueLocal!.value);
+                                            commonAPiController.positionOnIssues[index].title!,
+                                            commonAPiController.positionOnIssueLocal!.value);
                                       },
                                       isExpanded: commonAPiController
-                                          .positionOnIssues[index]
-                                          .description
-                                          ?.readMore,
-                                      isGeneral: commonAPiController
-                                                  .positionOnIssues[index]
-                                                  .isGeneral ==
-                                              1
-                                          ? true
-                                          : false,
+                                          .positionOnIssues[index].description?.readMore,
+                                      isGeneral:
+                                          commonAPiController.positionOnIssues[index].isGeneral == 1
+                                              ? true
+                                              : false,
                                       seeLessMoreOnTap: () {
                                         commonAPiController
-                                                .positionOnIssues[index]
-                                                .description
-                                                ?.readMore =
+                                                .positionOnIssues[index].description?.readMore =
                                             !(commonAPiController
-                                                .positionOnIssues[index]
-                                                .description!
-                                                .readMore!);
+                                                .positionOnIssues[index].description!.readMore!);
                                         commonAPiController.update();
                                       },
                                       removeOnTap: () {
-                                        Util.deletePoliticianPage(
-                                            "Issue Deletion",
+                                        Util.deletePoliticianPage("Issue Deletion",
                                             "${commonAPiController.positionOnIssues[index].title} will be deleted permanently, and will not recoverable. Choose your appropriate action",
                                             () {
                                           Get.back();
                                           commonAPiController.deleteCustomIssue(
-                                              commonAPiController
-                                                  .positionOnIssues[index].id!);
+                                              commonAPiController.positionOnIssues[index].id!);
                                         });
                                       },
                                     ),
@@ -164,50 +124,33 @@ class PositionOnIssuesGeneral extends StatelessWidget {
                                     child: InkWell(
                                       onTap: () {
                                         FocusScope.of(context).unfocus();
-                                        commonAPiController
-                                                .positionOnIssueLocal?.value =
-                                            PositionOnIssueLocal(
-                                                description:
-                                                    IssueDescription());
-                                        commonAPiController.positionOnIssueLocal
-                                                ?.value.id =
-                                            commonAPiController
-                                                .positionOnIssues[index].id;
-                                        commonAPiController.positionOnIssueLocal
-                                            ?.value.pageId = commonAPiController
-                                                .positionOnIssues[index]
-                                                .pageId ??
-                                            commonAPiController.pageId;
-                                        commonAPiController
-                                                .positionOnIssueLocal
-                                                ?.value
-                                                .description
+                                        commonAPiController.positionOnIssueLocal?.value =
+                                            PositionOnIssueLocal(description: IssueDescription());
+                                        commonAPiController.positionOnIssueLocal?.value.id =
+                                            commonAPiController.positionOnIssues[index].id;
+                                        commonAPiController.positionOnIssueLocal?.value.pageId =
+                                            commonAPiController.positionOnIssues[index].pageId ??
+                                                commonAPiController.pageId;
+                                        commonAPiController.positionOnIssueLocal?.value.description
                                                 ?.description =
-                                            commonAPiController
-                                                .generalIssueDescription.value;
+                                            commonAPiController.generalIssueDescription.value;
                                         Util.addGeneralPositionComment(
-                                            commonAPiController
-                                                .positionOnIssues[index].title!,
-                                            commonAPiController
-                                                .positionOnIssueLocal!.value);
+                                            commonAPiController.positionOnIssues[index].title!,
+                                            commonAPiController.positionOnIssueLocal!.value);
                                       },
                                       child: Padding(
-                                        padding: EdgeInsets.only(
-                                            bottom: 16.h, top: 12.h),
+                                        padding: EdgeInsets.only(bottom: 16.h, top: 12.h),
                                         child: Text(
                                           AppTexts.addInformation,
                                           style: AppTextStyle.bodyNormalBold
-                                              .copyWith(
-                                                  color: AppColors.primary),
+                                              .copyWith(color: AppColors.primary),
                                         ),
                                       ),
                                     ),
                                   )
                             : const SizedBox(),
-                        showBorder: index ==
-                                commonAPiController.positionOnIssues.length - 1
-                            ? false
-                            : true,
+                        showBorder:
+                            index == commonAPiController.positionOnIssues.length - 1 ? false : true,
                       );
                     },
                     onReorder: (oldIndex, newIndex) {

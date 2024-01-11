@@ -615,6 +615,12 @@ class DiscoverMore extends StatelessWidget {
                                                                 .suggestedUsersListing?[index]
                                                                 .about ??
                                                             "",
+                                                        isFollowed: discoverSearchController
+                                                                    .suggestedUsersListing?[index]
+                                                                    .isFollowed ==
+                                                                true
+                                                            ? 1
+                                                            : 0,
                                                         onTap: () {
                                                           Get.put(ProfileViewController());
                                                           Get.find<ProfileViewController>()
@@ -625,10 +631,11 @@ class DiscoverMore extends StatelessWidget {
                                                                   isPublicView: true);
                                                         },
                                                         followOnTap: () {
-                                                          UserGlobal user = discoverSearchController
-                                                              .suggestedUsersListing![index];
                                                           followUnFollowDataController
-                                                              .followUnFollowOnTap(user,
+                                                              .followUnFollowOnTap(
+                                                                  discoverSearchController
+                                                                          .suggestedUsersListing![
+                                                                      index],
                                                                   FollowablePlaces.discoverSeeAll,
                                                                   pageType: PageTypeEnums.User,
                                                                   isGeneralSearch: false);

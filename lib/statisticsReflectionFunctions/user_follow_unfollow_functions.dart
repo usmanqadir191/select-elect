@@ -84,6 +84,7 @@ class UserFollowUnfollowReflectionFunctions {
   ///user unfollow effect discover see all users
   ///
   static userUnfollowEffectFromDiscoverSeeAll(UserGlobal user, UserGlobal response) {
+    log("in see all");
     DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
     if (discoverSearchController.suggestedUsersListing != null &&
         (discoverSearchController.suggestedUsersListing?.isNotEmpty ?? false)) {
