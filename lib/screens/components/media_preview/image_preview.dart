@@ -4,6 +4,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class ImagePreviewScreen extends StatelessWidget {
   const ImagePreviewScreen({Key? key}) : super(key: key);
@@ -37,7 +38,8 @@ class ImagePreviewScreen extends StatelessWidget {
             width: Get.width,
             child: mediaPreviewCon.imageURL.value != ""
                 ? PhotoView(
-                    imageProvider: NetworkImage(mediaPreviewCon.imageURL.value),
+                    imageProvider:
+                        NetworkImage(addBaseUrlToImagePath(mediaPreviewCon.imageURL.value)),
                   )
                 : mediaPreviewCon.file != null
                     ? PhotoView(

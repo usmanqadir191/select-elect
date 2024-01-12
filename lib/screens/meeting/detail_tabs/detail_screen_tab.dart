@@ -4,12 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
@@ -256,6 +259,12 @@ class DetailScreenTab extends StatelessWidget {
                                   meetingController.meetingDetails!.attachments![index].mediaPath,
                               previewOnTap: () {
                                 ///TODO of meeting media preview
+
+                                Get.find<MediaPreviewController>().updateImageUrl(meetingController
+                                        .meetingDetails!.attachments![index].mediaPath ??
+                                    "");
+                                Get.find<MediaPreviewController>().update();
+                                Get.toNamed(routeImagePreview);
                               },
                               onTap: () async {
                                 downloadMediaToDevice(meetingController.meetingDetails!.attachments!
