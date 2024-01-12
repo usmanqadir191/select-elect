@@ -55,7 +55,25 @@ class ViewIssueScreen extends StatelessWidget {
                 }),
             GestureDetector(
               onTap: () {
-                Util().issueSortPostBy();
+                Util().issueSortPostBy(() {
+                  issueController.issueDetailsList[index].postFilterIndex = 1;
+                  issueController.getIssueTimeline(
+                      issueController.issueDetailsList[index].issueDetails!.page!.user!.id!,
+                      sortingIndex: 1);
+                  issueController.update();
+                }, () {
+                  issueController.issueDetailsList[index].postFilterIndex = 2;
+                  issueController.getIssueTimeline(
+                      issueController.issueDetailsList[index].issueDetails!.page!.user!.id!,
+                      sortingIndex: 2);
+                  issueController.update();
+                }, () {
+                  issueController.issueDetailsList[index].postFilterIndex = 1;
+                  issueController.getIssueTimeline(
+                      issueController.issueDetailsList[index].issueDetails!.page!.user!.id!,
+                      sortingIndex: 1);
+                  issueController.update();
+                }, currentIndex: issueController.issueDetailsList[index].postFilterIndex);
               },
               child: Container(
                 margin: EdgeInsets.only(right: 4.w, left: 12.w),

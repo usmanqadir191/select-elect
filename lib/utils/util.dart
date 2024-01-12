@@ -3300,9 +3300,9 @@ class Util {
     );
   }
 
-  void issueSortPostBy() {
-    int choosenIndex = 0;
-
+  void issueSortPostBy(Function() likesSortingOnTap, Function() commentsSortingOnTap,
+      Function() mostRecentSortingOnTap,
+      {int? currentIndex = 0}) {
     Get.bottomSheet(
       ignoreSafeArea: false,
       isDismissible: true,
@@ -3357,17 +3357,17 @@ class Util {
                       JobTypeData(
                         showBorder: false,
                         showIcon: false,
-                        selectIndex: choosenIndex == index,
+                        selectIndex: currentIndex == index,
                         textStyle: AppTextStyle.bodyNormalRegular,
                         name: sortPostBy[index],
                         transferOnTap: () {
-                          setState(() {
-                            // jobController.jobSearchModel.value.jobType =
-                            // Get.find<AppConfigController>()
-                            //     .covertMapIntoList()[index];
-                            // jobController.update();
-                            choosenIndex = index;
-                          });
+                          if (index == 0) {
+                            mostRecentSortingOnTap();
+                          } else if (index == 1) {
+                            likesSortingOnTap();
+                          } else {
+                            commentsSortingOnTap();
+                          }
                           Get.back();
                         },
                       ),
@@ -3435,6 +3435,11 @@ class Util {
               GestureDetector(
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
+                  homeController.createPostModel.value.postText = null;
+                  homeController.createPostModel.value.postMedia = null;
+                  homeController.createPostModel.value.postPrivacy = null;
+                  homeController.createPostModel.value.deletedMedia = null;
+                  homeController.createPostModel.value.previousMedia = null;
                   homeController.createPostModel.value.typeId = typeId;
                   homeController.createPostModel.value.type = PageTypeEnums.User;
                   homeController.createPostModel.value.pageType = type;
