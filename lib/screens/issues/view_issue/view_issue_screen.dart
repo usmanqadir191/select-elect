@@ -91,13 +91,15 @@ class ViewIssueScreen extends StatelessWidget {
                 if (value == 0) {
                   Uri? profileUrl = await generateDynamicLinkForPageProfile(
                       issueController.issueDetailsList[index].issueDetails!.id?.toInt() ?? 0,
-                      PageTypeEnums.Issue);
+                      PageTypeEnums.Issue,
+                      false);
                   await shareIndent(issueController.issueDetailsList[index].issueDetails!.title,
                       "${profileUrl?.toString()}");
                 } else if (value == 1) {
                   Uri? profileUrl = await generateDynamicLinkForPageProfile(
                       issueController.issueDetailsList[index].issueDetails?.id?.toInt() ?? 0,
-                      PageTypeEnums.Issue);
+                      PageTypeEnums.Issue,
+                      false);
 
                   FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                     Util.showToast("Copied");

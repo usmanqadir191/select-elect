@@ -13,6 +13,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
@@ -526,10 +527,25 @@ class DiscoverMore extends StatelessWidget {
                                                                     ?.description ??
                                                                 "",
                                                             onTap: () {
-                                                              Get.put(IssuesController());
+                                                              GlobalIssueModel issueModel =
+                                                                  GlobalIssueModel(
+                                                                      page: issueController
+                                                                          .issuesListing![index]
+                                                                          .page,
+                                                                      title: issueController
+                                                                          .issuesListing![index]
+                                                                          .title,
+                                                                      id: issueController
+                                                                          .issuesListing![index].id,
+                                                                      isGeneral: 1,
+                                                                      pageId: issueController
+                                                                          .issuesListing![index]
+                                                                          .pageId);
+                                                              Get.find<IssuesController>()
+                                                                  .goToIssueDetailScreen(
+                                                                      issueModel);
                                                               issueController.goToIssueDetailScreen(
-                                                                  issueController
-                                                                      .issuesListing![index]);
+                                                                  issueModel);
                                                             },
                                                             isFollowed: issueController
                                                                         .issuesListing?[index]

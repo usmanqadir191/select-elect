@@ -33,43 +33,6 @@ class EditUserProfile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Container(
-              //   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-              //   decoration: BoxDecoration(
-              //       color: AppColors.primary100,
-              //       borderRadius: BorderRadius.circular(8.r)),
-              //   child: Row(
-              //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //     children: [
-              //       Column(
-              //         crossAxisAlignment: CrossAxisAlignment.start,
-              //         children: [
-              //           Text(
-              //             AppTexts.profilePrivacyPublic,
-              //             style: AppTextStyle.bodyNormalBold,
-              //           ),
-              //           Text(
-              //             AppTexts.turnOffToMakeYourProfilePrivate,
-              //             style: AppTextStyle.bodySmallRegular
-              //                 .copyWith(color: AppColors.generalSecondary),
-              //           ),
-              //         ],
-              //       ),
-              //       CupertinoSwitch(
-              //         value: userController.isProfilePublic.value,
-              //         onChanged: (val) {
-              //           userController.updateProfilePrivacy(val);
-              //         },
-              //         activeColor: AppColors.primary,
-              //         thumbColor: Colors.white,
-              //         trackColor: AppColors.white,
-              //       ),
-              //     ],
-              //   ),
-              // ),
-              // WidgetSpacer(
-              //   height: 16.h,
-              // ),
               EditProfileHeader(
                   header: AppTexts.profilePicture,
                   onTap: Get.find<UserController>().pickProfilePicture),
@@ -179,7 +142,6 @@ class EditUserProfile extends StatelessWidget {
                   mainText: Get.find<AppConfigController>()
                       .getPartyNameFromId(userController.userModel.value.partyAffiliationId!),
                 ),
-
               WidgetSpacer(
                 height: 30.h,
               ),

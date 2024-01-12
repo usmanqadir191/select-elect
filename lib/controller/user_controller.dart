@@ -261,8 +261,7 @@ class UserController extends GetxController
           if (coverImage != null && coverImage!.path.isNotEmpty) {
             uploadProfileAndBannerImagesRequest(null, coverImage);
           }
-
-          // coverImage = File(value[0].path);
+          update();
         }
         Get.back();
       });
@@ -274,6 +273,7 @@ class UserController extends GetxController
             uploadProfileAndBannerImagesRequest(null, coverImage);
           }
         }
+        update();
         Get.back();
         return null;
       });
@@ -295,6 +295,7 @@ class UserController extends GetxController
           }
         }
         Get.back();
+        update();
       });
     }, () async {
       await Util.pickImage(source: ImageSource.gallery, getMultiImages: false).then((value) async {
@@ -306,6 +307,7 @@ class UserController extends GetxController
           // profileImage = File(value[0].path);
           //
         }
+        update();
         Get.back();
         return null;
       });
@@ -380,25 +382,29 @@ class UserController extends GetxController
   ///addUpProfileANDBannerImagesToProfile
   ///
   addUpImagesToUserProfile(String? profile, String? cover) {
+    log('in app images');
     if (profileImage != null) {
       userModel.value.profileImage = profile;
-      update();
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.profileImage =
-          profile;
+      if (Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+        Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.profileImage =
+            profile;
+      }
       Get.find<ProfileViewController>().update();
-      userModel.value.profileImage = profile;
       update();
     }
     if (coverImage != null) {
       userModel.value.coverImage = cover;
       saveInfoInHive(userModel.value, isUpdate: true);
       Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage = cover;
+      if (Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
+        Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage =
+            cover;
+      }
       Get.find<ProfileViewController>().update();
+      update();
     }
-    update();
   }
 
   ///removeProfileANDBannerImagesToProfile
@@ -409,26 +415,29 @@ class UserController extends GetxController
       await saveInfoInHive(userModel.value, isUpdate: true);
       if (Get.isRegistered<ProfileViewController>()) {
         ProfileViewController profileViewController = Get.find<ProfileViewController>();
-        if (Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
+        if (Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty &&
+            Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
           Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.profileImage =
               null;
           profileViewController.update();
         }
       }
+      update();
     }
     if (cover == 1) {
       userModel.value.coverImage = null;
       await saveInfoInHive(userModel.value, isUpdate: true);
       if (Get.isRegistered<ProfileViewController>()) {
         ProfileViewController profileViewController = Get.find<ProfileViewController>();
-        if (Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
+        if (Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty &&
+            Get.find<ProfileViewController>().userProfileDetailsList.last.isPublicView == false) {
           Get.find<ProfileViewController>().userProfileDetailsList.last.userGlobal?.coverImage =
               null;
           profileViewController.update();
         }
       }
+      update();
     }
-    update();
   }
 
   ///remove user's profile or banner image or both

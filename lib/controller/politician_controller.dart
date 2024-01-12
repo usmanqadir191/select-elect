@@ -240,6 +240,9 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       if (currentStep.value == 1) {
         updateStep(1);
         Get.back();
+        Get.back();
+        localPoliticianModel.value =
+            AddPoliticianMD(politicianNames: PoliticianNameMD(), officialInfo: OfficialInfoModel());
       } else if (currentStep.value == 4) {
         updateStep(currentStep.value - 1);
       } else {
