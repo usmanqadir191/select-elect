@@ -345,6 +345,21 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///get singe Volunteer
+  getSingleVolunteerRepo(String pageId, String userId) async {
+    try {
+      dynamic resultData = await super.get(
+        "getVolunteer",
+        Uri.parse("${super.getApiUrls()[getVolunteer]!}?page_id=$pageId&user_id=$userId"),
+        super.getAuthHeader(),
+      );
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("get volunteer repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
   ///general multi part request
   Future<dynamic> multiPartRequestRepoFunction(http.MultipartRequest multiPartRequest) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
