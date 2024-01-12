@@ -80,7 +80,8 @@ class UserProfile extends StatelessWidget {
                     if (value == 0) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
-                          PageTypeEnums.User);
+                          PageTypeEnums.User,
+                          !profileViewCon.userProfileDetailsList[index].isPublicView);
                       await shareIndent(
                           profileViewCon.userProfileDetailsList[index].userGlobal!.firstName! +
                               profileViewCon.userProfileDetailsList[index].userGlobal!.lastName!,
@@ -88,7 +89,8 @@ class UserProfile extends StatelessWidget {
                     } else if (value == 1) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           profileViewCon.userProfileDetailsList[index].userGlobal!.id!,
-                          PageTypeEnums.User);
+                          PageTypeEnums.User,
+                          !profileViewCon.userProfileDetailsList[index].isPublicView);
 
                       FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                         Util.showToast("Copied");

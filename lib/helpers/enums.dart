@@ -96,7 +96,8 @@ enum PageTypeEnums {
   Comment,
   jobs,
   Event,
-  Issue
+  Issue,
+  Compare,
 }
 
 enum VolunteerTypeEnums { candidate, party, organization }
@@ -182,6 +183,6 @@ enum CategoryType { product, event }
 
 enum ReportProblemEnum { title, description }
 
-enum ReportTypeEnums { Comment, Post, User, Event}
+enum ReportTypeEnums { Comment, Post, User, Event }
 
 enum IssueTypeEnums { general, custom, report }

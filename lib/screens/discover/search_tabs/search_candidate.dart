@@ -98,22 +98,6 @@ class SearchCandidate extends StatelessWidget {
                                               : false,
                                           discoverSearchController.discoverSearchModel!
                                               .suggestedPoliticians![index].politicianDetails!.id!);
-
-                                      // discoverSearchController
-                                      //     .addListenerToSuggestedPoliticiansScrollController();
-                                      // discoverSearchController.goToPoliticiansDetailsScreen(
-                                      //     discoverSearchController.discoverSearchModel!
-                                      //         .suggestedPoliticians![index].politicianDetails!.id!,
-                                      //     discoverSearchController.discoverSearchModel!
-                                      //         .suggestedPoliticians![index].page!.id!,
-                                      //     isPublicView: discoverSearchController
-                                      //                 .discoverSearchModel!
-                                      //                 .suggestedPoliticians![index]
-                                      //                 .politicianDetails
-                                      //                 ?.createdBy !=
-                                      //             Get.find<UserController>().userModel.value.id
-                                      //         ? true
-                                      //         : false);
                                     },
                                     followOnTap: discoverSearchController.discoverSearchModel!.suggestedPoliticians![index].politicianDetails?.createdBy != Get.find<UserController>().userModel.value.id
                                         ? () {
@@ -214,8 +198,6 @@ class SearchCandidate extends StatelessWidget {
                                   about: discoverSearchController.discoverSearchModel!
                                       .suggestedOrganizations![index].page?.about,
                                   onTap: () {
-                                    discoverSearchController
-                                        .addListenerToSuggestedOrganizationsScrollController();
                                     discoverSearchController.goToPartyOrOrganizationDetailsScreen(
                                         discoverSearchController.discoverSearchModel!
                                             .suggestedOrganizations![index].details!.id!,

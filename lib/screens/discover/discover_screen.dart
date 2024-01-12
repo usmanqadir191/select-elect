@@ -17,6 +17,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
+import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
@@ -767,8 +768,16 @@ class DiscoverScreen extends StatelessWidget {
                                                   .issueDescription?.description ??
                                               "",
                                           onTap: () {
-                                            issueController.goToIssueDetailScreen(
-                                                issueController.issuesListing![index]);
+                                            GlobalIssueModel issueModel = GlobalIssueModel(
+                                                page: issueController.issuesListing![index].page,
+                                                title: issueController.issuesListing![index].title,
+                                                id: issueController.issuesListing![index].id,
+                                                isGeneral: 1,
+                                                pageId:
+                                                    issueController.issuesListing![index].pageId);
+                                            Get.find<IssuesController>()
+                                                .goToIssueDetailScreen(issueModel);
+                                            issueController.goToIssueDetailScreen(issueModel);
                                           },
                                         ),
                                       );

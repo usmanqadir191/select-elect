@@ -98,7 +98,8 @@ class PoliticianProfile extends StatelessWidget {
                   if (value == 0) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
                         politicianController.politicianDetailList.last.politicianDetailModel.id!,
-                        PageTypeEnums.Politician);
+                        PageTypeEnums.Politician,
+                        !politicianController.politicianDetailList[index].isPublicView);
                     await shareIndent(
                         politicianController
                             .politicianDetailList.last.politicianDetailModel.page!.displayName!,
@@ -106,7 +107,8 @@ class PoliticianProfile extends StatelessWidget {
                   } else if (value == 1) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
                         politicianController.politicianDetailList.last.politicianDetailModel.id!,
-                        PageTypeEnums.Politician);
+                        PageTypeEnums.Politician,
+                        !politicianController.politicianDetailList[index].isPublicView);
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });

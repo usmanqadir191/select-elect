@@ -125,8 +125,15 @@ class UserGlobal {
     map['first_name'] = firstName;
     map['last_name'] = lastName;
     map['email'] = email;
-    map['phone_number'] = phoneNumber?.toString();
-    map['profile_image_full_url'] = profileImage;
+    if (phoneNumber != null) {
+      map['phone_number'] = phoneNumber;
+    }
+    if (profileImage != null) {
+      map['profile_image'] = profileImage;
+    }
+    if (coverImage != null) {
+      map['cover_image'] = coverImage;
+    }
     map['dob'] = dob;
     map['address'] = address;
     map['about'] = about;
@@ -143,7 +150,9 @@ class UserGlobal {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['page_id'] = pageId;
-    map['page'] = page?.toJson();
+    if (page != null) {
+      map['page'] = page?.toJson();
+    }
     map['is_deactivated'] = isDeactivated;
     return map;
   }

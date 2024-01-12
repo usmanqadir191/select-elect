@@ -73,13 +73,13 @@ class ViewVendorScreen extends StatelessWidget {
               onSelected: (value) async {
                 if (value == 0) {
                   Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                      vendorController.vendorOrBusinessDetail?.id ?? 0, PageTypeEnums.Business);
+                      vendorController.vendorOrBusinessDetail?.id ?? 0, PageTypeEnums.Business,isPrivateView!);
                   await shareIndent(
                       vendorController.vendorOrBusinessDetail?.page?.displayName ?? "",
                       "${profileUrl?.toString()}");
                 } else if (value == 1) {
                   Uri? profileUrl = await generateDynamicLinkForPageProfile(
-                      vendorController.vendorOrBusinessDetail?.id ?? 0, PageTypeEnums.Business);
+                      vendorController.vendorOrBusinessDetail?.id ?? 0, PageTypeEnums.Business,isPrivateView!);
                   FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                     Util.showToast("Copied");
                   });

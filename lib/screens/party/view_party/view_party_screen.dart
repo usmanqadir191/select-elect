@@ -82,7 +82,9 @@ class ViewPartyScreen extends StatelessWidget {
                       partyController.partyDetail?.id ?? 0,
                       partyController.isParty.isTrue
                           ? PageTypeEnums.Political_Party
-                          : PageTypeEnums.Organization);
+                          : PageTypeEnums.Organization,
+                      isPrivateView!,
+                      pageId: partyController.partyDetail!.page!.id!);
                   await shareIndent(
                       partyController.partyDetail?.page?.displayName, "${profileUrl?.toString()}");
                 } else if (value == 1) {
@@ -90,7 +92,9 @@ class ViewPartyScreen extends StatelessWidget {
                       partyController.partyDetail?.id ?? 0,
                       partyController.isParty.isTrue
                           ? PageTypeEnums.Political_Party
-                          : PageTypeEnums.Organization);
+                          : PageTypeEnums.Organization,
+                      isPrivateView!,
+                      pageId: partyController.partyDetail!.page!.id!);
                   FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                     Util.showToast("Copied");
                   });

@@ -14,6 +14,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -209,6 +211,37 @@ Future<Uri?> generateDynamicLink(String email) async {
   }
 }
 
+///generate dynamic link to share the comparison results
+///
+///generate dynamic link for reset password
+///
+Future<Uri?> generateDynamicLinkForComparisonResults(List<int> ids, PageTypeEnums pageType) async {
+  try {
+    final dynamicLinkParams = DynamicLinkParameters(
+      link: Uri.parse(
+          "https://selectnelect.page.link/shareProfile?firstId=${ids[0]}&secondId=${ids[1]}&pageType=$pageType"),
+      uriPrefix: "https://selectnelect.page.link",
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
+      iosParameters: const IOSParameters(
+          appStoreId: "6471562386",
+          bundleId: "com.app.selectnelect",
+          customScheme: "https://selectnelect.page.link/resetPassword",
+          minimumVersion: "1"),
+    );
+    final dynamicLink = await FirebaseDynamicLinks.instance
+        .buildShortLink(dynamicLinkParams, shortLinkType: ShortDynamicLinkType.unguessable);
+    if (kDebugMode) {
+      print(dynamicLink);
+    }
+    return dynamicLink.shortUrl;
+  } catch (e) {
+    if (kDebugMode) {
+      print(e);
+    }
+    return null;
+  }
+}
+
 ///function to format volunteer types into single string
 ///
 String formatVolunteerTypesToSingleString(List<VolunteerWorkTypes> volunteerTypes) {
@@ -328,11 +361,12 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
 
 ///generate dynamic link for reset password
 ///
-Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) async {
+Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType, bool isPrivateView,
+    {int? pageId}) async {
   try {
     final dynamicLinkParams = DynamicLinkParameters(
       link: Uri.parse(
-          "https://selectnelect.page.link/shareProfile?id=$id&pageType=${pageType.name.replaceAll("_", " ")}"),
+          "https://selectnelect.page.link/shareProfile?id=$id&pageType=${pageType.name.replaceAll("_", " ")}&isPrivateView=$isPrivateView&pageId=$pageId"),
       uriPrefix: "https://selectnelect.page.link",
       androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
       iosParameters: const IOSParameters(
@@ -357,106 +391,172 @@ Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType) a
   }
 }
 
+///comparison results routing of compare results
+///
+comparisonProfileRoutingFromDynamicLink(Map queryParams) async {
+  log("in comparison");
+  try {
+    Get.find<HomeController>().compareTwoCandidates(
+        [int.parse(queryParams["firstId"]), int.parse(queryParams["secondId"])]);
+  } catch (e) {
+    log("Exception in compare routing =? ${e.toString()}");
+  }
+}
+
+///politician's profile routing from dynamic link
+///
+politicianProfileRoutingFromDynamicLink(Map queryParams) async {
+  log("in politician");
+  try {
+    Get.put(PoliticianController(isPrivateView: bool.parse(queryParams['isPrivateView']!).obs));
+    await Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+        !bool.parse(queryParams['isPrivateView']!), int.parse(queryParams['id']!));
+  } catch (e) {
+    log("Exception in profile routing =? ${e.toString()}");
+  }
+}
+
+///political party profile routing from dynamic links
+///
+partyProfileRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+    discoverSearchController.goToPartyOrOrganizationDetailsScreen(
+        int.parse(queryParams['id']!), int.parse(queryParams['pageId']!),
+        isPublicView: !bool.parse(queryParams['isPrivateView']!), isParty: true);
+  } catch (e) {
+    log("Exception in profile routing => ${e.toString()}");
+  }
+}
+
+///business profile routing from dynamic links
+///
+businessProfileRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+    discoverSearchController.addListenerToSuggestedVendorsScrollController();
+    discoverSearchController.goToVendorDetailsScreen(
+        int.parse(queryParams['id']!), int.parse(queryParams['id']!),
+        isPrivate: bool.parse(queryParams['isPrivateView']!));
+  } catch (e) {
+    log("Exception in profile routing");
+  }
+}
+
+///organization profile details routing from dynamic links
+///
+organizationProfileRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+    discoverSearchController.goToPartyOrOrganizationDetailsScreen(
+        int.parse(queryParams['id']!), int.parse(queryParams['id']!),
+        isPublicView: !bool.parse(queryParams['isPrivateView']!), isParty: false);
+  } catch (e) {
+    log("Exception in profile routing");
+  }
+}
+
+///event details routing from dynamic links
+///
+eventRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    Get.put(EventController());
+    EventController eventController = Get.find<EventController>();
+    eventController.goToEventDetail(queryParams['id'],
+        isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
+  } catch (e) {
+    log("Exception in profile routing");
+  }
+}
+
+///user profile routing from dynamic links
+///
+userProfileRoutingFromDynamicLinks(Map queryParams) async {
+  try {
+    Get.put(ProfileViewController());
+    await Get.find<ProfileViewController>().goToUserDetailsScreen(int.parse(queryParams['id']!),
+        isPublicView: !bool.parse(queryParams['isPrivateView']!));
+  } catch (e) {
+    log("Exception in profile routing");
+  }
+}
+
 ///handle link data
 ///
-handleLinkData() async {
-  log("out if the if");
+handleDynamicLinksViaListener() async {
   try {
     await FirebaseDynamicLinks.instance.onLink.forEach((element) async {
-      log("getting dynamic data");
-      log("link => ${element.link.toString()}");
       PendingDynamicLinkData? data = element;
       final queryParams = data.link.queryParameters;
-      log("in else route of splash");
-      log("QUERY PARAMS => ${queryParams.toString()}");
-      log("QUERY PARAMS => ${data.link.queryParameters.toString()}");
-      log("QUERY PARAMS => ${data.link.queryParameters.toString()}");
-      if (queryParams['email'] != null) {
-        Get.offAllNamed(routeChangePassword, arguments: queryParams['email']);
-      } else if (queryParams['id'] != null && queryParams['pageType'] != null) {
-        switch (queryParams['pageType']) {
-          case "Politician":
-            {
-              Get.put(PoliticianController(isPrivateView: RxBool(false)));
-              Get.put(HomeController());
-              try {
-                log("id ${queryParams['id']}");
-                await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
-                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
-                    ?.then((value) => Get.toNamed(routeOnBoarding));
-              } catch (e) {
-                log("Exception in profile routing");
-              }
-              break;
-            }
-          case "Political Party":
-            {
-              Get.put(PoliticianController(isPrivateView: RxBool(false)));
-              Get.put(HomeController());
-              try {
-                log("id ${queryParams['id']}");
-                await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
-                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
-                    ?.then((value) => Get.toNamed(routeOnBoarding));
-              } catch (e) {
-                log("Exception in profile routing");
-              }
-              break;
-            }
-          case "Business":
-            {
-              Get.put(PoliticianController(isPrivateView: RxBool(false)));
-              Get.put(HomeController());
-              try {
-                log("id ${queryParams['id']}");
-                await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
-                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
-                    ?.then((value) => Get.toNamed(routeOnBoarding));
-              } catch (e) {
-                log("Exception in profile routing");
-              }
-              break;
-            }
-
-          case "User":
-            {
-              try {
-                Get.put(ProfileViewController());
-                await Get.find<ProfileViewController>().goToUserDetailsScreen(
-                    int.parse(queryParams['id']!),
-                    isPublicView: Get.isRegistered<UserController>() &&
-                        Get.find<UserController>().userModel.value.id.toString() !=
-                            queryParams['id']);
-              } catch (e) {
-                log("Exception in profile routing");
-              }
-              break;
-            }
-
-          case "Organization":
-            {
-              Get.put(PoliticianController(isPrivateView: RxBool(false)));
-              Get.put(HomeController());
-              try {
-                log("id ${queryParams['id']}");
-                await Get.find<PoliticianController>()
-                    .getPoliticianDetailRequest(int.parse(queryParams['id']!), isPrivate: false);
-                Get.toNamed(routeHomePoliticianProfile, arguments: [false, false])
-                    ?.then((value) => Get.toNamed(routeOnBoarding));
-              } catch (e) {
-                log("Exception in profile routing");
-              }
-              break;
-            }
-        }
+      if (queryParams.isNotEmpty) {
+        handleLinkData(queryParams);
       }
     });
   } catch (e) {
     log("exception in dynamic link data => ${e.toString()}");
   }
+}
+
+handleLinkData(Map queryParams) async {
+  if (queryParams['email'] != null) {
+    Get.offAllNamed(routeChangePassword, arguments: queryParams['email']);
+  } else if (queryParams['id'] != null && queryParams['pageType'] != null) {
+    switch (queryParams['pageType']) {
+      case "Politician":
+        {
+          politicianProfileRoutingFromDynamicLink(queryParams);
+          break;
+        }
+      case "Political Party":
+        {
+          partyProfileRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+      case "Business":
+        {
+          businessProfileRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+
+      case "User":
+        {
+          userProfileRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+
+      case "Organization":
+        {
+          organizationProfileRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+      case "Issue":
+        {
+          organizationProfileRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+      case "Event":
+        {
+          eventRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+    }
+  } else if (queryParams['firstId'] != null &&
+      queryParams['secondId'] != null &&
+      queryParams['pageType'] != null) {
+    comparisonProfileRoutingFromDynamicLink(queryParams);
+  }
+}
+
+///check for dynamic link
+///
+///
+///
+functionToCheckDynamicState(PendingDynamicLinkData? data) {
+  Future.delayed(const Duration(milliseconds: 700), () {
+    if (data != null) {
+      handleLinkData(data.link.queryParameters);
+    }
+  });
 }
 
 ///check for user initial routing
@@ -465,14 +565,13 @@ checkForUserLoginRouting() {
   Future.delayed(const Duration(milliseconds: 1000), () async {
     final box = Boxes.getIsLogin();
     bool? isLogin = box.get(AppTexts.hiveIsLogin);
+    PendingDynamicLinkData? link = await FirebaseDynamicLinks.instance.getInitialLink();
     if (isLogin != null && isLogin == true) {
       bool navCheck = await Get.find<SplashController>().userIsLogin();
       if (navCheck) {
         Get.find<AppConfigController>().getCandidacyRelatedData();
         Get.offAllNamed(routeDashboard);
-        if (Get.context != null) {
-          // await checkVersion(Get.context!);
-        }
+        functionToCheckDynamicState(link);
       }
     } else {
       final guestBox = Boxes.getIsGuest();
@@ -482,12 +581,11 @@ checkForUserLoginRouting() {
         if (navCheck) {
           Get.find<AppConfigController>().getCandidacyRelatedData();
           Get.offAllNamed(routeDashboard);
-          if (Get.context != null) {
-            // await checkVersion(Get.context!);
-          }
+          functionToCheckDynamicState(link);
         }
       } else {
         Get.offAllNamed(routeOnBoarding);
+        functionToCheckDynamicState(link);
       }
     }
   });

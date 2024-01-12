@@ -65,7 +65,11 @@ class ExploreEventDetails extends StatelessWidget {
                     } else {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           eventController.eventsDetails.last.eventDetails?.id ?? 0,
-                          PageTypeEnums.Event);
+                          PageTypeEnums.Event,
+                          eventController.eventsDetails.last.eventDetails?.eventHost?.id !=
+                                  Get.find<UserController>().userModel.value.id
+                              ? false
+                              : true);
                       await shareIndent(eventController.eventsDetails.last.eventDetails?.title,
                           "${profileUrl?.toString()}");
                     }
@@ -75,13 +79,21 @@ class ExploreEventDetails extends StatelessWidget {
                         Get.find<UserController>().userModel.value.id) {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           eventController.eventsDetails.last.eventDetails?.id ?? 0,
-                          PageTypeEnums.Event);
+                          PageTypeEnums.Event,
+                          eventController.eventsDetails.last.eventDetails?.eventHost?.id !=
+                                  Get.find<UserController>().userModel.value.id
+                              ? false
+                              : true);
                       await shareIndent(eventController.eventsDetails.last.eventDetails?.title,
                           "${profileUrl?.toString()}");
                     } else {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(
                           eventController.eventsDetails.last.eventDetails?.id ?? 0,
-                          PageTypeEnums.Event);
+                          PageTypeEnums.Event,
+                          eventController.eventsDetails.last.eventDetails?.eventHost?.id !=
+                                  Get.find<UserController>().userModel.value.id
+                              ? false
+                              : true);
                       FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                         Util.showToast("Copied");
                       });
@@ -103,7 +115,11 @@ class ExploreEventDetails extends StatelessWidget {
                           Get.find<UserController>().userModel.value.id) {
                     Uri? profileUrl = await generateDynamicLinkForPageProfile(
                         eventController.eventsDetails.last.eventDetails?.id ?? 0,
-                        PageTypeEnums.Event);
+                        PageTypeEnums.Event,
+                        eventController.eventsDetails.last.eventDetails?.page?.user?.id !=
+                                Get.find<UserController>().userModel.value.id
+                            ? false
+                            : true);
                     FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
                       Util.showToast("Copied");
                     });

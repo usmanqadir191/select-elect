@@ -104,7 +104,7 @@ class IssuesController extends GetxController
   goToIssueDetailScreen(GlobalIssueModel globalIssueModel) {
     issueDetailsList.add(IssueDetailHistoryModel(
         index: issueDetailsList.length,
-        issueDetails: GlobalIssueModel.fromJson(globalIssueModel.toJson()),
+        issueDetails: globalIssueModel,
         issueTimelineScrollCon: ScrollController(),
         issueTimelinePagination: GlobalPaginationModel()));
     Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!.then((value) {
@@ -126,7 +126,8 @@ class IssuesController extends GetxController
           issueDetailsList[index].issueTimelineScrollCon.position.pixels) {
         if (issueDetailsList[index].issueTimelinePagination.currentPage! <
             issueDetailsList[index].issueTimelinePagination.lastPage!) {
-          getIssueTimeline(issueId, updatePage: true,sortingIndex: issueDetailsList[index].postFilterIndex);
+          getIssueTimeline(issueId,
+              updatePage: true, sortingIndex: issueDetailsList[index].postFilterIndex);
         }
       }
     });

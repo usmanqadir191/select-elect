@@ -120,7 +120,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     WidgetsBinding.instance.addPostFrameCallback(
       (timeStamp) async {
         await checkForUserLoginRouting();
-        await handleLinkData();
+        await handleDynamicLinksViaListener();
       },
     );
   }

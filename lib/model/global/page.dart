@@ -159,7 +159,7 @@ class Page {
     map['name'] = name;
     map['display_name'] = displayName;
     map['profile_image'] = profileImage;
-    map['banner_image'] = bannerImage;
+    map['banner_image'] = bannerImage.toString();
     map['slug'] = slug;
     if (email?.isNotEmpty ?? false) {
       map['email'] = List<String>.from(email!.map((e) => e)).toList();
@@ -191,7 +191,6 @@ class Page {
     if (tags?.isNotEmpty ?? false) {
       map['tags'] = List<Tag>.from(tags!.map((e) => Tag().toJson())).toList();
     }
-
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;
     map['created_at'] = createdAt;
