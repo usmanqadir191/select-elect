@@ -246,6 +246,7 @@ class NotificationController extends GetxController implements GetxService {
 
   routeNotificationBasesOnType() async {
     if (myNotificationModel != null) {
+      ///comment navigation--------->>>>>
       if (myNotificationModel?.resourceName == "CommentResource") {
         Get.put(MediaPreviewController());
         if (Get.isRegistered<MediaPreviewController>()) {
@@ -257,28 +258,25 @@ class NotificationController extends GetxController implements GetxService {
         }
       }
 
+      ///User profile Follow navigation--------->>>>>
       if (myNotificationModel?.resourceName == "UserResource") {
         if (myNotificationModel!.title!.contains("followed you")) {
           routeToUserProfile();
         }
       }
 
+      ///Pages Follow navigation--------->>>>>
       if (myNotificationModel!.title!.contains("followed") &&
           myNotificationModel?.entityName == PageTypeEnums.Politician.name) {
         routeToPoliticianProfile(myNotificationModel!.modelId!);
-      }
-
-      if (myNotificationModel!.title!.contains("followed") &&
+      } else if (myNotificationModel!.title!.contains("followed") &&
           myNotificationModel?.entityName == PageTypeEnums.Organization.name) {
         routeToOrganizationProfile(myNotificationModel!.modelId!);
-      }
-
-      if (myNotificationModel!.title!.contains("followed") &&
+      } else if (myNotificationModel!.title!.contains("followed") &&
           myNotificationModel?.entityName ==
               PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         routeToPartyProfile(myNotificationModel!.modelId!);
-      }
-      if (myNotificationModel!.title!.contains("followed") &&
+      } else if (myNotificationModel!.title!.contains("followed") &&
           myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.modelId!);
       }
@@ -294,22 +292,18 @@ class NotificationController extends GetxController implements GetxService {
         log('Post Like');
       }
 
-      ///page likes
+      ///Like-Page navigation--------->>>>>
       if (myNotificationModel!.modelName == "Like" &&
           myNotificationModel?.entityName == PageTypeEnums.Politician.name) {
         routeToPoliticianProfile(myNotificationModel!.entityId!);
-      }
-
-      if (myNotificationModel!.modelName == "Like" &&
+      } else if (myNotificationModel!.modelName == "Like" &&
           myNotificationModel?.entityName == PageTypeEnums.Organization.name) {
         routeToOrganizationProfile(myNotificationModel!.entityId!);
-      }
-      if (myNotificationModel!.modelName == "Like" &&
+      } else if (myNotificationModel!.modelName == "Like" &&
           myNotificationModel?.entityName ==
               PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         routeToPartyProfile(myNotificationModel!.entityId!);
-      }
-      if (myNotificationModel!.modelName == "Like" &&
+      } else if (myNotificationModel!.modelName == "Like" &&
           myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.entityId!);
       }
@@ -370,4 +364,14 @@ class NotificationController extends GetxController implements GetxService {
 
   ///Go to volunteer Screen - For Politician & Party /Org
   routeToVolunteerInfoScreen() {}
+
+  goToCommentScreen(int commentId) async {
+    Get.put(MediaPreviewController());
+    if (Get.isRegistered<MediaPreviewController>()) {
+      await Get.find<MediaPreviewController>().getPostDetailsRequest(commentId);
+      if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
+        routeToCommentScreen(Get.find<MediaPreviewController>().globalTimelineModel);
+      }
+    }
+  }
 }

@@ -108,7 +108,7 @@ class ReportAProblem extends StatelessWidget {
                         List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                         Get.back();
                         userController.addedSelectedImagesToReportProblemModel(images![0]);
-                      }, closeText: "Close");
+                      }, closeText: AppTexts.remove);
                     },
                     height: 160.h,
                     textStyle: AppTextStyle.bodySmallRegular.copyWith(
