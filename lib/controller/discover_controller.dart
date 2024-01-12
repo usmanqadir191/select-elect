@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
-import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -18,7 +17,6 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/model/local/history_models/event_details_screen_model.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
 

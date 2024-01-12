@@ -846,7 +846,7 @@ class AppTexts {
   static const blockUserPageDetails =
       "Are you sure, you want to block this account? If you block this account, in future you will not get any update from this account";
 
-  static const county = "county";
+  static const county = "County";
   static const partisan = "Partisan";
   static const nonPartisan = "Non-Partisan";
   static const noPostFound = "No posts found";

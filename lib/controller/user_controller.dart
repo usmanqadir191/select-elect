@@ -286,7 +286,7 @@ class UserController extends GetxController
   ///change profile picture on tap
   ///
   pickProfilePicture() {
-    Util.editProfilePicture(AppTexts.editCoverPicture, () async {
+    Util.editProfilePicture(AppTexts.editProfilePicture, () async {
       await Util.pickImage(source: ImageSource.camera, getMultiImages: false).then((value) async {
         if (value != null) {
           profileImage = await Util().cropImage(value[0], false, true);

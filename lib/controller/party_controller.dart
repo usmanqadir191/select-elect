@@ -1223,7 +1223,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .uploadProfileOrBannerImagesRepo(addPartyModel.currentPartyId!.toString(),
+          .uploadProfileOrBannerImagesRepo(selectedPartyId.value.toString(),
               addPartyModel.profilePhoto, addPartyModel.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
@@ -1466,8 +1466,6 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         selectedPartyId.value = generalResponseModel!.data['id'];
         currentPageId.value = generalResponseModel.data['page']['id'];
         localAddParty.value.currentPartyId = selectedPartyId.value;
-        log("currentPartyID--->${selectedPartyId.value}");
-        log("currentPartyID1--->${localAddParty.value.currentPartyId}");
         Util.showToast(generalResponseModel.status!.message!);
         localAddParty.value.partyContactInfo = PartyContactInfoModel();
         localAddParty.value.is18YearsOld = false;

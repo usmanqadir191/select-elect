@@ -130,6 +130,9 @@ class _BusinessDetailsState extends State<BusinessDetails> {
                             ))
                         .toList(),
                     onChanged: (dynamic value) {
+                      vendorController.cityList = [];
+                      vendorController.localAddVendor.value.vendorDetailModel?.city = null;
+                      vendorController.update();
                       for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
                         if (Get.find<AppConfigController>().states[i].id == value.id) {
                           vendorController.cityList =
