@@ -64,9 +64,9 @@ class CreatePostScreen extends StatelessWidget {
                                   null);
                             } else {
                               if ((homeController.createPostModel.value.postText?.isEmpty ??
-                                      false) &&
+                                      true) &&
                                   (homeController.createPostModel.value.postMedia?.isEmpty ??
-                                      false)) {
+                                      true)) {
                                 Util.showToast("Description and media both cannot be empty");
                               } else {
                                 homeController

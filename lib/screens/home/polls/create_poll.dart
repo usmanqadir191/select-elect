@@ -38,8 +38,11 @@ class CreatePoll extends StatelessWidget {
                 child: MainButton(
                     onTap: () async {
                       closeKeyBoard(context);
-                      if (homeController.checkPollOptionValidation() == true) {
-                        homeController.createPostRequest(homeController.createPostModel.value);
+                      if (homeController.pollFormKey.currentState?.validate() ?? false) {
+                        homeController.pollFormKey.currentState?.save();
+                        if (homeController.checkPollOptionValidation() == true) {
+                          homeController.createPostRequest(homeController.createPostModel.value);
+                        }
                       }
                     },
                     padding: EdgeInsets.symmetric(vertical: 1.h, horizontal: 6.w),
@@ -50,197 +53,192 @@ class CreatePoll extends StatelessWidget {
             ]),
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              CommonTextFieldNewWithLabel(
-                  outerLabelText: AppTexts.pollTitle,
-                  isRequired: false,
-                  hintText: AppTexts.writeHere,
-                  initialText: homeController.createPostModel.value.pollQuestion,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                  onSaved: (value) {
-                    homeController.createPostModel.value.pollQuestion = value;
-                    homeController.update();
-                  },
-                  validator: (value) {
-                    return simpleValidator(value, null);
-                  },
-                  onChanged: (value) {
-                    homeController.createPostModel.value.pollQuestion = value;
-                    homeController.update();
-                  },
-                  filled: false),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: CommonTextFieldNewWithLabel(
-                        controller: homeController.pollExpireDate,
-                        outerLabelText: AppTexts.expireDate,
-                        isRequired: false,
-                        readOnly: true,
-                        hintText: "e.g 20 Dec 2023",
-                        onTap: () {
-                          homeController.openCalender(context);
-                        },
-                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {
-                          homeController.createPostModel.value.pollExpirationDate = value;
-                          homeController.update();
-                        },
-                        suffixSvg: AppAssets.calender,
-                        suffixOnTap: () {
-                          homeController.openCalender(context);
-                        },
-                        validator: (value) {
-                          return simpleValidator(value, null);
-                        },
-                        onChanged: (value) {
-                          homeController.createPostModel.value.pollExpirationDate = value;
-                          homeController.update();
-                        },
-                        filled: false),
-                  ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  Expanded(
-                    child: CommonTextFieldNewWithLabel(
-                        controller: homeController.pollExpireTime,
-                        outerLabelText: AppTexts.expireTime,
-                        isRequired: false,
-                        readOnly: true,
-                        hintText: "e.g 9:30PM",
-                        onTap: () {
-                          homeController.openTimePicker(context);
-                        },
-                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                        onSaved: (value) {
-                          homeController.update();
-                        },
-                        suffixSvg: AppAssets.clockSvg,
-                        suffixOnTap: () {
-                          homeController.openTimePicker(context);
-                        },
-                        validator: (value) {
-                          return simpleValidator(value, null);
-                        },
-                        onChanged: (value) {
-                          homeController.update();
-                        },
-                        filled: false),
-                  ),
-                ],
-              ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Text(
-                AppTexts.options,
-                style: AppTextStyle.bodySmallMedium,
-              ),
-              WidgetSpacer(
-                height: 8.h,
-              ),
-              ListView.builder(
-                itemCount: homeController.pollList.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.zero,
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: EdgeInsets.only(bottom: 8.h),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CommonTextFieldNewWithLabel(
-                              outerLabelText: "",
-                              controller: homeController.pollList[index].textEditingController,
-                              isRequired: false,
-                              showLabel: false,
-                              hintText: homeController.pollList[index].hintText,
-                              contentPadding:
-                                  EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                              onSaved: (value) {
-                                // jobModel.maxSalary = value;
-                              },
-                              validator: (value) {
-                                return simpleValidator(value, null);
-                              },
-                              onChanged: (value) {
-                                homeController.pollList[index].textEditingController?.text =
-                                    value ?? "";
-                                homeController.update();
-                              },
-                              filled: false),
-                        ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        CommonIconButton(
-                          fillColor: homeController.pollList.length == 2
-                              ? AppColors.generalDisabled
-                              : null,
-                          svg: AppAssets.delete,
-                          iconColor: homeController.pollList.length == 2
-                              ? AppColors.generalOnDisabled
-                              : null,
-                          showBorder: false,
-                          onTap: homeController.pollList.length == 2
-                              ? () {}
-                              : () {
-                                  homeController.deletePollOption(index);
-                                },
-                          padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              if (homeController.pollList.length != 5)
-                SizedBox(
-                  width: 180.w,
-                  child: MainButtonWithIcon(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    title: AppTexts.addOptions,
-                    textColor: AppColors.primary,
-                    iconPath: AppAssets.addPrimary,
-                    iconColor: AppColors.primary,
-                    iconHeight: 16.h,
-                    iconWidth: 16.h,
-                    isBefore: true,
-                    color: Colors.transparent,
-                    onTap: () {
-                      homeController.addNewPollOption();
+          child: Form(
+            key: homeController.pollFormKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonTextFieldNewWithLabel(
+                    outerLabelText: AppTexts.pollTitle,
+                    isRequired: true,
+                    hintText: AppTexts.writeHere,
+                    initialText: homeController.createPostModel.value.pollQuestion,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                    onSaved: (value) {
+                      homeController.createPostModel.value.pollQuestion = value;
+                      homeController.update();
                     },
-                    isActive: true,
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    validator: (value) {
+                      return simpleValidator(value, null);
+                    },
+                    onChanged: (value) {
+                      homeController.createPostModel.value.pollQuestion = value;
+                      homeController.update();
+                    },
+                    filled: false),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CommonTextFieldNewWithLabel(
+                          controller: homeController.pollExpireDate,
+                          outerLabelText: AppTexts.expireDate,
+                          isRequired: true,
+                          readOnly: true,
+                          hintText: "e.g 20 Dec 2023",
+                          onTap: () {
+                            homeController.openCalender(context);
+                          },
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          suffixSvg: AppAssets.calender,
+                          suffixOnTap: () {
+                            homeController.openCalender(context);
+                          },
+                          validator: (value) {
+                            return simpleValidator(value, null);
+                          },
+                          filled: false),
+                    ),
+                    WidgetSpacer(
+                      width: 8.w,
+                    ),
+                    Expanded(
+                      child: CommonTextFieldNewWithLabel(
+                          controller: homeController.pollExpireTime,
+                          outerLabelText: AppTexts.expireTime,
+                          isRequired: true,
+                          readOnly: true,
+                          hintText: "e.g 9:30PM",
+                          onTap: () {
+                            homeController.openTimePicker(context);
+                          },
+                          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                          onSaved: (value) {
+                            homeController.update();
+                          },
+                          suffixSvg: AppAssets.clockSvg,
+                          suffixOnTap: () {
+                            homeController.openTimePicker(context);
+                          },
+                          validator: (value) {
+                            return simpleValidator(value, null);
+                          },
+                          onChanged: (value) {
+                            homeController.update();
+                          },
+                          filled: false),
+                    ),
+                  ],
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Text(
+                  AppTexts.options,
+                  style: AppTextStyle.bodySmallMedium,
+                ),
+                WidgetSpacer(
+                  height: 8.h,
+                ),
+                ListView.builder(
+                  itemCount: homeController.pollList.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  itemBuilder: (context, index) {
+                    return Container(
+                      margin: EdgeInsets.only(bottom: 8.h),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: CommonTextFieldNewWithLabel(
+                                outerLabelText: "",
+                                controller: homeController.pollList[index].textEditingController,
+                                isRequired: false,
+                                showLabel: false,
+                                hintText: homeController.pollList[index].hintText,
+                                contentPadding:
+                                    EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                                onSaved: (value) {
+                                  // jobModel.maxSalary = value;
+                                },
+                                validator: (value) {
+                                  return simpleValidator(value, null);
+                                },
+                                onChanged: (value) {
+                                  homeController.pollList[index].textEditingController?.text =
+                                      value ?? "";
+                                  homeController.update();
+                                },
+                                filled: false),
+                          ),
+                          WidgetSpacer(
+                            width: 8.w,
+                          ),
+                          CommonIconButton(
+                            fillColor: homeController.pollList.length == 2
+                                ? AppColors.generalDisabled
+                                : null,
+                            svg: AppAssets.delete,
+                            iconColor: homeController.pollList.length == 2
+                                ? AppColors.generalOnDisabled
+                                : null,
+                            showBorder: false,
+                            onTap: homeController.pollList.length == 2
+                                ? () {}
+                                : () {
+                                    homeController.deletePollOption(index);
+                                  },
+                            padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+                if (homeController.pollList.length != 5)
+                  SizedBox(
+                    width: 180.w,
+                    child: MainButtonWithIcon(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      title: AppTexts.addOptions,
+                      textColor: AppColors.primary,
+                      iconPath: AppAssets.addPrimary,
+                      iconColor: AppColors.primary,
+                      iconHeight: 16.h,
+                      iconWidth: 16.h,
+                      isBefore: true,
+                      color: Colors.transparent,
+                      onTap: () {
+                        homeController.addNewPollOption();
+                      },
+                      isActive: true,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                    ),
+                  ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                Text(
+                  AppTexts.privacy,
+                  style: AppTextStyle.bodySmallMedium.copyWith(
+                    fontSize: 14.sp,
                   ),
                 ),
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Text(
-                AppTexts.privacy,
-                style: AppTextStyle.bodySmallMedium.copyWith(
-                  fontSize: 14.sp,
+                WidgetSpacer(
+                  height: 8.h,
                 ),
-              ),
-              WidgetSpacer(
-                height: 8.h,
-              ),
-              const CreatePostPrivacyWidget(),
-              WidgetSpacer(
-                height: 30.h,
-              ),
-            ],
+                const CreatePostPrivacyWidget(),
+                WidgetSpacer(
+                  height: 30.h,
+                ),
+              ],
+            ),
           ),
         ),
       );

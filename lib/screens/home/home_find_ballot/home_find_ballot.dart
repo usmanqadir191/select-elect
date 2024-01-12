@@ -134,6 +134,8 @@ class HomeFindBallot extends StatelessWidget {
                                   onTap: () async {
                                     homeController.findYourBallotAddress.value =
                                         await getCurrentPosition() ?? "";
+                                    homeController.addressSearchController.text =
+                                        homeController.findYourBallotAddress.value;
                                   },
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.end,

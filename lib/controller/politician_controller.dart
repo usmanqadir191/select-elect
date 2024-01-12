@@ -1064,6 +1064,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       dobController.text =
           functionToFormatTheDate(globalPoliticianModel.dob ?? "", [M, " ", dd, ", ", yyyy]);
       localPoliticianModel.value.officialInfo?.streetAddress = globalPoliticianModel.page?.address;
+      localPoliticianModel.value.officialInfo?.addressController =
+          TextEditingController(text: globalPoliticianModel.page?.address ?? "");
       localPoliticianModel.value.officialInfo?.gender = globalPoliticianModel.gender;
       localPoliticianModel.value.officialInfo?.officialWebsite =
           globalPoliticianModel.page?.websiteLink;

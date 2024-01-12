@@ -984,6 +984,8 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       localAddParty.value = AddPartyModel(partyDetails: PartyDetailModel());
       localAddParty.value.partyDetails.partyName = partyDetail?.name;
       localAddParty.value.partyDetails.address = partyDetail?.page?.address;
+      localAddParty.value.partyDetails.addressController =
+          TextEditingController(text: partyDetail?.page?.address ?? "");
       if (partyDetail?.level != null) {
         localAddParty.value.partyDetails.partyLevel =
             Get.find<AppConfigController>().getLevelObjectFromId(partyDetail!.level!.id!);

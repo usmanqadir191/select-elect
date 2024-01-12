@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 
@@ -15,6 +16,8 @@ class LocalMeetingModel {
   List<LocalPostMediaModel>? meetingMedia;
   List<Medias>? previousMedia;
   List<String>? invitationList;
+  TextEditingController? venueController;
+
   LocalMeetingModel({
     this.meetingAgenda,
     this.date,
@@ -29,5 +32,6 @@ class LocalMeetingModel {
     this.description,
     this.meetingMedia,
     this.invitationList,
+    this.venueController,
   });
 }

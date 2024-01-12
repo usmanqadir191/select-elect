@@ -164,20 +164,29 @@ class EventBasicInfo extends StatelessWidget {
                         enabledBorder: InputBorder.none,
                         border: InputBorder.none,
                         errorBorder: InputBorder.none,
-                        suffixIcon: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SizedBox(
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  AppAssets.marker,
-                                  height: 18.w,
-                                  width: 18.w,
+                        suffixIcon: GestureDetector(
+                          onTap: () async {
+                            eventController.addressSearchController.text =
+                                await getCurrentPosition() ?? "";
+                            eventController.localAddEvent.value.location =
+                                eventController.addressSearchController.text;
+                            eventController.update();
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                child: Center(
+                                  child: SvgPicture.asset(
+                                    AppAssets.marker,
+                                    height: 18.w,
+                                    width: 18.w,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         )),
                     isCrossBtnShown: false,
                     debounceTime: 200,

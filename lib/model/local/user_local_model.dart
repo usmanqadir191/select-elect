@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 
 class UserLocalModel {
@@ -19,6 +20,7 @@ class UserLocalModel {
   String? imagePath;
   GlobalPartyLevelModel? partyAffiliation;
   bool? isAgeFactorChecked, isTermsChecked;
+  TextEditingController? addressController;
 
   UserLocalModel(
       {this.userId,
@@ -38,5 +40,6 @@ class UserLocalModel {
       this.accessId,
       this.imagePath,
       this.isAgeFactorChecked = false,
-      this.isTermsChecked = false});
+      this.isTermsChecked = false,
+      this.addressController});
 }
