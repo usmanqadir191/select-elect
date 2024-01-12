@@ -169,6 +169,7 @@ class ApiHelper {
   ///
   String becomeVolunteer = "volunteers";
   String updateVolunteerStatus = "approve-volunteer";
+  String getVolunteer = "get-volunteer";
 
   ///posts end points
   ///
