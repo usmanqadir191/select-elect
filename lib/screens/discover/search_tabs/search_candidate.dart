@@ -507,7 +507,14 @@ class SearchCandidate extends StatelessWidget {
                                   onTap: () {
                                     GlobalIssueModel issueModel = GlobalIssueModel(
                                         page: discoverSearchController
-                                            .discoverSearchModel!.suggestedIssues![index].page);
+                                            .discoverSearchModel!.suggestedIssues![index].page,
+                                        title: discoverSearchController.discoverSearchModel!
+                                            .suggestedIssues![index].page?.displayName,
+                                        id: discoverSearchController.discoverSearchModel!
+                                            .suggestedIssues![index].page?.pageableId,
+                                        isGeneral: 1,
+                                        pageId: discoverSearchController
+                                            .discoverSearchModel!.suggestedIssues![index].page?.id);
                                     Get.find<IssuesController>().goToIssueDetailScreen(issueModel);
                                   },
                                   followOnTap: discoverSearchController.discoverSearchModel!

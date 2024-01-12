@@ -114,13 +114,19 @@ class EditUserDetail extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.address,
                     hintText: "",
-                    initialText: userController.userLocalModel.value.address,
+                    controller: userController.userLocalModel.value.addressController,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       userController.userLocalModel.value.address = value;
                       userController.update();
                     },
                     suffixSvg: AppAssets.marker,
+                    suffixOnTap: () async {
+                      userController.userLocalModel.value.address = await getCurrentPosition();
+                      userController.userLocalModel.value.addressController = TextEditingController(
+                          text: userController.userLocalModel.value.address ?? "");
+                      userController.update();
+                    },
                     validator: (value) {
                       return null;
                     },

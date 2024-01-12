@@ -134,7 +134,6 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                       try {
                         vendorController.localAddVendor.value.vendorContactInfo?.address =
                             await getCurrentPosition();
-                        log("addresssssssss => ${await getCurrentPosition()}");
                         vendorController
                                 .localAddVendor.value.vendorContactInfo?.textController?.text =
                             vendorController.localAddVendor.value.vendorContactInfo?.address ?? "";

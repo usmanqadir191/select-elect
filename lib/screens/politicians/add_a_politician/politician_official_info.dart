@@ -1,12 +1,9 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -29,7 +26,6 @@ class PoliticianOfficialInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PoliticianController>(builder: (politiciansController) {
-      log("country code => ${politiciansController.localPoliticianModel.value.officialInfo?.phoneNumber?.split('-').first}");
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: showAppBar == true
@@ -194,9 +190,8 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     outerLabelText: AppTexts.address,
                     isRequired: false,
                     capitalization: TextCapitalization.none,
-                    initialText: politiciansController
-                            .localPoliticianModel.value.officialInfo?.streetAddress ??
-                        Get.find<UserController>().currentAddress.value,
+                    controller: politiciansController
+                        .localPoliticianModel.value.officialInfo?.addressController,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       politiciansController.addUpPoliticianOfficialInfo(
@@ -212,6 +207,13 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     suffixOnTap: () async {
                       politiciansController.localPoliticianModel.value.officialInfo?.streetAddress =
                           await getCurrentPosition();
+                      politiciansController
+                              .localPoliticianModel.value.officialInfo?.addressController =
+                          TextEditingController(
+                              text: politiciansController
+                                      .localPoliticianModel.value.officialInfo?.streetAddress ??
+                                  "");
+                      politiciansController.update();
                     },
                     onChanged: (value) {
                       politiciansController.addUpPoliticianOfficialInfo(

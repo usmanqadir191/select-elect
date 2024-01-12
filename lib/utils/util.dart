@@ -3437,7 +3437,6 @@ class Util {
                   HomeController homeController = Get.find<HomeController>();
                   homeController.createPostModel.value.postText = null;
                   homeController.createPostModel.value.postMedia = null;
-                  homeController.createPostModel.value.postPrivacy = null;
                   homeController.createPostModel.value.deletedMedia = null;
                   homeController.createPostModel.value.previousMedia = null;
                   homeController.createPostModel.value.typeId = typeId;

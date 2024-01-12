@@ -60,6 +60,7 @@ class HomeController extends GetxController
   ScrollController? scrollController = ScrollController();
   final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
   final GlobalKey<FormState> formKey = GlobalKey();
+  final GlobalKey<FormState> pollFormKey = GlobalKey();
   TextEditingController addressSearchController = TextEditingController();
   RxBool isProfileScroll = false.obs;
   RxBool isClose = false.obs;

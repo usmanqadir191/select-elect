@@ -161,8 +161,12 @@ class Page {
     map['profile_image'] = profileImage;
     map['banner_image'] = bannerImage;
     map['slug'] = slug;
-    map['email'] = email;
-    map['phone_number'] = phoneNumber;
+    if (email?.isNotEmpty ?? false) {
+      map['email'] = List<String>.from(email!.map((e) => e)).toList();
+    }
+    if (phoneNumber?.isNotEmpty ?? false) {
+      map['phone_number'] = List<String>.from(phoneNumber!.map((e) => e)).toList();
+    }
     map['website_link'] = websiteLink;
     map['facebook_link'] = facebookLink;
     map['linked_in_link'] = linkedInLink;
@@ -181,8 +185,12 @@ class Page {
     map['is_liked'] = isLiked;
     map['likes_count'] = likesCount;
     map['volunteers_count'] = volunteersCount;
-    map['user'] = user?.toJson();
-    map['tags'] = tags;
+    if (user != null) {
+      map['user'] = user?.toJson();
+    }
+    if (tags?.isNotEmpty ?? false) {
+      map['tags'] = List<Tag>.from(tags!.map((e) => Tag().toJson())).toList();
+    }
 
     map['created_by'] = createdBy;
     map['updated_by'] = updatedBy;

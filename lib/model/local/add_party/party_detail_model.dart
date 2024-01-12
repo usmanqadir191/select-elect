@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/model/global/global_county_model.dart';
 import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/global_state_model.dart';
@@ -18,6 +19,7 @@ class PartyDetailModel {
   GlobalPartyLevelModel? partyAffiliation;
   GlobalPartyLevelModel? organizationIdeology;
   GlobalPartyLevelModel? organizationType;
+  TextEditingController? addressController;
 
   PartyDetailModel({
     this.partyName,
@@ -35,5 +37,6 @@ class PartyDetailModel {
     this.organizationType,
     this.organizationIdeology,
     this.partyAffiliation,
+    this.addressController,
   });
 }

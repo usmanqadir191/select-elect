@@ -253,7 +253,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                  initialText: partyController.localAddParty.value.partyDetails.address,
+                  controller: partyController.localAddParty.value.partyDetails.addressController,
                   isRequired: false,
                   hintText: AppTexts.egArizona,
                   outerLabelText: AppTexts.address,
@@ -267,8 +267,12 @@ class OrganizationDetailPage extends StatelessWidget {
                     partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.address);
                   },
                   suffixOnTap: () async {
-                    partyController.localAddParty.value.partyContactInfo?.address =
+                    partyController.localAddParty.value.partyDetails.address =
                         await getCurrentPosition();
+                    partyController.localAddParty.value.partyDetails.addressController =
+                        TextEditingController(
+                            text: partyController.localAddParty.value.partyDetails.address ?? "");
+                    partyController.update();
                   },
                   suffixSvg: AppAssets.marker,
                 ),

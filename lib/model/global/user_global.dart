@@ -125,7 +125,7 @@ class UserGlobal {
     map['first_name'] = firstName;
     map['last_name'] = lastName;
     map['email'] = email;
-    map['phone_number'] = phoneNumber;
+    map['phone_number'] = phoneNumber?.toString();
     map['profile_image_full_url'] = profileImage;
     map['dob'] = dob;
     map['address'] = address;

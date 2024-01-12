@@ -25,6 +25,7 @@ import 'package:select_elect/utils/util.dart';
 
 class CreateMeeting extends StatelessWidget {
   const CreateMeeting({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MeetingController>(builder: (meetingController) {
@@ -202,6 +203,7 @@ class CreateMeeting extends StatelessWidget {
                       isRequired: false,
                       hintText: "Venue",
                       enabled: true,
+                      controller: meetingController.localCreateMeetingModel.value.venueController,
                       suffixSvg: AppAssets.marker,
                       suffixHeight: 20.h,
                       suffixWidth: 20.h,
@@ -218,6 +220,14 @@ class CreateMeeting extends StatelessWidget {
                       onChanged: (value) {
                         meetingController.addUpMeetingDataToLocalModel(
                             value, AddMeetingEnums.venue);
+                        meetingController.update();
+                      },
+                      suffixOnTap: () async {
+                        meetingController.localCreateMeetingModel.value.venue =
+                            await getCurrentPosition() ?? "";
+                        meetingController.localCreateMeetingModel.value.venueController =
+                            TextEditingController(
+                                text: meetingController.localCreateMeetingModel.value.venue ?? "");
                         meetingController.update();
                       },
                       filled: false),

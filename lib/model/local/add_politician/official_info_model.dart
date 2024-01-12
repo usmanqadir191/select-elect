@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:select_elect/helpers/app_text.dart';
 
 class OfficialInfoModel {
@@ -13,6 +14,7 @@ class OfficialInfoModel {
       linkedinLink,
       youtubeLink;
   bool? isUpdate;
+  TextEditingController? addressController;
 
   OfficialInfoModel(
       {this.about,
@@ -26,5 +28,6 @@ class OfficialInfoModel {
       this.twitterLink,
       this.linkedinLink,
       this.youtubeLink,
-      this.isUpdate = false});
+      this.isUpdate = false,
+      this.addressController});
 }
