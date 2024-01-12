@@ -304,6 +304,7 @@ class AppConfigController extends GetxController implements GetxService {
           getFromServer == false &&
           (lastHitTime != null &&
               (DateTime.now().toUtc().toLocal().difference(lastHitTime.toLocal()).inHours <= 12))) {
+        //log("message")
         generalResponseModel =
             GeneralResponseModel(status: Status(success: true), data: configData);
       } else {
@@ -313,7 +314,10 @@ class AppConfigController extends GetxController implements GetxService {
       }
       if (generalResponseModel?.status?.success == true) {
         final appConfigBox = Boxes.getConfig();
-        appConfigBox.put(AppTexts.appConfig, generalResponseModel?.data);
+        dynamic generalDATA = generalResponseModel?.data;
+        update();
+        appConfigBox.put(AppTexts.appConfig, generalDATA);
+
         levels = List<GlobalPartyLevelModel>.from(
                 generalResponseModel!.data['levels'].map((e) => GlobalPartyLevelModel.fromJson(e)))
             .toList();
@@ -500,7 +504,7 @@ class AppConfigController extends GetxController implements GetxService {
     final appConfigBox = Boxes.getConfig();
     dynamic configData = await appConfigBox.get(AppTexts.appConfig);
     if (kDebugMode) {
-      print(configData);
+      print("config data->${configData}");
     }
     return configData;
   }

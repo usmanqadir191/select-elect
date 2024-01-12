@@ -54,6 +54,11 @@ class MediaPreviewController extends GetxController
     update();
   }
 
+  updateImageUrl(String url) {
+    imageURL.value = url;
+    update();
+  }
+
   ///update global timeline model
   ///
   updateGlobalTimelineModel(GlobalTimelineModel timelinePost, TimelineTypeEnums timelineTypeEnums) {

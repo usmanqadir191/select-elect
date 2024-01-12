@@ -335,7 +335,7 @@ class CreatePostScreen extends StatelessWidget {
                                       await Util.pickImage(source: ImageSource.gallery);
                                   Get.back();
                                   homeController.addedSelectedImagesToPostModel(images ?? []);
-                                }, closeText: "Close");
+                                }, closeText: AppTexts.remove);
                               },
                               height: 160.h,
                               width: double.infinity,
@@ -377,7 +377,7 @@ class CreatePostScreen extends StatelessWidget {
                                           Get.back();
                                           homeController
                                               .addedSelectedImagesToPostModel(images ?? []);
-                                        }, closeText: "Close");
+                                        }, closeText: AppTexts.remove);
                                         //
                                         //
                                         // List<XFile>? images = await Util.pickImage();
