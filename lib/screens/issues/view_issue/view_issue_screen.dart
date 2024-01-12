@@ -18,7 +18,6 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/cache_network/common_cache_network_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/expandable_general_text.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/news_feed_widget.dart';
