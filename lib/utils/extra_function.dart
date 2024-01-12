@@ -165,8 +165,7 @@ isExpired(String? date, String? time) {
   if (time != null) {
     hM = time.split(":");
   }
-  log("expire date => $date");
-  log("expire time => $time");
+
   DateTime? expirationDate = DateTime(
       int.parse(yMD.isNotEmpty ? yMD.first : DateTime.now().year.toString()),
       int.parse(yMD.length > 1 ? yMD[1] : DateTime.now().month.toString()),
@@ -174,10 +173,8 @@ isExpired(String? date, String? time) {
       int.parse(hM.isNotEmpty ? hM.first : DateTime.now().hour.toString()),
       int.parse(hM.length > 1 ? hM[1] : DateTime.now().minute.toString()));
   if (DateTime.now().toLocal().isBefore(expirationDate)) {
-    log("not expired ");
     return false;
   } else {
-    log("expired");
     return true;
   }
 }
