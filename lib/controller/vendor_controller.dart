@@ -784,6 +784,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       localAddVendor.value.vendorContactInfo?.emails = vendorOrBusinessDetail?.page?.email;
       localAddVendor.value.vendorContactInfo?.phone = vendorOrBusinessDetail?.page?.phoneNumber;
       localAddVendor.value.vendorContactInfo?.address = vendorOrBusinessDetail?.page?.address;
+      localAddVendor.value.vendorContactInfo?.textController =
+          TextEditingController(text: vendorOrBusinessDetail?.page?.address ?? "");
       update();
     } catch (e) {
       log("exception in vendor contact info data assignment => ${e.toString()}");

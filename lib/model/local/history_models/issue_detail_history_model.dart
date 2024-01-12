@@ -8,6 +8,7 @@ class IssueDetailHistoryModel {
   bool? isDescriptionExpended;
   GlobalIssueModel? issueDetails;
   List<GlobalTimelineModel>? issueTimeline;
+  int? postFilterIndex;
   ScrollController issueTimelineScrollCon = ScrollController();
   GlobalPaginationModel issueTimelinePagination = GlobalPaginationModel();
 
@@ -16,6 +17,7 @@ class IssueDetailHistoryModel {
     this.isDescriptionExpended = false,
     this.issueDetails,
     this.issueTimeline,
+    this.postFilterIndex,
     required this.issueTimelineScrollCon,
     required this.issueTimelinePagination,
   });

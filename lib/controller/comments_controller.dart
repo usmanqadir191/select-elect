@@ -358,7 +358,6 @@ class CommentsController extends GetxController {
     commentEffectOnNewsFeedTimeline(postId, isDeleted: true);
     commentEffectOnBusinessTimeline(postId, isDeleted: true);
     deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
-    deleteCommentEffectOnEventTimeline(postId, isDeleted: true);
     deleteCommentEffectOnIssueTimeline(postId, isDeleted: true);
     commentEffectOnPostDetails(postId, isDeleted: true);
   }
@@ -369,7 +368,7 @@ class CommentsController extends GetxController {
     HomeController homeController = Get.find<HomeController>();
     int? index = homeController.newsFeedListing?.indexWhere((element) => element.id == postId);
     if (index != null && index != -1) {
-      if (isDeleted == true) {
+      if (isDeleted == true && (homeController.newsFeedListing?[index].commentsCount ?? 0) > 0) {
         homeController.newsFeedListing?[index].commentsCount =
             (homeController.newsFeedListing?[index].commentsCount ?? 0) - 1;
       } else {
@@ -389,7 +388,8 @@ class CommentsController extends GetxController {
       int? index = eventController.eventsDetails.last.eventTimeline
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (eventController.eventsDetails.last.eventTimeline?[index].commentsCount ?? 0) > 0) {
           eventController.eventsDetails.last.eventTimeline?[index].commentsCount =
               (eventController.eventsDetails.last.eventTimeline?[index].commentsCount ?? 0) - 1;
         } else {
@@ -410,7 +410,8 @@ class CommentsController extends GetxController {
       int? index = issueController.issueDetailsList.last.issueTimeline
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (issueController.issueDetailsList.last.issueTimeline?[index].commentsCount ?? 0) > 0) {
           issueController.issueDetailsList.last.issueTimeline?[index].commentsCount =
               (issueController.issueDetailsList.last.issueTimeline?[index].commentsCount ?? 0) - 1;
         } else {
@@ -430,7 +431,10 @@ class CommentsController extends GetxController {
       int? index = politicianController.politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (politicianController.politicianDetailList.last.timelineListing?[index].commentsCount ??
+                    0) >
+                0) {
           politicianController.politicianDetailList.last.timelineListing?[index].commentsCount =
               (politicianController
                           .politicianDetailList.last.timelineListing?[index].commentsCount ??
@@ -455,7 +459,7 @@ class CommentsController extends GetxController {
       PartyController partyController = Get.find<PartyController>();
       int? index = partyController.timelineListing?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true && (partyController.timelineListing?[index].commentsCount ?? 0) > 0) {
           partyController.timelineListing?[index].commentsCount =
               (partyController.timelineListing?[index].commentsCount ?? 0) - 1;
         } else {
@@ -476,7 +480,11 @@ class CommentsController extends GetxController {
       int? index = profileViewController.userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (profileViewController
+                        .userProfileDetailsList.last.timelineListing?[index].commentsCount ??
+                    0) >
+                0) {
           profileViewController.userProfileDetailsList.last.timelineListing?[index].commentsCount =
               (profileViewController
                           .userProfileDetailsList.last.timelineListing?[index].commentsCount ??
@@ -501,7 +509,8 @@ class CommentsController extends GetxController {
       VendorController businessController = Get.find<VendorController>();
       int? index = businessController.timelinePosts?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (businessController.timelinePosts?[index].commentsCount ?? 0) > 0) {
           businessController.timelinePosts![index].commentsCount =
               (businessController.timelinePosts?[index].commentsCount ?? 0) - 1;
         } else {
@@ -522,7 +531,9 @@ class CommentsController extends GetxController {
       int? index = issuesController.issueDetailsList.last.issueTimeline
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            ((issuesController.issueDetailsList.last.issueTimeline![index].commentsCount ?? 0) >
+                0)) {
           issuesController.issueDetailsList.last.issueTimeline![index].commentsCount =
               (issuesController.issueDetailsList.last.issueTimeline![index].commentsCount ?? 0) - 1;
         } else {
@@ -544,7 +555,7 @@ class CommentsController extends GetxController {
       eventController.eventsDetails.every((eventDetail) {
         int? index = eventDetail.eventTimeline?.indexWhere((element) => element.id == postId);
         if (index != null && index != -1) {
-          if (isDeleted == true) {
+          if (isDeleted == true && (eventDetail.eventTimeline?[index].commentsCount ?? 0) > 0) {
             eventDetail.eventTimeline![index].commentsCount =
                 (eventDetail.eventTimeline?[index].commentsCount ?? 0) - 1;
           } else {
@@ -569,7 +580,8 @@ class CommentsController extends GetxController {
           mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
       if (index != -1) {
         log("in second if");
-        if (isDeleted == true) {
+        if (isDeleted == true &&
+            (mediaPreviewController.postDetailsListing[index].commentsCount ?? 0) > 0) {
           mediaPreviewController.postDetailsListing[index].commentsCount =
               (mediaPreviewController.postDetailsListing[index].commentsCount ?? 0) - 1;
         } else {

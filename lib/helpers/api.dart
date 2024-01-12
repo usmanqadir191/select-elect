@@ -493,7 +493,8 @@ class ApiHelper {
       bool? isGeneral,
       int? isPublic = 0,
       int? isPrivate = 0,
-      int? issueId}) {
+      int? issueId,
+      int? sortingIndex}) {
     Map<String, String> params = {};
     params.addAll(newsFeedParams);
     if (page != null) {
@@ -516,6 +517,15 @@ class ApiHelper {
     }
     if (issueId != null) {
       params.addAll({"issue_id": issueId.toString()});
+    }
+    if (sortingIndex != null && sortingIndex == 0) {
+      params.addAll({"most_recent": issueId.toString()});
+    }
+    if (sortingIndex != null && sortingIndex == 2) {
+      params.addAll({"most_comments": issueId.toString()});
+    }
+    if (sortingIndex != null && sortingIndex == 1) {
+      params.addAll({"most_liked": issueId.toString()});
     }
     return params;
   }

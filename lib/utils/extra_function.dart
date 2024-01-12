@@ -316,8 +316,11 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
       } else {
         return false;
       }
-    } else {
+    } else if (timeline.user != null &&
+        timeline.user?.id != Get.find<UserController>().userModel.value.id) {
       return !(timeline.user!.isFollowed!);
+    } else {
+      return false;
     }
   } else if (timeline.user?.id != Get.find<UserController>().userModel.value.id) {
     return !(timeline.user!.isFollowed!);

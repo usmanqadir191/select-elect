@@ -611,10 +611,15 @@ class CommonApiController extends GetxController implements GetxService {
       pageNumber = 1,
       bool? isGeneral = false,
       int? isPublic = 0,
-      int? issueId}) async {
+      int? issueId,
+      int? sortingIndex}) async {
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository().getMyTimeLineListing(id,
-          page: pageNumber, isGeneral: isGeneral, isPublic: isPublic, issueId: issueId);
+          page: pageNumber,
+          isGeneral: isGeneral,
+          isPublic: isPublic,
+          issueId: issueId,
+          sortingIndex: sortingIndex);
       if (generalResponseModel?.status?.success == true) {
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&

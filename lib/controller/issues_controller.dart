@@ -114,19 +114,19 @@ class IssuesController extends GetxController
       });
     });
     getIssueTimeline(globalIssueModel.page!.user!.id!, updatePage: false);
-    addListenerToPoliticiansScrolling(
+    addListenerToIssueTimelineScrolling(
         issueDetailsList.length - 1, globalIssueModel.page!.user!.id!);
   }
 
   ///add listener to issue timeline listing
   ///
-  addListenerToPoliticiansScrolling(int index, int issueId) {
+  addListenerToIssueTimelineScrolling(int index, int issueId) {
     issueDetailsList[index].issueTimelineScrollCon.addListener(() {
       if (issueDetailsList[index].issueTimelineScrollCon.position.maxScrollExtent ==
           issueDetailsList[index].issueTimelineScrollCon.position.pixels) {
         if (issueDetailsList[index].issueTimelinePagination.currentPage! <
             issueDetailsList[index].issueTimelinePagination.lastPage!) {
-          getIssueTimeline(issueId, updatePage: true);
+          getIssueTimeline(issueId, updatePage: true,sortingIndex: issueDetailsList[index].postFilterIndex);
         }
       }
     });
@@ -234,13 +234,14 @@ class IssuesController extends GetxController
 
   ///get issue timeline listing
   ///
-  getIssueTimeline(int userId, {bool? updatePage = false}) async {
+  getIssueTimeline(int userId, {bool? updatePage = false, int? sortingIndex}) async {
     GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
         .getTimelineRequestForAllTypeOfPages(userId,
             pageNumber: updatePage!
                 ? issueDetailsList.last.issueTimelinePagination.currentPage! + 1
                 : issueDetailsList.last.issueTimelinePagination.currentPage!,
-            issueId: userId);
+            issueId: userId,
+            sortingIndex: sortingIndex);
     if (generalResponseModel?.status?.success == true) {
       if (updatePage) {
         issueDetailsList.last.issueTimeline ??= [];
