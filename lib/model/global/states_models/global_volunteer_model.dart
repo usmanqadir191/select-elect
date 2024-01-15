@@ -13,10 +13,8 @@ class GlobalVolunteers {
 
   GlobalVolunteers.fromJson(dynamic json) {
     userGlobal = UserGlobal.fromJson(json);
-    if (json['volunteers'] != null &&
-        (json['volunteers'].isNotEmpty ?? false)) {
-      globalVolunteerModel =
-          GlobalVolunteerModel.fromJson(json['volunteers'][0]);
+    if (json['volunteers'] != null && (json['volunteers'].isNotEmpty ?? false)) {
+      globalVolunteerModel = GlobalVolunteerModel.fromJson(json['volunteers'][0]);
     }
   }
 }
@@ -33,6 +31,7 @@ class GlobalVolunteerModel {
     this.createdAt,
     this.updatedAt,
     this.deletedAt,
+    this.userGlobal,
     this.volunteerWorkTypes,
   });
 
@@ -47,6 +46,7 @@ class GlobalVolunteerModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     deletedAt = json['deleted_at'];
+    userGlobal = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     if (json['volunteer_work_types'] != null) {
       volunteerWorkTypes = [];
       json['volunteer_work_types'].forEach((v) {
@@ -65,6 +65,7 @@ class GlobalVolunteerModel {
   String? createdAt;
   String? updatedAt;
   dynamic deletedAt;
+  UserGlobal? userGlobal;
   List<VolunteerWorkTypes>? volunteerWorkTypes;
 
   Map<String, dynamic> toJson() {
@@ -79,9 +80,9 @@ class GlobalVolunteerModel {
     map['created_at'] = createdAt;
     map['updated_at'] = updatedAt;
     map['deleted_at'] = deletedAt;
+    map['user'] = userGlobal;
     if (volunteerWorkTypes != null) {
-      map['volunteer_work_types'] =
-          volunteerWorkTypes?.map((v) => v.toJson()).toList();
+      map['volunteer_work_types'] = volunteerWorkTypes?.map((v) => v.toJson()).toList();
     }
     return map;
   }
