@@ -77,7 +77,6 @@ class VendorRepository extends ApiHelper {
           "city_id": addVendorModel.vendorDetailModel?.cityId,
           "is_union_shop": addVendorModel.vendorDetailModel?.isUnionShop.toString(),
           "about": addVendorModel.vendorDetailModel?.about,
-          "address": addVendorModel.vendorContactInfo?.address,
           "services": addVendorModel.vendorDetailModel?.servicesTag,
           "page_type": PageTypeEnums.Business.name
         });

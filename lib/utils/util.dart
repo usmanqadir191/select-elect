@@ -1257,9 +1257,13 @@ class Util {
             if (isPoll == false)
               listTileItemWidget(AppAssets.copy, AppTexts.copyText, onTap: () {
                 Navigator.pop(context);
-                FlutterClipboard.copy("${post.description?.toString()}").then((value) {
-                  Util.showToast("Copied");
-                });
+                if (post.description?.isNotEmpty ?? false) {
+                  FlutterClipboard.copy("${post.description?.toString()}").then((value) {
+                    Util.showToast("Copied");
+                  });
+                } else {
+                  Util.showToast(AppTexts.noTextToCopy);
+                }
               }),
             if (isPoll == false)
               if (post.postMedia?.isNotEmpty ?? false)
