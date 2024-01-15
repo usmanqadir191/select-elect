@@ -3421,7 +3421,7 @@ class Util {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              GestureDetector(
+              InkWell(
                 onTap: () {
                   Get.back();
                 },
@@ -3436,7 +3436,7 @@ class Util {
               WidgetSpacer(
                 height: 8.h,
               ),
-              GestureDetector(
+              InkWell(
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
                   homeController.createPostModel.value.postText = null;
@@ -3471,7 +3471,7 @@ class Util {
                 ),
               ),
               if (!isIssue!)
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     Get.back();
                     HomeController homeController = Get.find<HomeController>();
