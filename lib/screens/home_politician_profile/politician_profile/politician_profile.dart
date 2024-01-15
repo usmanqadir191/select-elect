@@ -134,7 +134,7 @@ class PoliticianProfile extends StatelessWidget {
                             "";
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.User.name;
-                    Get.toNamed(routeReport);
+
                     Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.politician});
                   }
                 },

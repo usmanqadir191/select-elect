@@ -119,7 +119,7 @@ class ViewPartyScreen extends StatelessWidget {
                       partyController.partyDetail!.page!.displayName ?? "";
                   Get.find<CommonApiController>().localReportModel?.reportableType =
                       ReportTypeEnums.User.name;
-                  Get.toNamed(routeReport);
+
                   Get.toNamed(routeReport, arguments: {
                     "reportFrom":
                         partyController.isParty.isTrue ? AppTexts.party : AppTexts.organization
