@@ -1705,6 +1705,10 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         .addUpdateVerificationDocumentsRepo(verificationModel, isUpdate: isUpdate);
     if (generalResponseModel?.status?.success == true) {
       Util.showToast(generalResponseModel!.status!.message!);
+      if (partyDetail != null) {
+        partyDetail?.page?.pageDocument = VerificationModel.fromJson(generalResponseModel.data);
+        myPartyDetails?.page?.pageDocument = VerificationModel.fromJson(generalResponseModel.data);
+      }
       localVerificationModel.value =
           VerificationModel(documentType: VerificationDocumentsEnums.passport_id.name);
       Util.dismiss();

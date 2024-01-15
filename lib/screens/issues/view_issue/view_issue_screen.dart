@@ -283,20 +283,6 @@ class ViewIssueScreen extends StatelessWidget {
                             },
                           ),
                         ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        CommonIconButton(
-                          svg: issueController.issueDetailsList.last.issueDetails?.page?.isLiked ==
-                                  true
-                              ? AppAssets.likedSvg
-                              : AppAssets.linkSvg,
-                          onTap:
-                              issueController.issueDetailsList.last.issueDetails?.page?.isLiked ==
-                                      true
-                                  ? issueController.unlikeButtonOnTap
-                                  : issueController.likeButtonOnTap,
-                        ),
                       ],
                     ),
                   ),

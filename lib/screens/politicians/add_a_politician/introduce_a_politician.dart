@@ -136,6 +136,7 @@ class IntroduceAPoliticianGuidelines extends StatelessWidget {
                       if (politicianController.localPoliticianModel.value.isAmericanCitizen!) {
                         Get.find<AppConfigController>().getCandidacyRelatedData();
                         Get.find<AppConfigController>().clearPositionsData();
+                        politicianController.currentStep.value = 1;
                         Get.toNamed(routeAddPolitician);
                       } else {
                         Util.showToast(AppTexts.citizenCheckMark);

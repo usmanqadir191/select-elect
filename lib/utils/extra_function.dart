@@ -571,7 +571,7 @@ handleLinkData(Map queryParams) async {
         }
       case "Issue":
         {
-          organizationProfileRoutingFromDynamicLinks(queryParams);
+          issueRoutingFromDynamicLinks(queryParams);
           break;
         }
       case "Event":

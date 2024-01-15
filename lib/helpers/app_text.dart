@@ -857,4 +857,5 @@ class AppTexts {
   static const onlyPublicPostShare = "You can only share a public post";
   static const commentTurnOn = "Comments has been turned on for this post";
   static const selectInviteesFirst = "Please select the invitees first";
+  static const noTextToCopy = "No text to copy ";
 }
