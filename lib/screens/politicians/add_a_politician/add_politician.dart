@@ -29,13 +29,13 @@ class AddPolitician extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<PoliticianController>(builder: (politiciansController) {
       return PopScope(
-        onPopInvoked: (value) {
-          politiciansController.createPoliticianLeadingOnTap();
-        },
+        onPopInvoked: (value) => false,
         child: Scaffold(
             backgroundColor: AppColors.background,
             appBar: customAppBar(
-                onLeadingTap: politiciansController.createPoliticianLeadingOnTap,
+                onLeadingTap: () {
+                  politiciansController.createPoliticianLeadingOnTap();
+                },
                 showBackButton: true,
                 centerTitle: false,
                 actions: [
