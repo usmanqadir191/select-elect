@@ -1309,6 +1309,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       Util.showToast(generalResponseModel!.status!.message!);
       globalProductList ??= [];
       GlobalProductModel? productModel = GlobalProductModel.fromJson(generalResponseModel.data);
+      if (localCreateProduct.value.id != null) {
+        getProductDetailRequest(localCreateProduct.value.id!);
+      }
       if (localCreateProduct.value.id == null) {
         if (localCreateProduct.value.isTopProduct == "1") {
           globalTopProductList.insert(0, productModel);
@@ -1324,6 +1327,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           globalProductList!.insert(0, productModel);
         }
       }
+
       localCreateProduct.value = LocalAddProduct();
       categoryController.clear();
       subCategoryController.clear();
