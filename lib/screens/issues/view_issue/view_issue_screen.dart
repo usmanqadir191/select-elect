@@ -68,10 +68,10 @@ class ViewIssueScreen extends StatelessWidget {
                       sortingIndex: 2);
                   issueController.update();
                 }, () {
-                  issueController.issueDetailsList[index].postFilterIndex = 1;
+                  issueController.issueDetailsList[index].postFilterIndex = 0;
                   issueController.getIssueTimeline(
                       issueController.issueDetailsList[index].issueDetails!.page!.user!.id!,
-                      sortingIndex: 1);
+                      sortingIndex: 0);
                   issueController.update();
                 }, currentIndex: issueController.issueDetailsList[index].postFilterIndex);
               },

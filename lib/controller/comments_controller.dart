@@ -228,11 +228,16 @@ class CommentsController extends GetxController {
         if (index != null && index != -1) {
           commentsHistoryListing.last.commentsListing ??= [];
           GlobalCommentModel? comment = GlobalCommentModel.fromJson(generalResponse!.data);
-          comment.replies
-              ?.addAll(commentsHistoryListing.last.commentsListing![index].replies ?? []);
+          List<Map<String, dynamic>> replies = commentsHistoryListing
+                  .last.commentsListing![index].replies
+                  ?.map((e) => e.toJson())
+                  .toList() ??
+              [];
+          comment.replies =
+              List<GlobalCommentModel>.from(replies.map((e) => GlobalCommentModel.fromJson(e)))
+                  .toList();
           commentsHistoryListing.last.commentsListing!.removeAt(index);
-          commentsHistoryListing.last.commentsListing!
-              .insert(index, GlobalCommentModel.fromJson(generalResponse.data));
+          commentsHistoryListing.last.commentsListing!.insert(index, comment);
         }
       } else {
         int? index = commentsHistoryListing.last.commentsListing

@@ -462,10 +462,50 @@ eventRoutingFromDynamicLinks(Map queryParams) {
   try {
     Get.put(EventController());
     EventController eventController = Get.find<EventController>();
-    eventController.goToEventDetail(queryParams['id'],
+    eventController.goToEventDetail(int.parse(queryParams['id']),
         isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
   } catch (e) {
-    log("Exception in profile routing");
+    log("Exception in profile routing => ${e.toString()}");
+  }
+}
+
+///issue details routing from dynamic links
+///
+issueRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    Get.put(IssuesController());
+    IssuesController issueController = Get.find<IssuesController>();
+    if (issueController.issuesListing?.isNotEmpty ?? false) {
+      if (issueController.issuesListing
+              ?.where((element) => element.id == int.parse(queryParams['id']))
+              .toList()
+              .isNotEmpty ??
+          false) {
+        issueController.goToIssueDetailScreen(GlobalIssueModel(
+          id: issueController.issuesListing
+              ?.where((element) => element.id == int.parse(queryParams['id']))
+              .toList()
+              .first
+              .id,
+          title: issueController.issuesListing
+              ?.where((element) => element.id == int.parse(queryParams['id']))
+              .toList()
+              .first
+              .title,
+          type: IssueTypeEnums.general.name,
+          page: issueController.issuesListing
+              ?.where((element) => element.id == int.parse(queryParams['id']))
+              .toList()
+              .first
+              .page,
+          isGeneral: 1,
+        ));
+      }
+    } else {
+      Util.showToast(AppTexts.detailNotFound);
+    }
+  } catch (e) {
+    log("Exception in profile routing => ${e.toString()}");
   }
 }
 

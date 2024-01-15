@@ -131,7 +131,7 @@ class PersonsTabs extends StatelessWidget {
                     )
                   else
                     ListView.builder(
-                      itemCount: memberController.globalMemberList?.length,
+                      itemCount: memberController.globalMemberList?.length ?? 0,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       padding: EdgeInsets.zero,
@@ -240,7 +240,7 @@ class PersonsTabs extends StatelessWidget {
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
                         return meetingController.searchKeyword.text.isEmpty ||
-                                (memberController.globalMemberList![index].firstName != null &&
+                                (memberController.volunteersList![index].firstName != null &&
                                     memberController.volunteersList![index].firstName!
                                         .toLowerCase()
                                         .contains(

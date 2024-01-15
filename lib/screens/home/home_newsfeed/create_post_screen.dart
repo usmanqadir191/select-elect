@@ -57,17 +57,24 @@ class CreatePostScreen extends StatelessWidget {
                           onTap: () {
                             closeKeyBoard(context);
                             if (homeController.createPostModel.value.id != null) {
-                              homeController.updatePostFunction(
-                                  homeController.createPostModel.value,
-                                  homeController.createPostModel.value.timelineTypeEnum ??
-                                      TimelineTypeEnums.UserTimeline,
-                                  null);
+                              if ((homeController.createPostModel.value.previousMedia?.isNotEmpty ??
+                                      false) ||
+                                  (homeController.createPostModel.value.postText?.isNotEmpty ??
+                                      false)) {
+                                homeController.updatePostFunction(
+                                    homeController.createPostModel.value,
+                                    homeController.createPostModel.value.timelineTypeEnum ??
+                                        TimelineTypeEnums.UserTimeline,
+                                    null);
+                              } else {
+                                Util.showToast("Post caption and media both cannot be empty");
+                              }
                             } else {
                               if ((homeController.createPostModel.value.postText?.isEmpty ??
                                       true) &&
                                   (homeController.createPostModel.value.postMedia?.isEmpty ??
                                       true)) {
-                                Util.showToast("Description and media both cannot be empty");
+                                Util.showToast("Post caption and media both cannot be empty");
                               } else {
                                 homeController
                                     .createPostRequest(homeController.createPostModel.value);

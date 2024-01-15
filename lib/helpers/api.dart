@@ -520,13 +520,13 @@ class ApiHelper {
       params.addAll({"issue_id": issueId.toString()});
     }
     if (sortingIndex != null && sortingIndex == 0) {
-      params.addAll({"most_recent": issueId.toString()});
+      params.addAll({"most_recent": "1"});
     }
     if (sortingIndex != null && sortingIndex == 2) {
-      params.addAll({"most_comments": issueId.toString()});
+      params.addAll({"most_comments": "1"});
     }
     if (sortingIndex != null && sortingIndex == 1) {
-      params.addAll({"most_liked": issueId.toString()});
+      params.addAll({"most_liked": "1"});
     }
     return params;
   }

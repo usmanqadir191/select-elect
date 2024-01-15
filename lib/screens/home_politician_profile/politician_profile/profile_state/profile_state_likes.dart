@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
@@ -93,7 +94,11 @@ class ProfileStateLikes extends StatelessWidget {
                             Get.put(ProfileViewController());
                             Get.find<ProfileViewController>().goToUserDetailsScreen(
                               statesController.statisticsData.last.likers![index].followerable!.id!,
-                              isPublicView: true,
+                              isPublicView: statesController
+                                          .statisticsData.last.likers![index].followerable!.id! !=
+                                      Get.find<UserController>().userModel.value.id
+                                  ? true
+                                  : false,
                             );
                           },
                         ),
