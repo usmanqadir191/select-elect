@@ -18,6 +18,7 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/issue_description.dart';
 import 'package:select_elect/model/local/local_report_model.dart';
@@ -39,6 +40,7 @@ class CommonApiController extends GetxController implements GetxService {
   List<PositionOnIssueLocal> relatedIssues = [];
   LocalReportModel? localReportModel;
   late PageTypeEnums pageType;
+  GlobalVolunteerModel? globalVolunteer;
   int? pageId;
   int? oldIndex = 0;
   int newIndex = 0;
@@ -576,15 +578,6 @@ class CommonApiController extends GetxController implements GetxService {
         Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel?.status =
             generalResponseModel?.data['status'];
         Get.find<StatesController>().update();
-        // if (status == "inactive") {
-        //   Get.find<StatesController>()
-        //       .statisticsData
-        //       .last
-        //       .volunteeredListing
-        //       ?.removeWhere((element) => element.globalVolunteerModel!.userId.toString() == userId);
-        //   Get.back();
-        // }
-
         Util.dismiss();
         Util.showToast(generalResponseModel!.status!.message!);
         update();

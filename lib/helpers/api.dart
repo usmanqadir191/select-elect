@@ -357,6 +357,7 @@ class ApiHelper {
       ///volunteer URIs
       becomeVolunteer: Uri.parse("$baseURL/$becomeVolunteer"),
       updateVolunteerStatus: Uri.parse("$baseURL/$updateVolunteerStatus"),
+      getVolunteer: Uri.parse("$baseURL/$getVolunteer"),
 
       ///posts related URIs
       createPost: Uri.parse("$baseURL/$createPost"),
