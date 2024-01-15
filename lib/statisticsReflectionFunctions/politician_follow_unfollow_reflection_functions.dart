@@ -21,12 +21,10 @@ class PoliticianFollowUnfollowReflectionFunctions {
     politicianFollowUnfollowEffectOnDiscoverMain(user, response);
     politicianFollowUnfollowEffectFromDiscoverSeeAll(user, response);
     followUnfollowEffectOnPoliticianProfileDetails(user, response);
-    UserFollowUnfollowReflectionFunctions
-        .followUnFollowEffectOnUserFollowingsList(user, response,
-            isUnfollow: isUnfollow);
-    UserFollowUnfollowReflectionFunctions
-        .followUnFollowEffectOnUserFollowingsCount(user, response,
-            isUnfollow: isUnfollow);
+    UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsList(user, response,
+        isUnfollow: isUnfollow);
+    UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsCount(user, response,
+        isUnfollow: isUnfollow);
     unfollowFollowEffectOnFollowedPoliticians(user, response);
   }
 
@@ -35,13 +33,10 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///user unfollow effect from general search
   ///
-  static politicianFollowUnfollowEffectOnGeneralSearch(
-      UserGlobal user, UserGlobal response) {
+  static politicianFollowUnfollowEffectOnGeneralSearch(UserGlobal user, UserGlobal response) {
     log(" in general search");
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
-    discoverSearchController.discoverSearchModel?.suggestedPoliticians
-        ?.every((element) {
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+    discoverSearchController.discoverSearchModel?.suggestedPoliticians?.every((element) {
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = response.isFollowed ?? false;
         element.page?.user?.followersCount = response.followersCount ?? 0;
@@ -53,28 +48,26 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///unfollow effect on politician details
   ///
-  static followUnfollowEffectOnPoliticianProfileDetails(
-      UserGlobal user, UserGlobal response) {
+  static followUnfollowEffectOnPoliticianProfileDetails(UserGlobal user, UserGlobal response) {
     log(" in profile details");
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
-      politicianController.politicianDetailList.last.politicianDetailModel.page
-          ?.user?.isFollowed = response.isFollowed;
-      politicianController.politicianDetailList.last.politicianDetailModel.page
-          ?.user?.followersCount = response.followersCount;
-      politicianController.update();
+      PoliticianController politicianController = Get.find<PoliticianController>();
+      if (politicianController.politicianDetailList.isNotEmpty) {
+        politicianController.politicianDetailList.last.politicianDetailModel.page?.user
+            ?.isFollowed = response.isFollowed;
+        politicianController.politicianDetailList.last.politicianDetailModel.page?.user
+            ?.followersCount = response.followersCount;
+        politicianController.update();
+      }
     }
   }
 
   ///check for unfollow effect on followed politicians if user
   ///unfollow an politician which exits in followed politicians
-  static unfollowFollowEffectOnFollowedPoliticians(
-      UserGlobal user, UserGlobal response) {
+  static unfollowFollowEffectOnFollowedPoliticians(UserGlobal user, UserGlobal response) {
     log(" in followed politicians");
     if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController =
-          Get.find<PoliticianController>();
+      PoliticianController politicianController = Get.find<PoliticianController>();
       politicianController.followingPoliticians?.every((element) {
         if (element.id == response.id) {
           element.isFollowed = response.isFollowed;
@@ -88,17 +81,13 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///unfollow effect on discover main, and discover search screen
   ///
-  static politicianFollowUnfollowEffectOnDiscoverMain(
-      UserGlobal user, UserGlobal response) {
+  static politicianFollowUnfollowEffectOnDiscoverMain(UserGlobal user, UserGlobal response) {
     log(" in on discover main");
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
     if (discoverSearchController.discoverMainModel != null &&
-        discoverSearchController.discoverMainModel?.suggestedPoliticians !=
-            null) {
+        discoverSearchController.discoverMainModel?.suggestedPoliticians != null) {
       discoverSearchController.discoverMainModel?.suggestedPoliticians ??= [];
-      discoverSearchController.discoverMainModel!.suggestedPoliticians!
-          .every((element) {
+      discoverSearchController.discoverMainModel!.suggestedPoliticians!.every((element) {
         if (element.page?.user?.id == response.id) {
           element.page?.user?.isFollowed = response.isFollowed;
           element.page?.user?.followersCount = response.followersCount;
@@ -111,23 +100,18 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///unfollow effect on discover search screen
   ///
-  static politicianUnfollowEffectOnDiscoverSearch(
-      UserGlobal user, UserGlobal response) {
+  static politicianUnfollowEffectOnDiscoverSearch(UserGlobal user, UserGlobal response) {
     log(" in discover search");
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
     if (discoverSearchController.discoverSearchModel != null &&
-        discoverSearchController.discoverSearchModel?.suggestedPoliticians !=
-            null) {
+        discoverSearchController.discoverSearchModel?.suggestedPoliticians != null) {
       discoverSearchController.discoverSearchModel?.suggestedPoliticians ??= [];
-      if (user.firstName!
-          .startsWith(discoverSearchController.searchController.text)) {
+      if (user.firstName!.startsWith(discoverSearchController.searchController.text)) {
         Page? page = user.page;
         page?.user = user;
         page?.user?.followersCount = response.followersCount ?? 0;
         page?.user?.isFollowed = response.isFollowed ?? false;
-        discoverSearchController.discoverSearchModel?.suggestedPoliticians
-            ?.add(DiscoverPolitician(
+        discoverSearchController.discoverSearchModel?.suggestedPoliticians?.add(DiscoverPolitician(
           politicianDetails: GlobalPoliticianModel(
             id: page?.pageableId,
           ),
@@ -141,14 +125,11 @@ class PoliticianFollowUnfollowReflectionFunctions {
 
   ///user unfollow effect discover see all users
   ///
-  static politicianFollowUnfollowEffectFromDiscoverSeeAll(
-      UserGlobal user, UserGlobal response) {
+  static politicianFollowUnfollowEffectFromDiscoverSeeAll(UserGlobal user, UserGlobal response) {
     log(" in discover see all => ${response.isFollowed}");
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
+    DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
     if (discoverSearchController.suggestedPoliticiansListing != null &&
-        (discoverSearchController.suggestedPoliticiansListing?.isNotEmpty ??
-            false)) {
+        (discoverSearchController.suggestedPoliticiansListing?.isNotEmpty ?? false)) {
       discoverSearchController.suggestedPoliticiansListing?.every((element) {
         if (element.page?.user?.id == response.id) {
           element.page?.user?.isFollowed = response.isFollowed;

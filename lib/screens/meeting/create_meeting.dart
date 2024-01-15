@@ -315,7 +315,7 @@ class CreateMeeting extends StatelessWidget {
                         List<XFile>? images = await Util.pickImage(source: ImageSource.gallery);
                         Get.back();
                         meetingController.addedSelectedImagesToCreateMeetingModel(images ?? []);
-                      }, closeText: "Remove");
+                      }, closeText: AppTexts.remove);
 
                       // List<XFile>? images =
                       //     await Util.pickImage(source: ImageSource.gallery);
@@ -367,7 +367,7 @@ class CreateMeeting extends StatelessWidget {
                                 Get.back();
                                 meetingController
                                     .addedSelectedImagesToCreateMeetingModel(images ?? []);
-                              }, closeText: "Close");
+                              }, closeText: AppTexts.remove);
                             },
                             height: 160.h,
                             width: 358.w,

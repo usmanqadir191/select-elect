@@ -108,7 +108,7 @@ class ExploreEventDetails extends StatelessWidget {
                         eventController.eventsDetails.last.eventDetails!.page!.user!.id!;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.Event.name;
-                    Get.toNamed(routeReport);
+
                     Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
                   } else if (value == 2 &&
                       eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
