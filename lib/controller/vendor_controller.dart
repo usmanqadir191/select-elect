@@ -696,6 +696,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         localCreateProduct.value.productName!.isNotEmpty &&
         localCreateProduct.value.categoryName != null &&
         localCreateProduct.value.categoryName!.isNotEmpty &&
+        categoryController.text.isNotEmpty &&
+        subCategoryController.text.isNotEmpty &&
         localCreateProduct.value.price != null &&
         localCreateProduct.value.price.toString().isNotEmpty &&
         ((localCreateProduct.value.productMedia?.isNotEmpty ?? false) ||
@@ -761,8 +763,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       log("exception in vendor details data assignment => ${e.toString()}");
     }
     update();
-    log("--> ${localAddVendor.value.vendorDetailModel?.state}");
-    log("--city> ${localAddVendor.value.vendorDetailModel?.city?.toJson()}");
   }
 
   ///data assignment to update the vendor contact info
@@ -770,6 +770,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     try {
       localAddVendor.value.vendorContactInfo = PartyContactInfoModel();
       localAddVendor.value.vendorDetailModel = VendorDetailModel();
+      localAddVendor.value.vendorDetailModel?.servicesTag =
+          vendorOrBusinessDetail?.page?.tags?.map((e) => e.name ?? "").toList();
       localAddVendor.value.vendorContactInfo?.officialWebsite =
           vendorOrBusinessDetail?.page?.websiteLink;
       localAddVendor.value.vendorContactInfo?.fbLink = vendorOrBusinessDetail?.page?.facebookLink;
@@ -1470,12 +1472,17 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     update();
   }
 
-  deleteProductRequest(int id) async {
+  deleteProductRequest(int id, {bool? isTop}) async {
     try {
       Util.showLoading(AppTexts.loading);
       GeneralResponseModel? generalResponseModel = await VendorRepository().deleteProductRepo(id);
       if (generalResponseModel?.status?.success == true) {
-        globalProductList?.removeWhere((element) => element.id == id);
+        if (isTop == true) {
+          globalTopProductList.removeWhere((element) => element.id == id);
+        } else {
+          globalProductList?.removeWhere((element) => element.id == id);
+        }
+
         Util.dismiss();
         Get.back();
         update();

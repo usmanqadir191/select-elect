@@ -55,6 +55,7 @@ enum VendorContactInfoEnums {
   address,
   email,
   phone,
+  tags,
 }
 
 enum VendorDetailEnums { name, about, unionShop, cityId, stateId, services }
