@@ -54,7 +54,9 @@ class MeetingDetailInvitees extends StatelessWidget {
                           children: [
                             ClipOval(
                               child: CommonCacheNetworkLetter(
-                                imgUrl: addBaseUrlToImagePath(""),
+                                imgUrl: addBaseUrlToImagePath(meetingController
+                                        .meetingDetails!.meetingMembers![index].profileImage ??
+                                    ""),
                                 width: 40.h,
                                 height: 40.h,
                                 errorImg: meetingController

@@ -151,6 +151,7 @@ class AddNewMember extends StatelessWidget {
                     title: AppTexts.sendInvite,
                     isActive: true,
                     onTap: () async {
+                      closeKeyBoard(context);
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
                         await memberController.addNewMemberApi(

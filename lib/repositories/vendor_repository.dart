@@ -99,6 +99,7 @@ class VendorRepository extends ApiHelper {
           "phone_number": addVendorModel.vendorContactInfo?.phone?.isNotEmpty == true
               ? addVendorModel.vendorContactInfo?.phone![0]
               : null,
+          "services": addVendorModel.vendorDetailModel?.servicesTag,
           "website_link": addVendorModel.vendorContactInfo?.officialWebsite,
           "facebook_link": addVendorModel.vendorContactInfo?.fbLink,
           "twitter_link": addVendorModel.vendorContactInfo?.twitterLink,
@@ -122,8 +123,14 @@ class VendorRepository extends ApiHelper {
 
   /// Create Products
   Future<GeneralResponseModel?> createUpdateProductRepo(
-      LocalAddProduct localAddProduct, String userId) async {
+      LocalAddProduct localAddProduct, String userId,
+      {bool? isFromEdit}) async {
     try {
+      // log("local cate pro-->${localAddProduct.categoryId}");
+      // log("local sub pro-->${localAddProduct.subCategoryId}");
+      // log("local cate name pro-->${localAddProduct.categoryName}");
+      // log("local sub cate name pro-->${localAddProduct.subCategoryName}");
+
       final fields = <String, String>{
         "user_id": userId,
         "product_title": localAddProduct.productName ?? "",
@@ -131,6 +138,7 @@ class VendorRepository extends ApiHelper {
         "price": jsonEncode(double.parse(localAddProduct.price ?? "0")),
         "description": localAddProduct.description ?? "",
       };
+
       if (localAddProduct.id != null) {
         fields.addAll({"_method": "put"});
       }
@@ -144,6 +152,7 @@ class VendorRepository extends ApiHelper {
       } else {
         fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
       }
+
       // if (localAddProduct.subCategoryName != null) {
       //   fields.addAll({"sub_category_name": localAddProduct.subCategoryName ?? ""});
       // }

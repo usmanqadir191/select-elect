@@ -119,7 +119,8 @@ class ProductDetailsScreen extends StatelessWidget {
                         vendorController.productDetail?.id.toString() ?? "0",
                         vendorController.productDetail?.status == 0 ? "1" : "0");
                   } else if (value == 3) {
-                    vendorController.deleteProductRequest(vendorController.productDetail?.id ?? 0);
+                    vendorController.deleteProductRequest(vendorController.productDetail?.id ?? 0,
+                        isTop: vendorController.productDetail!.isTopProduct == 1 ? true : false);
                   }
                 },
               ),

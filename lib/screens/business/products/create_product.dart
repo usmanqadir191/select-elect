@@ -34,6 +34,8 @@ class CreateNewProduct extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("local cate pro-->${vendorController.localCreateProduct.value.categoryId}");
+      log("local sub pro-->${vendorController.localCreateProduct.value.subCategoryId}");
       return Scaffold(
         backgroundColor: AppColors.white,
         appBar: customAppBar(
@@ -150,6 +152,9 @@ class CreateNewProduct extends StatelessWidget {
                 onChanged: (String? newValue) {
                   vendorController.categoryController.text = newValue ?? "";
                   vendorController.localCreateProduct.value.categoryId = null;
+                  vendorController.localCreateProduct.value.subCategoryId = null;
+                  vendorController.subCategoryController.text = '';
+                  vendorController.update();
                   vendorController.addUpProductDetailToLocal(
                       newValue, ProductDetailsEnums.categoryName);
                 },
