@@ -108,7 +108,7 @@ class CommonEventDetailHeader extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: MainButton(
-              title: AppTexts.going,
+              title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
               onTap: goingOnTap,
               isActive: isExpired(endDate, endTime) ? false : true,
             ),
@@ -118,7 +118,7 @@ class CommonEventDetailHeader extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: CommonEventButton(
               onTap: goingOnTap,
-              title: AppTexts.going,
+              title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
               iconPath: AppAssets.checkRadioFilled,
               color: AppColors.primary100,
               isActive: isExpired(endDate, endTime) ? false : true,

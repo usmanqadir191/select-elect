@@ -8,22 +8,14 @@ import 'package:select_elect/model/local/add_party/add_party_model.dart';
 class OrganizationRepository extends ApiHelper {
   ///add/create organization api function
   ///
-  Future<GeneralResponseModel?> createOrganizationRepo(
-      AddPartyModel addOrganizationModel) async {
-    dynamic resultData = await super.post(
-        "create organization",
-        super.getApiUrls()[createOrganization]!,
-        super.getAuthHeader(), <String, dynamic>{
+  Future<GeneralResponseModel?> createOrganizationRepo(AddPartyModel addOrganizationModel) async {
+    dynamic resultData = await super.post("create organization",
+        super.getApiUrls()[createOrganization]!, super.getAuthHeader(), <String, dynamic>{
       "name": addOrganizationModel.partyDetails.partyName,
       "level_id": addOrganizationModel.partyDetails.partyLevel?.id,
-      "organization_type_id":
-          addOrganizationModel.partyDetails.organizationType?.id.toString(),
-      "partisanship":
-          addOrganizationModel.partyDetails.partisanship == "Partisan"
-              ? "1"
-              : "0",
-      "party_affiliation_id":
-          addOrganizationModel.partyDetails.partyAffiliation?.id.toString(),
+      "organization_type_id": addOrganizationModel.partyDetails.organizationType?.id.toString(),
+      "partisanship": addOrganizationModel.partyDetails.partisanship == "Partisan" ? "1" : "0",
+      "party_affiliation_id": addOrganizationModel.partyDetails.partyAffiliation?.id.toString(),
       "organization_ideology_id":
           addOrganizationModel.partyDetails.organizationIdeology?.id.toString(),
       "email": addOrganizationModel.partyContactInfo?.emails ?? [],
@@ -44,14 +36,11 @@ class OrganizationRepository extends ApiHelper {
   ///get organizations listing api function
   ///
   Future<GeneralResponseModel?> getMyOrganizationsRepo(
-      {Map<String, dynamic>? queryParams =
-          ApiHelper.defaultQueryParams}) async {
+      {Map<String, dynamic>? queryParams = ApiHelper.defaultQueryParams}) async {
     try {
       dynamic resultData = await super.get(
           "get my organizations",
-          super
-              .getApiUrls()[getOrganizations]!
-              .replace(queryParameters: queryParams),
+          super.getApiUrls()[getOrganizations]!.replace(queryParameters: queryParams),
           super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
@@ -64,10 +53,8 @@ class OrganizationRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?> getOrganizationDetailRepo(int id) async {
     try {
-      dynamic resultData = await super.get(
-          "get organization detail",
-          Uri.parse("${super.getApiUrls()[getOrganizationDetail]!}$id"),
-          super.getAuthHeader());
+      dynamic resultData = await super.get("get organization detail",
+          Uri.parse("${super.getApiUrls()[getOrganizationDetail]!}$id"), super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("get organization detail exception => ${e.toString()}");
@@ -87,21 +74,14 @@ class OrganizationRepository extends ApiHelper {
         <String, dynamic>{
           "name": addOrganizationModel.partyDetails.partyName,
           "level_id": addOrganizationModel.partyDetails.partyLevel?.id,
-          "organization_type_id":
-              addOrganizationModel.partyDetails.organizationType?.id.toString(),
-          "partisanship":
-              addOrganizationModel.partyDetails.partisanship == "Partisan"
-                  ? "1"
-                  : "0",
-          "party_affiliation_id":
-              addOrganizationModel.partyDetails.partyAffiliation?.id.toString(),
-          "organization_ideology_id": addOrganizationModel
-              .partyDetails.organizationIdeology?.id
-              .toString(),
+          "organization_type_id": addOrganizationModel.partyDetails.organizationType?.id.toString(),
+          "partisanship": addOrganizationModel.partyDetails.partisanship == "Partisan" ? "1" : "0",
+          "party_affiliation_id": addOrganizationModel.partyDetails.partyAffiliation?.id.toString(),
+          "organization_ideology_id":
+              addOrganizationModel.partyDetails.organizationIdeology?.id.toString(),
           "address": addOrganizationModel.partyDetails.address,
           "about": addOrganizationModel.partyDetails.about,
-          "mission_statement":
-              addOrganizationModel.partyDetails.missionStatement,
+          "mission_statement": addOrganizationModel.partyDetails.missionStatement,
           "page_type": PageTypeEnums.Organization.name
         });
     return GeneralResponseModel.fromJson(resultData);
@@ -119,8 +99,7 @@ class OrganizationRepository extends ApiHelper {
         <String, dynamic>{
           "phone_number": addOrganizationModel.partyContactInfo?.phone ?? [],
           "email": addOrganizationModel.partyContactInfo?.emails ?? [],
-          "website_link":
-              addOrganizationModel.partyContactInfo?.officialWebsite,
+          "website_link": addOrganizationModel.partyContactInfo?.officialWebsite,
           "facebook_link": addOrganizationModel.partyContactInfo?.fbLink,
           "twitter_link": addOrganizationModel.partyContactInfo?.twitterLink,
           "linked_in_link": addOrganizationModel.partyContactInfo?.linkedinLink,

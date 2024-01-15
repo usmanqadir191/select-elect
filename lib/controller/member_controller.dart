@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -158,18 +159,16 @@ class MemberController extends GetxController {
         memberPagination.currentPage = memberPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
-          await CommonRepository().getMemberVolunteer(pageId ?? "");
+          await CommonRepository().getMemberVolunteer(pageId!);
       if (generalResponseModel?.status?.success == true) {
         globalMemberList ??= [];
         globalMemberList = List<GlobalMemberModel>.from(
                 generalResponseModel?.data['members'].map((e) => GlobalMemberModel.fromJson(e)))
-            .where((element) => element.membersPivot != null)
             .toList();
         volunteersList = List<GlobalMemberModel>.from(
                 generalResponseModel?.data['volunteers'].map((e) => GlobalMemberModel.fromJson(e)))
             .toList();
         update();
-
         if (generalResponseModel?.globalPaginationModel != null) {
           memberPagination = generalResponseModel!.globalPaginationModel!;
         }
@@ -185,7 +184,9 @@ class MemberController extends GetxController {
     }
     globalMemberList ??= [];
     volunteersList ??= [];
+    log("global members length => ${globalMemberList?.length}");
     update();
+    Get.find<MeetingController>().update();
   }
 
   ///delete member

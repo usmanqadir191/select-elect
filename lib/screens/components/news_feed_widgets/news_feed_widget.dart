@@ -342,8 +342,11 @@ class NewsFeedWidget extends StatelessWidget {
                       if (globalTimelineModel?.pollModel == null)
                         GestureDetector(
                           onTap: () {
-                            Get.put(CommentsController());
-                            Get.find<CommentsController>().goToCommentsScreen(globalTimelineModel!);
+                            Future.delayed(const Duration(milliseconds: 500), () {
+                              Get.put(CommentsController());
+                              Get.find<CommentsController>()
+                                  .goToCommentsScreen(globalTimelineModel!);
+                            });
                           },
                           child: IconButtonWithCount(
                             iconWidth: 22.w,
