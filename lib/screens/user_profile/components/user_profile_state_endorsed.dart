@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -108,6 +110,15 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                     } else if (statesController.statisticsData.last
                                             .endorsedList?[index].page?.pageableType ==
                                         PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+                                      Get.put(PartyController(isParty: true.obs));
+                                      Get.find<PartyController>().isPublic.value = true;
+                                      Get.find<PartyController>().update();
+                                      Get.find<PartyController>().getPartyDetailRequest(
+                                          statesController.statisticsData.last.endorsedList![index]
+                                              .page!.pageableId!,
+                                          isPrivate: false);
+                                      Get.toNamed(routeViewPartyScreen, arguments: false);
+                                      Get.find<PartyController>().updateIsParty(true);
                                     } else {}
                                   },
                                 ));

@@ -82,20 +82,21 @@ class ImagePostPreviewScreen extends StatelessWidget {
                   child: PreferredSize(
                     preferredSize: Size(50.h, Get.width),
                     child: customAppBar(
-                        showBackButton: true,
-                        backgroundColor: AppColors.black.withOpacity(0.8),
-                        backIconColor: AppColors.background,
-                        actions: [
-                          CommonIconButton(
-                            onTap: () {
-                              ///TODO fo preview more vert icon
-                            },
-                            svg: AppAssets.menu,
-                            showBorder: false,
-                            iconSize: 40.h,
-                            iconColor: AppColors.white,
-                          )
-                        ]),
+                      showBackButton: true,
+                      backgroundColor: AppColors.black.withOpacity(0.8),
+                      backIconColor: AppColors.background,
+                      // actions: [
+                      //   CommonIconButton(
+                      //     onTap: () {
+                      //       ///TODO fo preview more vert icon
+                      //     },
+                      //     svg: AppAssets.menu,
+                      //     showBorder: false,
+                      //     iconSize: 40.h,
+                      //     iconColor: AppColors.white,
+                      //   )
+                      // ]
+                    ),
                   )),
               Positioned(
                   bottom: 0,
