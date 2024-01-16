@@ -31,7 +31,7 @@
 			<string>REVERSED_CLIENT_ID</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.403202331111-pnsa3s830sim4gb328rd78vlbu3spi1i</string>
+				<string>com.googleusercontent.apps.403202331111-d24gl9t237l24u87ckkh2v3nmvv19clt</string>
 			</array>
 		</dict>
 	</array>
@@ -39,8 +39,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FirebaseDynamicLinksCustomDomains</key>
 	<array>
-		<string>https://selectnelect.page.link</string>
-		<string>http://selectnelect.page.link</string>
+		<string>https://selectnelect.page.link/resetPassword</string>
+		<string>https://selectnelect.page.link/shareProfile</string>
+		<string>http://selectnelect.page.link/resetPassword</string>
+		<string>http://selectnelect.page.link/shareProfile</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
@@ -97,5 +99,17 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<true/>
+	<key>Sign In with Apple</key>
+    <array>
+        <dict>
+            <key>ASAuthorizationScope</key>
+            <string>email</string>
+            <key>ASAuthorizationScope</key>
+            <string>fullName</string>
+            <key>ASAuthorizationScope</key>
+            <string>appleid</string>
+        </dict>
+    </array>
 </dict>
+
 </plist>

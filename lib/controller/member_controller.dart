@@ -172,6 +172,11 @@ class MemberController extends GetxController {
         if (generalResponseModel?.globalPaginationModel != null) {
           memberPagination = generalResponseModel!.globalPaginationModel!;
         }
+        if (Get.isRegistered<MeetingController>() &&
+            Get.find<MeetingController>().localCreateMeetingModel.value.id != null) {
+          Get.find<MeetingController>().meetingMembersDataAssignment(
+              Get.find<MeetingController>().meetingDetails?.meetingMembers ?? []);
+        }
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

@@ -157,12 +157,15 @@ class DetailScreenTab extends StatelessWidget {
                           Get.toNamed(routeSendMinutesOfMeeting);
                         },
                       ),
-                    if (Get.find<MeetingController>().meetingDetails?.createdBy ==
+                    if (meetingController.meetingDetails?.createdBy ==
                         Get.find<UserController>().userModel.value.id)
                       Container(
                         margin: EdgeInsets.symmetric(vertical: 8.h),
                         child: MainButtonWithIcon(
-                          onTap: () {},
+                          onTap: () {
+                            meetingController
+                                .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
+                          },
                           title: AppTexts.editMeeting,
                           iconPath: AppAssets.editSvg,
                           isOutlined: true,

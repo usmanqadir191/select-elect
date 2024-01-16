@@ -73,6 +73,7 @@ class CreateMeeting extends StatelessWidget {
                     isRequired: true,
                     hintText: "Agenda",
                     enabled: true,
+                    initialText: meetingController.localCreateMeetingModel.value.meetingAgenda,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       meetingController.addUpMeetingDataToLocalModel(value, AddMeetingEnums.agenda);
@@ -252,6 +253,7 @@ class CreateMeeting extends StatelessWidget {
                       isRequired: false,
                       hintText: "Meeting Link",
                       enabled: true,
+                      initialText: meetingController.localCreateMeetingModel.value.meetingLink,
                       contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                       onSaved: (value) {
                         meetingController.addUpMeetingDataToLocalModel(
@@ -278,6 +280,7 @@ class CreateMeeting extends StatelessWidget {
                     enabled: true,
                     maxLines: 6,
                     minLines: 5,
+                    initialText: meetingController.localCreateMeetingModel.value.description,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       meetingController.addUpMeetingDataToLocalModel(
@@ -384,15 +387,15 @@ class CreateMeeting extends StatelessWidget {
                                 : null,
                             image: meetingController
                                     .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
-                                ? meetingController
+                                ? null
+                                : meetingController
                                     .localCreateMeetingModel
                                     .value
                                     .meetingMedia![index -
                                         (meetingController.localCreateMeetingModel.value
                                                 .previousMedia?.length ??
                                             0)]
-                                    .mediaFile!
-                                : null,
+                                    .mediaFile!,
                             previewOnTap: () {
                               Get.put(MediaPreviewController());
                               Get.find<MediaPreviewController>().updateFile(meetingController
@@ -402,26 +405,27 @@ class CreateMeeting extends StatelessWidget {
                                   ?.then((value) => Get.delete<MediaPreviewController>());
                             },
                             onTap: () async {
-                              // if ((meetingController.localCreateMeetingModel.value.previousMedia?.length ??
-                              //         0) >
-                              //     index) {
-                              //   vendorController.localCreateProduct.value.deletedMedia ??=
-                              //       [];
-                              //   vendorController.localCreateProduct.value.deletedMedia?.add(
-                              //       vendorController.localCreateProduct.value
-                              //           .previousMedia![index].id!);
-                              //   vendorController.update();
-                              //   vendorController.localCreateProduct.value.previousMedia!
-                              //       .removeAt(index);
-                              // } else {
-                              meetingController.localCreateMeetingModel.value.meetingMedia!.remove(
-                                  meetingController.localCreateMeetingModel.value.meetingMedia![
-                                      index -
-                                          (meetingController.localCreateMeetingModel.value
-                                                  .previousMedia?.length ??
-                                              0)]);
-                              meetingController.update();
-                              //  }
+                              if ((meetingController
+                                          .localCreateMeetingModel.value.previousMedia?.length ??
+                                      0) >
+                                  index) {
+                                meetingController.localCreateMeetingModel.value.deletedMedia ??= [];
+                                meetingController.localCreateMeetingModel.value.deletedMedia?.add(
+                                    meetingController
+                                        .localCreateMeetingModel.value.previousMedia![index].id!);
+                                meetingController.update();
+                                meetingController.localCreateMeetingModel.value.previousMedia!
+                                    .removeAt(index);
+                              } else {
+                                meetingController.localCreateMeetingModel.value.meetingMedia!
+                                    .remove(meetingController
+                                            .localCreateMeetingModel.value.meetingMedia![
+                                        index -
+                                            (meetingController.localCreateMeetingModel.value
+                                                    .previousMedia?.length ??
+                                                0)]);
+                                meetingController.update();
+                              }
                             },
                           );
                         }

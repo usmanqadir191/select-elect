@@ -19,6 +19,7 @@ class SharePostReflectionFunction {
     sharePostEffectForBusinessTimeline(postId);
     sharePostEffectForUserTimeline(postId);
     sharePostEffectForSearch(postId);
+    sharePostEffectOnPostDetails(postId);
   }
 
   ///share post effect for newsfeed

@@ -31,8 +31,7 @@ class CommonInfoNote extends StatelessWidget {
       children: [
         Container(
           margin: EdgeInsets.symmetric(
-              horizontal: isHavingMargin! ? 16.h : 0,
-              vertical: isHavingMargin! ? 8.h : 0),
+              horizontal: isHavingMargin! ? 16.h : 0, vertical: isHavingMargin! ? 8.h : 0),
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           decoration: BoxDecoration(
               color: backgroundColor ?? AppColors.primary100,
@@ -50,7 +49,7 @@ class CommonInfoNote extends StatelessWidget {
                     if (imagePath != null) SvgPicture.asset(imagePath!),
                     Expanded(
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.w),
+                        padding: EdgeInsets.symmetric(horizontal: imagePath != null ? 12.w : 0.w),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,8 +58,8 @@ class CommonInfoNote extends StatelessWidget {
                             if (title != null)
                               Text(
                                 title!,
-                                style: AppTextStyle.bodyNormalBold.copyWith(
-                                    fontSize: 16.sp, color: AppColors.primary),
+                                style: AppTextStyle.bodyNormalBold
+                                    .copyWith(fontSize: 16.sp, color: AppColors.primary),
                                 maxLines: 2,
                               ),
                             WidgetSpacer(
@@ -69,9 +68,8 @@ class CommonInfoNote extends StatelessWidget {
                             if (description != null)
                               Text(
                                 description!,
-                                style: AppTextStyle.bodySmallRegular.copyWith(
-                                    fontSize: 14.sp,
-                                    color: AppColors.generalPrimary),
+                                style: AppTextStyle.bodySmallRegular
+                                    .copyWith(fontSize: 14.sp, color: AppColors.generalPrimary),
                                 maxLines: 5,
                               )
                           ],
@@ -81,8 +79,7 @@ class CommonInfoNote extends StatelessWidget {
                   ],
                 ),
               ),
-              if (trailing != null)
-                GestureDetector(onTap: onTap, child: trailing!)
+              if (trailing != null) GestureDetector(onTap: onTap, child: trailing!)
             ],
           ),
         ),

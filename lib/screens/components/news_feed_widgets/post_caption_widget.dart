@@ -37,7 +37,7 @@ class PostCaptionWidget extends StatelessWidget {
             child: GestureDetector(
               onTap: issue != null
                   ? () {
-                      Get.find<IssuesController>().goToIssueDetailScreen(issue!);
+                      Get.find<IssuesController>().goToIssueDetailScreen(issue!.id!.toInt());
                     }
                   : null,
               child: Container(

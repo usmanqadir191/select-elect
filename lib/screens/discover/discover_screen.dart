@@ -768,16 +768,8 @@ class DiscoverScreen extends StatelessWidget {
                                                   .issueDescription?.description ??
                                               "",
                                           onTap: () {
-                                            GlobalIssueModel issueModel = GlobalIssueModel(
-                                                page: issueController.issuesListing![index].page,
-                                                title: issueController.issuesListing![index].title,
-                                                id: issueController.issuesListing![index].id,
-                                                isGeneral: 1,
-                                                pageId:
-                                                    issueController.issuesListing![index].pageId);
-                                            Get.find<IssuesController>()
-                                                .goToIssueDetailScreen(issueModel);
-                                            issueController.goToIssueDetailScreen(issueModel);
+                                            issueController.goToIssueDetailScreen(
+                                                issueController.issuesListing![index].id!.toInt());
                                           },
                                         ),
                                       );
@@ -876,6 +868,7 @@ class DiscoverScreen extends StatelessWidget {
                                           endTime: event.endTime,
                                           endDate: event.endDate,
                                           isGoing: event.isGoing == true ? 1 : 0,
+                                          eventModel: event,
                                           hostName:
                                               "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                                           hostImageUrl: event.eventHost?.profileImage ?? "",

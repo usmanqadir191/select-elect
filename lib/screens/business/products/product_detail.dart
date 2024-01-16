@@ -1,3 +1,4 @@
+import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,8 @@ import 'package:select_elect/screens/components/news_feed_widgets/post_media_wid
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/product_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   final bool fromProfile;
@@ -113,7 +116,17 @@ class ProductDetailsScreen extends StatelessWidget {
                       ],
                 onSelected: (value) async {
                   if (value == 0) {
+                    Uri? profileUrl = await generateDynamicLinkForProduct(
+                        vendorController.productDetail!.id!, fromProfile);
+                    await shareIndent(
+                        vendorController.vendorOrBusinessDetail?.page?.displayName ?? "",
+                        "${profileUrl?.toString()}");
                   } else if (value == 1) {
+                    Uri? profileUrl = await generateDynamicLinkForProduct(
+                        vendorController.productDetail!.id!, fromProfile);
+                    FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+                      Util.showToast("Copied");
+                    });
                   } else if (value == 2) {
                     vendorController.hideShowProductRequest(
                         vendorController.productDetail?.id.toString() ?? "0",

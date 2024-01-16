@@ -44,7 +44,9 @@ class EventBasicInfo extends StatelessWidget {
                   height: 16.h,
                 ),
                 Text(
-                  AppTexts.createAnEvent,
+                  eventController.localAddEvent.value.id != null
+                      ? AppTexts.editEvent
+                      : AppTexts.createAnEvent,
                   style: AppTextStyle.headingsH5,
                 ),
                 WidgetSpacer(
@@ -72,8 +74,7 @@ class EventBasicInfo extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                     label: AppTexts.category,
-                    value: eventController.localAddEvent.value.category ??
-                        Get.find<AppConfigController>().eventCategoriesList.first,
+                    // value: eventController.localAddEvent.value.category,
                     isRequired: true,
                     hintText: Text(
                       AppTexts.category,
@@ -109,10 +110,7 @@ class EventBasicInfo extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                     label: AppTexts.partyAffiliation,
-                    value: eventController.localAddEvent.value.partyAffiliation ??
-                        (Get.find<AppConfigController>().partyAffiliations.isNotEmpty
-                            ? Get.find<AppConfigController>().partyAffiliations.first
-                            : null),
+                    value: eventController.localAddEvent.value.partyAffiliation,
                     isRequired: false,
                     hintText: Text(
                       AppTexts.partyAffiliation,
@@ -227,8 +225,7 @@ class EventBasicInfo extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.politicalLevel,
-                  value: eventController.localAddEvent.value.politicalLevel ??
-                      Get.find<AppConfigController>().levels.first,
+                  // value: eventController.localAddEvent.value.politicalLevel,
                   isRequired: false,
                   hintText: Text(
                     AppTexts.politicalLevel,

@@ -11,7 +11,7 @@ class GlobalPartyLevelModel {
   String? slug;
   String? name;
 
-  Map<String, dynamic> toJson() {
+  Map<dynamic, dynamic> toJson() {
     final map = <String, dynamic>{};
     map['id'] = id;
     map['slug'] = slug;

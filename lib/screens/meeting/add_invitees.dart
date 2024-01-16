@@ -69,7 +69,9 @@ class AddInvites extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 3.h, left: 12.w, right: 12.w),
               textColor: AppColors.white,
               isActive: true,
-              title: AppTexts.sendInvite),
+              title: Get.find<MeetingController>().localCreateMeetingModel.value.id != null
+                  ? AppTexts.updateMeeting
+                  : AppTexts.sendInvite),
         ),
       ]),
       body: DefaultTabController(

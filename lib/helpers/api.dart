@@ -164,6 +164,7 @@ class ApiHelper {
   String reorderIssues = "sort-issues";
   String positionOnIssuesRelated = "issue/related?";
   String issuesListing = "issues";
+  String getIssueDetails = "issues/";
 
   ///volunteer apis
   ///
@@ -212,6 +213,7 @@ class ApiHelper {
   String showMeeting = "meetings/";
   String removeMeetings = "meetings";
   String sendMeetingMinutes = "send-meeting-minutes";
+  String updateMeeting = "meetings/";
 
   ///events end point
   ///
@@ -353,6 +355,7 @@ class ApiHelper {
       updatePositionOnIssue: Uri.parse("$baseURL/$updatePositionOnIssue"),
       positionOnIssuesRelated: Uri.parse("$baseURL/$positionOnIssuesRelated"),
       issuesListing: Uri.parse("$baseURL/$issuesListing"),
+      getIssueDetails: Uri.parse("$baseURL/$getIssueDetails"),
 
       ///volunteer URIs
       becomeVolunteer: Uri.parse("$baseURL/$becomeVolunteer"),
@@ -411,6 +414,7 @@ class ApiHelper {
       showMeeting: Uri.parse("$baseURL/$showMeeting"),
       removeMeetings: Uri.parse("$baseURL/$removeMeetings"),
       sendMeetingMinutes: Uri.parse("$baseURL/$sendMeetingMinutes"),
+      updateMeeting: Uri.parse("$baseURL/$updateMeeting"),
 
       ///events URIs
       ///

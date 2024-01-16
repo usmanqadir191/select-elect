@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/buttons/common_event_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
@@ -24,6 +26,7 @@ class CommonEventWidget extends StatelessWidget {
   final bool? isPrivate;
   final double? minusWidth;
   final int? isGoing;
+  final GlobalEventModel eventModel;
 
   final String? endDate;
   final String? endTime;
@@ -49,7 +52,8 @@ class CommonEventWidget extends StatelessWidget {
       this.minusWidth,
       this.isGoing = 0,
       this.endDate,
-      this.endTime});
+      this.endTime,
+      required this.eventModel});
 
   @override
   Widget build(BuildContext context) {
@@ -221,7 +225,12 @@ class CommonEventWidget extends StatelessWidget {
                       )
                   else
                     MainButtonWithIcon(
-                      onTap: isExpired(endDate, endTime) ? null : onEventEdit,
+                      onTap: isExpired(endDate, endTime)
+                          ? null
+                          : () {
+                              Get.find<EventController>()
+                                  .updateEventDataAssignmentFunction(eventModel);
+                            },
                       title: AppTexts.editEvent,
                       iconPath: AppAssets.editSvg,
                       padding: EdgeInsets.symmetric(vertical: 8.h),

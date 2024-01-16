@@ -80,9 +80,7 @@ class EventTimeLine extends StatelessWidget {
                             child: NewsFeedWidget(
                               index: index,
                               showCreatedBy: true,
-                              fromProfile: eventController
-                                      .eventsDetails.last.eventDetails?.page?.createdBy ==
-                                  Get.find<UserController>().userModel.value.id,
+                              fromProfile: true,
                               timelineTypeEnum: TimelineTypeEnums.EventTimeline,
                               title: returnNameForPost(
                                   eventController.eventsDetails.last.eventTimeline?[index].user),

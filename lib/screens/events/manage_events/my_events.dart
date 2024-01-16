@@ -86,6 +86,7 @@ class MyEvents extends StatelessWidget {
                           hostImageUrl: event.eventHost?.profileImage ?? "",
                           isPrivate:
                               event.eventHost?.id == Get.find<UserController>().userModel.value.id,
+                          eventModel: event,
                           onEventEdit: () {
                             ///TODO of event edit
                           },

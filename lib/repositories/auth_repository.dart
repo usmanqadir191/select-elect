@@ -222,31 +222,41 @@ class AuthenticationRepository extends ApiHelper {
   ///sign in with apple
   appleAuthenticator() async {
     try {
-      final credential = await SignInWithApple.getAppleIDCredential(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
-        // webAuthenticationOptions: WebAuthenticationOptions(
-        //     clientId: "com.app.selectnelect",
-        //     redirectUri: Uri.parse("https://com.app.selectnelect/signin-apple/callback"))
-      );
+      final credential = await SignInWithApple.getAppleIDCredential(scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ]);
+      log("credential authorizationCode=> ${credential.authorizationCode}");
+      log("credential email=> ${credential.email}");
+      log("credential email=> ${credential.email}");
+      log("credential userIdentifier=> ${credential.userIdentifier}");
+      log("credential givenName=> ${credential.givenName}");
+      log("credential givenName=> ${credential.givenName}");
+      log("credential familyName=> ${credential.familyName}");
+      log("credential identityToken=> ${credential.identityToken}");
+      log("credential state=> ${credential.state}");
 
+      print(
+          " apple auth provider => ${AppleAuthProvider.credential(credential.authorizationCode).toString()}");
       final authCredential = OAuthProvider("apple.com")
           .addScope(AppleIDAuthorizationScopes.email.name)
           .addScope(AppleIDAuthorizationScopes.fullName.name)
           .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);
+      log("credential authCredential=> ${authCredential.rawNonce}");
+      log("credential authCredential=> ${authCredential.idToken}");
+      log("credential authCredential=> ${authCredential.secret}");
+      log("credential authCredential=> ${authCredential.providerId}");
       final user = await FirebaseAuth.instance.signInWithCredential(authCredential);
       if (kDebugMode) {
-        print("credential => ${credential}");
-        print("o auth credential => $authCredential");
-        print("firebase user => $user");
+        print("firebase user => ${user.credential}");
+        print("firebase user => ${user.additionalUserInfo}");
+        print("firebase user => ${user.user}");
       }
 
       AuthenticationRepository().signInWithApple(
           credential.familyName ??
               " ${credential.givenName != null ? credential.givenName ?? " " : ""}",
-          credential.email!,
+          user.user!.email!,
           credential.identityToken!);
     } catch (e) {
       log("in exception => ${e.toString()}");

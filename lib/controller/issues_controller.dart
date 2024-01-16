@@ -101,21 +101,26 @@ class IssuesController extends GetxController
 
   ///function to go to issue detail screen
   ///
-  goToIssueDetailScreen(GlobalIssueModel globalIssueModel) {
-    issueDetailsList.add(IssueDetailHistoryModel(
-        index: issueDetailsList.length,
-        issueDetails: globalIssueModel,
-        issueTimelineScrollCon: ScrollController(),
-        issueTimelinePagination: GlobalPaginationModel()));
-    Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!.then((value) {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        issueDetailsList.removeLast();
-        update();
+  goToIssueDetailScreen(int issueId) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    GlobalIssueModel? issueDetails = await getGeneralIssueDetailRequest(issueId);
+    Util.dismiss();
+    if (issueDetails != null) {
+      issueDetailsList.add(IssueDetailHistoryModel(
+          index: issueDetailsList.length,
+          issueDetails: issueDetails,
+          issueTimelineScrollCon: ScrollController(),
+          issueTimelinePagination: GlobalPaginationModel()));
+      Get.toNamed(routeViewIssue, arguments: issueDetailsList.length - 1)!.then((value) {
+        Future.delayed(const Duration(milliseconds: 500), () {
+          issueDetailsList.removeLast();
+          update();
+        });
       });
-    });
-    getIssueTimeline(globalIssueModel.page!.user!.id!, updatePage: false);
-    addListenerToIssueTimelineScrolling(
-        issueDetailsList.length - 1, globalIssueModel.page!.user!.id!);
+      getIssueTimeline(issueDetails.page!.user!.id!, updatePage: false);
+      addListenerToIssueTimelineScrolling(
+          issueDetailsList.length - 1, issueDetails.page!.user!.id!);
+    }
   }
 
   ///add listener to issue timeline listing
@@ -280,6 +285,27 @@ class IssuesController extends GetxController
       }
     } catch (e) {
       log("exception in getting issues => ${e.toString()}");
+    }
+    issuesListing ??= [];
+    return null;
+  }
+
+  ///get general issue details
+  ///
+  Future<GlobalIssueModel?> getGeneralIssueDetailRequest(int issueId) async {
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await IssuesRepository().getIssueDetailsRepo(issueId);
+      if (generalResponseModel?.status?.success == true) {
+        return GlobalIssueModel.fromJson(generalResponseModel?.data);
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel!.status!.message!);
+      } else {
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      log("exception in getting issue detail => ${e.toString()}");
     }
     issuesListing ??= [];
     return null;

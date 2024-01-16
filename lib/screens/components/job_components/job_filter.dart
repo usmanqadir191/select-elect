@@ -10,6 +10,7 @@ class JobFilter extends StatelessWidget {
   final String text;
   final bool? showIcon;
   final Function() onTap;
+
   const JobFilter({
     super.key,
     this.showIcon = true,
@@ -28,6 +29,7 @@ class JobFilter extends StatelessWidget {
             borderRadius: BorderRadius.circular(400.r)),
         padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               text,
@@ -56,6 +58,7 @@ class JobFilterFilled extends StatelessWidget {
   final bool? isShowIcon;
   final Function() onTap;
   final Color? bgColor;
+
   const JobFilterFilled({
     super.key,
     this.isShowIcon = true,
@@ -70,10 +73,10 @@ class JobFilterFilled extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-            color: bgColor ?? AppColors.primary,
-            borderRadius: BorderRadius.circular(400.r)),
+            color: bgColor ?? AppColors.primary, borderRadius: BorderRadius.circular(400.r)),
         padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               text,
@@ -84,8 +87,7 @@ class JobFilterFilled extends StatelessWidget {
                 width: 6.w,
               ),
             if (isShowIcon == true)
-              SvgPicture.asset(AppAssets.cross,
-                  width: 14.w, height: 14.w, color: AppColors.white)
+              SvgPicture.asset(AppAssets.cross, width: 14.w, height: 14.w, color: AppColors.white)
           ],
         ),
       ),

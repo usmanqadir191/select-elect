@@ -108,8 +108,8 @@ class IssueScreen extends StatelessWidget {
                                 title: issueController.issuesListing?[index].title,
                                 isImage: true,
                                 onPressed: () {
-                                  Get.find<IssuesController>()
-                                      .goToIssueDetailScreen(issueController.issuesListing![index]);
+                                  Get.find<IssuesController>().goToIssueDetailScreen(
+                                      issueController.issuesListing![index].id!.toInt());
                                 },
                                 subTitle:
                                     "${issueController.issuesListing?[index].peopleCount.toString() ?? "0"} ${AppTexts.peopleAreTalkingAboutThis}",

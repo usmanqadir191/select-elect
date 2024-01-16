@@ -293,6 +293,7 @@ class AppTexts {
   static const String prefixFirstLastMiddle = "Prefix, first, last and middle name, suffix";
   static const String aboutEmailPhoneLink = "About, email, phone, links etc";
   static const String sendInvite = "Send Invite";
+  static const String updateMeeting = "Update";
   static const String deletePoliticalPage = "Delete Politician Page";
   static const String youRanOnRunningElection = "When you ran or running for elections";
   static const String whoDidyYouWorkFor = "Who did you work for";

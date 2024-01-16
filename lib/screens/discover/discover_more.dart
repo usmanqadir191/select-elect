@@ -527,25 +527,10 @@ class DiscoverMore extends StatelessWidget {
                                                                     ?.description ??
                                                                 "",
                                                             onTap: () {
-                                                              GlobalIssueModel issueModel =
-                                                                  GlobalIssueModel(
-                                                                      page: issueController
-                                                                          .issuesListing![index]
-                                                                          .page,
-                                                                      title: issueController
-                                                                          .issuesListing![index]
-                                                                          .title,
-                                                                      id: issueController
-                                                                          .issuesListing![index].id,
-                                                                      isGeneral: 1,
-                                                                      pageId: issueController
-                                                                          .issuesListing![index]
-                                                                          .pageId);
-                                                              Get.find<IssuesController>()
-                                                                  .goToIssueDetailScreen(
-                                                                      issueModel);
                                                               issueController.goToIssueDetailScreen(
-                                                                  issueModel);
+                                                                  issueController
+                                                                      .issuesListing![index].id!
+                                                                      .toInt());
                                                             },
                                                             isFollowed: issueController
                                                                         .issuesListing?[index]

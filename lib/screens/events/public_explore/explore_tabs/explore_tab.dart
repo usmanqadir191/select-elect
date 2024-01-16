@@ -145,6 +145,7 @@ class ExploreTab extends StatelessWidget {
                                 ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
                             endTime: event.endTime,
                             endDate: event.endDate,
+                            eventModel: event,
                             hostName:
                                 "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                             buttonWidth: double.infinity,
@@ -213,6 +214,7 @@ class ExploreTab extends StatelessWidget {
                                 ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
                             endDate: event.endDate,
                             endTime: event.endTime,
+                            eventModel: event,
                             hostName:
                                 "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
                             buttonWidth: double.infinity,

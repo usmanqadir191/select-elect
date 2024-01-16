@@ -50,7 +50,7 @@ class GlobalCategoryModel {
     data['parent_category_id'] = parentCategoryId;
     data['title'] = title;
     data['category_image'] = categoryImage;
-    data['parent_category'] = parentCategory;
+    data['parent_category'] = parentCategory?.toJson();
     if (subCategories != null) {
       data['sub_categories'] = subCategories!.map((v) => v.toJson()).toList();
     }

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,7 +12,9 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/global_category_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
+import 'package:select_elect/model/global/global_party_level_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
@@ -20,6 +23,7 @@ import 'package:select_elect/model/local/history_models/events_data.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
 import 'package:select_elect/statisticsReflectionFunctions/events_going_ungoing_reflection.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class EventController extends GetxController {
@@ -354,6 +358,48 @@ class EventController extends GetxController {
   }
 
   //    <----- End of events event's creation data maintain functions ------->    \\
+
+  /*
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+  //-------------------  Data assignment functions to update event  --------------------\\
+  \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
+*/
+
+  ///data assignment function to update event
+  ///
+  ///
+  updateEventDataAssignmentFunction(GlobalEventModel eventData) {
+    localAddEvent.value.id = eventData.id;
+    localAddEvent.value.eventName = eventData.title;
+    localAddEvent.value.description = eventData.description;
+    if (eventData.category != null) {
+      log("in if");
+      localAddEvent.value.category = GlobalCategoryModel.fromJson(eventData.category!.toJson());
+    }
+    localAddEvent.value.location = eventData.eventVenue?.address;
+    // if(eventData.partyDetail != null) {
+    //   localAddEvent.value.partyAffiliation = eventData.partyDetail; ///TODO handle event's party affiliation while updating event
+    // }
+    addressSearchController = TextEditingController(text: localAddEvent.value.location);
+    if (eventData.level != null) {
+      localAddEvent.value.politicalLevel =
+          GlobalPartyLevelModel.fromJson(eventData.level!.toJson());
+    }
+    localAddEvent.value.startDate = eventData.startDate;
+    localAddEvent.value.endDate = eventData.endDate;
+    localAddEvent.value.startTime = TimeOfDay(
+        hour: int.parse(eventData.startTime!.split(":").first),
+        minute: int.parse(eventData.startTime!.split(":")[1]));
+    localAddEvent.value.endTime = TimeOfDay(
+        hour: int.parse(eventData.endTime!.split(":").first),
+        minute: int.parse(eventData.endTime!.split(":")[1]));
+    startTime.text = formatMeetingTime(eventData.startTime!);
+    endTime.text = formatMeetingTime(eventData.endTime!);
+    eventStartDate.text = functionToFormatTheDate(eventData.startDate!, [dd, " ", M, ", ", yyyy]);
+    eventEndDate.text = functionToFormatTheDate(eventData.endDate!, [dd, " ", M, ", ", yyyy]);
+    update();
+    Get.toNamed(routeAddNewEvent);
+  }
 
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//

@@ -22,6 +22,7 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
 import 'package:select_elect/controller/splash_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -265,7 +266,11 @@ String formatVolunteerTypesToSingleString(List<VolunteerWorkTypes> volunteerType
 
 String returnNameForPost(UserGlobal? user) {
   if (user != null) {
-    return "${user.firstName ?? ""}${user.lastName != null && user.lastName!.isNotEmpty ? " ${user.lastName!}" : ""}";
+    if (user.page != null) {
+      return user.page?.displayName ?? "";
+    } else {
+      return "${user.firstName ?? ""}${user.lastName != null && user.lastName!.isNotEmpty ? " ${user.lastName!}" : ""}";
+    }
   } else {
     return "@user";
   }
@@ -341,7 +346,8 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
     if (timeline.user?.page != null) {
       if (timeline.issueId == timeline.user?.id) {
         return !(timeline.user!.isFollowed!);
-      } else if (timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id) {
+      } else if (timeline.user?.page?.createdBy != Get.find<UserController>().userModel.value.id &&
+          timeline.user?.page?.pageableType != PageTypeEnums.Event.name) {
         return !(timeline.user!.isFollowed!);
       } else {
         return false;
@@ -391,10 +397,35 @@ Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType, b
   }
 }
 
+///generate dynamic link for product
+///
+Future<Uri?> generateDynamicLinkForProduct(int id, bool isPrivateView) async {
+  try {
+    final dynamicLinkParams = DynamicLinkParameters(
+      link: Uri.parse(
+          "https://selectnelect.page.link/shareProfile?id=$id&pageType=Product&isPrivateView=$isPrivateView"),
+      uriPrefix: "https://selectnelect.page.link",
+      androidParameters: const AndroidParameters(packageName: "com.app.selectnelect"),
+      iosParameters: const IOSParameters(
+          appStoreId: "6471562386",
+          bundleId: "com.app.selectnelect",
+          customScheme: "https://selectnelect.page.link/shareProfile",
+          minimumVersion: "1"),
+    );
+    final dynamicLink = await FirebaseDynamicLinks.instance
+        .buildShortLink(dynamicLinkParams, shortLinkType: ShortDynamicLinkType.unguessable);
+    return dynamicLink.shortUrl;
+  } catch (e) {
+    if (kDebugMode) {
+      print(e);
+    }
+    return null;
+  }
+}
+
 ///comparison results routing of compare results
 ///
 comparisonProfileRoutingFromDynamicLink(Map queryParams) async {
-  log("in comparison");
   try {
     Get.find<HomeController>().compareTwoCandidates(
         [int.parse(queryParams["firstId"]), int.parse(queryParams["secondId"])]);
@@ -406,7 +437,6 @@ comparisonProfileRoutingFromDynamicLink(Map queryParams) async {
 ///politician's profile routing from dynamic link
 ///
 politicianProfileRoutingFromDynamicLink(Map queryParams) async {
-  log("in politician");
   try {
     Get.put(PoliticianController(isPrivateView: bool.parse(queryParams['isPrivateView']!).obs));
     await Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
@@ -475,37 +505,22 @@ issueRoutingFromDynamicLinks(Map queryParams) {
   try {
     Get.put(IssuesController());
     IssuesController issueController = Get.find<IssuesController>();
-    if (issueController.issuesListing?.isNotEmpty ?? false) {
-      if (issueController.issuesListing
-              ?.where((element) => element.id == int.parse(queryParams['id']))
-              .toList()
-              .isNotEmpty ??
-          false) {
-        issueController.goToIssueDetailScreen(GlobalIssueModel(
-          id: issueController.issuesListing
-              ?.where((element) => element.id == int.parse(queryParams['id']))
-              .toList()
-              .first
-              .id,
-          title: issueController.issuesListing
-              ?.where((element) => element.id == int.parse(queryParams['id']))
-              .toList()
-              .first
-              .title,
-          type: IssueTypeEnums.general.name,
-          page: issueController.issuesListing
-              ?.where((element) => element.id == int.parse(queryParams['id']))
-              .toList()
-              .first
-              .page,
-          isGeneral: 1,
-        ));
-      }
-    } else {
-      Util.showToast(AppTexts.detailNotFound);
-    }
+    issueController.goToIssueDetailScreen(int.parse(queryParams['id']));
   } catch (e) {
     log("Exception in profile routing => ${e.toString()}");
+  }
+}
+
+///product details routing from dynamic links
+///
+productRoutingFromDynamicLinks(Map queryParams) {
+  try {
+    Get.put(VendorController());
+    VendorController businessController = Get.find<VendorController>();
+    Get.toNamed(routeProductDetail, arguments: bool.parse(queryParams['isPrivateView']));
+    businessController.getProductDetailRequest(int.parse(queryParams['id']));
+  } catch (e) {
+    log("Exception in product routing => ${e.toString()}");
   }
 }
 
@@ -577,6 +592,11 @@ handleLinkData(Map queryParams) async {
       case "Event":
         {
           eventRoutingFromDynamicLinks(queryParams);
+          break;
+        }
+      case "Product":
+        {
+          productRoutingFromDynamicLinks(queryParams);
           break;
         }
     }

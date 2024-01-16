@@ -15,10 +15,17 @@ class MeetingRepository extends ApiHelper {
         "user_id": userId,
         "meeting_agenda": localMeetingModel.meetingAgenda ?? "",
         "date": localMeetingModel.date ?? "",
-        "start_time": "${localMeetingModel.startTime}:00",
-        "end_time": "${localMeetingModel.endTime}:00",
+        "start_time": localMeetingModel.startTime!.split(":").length > 2
+            ? localMeetingModel.startTime!
+            : "${localMeetingModel.startTime}:00",
+        "end_time": localMeetingModel.endTime!.split(":").length > 2
+            ? localMeetingModel.endTime!
+            : "${localMeetingModel.endTime}:00",
         "description": localMeetingModel.description ?? "",
       };
+      if (localMeetingModel.id != null) {
+        fields.addAll({"_method": "Put"});
+      }
       fields.addAll(
         {"address": localMeetingModel.venue ?? ""},
       );
@@ -47,7 +54,12 @@ class MeetingRepository extends ApiHelper {
       }
 
       var data = await CommonRepository().createPostMultiPartRequest(
-          super.getApiUrls()[addMeeting]!, super.getAuthHeader(), files, fields);
+          localMeetingModel.id != null
+              ? Uri.parse("${super.getApiUrls()[updateMeeting]!}${localMeetingModel.id}")
+              : super.getApiUrls()[addMeeting]!,
+          super.getAuthHeader(),
+          files,
+          fields);
       return GeneralResponseModel.fromJson(data);
     } catch (e) {
       log("exception in create meeting request => ${e.toString()}");

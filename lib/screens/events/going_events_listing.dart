@@ -89,6 +89,7 @@ class GoingEventsListing extends StatelessWidget {
                           hostImageUrl: event.eventHost?.profileImage ?? "",
                           isPrivate: event.page?.createdBy ==
                               Get.find<UserController>().userModel.value.id,
+                          eventModel: event,
                           onEventEdit: () {
                             ///TODO of event edit
                           },
