@@ -57,7 +57,7 @@ class MembersListing extends StatelessWidget {
                         : ListView.builder(
                             itemCount: memberController.globalMemberList?.length,
                             shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
+                            physics: const ScrollPhysics(),
                             controller: memberController.memberScrollController,
                             itemBuilder: (context, index) {
                               return Container(
