@@ -183,45 +183,48 @@ class AddPartyDetailScreen extends StatelessWidget {
                   WidgetSpacer(
                     height: 16.h,
                   ),
-                if (partyController.localAddParty.value.partyDetails.partyLevel?.name
-                        ?.toLowerCase() !=
-                    "national")
+                if (partyController.localAddParty.value.partyDetails.partyLevel != null &&
+                    partyController.localAddParty.value.partyDetails.partyLevel!.name!.isNotEmpty)
+                  if (partyController.localAddParty.value.partyDetails.partyLevel?.name
+                          ?.toLowerCase() !=
+                      "national")
 
-                  ///state name dropdown
-                  CommonDropdownFormField(
-                    value: partyController.localAddParty.value.partyDetails.state,
-                    label: AppTexts.stateName,
-                    isRequired: true,
-                    hintText: Text(
-                      AppTexts.stateName,
-                      style: AppTextStyle.bodyNormalRegular
-                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-                    ),
-                    items: Get.find<AppConfigController>()
-                        .states
-                        .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
-                              value: item,
-                              child: Text(
-                                item.state!,
-                                style: AppTextStyle.bodyNormalRegular,
-                                // overflow: TextOverflow.ellipsis,
-                              ),
-                            ))
-                        .toList(),
-                    validator: (value) {
-                      return simpleValidator(value?.state, null);
-                    },
-                    onSaved: (value) {
-                      partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.stateName);
-                      return null;
-                    },
-                    onChanged: (dynamic value) {
-                      if (value != null) {
+                    ///state name dropdown
+                    CommonDropdownFormField(
+                      value: partyController.localAddParty.value.partyDetails.state,
+                      label: AppTexts.stateName,
+                      isRequired: true,
+                      hintText: Text(
+                        AppTexts.stateName,
+                        style: AppTextStyle.bodyNormalRegular
+                            .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                      ),
+                      items: Get.find<AppConfigController>()
+                          .states
+                          .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                                value: item,
+                                child: Text(
+                                  item.state!,
+                                  style: AppTextStyle.bodyNormalRegular,
+                                  // overflow: TextOverflow.ellipsis,
+                                ),
+                              ))
+                          .toList(),
+                      validator: (value) {
+                        return simpleValidator(value?.state, null);
+                      },
+                      onSaved: (value) {
                         partyController.addUpPartyDetailsToLocal(value, PartyDetailEnums.stateName);
-                      }
-                      return null;
-                    },
-                  ),
+                        return null;
+                      },
+                      onChanged: (dynamic value) {
+                        if (value != null) {
+                          partyController.addUpPartyDetailsToLocal(
+                              value, PartyDetailEnums.stateName);
+                        }
+                        return null;
+                      },
+                    ),
                 if (partyController.localAddParty.value.partyDetails.partyLevel?.name
                         ?.toLowerCase() ==
                     "municipal")

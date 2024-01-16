@@ -8,6 +8,9 @@ class AppTexts {
   static const String configGetTime = "configGetTime";
   static const String discoverSearchBox = "discoverSearchBox";
 
+  ///success - error messages
+  static const String postAddSuccess = "";
+
   ///splash and on boarding app texts
   ///
   static const String welcomeTo = "Welcome to";
