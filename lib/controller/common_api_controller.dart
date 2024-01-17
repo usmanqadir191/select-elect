@@ -26,6 +26,7 @@ import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/user_repository.dart';
+import 'package:select_elect/statisticsReflectionFunctions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommonApiController extends GetxController implements GetxService {
@@ -187,9 +188,8 @@ class CommonApiController extends GetxController implements GetxService {
       Get.find<VendorController>().removeProfileOrBannerImages(userId, profile, banner);
     } else if (pageType.name == PageTypeEnums.Event.name) {
       if (Get.isRegistered<EventController>()) {
-        EventController eventController = Get.find<EventController>();
-        eventController.eventsDetails.last.eventDetails?.page?.bannerImage = null;
-        eventController.update();
+        AddUpdateRemoveEventBannerImageFunctions()
+            .removeImageReflectionOnEventsListingAndDetails(userId);
       }
     }
   }

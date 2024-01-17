@@ -12,6 +12,7 @@ import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
@@ -61,6 +62,8 @@ class HomeFindBallot extends StatelessWidget {
             actions: [
               CommonIconButton(
                 onTap: () {
+                  Get.find<DiscoverSearchController>()
+                      .animateSearchTabToRelatedTab(PageTypeEnums.Post);
                   Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                   Get.find<DiscoverSearchController>().searchController.clear();
                   Get.find<DiscoverSearchController>().update();

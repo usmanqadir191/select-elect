@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
@@ -31,7 +30,6 @@ class SharePostReflectionFunction {
       if (index != null && index != -1) {
         homeController.newsFeedListing?[index].sharesCount =
             (homeController.newsFeedListing?[index].sharesCount ?? 0) + 1;
-        homeController.newsFeedListing?[index].isLiked = true;
       }
       homeController.update();
     }
@@ -49,7 +47,6 @@ class SharePostReflectionFunction {
             (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
                     0) +
                 1;
-        politicianController.politicianDetailList.last.timelineListing?[index].isLiked = true;
       }
       politicianController.update();
     }
@@ -82,29 +79,9 @@ class SharePostReflectionFunction {
               (businessController.timelinePosts?[index].sharesCount ?? 0) + 1;
         }
       } catch (e) {
-        log("exception in liking a business post${e.toString()}");
+        log("exception in sharing a business post${e.toString()}");
       }
       businessController.update();
-    }
-  }
-
-  ///un like post effect for business timeline
-  ///
-  unlikePostEffectForBusinessTimeline(int postId) {
-    if (Get.isRegistered<VendorController>()) {
-      try {
-        VendorController businessController = Get.find<VendorController>();
-        int? index =
-            businessController.timelinePosts?.indexWhere((element) => element.id == postId);
-        if (index != null && index != -1) {
-          businessController.timelinePosts?[index].likesCount =
-              (businessController.timelinePosts?[index].likesCount ?? 0) - 1;
-          businessController.timelinePosts?[index].isLiked = false;
-        }
-        businessController.update();
-      } catch (e) {
-        log("exception in unliking a business post${e.toString()}");
-      }
     }
   }
 

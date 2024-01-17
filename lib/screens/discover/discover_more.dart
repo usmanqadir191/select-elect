@@ -23,7 +23,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 class DiscoverMore extends StatelessWidget {
-  final String? type;
+  final PageTypeEnums? type;
   final bool? hideAppBar;
 
   const DiscoverMore({super.key, this.type, this.hideAppBar = false});
@@ -37,16 +37,19 @@ class DiscoverMore extends StatelessWidget {
             ? null
             : customAppBar(
                 centerTitle: false,
-                title:
-                    "Discover ${(type?.toLowerCase().contains("vendor") ?? false) ? AppTexts.vendors : type}",
+                title: type != null
+                    ? "Discover ${(type?.name.toLowerCase().contains("vendor") ?? false) ? AppTexts.vendors : type?.name.replaceAll("_", " ")}"
+                    : AppTexts.people,
                 elevation: 4,
                 actions: [
                     GestureDetector(
                       onTap: () {
+                        Get.find<DiscoverSearchController>()
+                            .animateSearchTabToRelatedTab(type ?? PageTypeEnums.User);
                         discoverSearchController.getSearchQueriesFromHive();
-                        Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
-                        Get.find<DiscoverSearchController>().searchController.clear();
-                        Get.find<DiscoverSearchController>().update();
+                        discoverSearchController.isGeneralSearch.value = false;
+                        discoverSearchController.searchController.clear();
+                        discoverSearchController.update();
                         Get.toNamed(routeSearch, arguments: false);
                       },
                       child: Padding(
@@ -62,7 +65,7 @@ class DiscoverMore extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-            (type == PageTypeEnums.Politician.name)
+            (type?.name == PageTypeEnums.Politician.name)
                 ? discoverSearchController.suggestedPoliticiansListing == null
                     ? const Expanded(
                         child: ListViewShimmer(
@@ -181,7 +184,7 @@ class DiscoverMore extends StatelessWidget {
                               ),
                             ),
                           )
-                : (type?.replaceAll("_", " ") ==
+                : (type?.name.replaceAll("_", " ") ==
                         PageTypeEnums.Political_Party.name.replaceAll("_", " "))
                     ? Expanded(
                         child: discoverSearchController.suggestedPartiesListing == null
@@ -272,7 +275,7 @@ class DiscoverMore extends StatelessWidget {
                                     ),
                                   ),
                       )
-                    : (type == PageTypeEnums.Organization.name)
+                    : (type?.name == PageTypeEnums.Organization.name)
                         ? Expanded(
                             child: discoverSearchController.suggestedOrganizationsListing == null
                                 ? const ListViewShimmer(
@@ -374,7 +377,7 @@ class DiscoverMore extends StatelessWidget {
                                         ),
                                       ),
                           )
-                        : (type == PageTypeEnums.Business.name)
+                        : (type?.name == PageTypeEnums.Business.name)
                             ? Expanded(
                                 child: discoverSearchController.suggestedVendorsListing == null
                                     ? const ListViewShimmer(
@@ -466,7 +469,7 @@ class DiscoverMore extends StatelessWidget {
                                             ),
                                           ),
                               )
-                            : (type == PageTypeEnums.Issue.name)
+                            : (type?.name == PageTypeEnums.Issue.name)
                                 ? GetBuilder<IssuesController>(builder: (issueController) {
                                     return Expanded(
                                       child: issueController.issuesListing == null

@@ -57,6 +57,8 @@ class UserProfile extends StatelessWidget {
               actions: [
                 CommonIconButton(
                   onTap: () {
+                    Get.find<DiscoverSearchController>()
+                        .animateSearchTabToRelatedTab(PageTypeEnums.User);
                     Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                     Get.toNamed(routeSearch);
                   },

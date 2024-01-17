@@ -28,7 +28,8 @@ class AddNewEvent extends StatelessWidget {
               eventController.currentStep.value == 2 ||
               eventController.currentStep.value == 3 ||
               eventController.currentStep.value == 4) {
-            if (eventController.currentStep.value == 1) {
+            if (eventController.currentStep.value == 1 || eventController.currentStep.value == 3) {
+              eventController.updateStep(1);
               Get.back();
             } else {
               eventController.updateStep(eventController.currentStep.value - 1);
@@ -46,7 +47,9 @@ class AddNewEvent extends StatelessWidget {
                       eventController.currentStep.value == 2 ||
                       eventController.currentStep.value == 3 ||
                       eventController.currentStep.value == 4) {
-                    if (eventController.currentStep.value == 1) {
+                    if (eventController.currentStep.value == 1 ||
+                        eventController.currentStep.value == 3) {
+                      eventController.updateStep(1);
                       Get.back();
                     } else {
                       eventController.updateStep(eventController.currentStep.value - 1);
@@ -100,8 +103,14 @@ class AddNewEvent extends StatelessWidget {
                                   await eventController.uploadProfileAndBannerImagesRequest(
                                       eventController.localAddEvent.value);
                               if (response?.status?.success == true) {
-                                eventController.currentStep.value = 1;
-                                Get.toNamed(routeEventAddedSuccess);
+                                if (eventController.localAddEvent.value.isUpdate == false) {
+                                  eventController.currentStep.value = 1;
+                                  Get.toNamed(routeEventAddedSuccess);
+                                } else {
+                                  eventController.currentStep.value = 1;
+                                  eventController.clearAddNewLocalData();
+                                  Get.back();
+                                }
                               }
                             }
                           },
@@ -109,7 +118,10 @@ class AddNewEvent extends StatelessWidget {
                           textColor: AppColors.white,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                          title: eventController.checkForAddNewEvent() ?? AppTexts.next),
+                          title: eventController.localAddEvent.value.id != null &&
+                                  eventController.currentStep.value != 1
+                              ? AppTexts.update
+                              : eventController.checkForAddNewEvent() ?? AppTexts.next),
                     ),
                   )
                 ]),

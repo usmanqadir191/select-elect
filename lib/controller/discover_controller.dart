@@ -20,8 +20,11 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
-class DiscoverSearchController extends GetxController implements GetxService {
+class DiscoverSearchController extends GetxController
+    with GetSingleTickerProviderStateMixin
+    implements GetxService {
   TextEditingController searchController = TextEditingController();
+  late TabController searchTabsController;
   bool showSearchSuggestions = false;
   RxBool isGeneralSearch = false.obs;
   Rx<FocusNode> focusNodes = FocusNode().obs;
@@ -62,6 +65,7 @@ class DiscoverSearchController extends GetxController implements GetxService {
 
   @override
   void onInit() {
+    searchTabsController = TabController(length: 8, vsync: this);
     getDiscoverMainData();
     log("in it");
     addListenerToSuggestedPoliticiansScrollController();
@@ -184,6 +188,59 @@ class DiscoverSearchController extends GetxController implements GetxService {
       discoverSearchModel?.searchedPosts![index].isExpanded = true;
     }
     update();
+  }
+
+  ///function to animate search tab to specific tab
+  ///
+  animateSearchTabToRelatedTab(PageTypeEnums pageType) {
+    DiscoverSearchController searchController = Get.find<DiscoverSearchController>();
+    switch (pageType) {
+      case PageTypeEnums.Post:
+        {
+          searchController.searchTabsController.animateTo(0);
+          break;
+        }
+      case PageTypeEnums.Politician:
+        {
+          searchController.searchTabsController.animateTo(1);
+          break;
+        }
+      case PageTypeEnums.User:
+        {
+          searchController.searchTabsController.animateTo(2);
+          break;
+        }
+      case PageTypeEnums.Organization:
+        {
+          searchController.searchTabsController.animateTo(3);
+          break;
+        }
+      case PageTypeEnums.Political_Party:
+        {
+          searchController.searchTabsController.animateTo(4);
+          break;
+        }
+      case PageTypeEnums.Business:
+        {
+          searchController.searchTabsController.animateTo(5);
+          break;
+        }
+      case PageTypeEnums.Issue:
+        {
+          searchController.searchTabsController.animateTo(6);
+          break;
+        }
+      case PageTypeEnums.Event:
+        {
+          searchController.searchTabsController.animateTo(7);
+          break;
+        }
+      default:
+        {
+          log("page type is invalid");
+          break;
+        }
+    }
   }
 
   ///post caption read less on tap to hide the most part of caption

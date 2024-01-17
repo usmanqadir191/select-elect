@@ -225,20 +225,13 @@ class CommonEventWidget extends StatelessWidget {
                       )
                   else
                     MainButtonWithIcon(
-                      onTap: isExpired(endDate, endTime)
-                          ? null
-                          : () {
-                              Get.find<EventController>()
-                                  .updateEventDataAssignmentFunction(eventModel);
-                            },
+                      onTap: () {
+                        Get.find<EventController>().updateEventDataAssignmentFunction(eventModel);
+                      },
                       title: AppTexts.editEvent,
                       iconPath: AppAssets.editSvg,
                       padding: EdgeInsets.symmetric(vertical: 8.h),
                       isOutlined: true,
-                      color: isExpired(endDate, endTime) ? AppColors.generalDisabled : null,
-                      isActive: isExpired(endDate, endTime) ? false : true,
-                      textColor: isExpired(endDate, endTime) ? AppColors.generalOnDisabled : null,
-                      iconColor: isExpired(endDate, endTime) ? AppColors.generalOnDisabled : null,
                       isBefore: true,
                       iconHeight: 15.94.h,
                       iconWidth: 15.94.w,

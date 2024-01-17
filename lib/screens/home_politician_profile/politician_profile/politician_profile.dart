@@ -9,6 +9,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/endorsements_data_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
@@ -79,6 +80,8 @@ class PoliticianProfile extends StatelessWidget {
                   svg: AppAssets.search,
                   showBorder: false,
                   onTap: () {
+                    Get.find<DiscoverSearchController>()
+                        .animateSearchTabToRelatedTab(PageTypeEnums.Politician);
                     Get.toNamed(routeSearch);
                   }),
               CommonPopUpMenuButton(

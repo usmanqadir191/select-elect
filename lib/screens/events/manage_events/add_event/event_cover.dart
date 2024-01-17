@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -36,7 +38,9 @@ class EventCoverPhoto extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 child: Text(
-                  AppTexts.uploadCoverPhoto,
+                  eventController.localAddEvent.value.isUpdate ?? false
+                      ? AppTexts.updateCoverPhoto
+                      : AppTexts.uploadCoverPhoto,
                   style: AppTextStyle.headingsH5,
                 ),
               ),
@@ -56,12 +60,23 @@ class EventCoverPhoto extends StatelessWidget {
                             width: double.infinity,
                             fit: BoxFit.cover,
                           )
-                        : Image.asset(
-                            AppAssets.eventCoverImage,
-                            height: 170.h,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          ),
+                        : eventController.localAddEvent.value.coverPhotoURL != null
+                            ? Image.network(
+                                eventController.localAddEvent.value.coverPhotoURL!,
+                                height: 170.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (BuildContext context, Widget widget, imageChunkEvent) {
+                                  return widget;
+                                },
+                              )
+                            : Image.asset(
+                                AppAssets.eventCoverImage,
+                                height: 170.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
                   ),
                   Positioned(
                       bottom: 56.h,
@@ -86,12 +101,35 @@ class EventCoverPhoto extends StatelessWidget {
                             }
                           },
                               removeOnTap: eventController.localAddEvent.value.coverPhoto != null
-                                  ? () {
+                                  ? () async {
                                       eventController.localAddEvent.value.coverPhoto = null;
+                                      if (eventController.localAddEvent.value.coverPhotoURL !=
+                                          null) {
+                                        await Get.find<CommonApiController>()
+                                            .removePagesProfileOrBannerImagesRequest(
+                                                eventController.localAddEvent.value.id!,
+                                                0,
+                                                1,
+                                                PageTypeEnums.Event);
+                                      }
                                       Get.back();
                                       eventController.update();
                                     }
-                                  : null);
+                                  : eventController.localAddEvent.value.coverPhotoURL != null
+                                      ? () async {
+                                          if (eventController.localAddEvent.value.coverPhotoURL !=
+                                              null) {
+                                            await Get.find<CommonApiController>()
+                                                .removePagesProfileOrBannerImagesRequest(
+                                                    eventController.localAddEvent.value.id!,
+                                                    0,
+                                                    1,
+                                                    PageTypeEnums.Event);
+                                            eventController.updateStep(1);
+                                            Get.back();
+                                          }
+                                        }
+                                      : null);
                         },
                         svg: AppAssets.camera,
                         boxShape: BoxShape.circle,

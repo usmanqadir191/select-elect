@@ -6,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
-import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
@@ -34,6 +33,7 @@ import 'package:select_elect/screens/components/news_feed_widgets/post_media_wid
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
+import 'package:select_elect/statisticsReflectionFunctions/profile_details_routing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -108,7 +108,12 @@ class NewsFeedWidget extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               GestureDetector(
-                                onTap: fromProfile == false ? goToProfileDetailsFromPosts : null,
+                                onTap: fromProfile == false
+                                    ? () {
+                                        ProfileDetailsRouting().goToProfileDetailsFromPosts(
+                                            globalTimelineModel!.user!);
+                                      }
+                                    : null,
                                 child: UserAvatar(
                                   radius: 20.h,
                                   showCreatedBy: showCreatedBy,
@@ -142,7 +147,10 @@ class NewsFeedWidget extends StatelessWidget {
                                     children: [
                                       GestureDetector(
                                         onTap: fromProfile == false
-                                            ? goToProfileDetailsFromPosts
+                                            ? () {
+                                                ProfileDetailsRouting().goToProfileDetailsFromPosts(
+                                                    globalTimelineModel!.user!);
+                                              }
                                             : null,
                                         child: Text(title ?? "@user",
                                             style: AppTextStyle.bodySmallBold),
@@ -391,61 +399,6 @@ class NewsFeedWidget extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  ///goto profile details
-  ///
-  goToProfileDetailsFromPosts() {
-    if (globalTimelineModel?.user?.pageId == null) {
-      Get.put(ProfileViewController());
-      Get.find<ProfileViewController>().goToUserDetailsScreen(globalTimelineModel!.user!.id!,
-          isPublicView:
-              globalTimelineModel!.user!.id != Get.find<UserController>().userModel.value.id!
-                  ? true
-                  : false,
-          removeController: true);
-    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Politician.name) {
-      Get.put(PoliticianController(
-          isPrivateView: globalTimelineModel?.user?.page?.createdBy !=
-                  Get.find<UserController>().userModel.value.id
-              ? true.obs
-              : false.obs));
-
-      Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
-          globalTimelineModel?.user?.page?.createdBy !=
-                  Get.find<UserController>().userModel.value.id
-              ? true
-              : false,
-          globalTimelineModel!.user!.page!.pageableId ?? 0);
-    } else if (globalTimelineModel?.user?.page?.pageableType ==
-        PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
-      Get.find<DiscoverSearchController>().goToPartyDetailsScreen(
-        globalTimelineModel!.user!.page!.pageableId!,
-        globalTimelineModel!.user!.page!.id!,
-        isPrivate: globalTimelineModel!.user!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
-      );
-    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Organization.name) {
-      Get.find<DiscoverSearchController>().goToOrganizationDetailsScreen(
-        globalTimelineModel!.user!.page!.pageableId!,
-        globalTimelineModel!.user!.page!.id!,
-        isPrivate: globalTimelineModel!.user!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
-      );
-    } else if (globalTimelineModel?.user?.page?.pageableType == PageTypeEnums.Business.name) {
-      Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
-        globalTimelineModel!.user!.page!.pageableId!,
-        globalTimelineModel!.user!.page!.id!,
-        isPrivate: globalTimelineModel!.user!.page!.createdBy !=
-                Get.find<UserController>().userModel.value.id!
-            ? false
-            : true,
-      );
-    }
   }
 
   returnParentPost(GlobalTimelineModel globalTimelineModel) {

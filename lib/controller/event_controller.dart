@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -22,6 +23,7 @@ import 'package:select_elect/model/local/history_models/event_details_screen_mod
 import 'package:select_elect/model/local/history_models/events_data.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
+import 'package:select_elect/statisticsReflectionFunctions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
 import 'package:select_elect/statisticsReflectionFunctions/events_going_ungoing_reflection.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -44,6 +46,8 @@ class EventController extends GetxController {
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
+  TextEditingController followersSearchController = TextEditingController();
+  TextEditingController invitedFollowersSearch = TextEditingController();
   RxBool selectAll = false.obs;
 
   List<EventsData> eventsDataListing = [];
@@ -370,20 +374,42 @@ class EventController extends GetxController {
   ///
   updateEventDataAssignmentFunction(GlobalEventModel eventData) {
     localAddEvent.value.id = eventData.id;
+    localAddEvent.value.isUpdate = true;
     localAddEvent.value.eventName = eventData.title;
     localAddEvent.value.description = eventData.description;
+    localAddEvent.value.coverPhotoURL = eventData.page?.bannerImage;
     if (eventData.category != null) {
-      log("in if");
-      localAddEvent.value.category = GlobalCategoryModel.fromJson(eventData.category!.toJson());
+      List<GlobalCategoryModel> categoriesList = Get.find<AppConfigController>()
+          .eventCategoriesList
+          .where((element) => element.id == eventData.category?.id)
+          .toList();
+      if (categoriesList.isNotEmpty) {
+        localAddEvent.value.category = categoriesList.first;
+      }
     }
     localAddEvent.value.location = eventData.eventVenue?.address;
-    // if(eventData.partyDetail != null) {
-    //   localAddEvent.value.partyAffiliation = eventData.partyDetail; ///TODO handle event's party affiliation while updating event
-    // }
+    if (eventData.partyDetail != null) {
+      List<GlobalPartyLevelModel> parties = Get.find<AppConfigController>()
+          .partyAffiliations
+          .where((element) => element.id == eventData.partyDetail?.id)
+          .toList();
+      if (parties.isNotEmpty) {
+        localAddEvent.value.partyAffiliation = parties.first;
+      }
+    }
     addressSearchController = TextEditingController(text: localAddEvent.value.location);
     if (eventData.level != null) {
       localAddEvent.value.politicalLevel =
           GlobalPartyLevelModel.fromJson(eventData.level!.toJson());
+    }
+    if (eventData.level != null) {
+      List<GlobalPartyLevelModel> politicalLevels = Get.find<AppConfigController>()
+          .levels
+          .where((element) => element.id == eventData.level?.id)
+          .toList();
+      if (politicalLevels.isNotEmpty) {
+        localAddEvent.value.politicalLevel = politicalLevels.first;
+      }
     }
     localAddEvent.value.startDate = eventData.startDate;
     localAddEvent.value.endDate = eventData.endDate;
@@ -401,6 +427,40 @@ class EventController extends GetxController {
     Get.toNamed(routeAddNewEvent);
   }
 
+  ///update event local reflection on events listing
+  ///
+  ///
+  updateEventReflectionOnEventsListing(int id, GeneralResponseModel response) {
+    if (eventsDataListing.isNotEmpty) {
+      eventsDataListing.every((eventProfile) {
+        if (eventProfile.events?.isNotEmpty ?? false) {
+          int? index = eventProfile.events?.indexWhere((element) => element.id == id);
+          if (index != null && index != -1) {
+            eventProfile.events?.removeAt(index);
+            eventProfile.events?.insert(index, GlobalEventModel.fromJson(response.data));
+          }
+        }
+        update();
+        return true;
+      });
+    }
+  }
+
+  ///update event local reflection on events  details
+  ///
+  ///
+  updateEventReflectionOnEventsDetails(int id, GeneralResponseModel response) {
+    if (eventsDetails.isNotEmpty) {
+      eventsDetails.every((eventDetail) {
+        if (eventDetail.eventId == id) {
+          eventDetail.eventDetails = GlobalEventModel.fromJson(response.data);
+        }
+        update();
+        return true;
+      });
+    }
+  }
+
 /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //---------------------------  EVENT REPO/API FUNCTIONS    ---------------------------\\
@@ -410,16 +470,22 @@ class EventController extends GetxController {
   ///create New Event
   ///
   ///Controller function to create new event
-  Future<GeneralResponseModel?> createNewEvent(LocalAddEvent localAddEvent, int userId) async {
+  Future<GeneralResponseModel?> createNewEvent(LocalAddEvent eventData, int userId) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
-          await EventRepository().createEventRepo(localAddEvent, userId);
+          await EventRepository().createEventRepo(eventData, userId);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        eventsDataListing.last.events ??= [];
-        eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
-        clearAddNewLocalData();
+        if (eventData.id == null) {
+          eventsDataListing.last.events ??= [];
+          clearAddNewLocalData();
+          localAddEvent.value.id = generalResponseModel.data['id'];
+          localAddEvent.value.isUpdate = false;
+          eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
+        } else {
+          updateEventReflectionOnEventsListing(eventData.id!, generalResponseModel);
+        }
         Util.dismiss();
         update();
         eventsDataListing.last.events!.last.eventHost = Get.find<UserController>().userModel.value;
@@ -692,39 +758,14 @@ class EventController extends GetxController {
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(LocalAddEvent localAddEvent,
       {String type = "Event", bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
-    int? userId;
-    if (eventsDetails.isNotEmpty) {
-      userId = eventsDetails.last.eventDetails!.id;
-    } else {
-      if (eventsDataListing.isNotEmpty && (eventsDataListing.last.events?.isNotEmpty ?? false)) {
-        userId = eventsDataListing.last.events?.last.id;
-      }
-    }
-
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
           .uploadProfileOrBannerImagesRepo(
-              userId!.toString(), null, localAddEvent.coverPhoto, type);
+              localAddEvent.id!.toString(), null, localAddEvent.coverPhoto, type);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
-        if (generalResponseModel.data["banner_image_full_url"]?.toString().isNotEmpty ?? false) {
-          if (eventsDetails.isNotEmpty) {
-            eventsDetails.last.eventDetails?.page?.bannerImage = generalResponseModel
-                .data["banner_image_full_url"]
-                .toString()
-                .replaceAll(ApiHelper().imagesBaseUrl, "");
-          }
-          if (eventsDataListing.isNotEmpty) {
-            eventsDataListing.last.events?.every((element) {
-              if (element.id == userId) {
-                element.page?.bannerImage = generalResponseModel.data["banner_image_full_url"]
-                    .toString()
-                    .replaceAll(ApiHelper().imagesBaseUrl, "");
-              }
-              return true;
-            });
-          }
-        }
+        AddUpdateRemoveEventBannerImageFunctions()
+            .addedImageReflectionOnEventsListingAndDetails(localAddEvent.id!, generalResponseModel);
         Util.dismiss();
         update();
         return generalResponseModel;

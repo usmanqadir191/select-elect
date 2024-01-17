@@ -11,21 +11,30 @@ class EventRepository extends ApiHelper {
   /// Repo function to create new event
   Future<GeneralResponseModel?> createEventRepo(LocalAddEvent localAddEvent, int userId) async {
     try {
-      dynamic resultData = await super.post(
-          "createEvent", super.getApiUrls()[createEvent]!, super.getAuthHeader(), <String, dynamic>{
+      Map<String, dynamic> body = <String, dynamic>{
         "title": localAddEvent.eventName,
         "user_id": userId,
         "category_id": localAddEvent.category!.id,
-        "party_affiliation_id": localAddEvent.partyAffiliation!.id,
+        "party_affiliation_id": localAddEvent.partyAffiliation?.id,
         "address": localAddEvent.location,
-        "level_id": localAddEvent.politicalLevel!.id,
+        "level_id": localAddEvent.politicalLevel?.id,
         "description": localAddEvent.description,
         "start_date":
             formatDate(DateTime.parse(localAddEvent.startDate!), [yyyy, "-", mm, "-", dd]),
         "end_date": formatDate(DateTime.parse(localAddEvent.endDate!), [yyyy, "-", mm, "-", dd]),
         "start_time": "${localAddEvent.startTime?.hour}:${localAddEvent.startTime?.minute}:00",
         "end_time": "${localAddEvent.endTime?.hour}:${localAddEvent.endTime?.minute}:00"
-      });
+      };
+      if (localAddEvent.id != null) {
+        body.addAll({"_method": "Put"});
+      }
+      dynamic resultData = await super.post(
+          "createEvent",
+          localAddEvent.id != null
+              ? Uri.parse("${super.getApiUrls()[updateEvent]!}${localAddEvent.id}")
+              : super.getApiUrls()[createEvent]!,
+          super.getAuthHeader(),
+          body);
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("Exception in creating event repo => ${e.toString()}");

@@ -89,6 +89,7 @@ class SearchScreen extends StatelessWidget {
                       height: 70.h,
                       child: commonTabBar(searchTabs,
                           isScrollable: true,
+                          controller: searchController.searchTabsController,
                           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h)),
                     ),
                     Expanded(
@@ -97,6 +98,7 @@ class SearchScreen extends StatelessWidget {
                         color: AppColors.background,
                         height: MediaQuery.of(context).size.height,
                         child: TabBarView(
+                          controller: searchController.searchTabsController,
                           children: [
                             const SearchPost(),
                             SearchCandidate(

@@ -365,6 +365,23 @@ bool isShowFollowOnTimeLineCopy(GlobalTimelineModel timeline) {
   }
 }
 
+///return image for post
+///
+bool isShowFollowOnListing(UserGlobal user) {
+  if (user.page != null) {
+    if (user.page?.createdBy != Get.find<UserController>().userModel.value.id &&
+        user.page?.pageableType != PageTypeEnums.Event.name) {
+      return true;
+    } else {
+      return false;
+    }
+  } else if (user.id != Get.find<UserController>().userModel.value.id) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLinkForPageProfile(int id, PageTypeEnums pageType, bool isPrivateView,

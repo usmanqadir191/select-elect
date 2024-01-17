@@ -17,6 +17,7 @@ class GlobalCategoryModel {
       this.title,
       this.categoryImage,
       this.parentCategory,
+      this.subCategories,
       this.createdBy,
       this.updatedBy,
       this.createdAt,
@@ -36,6 +37,8 @@ class GlobalCategoryModel {
       json['sub_categories'].forEach((v) {
         subCategories!.add(GlobalCategoryModel.fromJson(v));
       });
+    } else {
+      subCategories = [];
     }
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -51,9 +54,7 @@ class GlobalCategoryModel {
     data['title'] = title;
     data['category_image'] = categoryImage;
     data['parent_category'] = parentCategory?.toJson();
-    if (subCategories != null) {
-      data['sub_categories'] = subCategories!.map((v) => v.toJson()).toList();
-    }
+    data['sub_categories'] = subCategories?.map((v) => v.toJson()).toList() ?? [];
     data['created_by'] = createdBy;
     data['updated_by'] = updatedBy;
     data['created_at'] = createdAt;

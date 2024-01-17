@@ -49,6 +49,8 @@ class DiscoverScreen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 6.w),
                 child: CommonIconButton(
                   onTap: () {
+                    Get.find<DiscoverSearchController>()
+                        .animateSearchTabToRelatedTab(PageTypeEnums.Post);
                     discoverSearchController.getSearchQueriesFromHive();
                     Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
                     Get.find<DiscoverSearchController>().searchController.clear();
@@ -100,7 +102,7 @@ class DiscoverScreen extends StatelessWidget {
                                             );
                                           }
                                           Get.toNamed(routeDiscoverMore, arguments: {
-                                            "pageType": PageTypeEnums.Politician.name,
+                                            "pageType": PageTypeEnums.Politician,
                                             "hideAppBar": false,
                                           });
                                         },
@@ -227,7 +229,6 @@ class DiscoverScreen extends StatelessWidget {
                                                 pageType: PageTypeEnums.User.name);
                                           }
                                           Get.toNamed(routeDiscoverMore, arguments: {
-                                            "pageType": "People",
                                             "hideAppBar": false,
                                           });
                                         },
@@ -327,8 +328,7 @@ class DiscoverScreen extends StatelessWidget {
                                           }
 
                                           Get.toNamed(routeDiscoverMore, arguments: {
-                                            "pageType": PageTypeEnums.Political_Party.name
-                                                .replaceAll("_", " "),
+                                            "pageType": PageTypeEnums.Political_Party,
                                             "hideAppBar": false,
                                           });
                                         },
@@ -454,7 +454,7 @@ class DiscoverScreen extends StatelessWidget {
                                                 pageType: PageTypeEnums.Organization.name);
                                           }
                                           Get.toNamed(routeDiscoverMore, arguments: {
-                                            "pageType": PageTypeEnums.Organization.name,
+                                            "pageType": PageTypeEnums.Organization,
                                             "hideAppBar": false,
                                           });
                                         },
@@ -586,7 +586,7 @@ class DiscoverScreen extends StatelessWidget {
                                                 pageType: PageTypeEnums.Business.name);
                                           }
                                           Get.toNamed(routeDiscoverMore, arguments: {
-                                            "pageType": PageTypeEnums.Business.name,
+                                            "pageType": PageTypeEnums.Business,
                                             "hideAppBar": false,
                                           });
                                         },
@@ -707,7 +707,7 @@ class DiscoverScreen extends StatelessWidget {
                                                   pageType: PageTypeEnums.Issue.name);
                                             }
                                             Get.toNamed(routeDiscoverMore, arguments: {
-                                              "pageType": PageTypeEnums.Issue.name,
+                                              "pageType": PageTypeEnums.Issue,
                                               "hideAppBar": false,
                                             });
                                           },

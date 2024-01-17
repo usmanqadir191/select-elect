@@ -134,10 +134,11 @@ class AddVendorContactInfoScreen extends StatelessWidget {
                       try {
                         vendorController.localAddVendor.value.vendorContactInfo?.address =
                             await getCurrentPosition();
-                        vendorController
-                                .localAddVendor.value.vendorContactInfo?.textController?.text =
-                            vendorController.localAddVendor.value.vendorContactInfo?.address ?? "";
-                        log("address => ${vendorController.localAddVendor.value.vendorContactInfo?.address ?? ""}");
+                        vendorController.localAddVendor.value.vendorContactInfo?.textController =
+                            TextEditingController(
+                                text: vendorController
+                                        .localAddVendor.value.vendorContactInfo?.address ??
+                                    "");
                         vendorController.update();
                       } catch (e) {
                         log("exception in current position => ${e.toString()}");

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -43,6 +44,8 @@ class NotificationScreen extends StatelessWidget {
             ),
             CommonIconButton(
               onTap: () {
+                Get.find<DiscoverSearchController>()
+                    .animateSearchTabToRelatedTab(PageTypeEnums.Post);
                 Get.toNamed(routeSearch);
               },
               svg: AppAssets.search,

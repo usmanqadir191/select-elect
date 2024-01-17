@@ -18,8 +18,7 @@ class PostInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
-      return GetBuilder<PostStatisticsController>(
-          builder: (postStatisticsController) {
+      return GetBuilder<PostStatisticsController>(builder: (postStatisticsController) {
         return Scaffold(
           backgroundColor: AppColors.background,
           appBar: customAppBar(
@@ -32,13 +31,14 @@ class PostInfoScreen extends StatelessWidget {
             child: Column(
               children: [
                 commonTabBar(postInfoTabs,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+                    controller: homeController.postInfoTabController,
+                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
                 Expanded(
                   child: Container(
                     color: AppColors.background,
-                    child: const TabBarView(
-                      children: [LikedListing(), PostSharersListing()],
+                    child: TabBarView(
+                      controller: homeController.postInfoTabController,
+                      children: const [LikedListing(), PostSharersListing()],
                     ),
                   ),
                 ),

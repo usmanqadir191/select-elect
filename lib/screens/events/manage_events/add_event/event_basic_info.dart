@@ -44,7 +44,7 @@ class EventBasicInfo extends StatelessWidget {
                   height: 16.h,
                 ),
                 Text(
-                  eventController.localAddEvent.value.id != null
+                  eventController.localAddEvent.value.isUpdate ?? false
                       ? AppTexts.editEvent
                       : AppTexts.createAnEvent,
                   style: AppTextStyle.headingsH5,
@@ -74,7 +74,8 @@ class EventBasicInfo extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                     label: AppTexts.category,
-                    // value: eventController.localAddEvent.value.category,
+                    value: eventController.localAddEvent.value.category ??
+                        Get.find<AppConfigController>().eventCategoriesList.first,
                     isRequired: true,
                     hintText: Text(
                       AppTexts.category,
@@ -225,7 +226,7 @@ class EventBasicInfo extends StatelessWidget {
                 ),
                 CommonDropdownFormField(
                   label: AppTexts.politicalLevel,
-                  // value: eventController.localAddEvent.value.politicalLevel,
+                  value: eventController.localAddEvent.value.politicalLevel,
                   isRequired: false,
                   hintText: Text(
                     AppTexts.politicalLevel,

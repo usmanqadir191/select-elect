@@ -168,7 +168,9 @@ class CommonRepository extends ApiHelper {
     try {
       dynamic resultData = await super.get(
         "getStatesListing",
-        super.getApiUrls()[statesData]!.replace(queryParameters: queryParams),
+        queryParams['post_id'] == null
+            ? super.getApiUrls()[statesData]!.replace(queryParameters: queryParams)
+            : super.getApiUrls()[postSharesListing]!.replace(queryParameters: queryParams),
         super.getAuthHeader(),
       );
       return GeneralResponseModel.fromJson(resultData);

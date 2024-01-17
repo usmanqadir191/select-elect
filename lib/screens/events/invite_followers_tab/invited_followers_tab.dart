@@ -22,6 +22,7 @@ class InvitedFollowersTab extends StatelessWidget {
       return Column(
         children: [
           CommonTextFieldNewWithLabel(
+            controller: eventController.invitedFollowersSearch,
             outerLabelText: "",
             hintText: "Search person to add",
             autoFocused: false,
@@ -34,23 +35,12 @@ class InvitedFollowersTab extends StatelessWidget {
             ),
             capitalization: TextCapitalization.none,
             contentPadding: EdgeInsets.symmetric(horizontal: 90.w, vertical: 12.h),
-            onSaved: (value) {
-              //authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
-            },
+            onSaved: (value) {},
             validator: (value) {
               return null;
             },
             onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
             onChanged: (value) {
-              if (value?.isNotEmpty ?? false) {
-                eventController.searchedInvitedFollowers = eventController.invitedFollowers
-                    .where((element) => ("${element.firstName!} ${element.lastName!}")
-                        .toLowerCase()
-                        .contains(value?.toString().trimRight().toLowerCase() ?? ""))
-                    .toList();
-              } else {
-                eventController.searchedInvitedFollowers = eventController.invitedFollowers;
-              }
               eventController.update();
             },
             filled: true,
@@ -59,7 +49,7 @@ class InvitedFollowersTab extends StatelessWidget {
           WidgetSpacer(
             height: 16.h,
           ),
-          if (eventController.searchedInvitedFollowers.isNotEmpty)
+          if (eventController.invitedFollowers.isNotEmpty)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -70,65 +60,72 @@ class InvitedFollowersTab extends StatelessWidget {
                     style: AppTextStyle.headingH6,
                   ),
                   ListView.builder(
-                    itemCount: eventController.searchedInvitedFollowers.length,
+                    itemCount: eventController.invitedFollowers.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () {
-                          eventController.invitedFollowers.removeAt(index);
-                          if (eventController.invitedFollowers.isEmpty) {
+                      if (eventController.invitedFollowersSearch.text.isEmpty ||
+                          (eventController.invitedFollowers[index].firstName!
+                                  .toLowerCase()
+                                  .contains(eventController.invitedFollowersSearch.text
+                                      .toLowerCase()
+                                      .trimRight()) ||
+                              eventController.invitedFollowers[index].lastName!
+                                  .toLowerCase()
+                                  .contains(eventController.invitedFollowersSearch.text
+                                      .toLowerCase()
+                                      .trimRight()))) {
+                        return InkWell(
+                          onTap: () {
+                            eventController.invitedFollowers.removeAt(index);
                             eventController.selectAll.value = false;
-                            eventController.searchedInvitedFollowers = [];
-                          }
-                          eventController.searchedInvitedFollowers = [];
-                          eventController.searchedInvitedFollowers
-                              .addAll(eventController.invitedFollowers);
-                          eventController.update();
-                        },
-                        child: Container(
-                          padding: EdgeInsets.symmetric(vertical: 12.h),
-                          child: Row(
-                            children: [
-                              const CommonRadioButton(selected: true),
-                              WidgetSpacer(
-                                width: 16.w,
-                              ),
-                              ClipOval(
-                                child: CommonCacheNetworkLetter(
-                                  imgUrl: addBaseUrlToImagePath(
-                                      "${eventController.searchedInvitedFollowers[index].profileImage}"),
-                                  width: 40.h,
-                                  height: 40.h,
-                                  errorImg: splitFullNameToFirstAndLastName(
-                                      "${eventController.searchedInvitedFollowers[index].firstName ?? eventController.searchedInvitedFollowers[index].email}"),
-                                  isPending: false,
+                            eventController.update();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 12.h),
+                            child: Row(
+                              children: [
+                                const CommonRadioButton(selected: true),
+                                WidgetSpacer(
+                                  width: 16.w,
                                 ),
-                              ),
-                              WidgetSpacer(
-                                width: 16.w,
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "${eventController.searchedInvitedFollowers[index].firstName != null && eventController.searchedInvitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.searchedInvitedFollowers[index].firstName} ${eventController.searchedInvitedFollowers[index].lastName}") : eventController.searchedInvitedFollowers[index].email}",
-                                    style: AppTextStyle.bodySmallRegular,
+                                ClipOval(
+                                  child: CommonCacheNetworkLetter(
+                                    imgUrl: addBaseUrlToImagePath(
+                                        "${eventController.invitedFollowers[index].profileImage}"),
+                                    width: 40.h,
+                                    height: 40.h,
+                                    errorImg: splitFullNameToFirstAndLastName(
+                                        "${eventController.invitedFollowers[index].firstName ?? eventController.invitedFollowers[index].email}"),
+                                    isPending: false,
                                   ),
-                                  if (eventController.searchedInvitedFollowers[index].address !=
-                                      null)
+                                ),
+                                WidgetSpacer(
+                                  width: 16.w,
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
                                     Text(
-                                      eventController.searchedInvitedFollowers[index].address ?? "",
-                                      style: AppTextStyle.bodySmallRegular
-                                          .copyWith(color: AppColors.generalSecondary),
+                                      "${eventController.invitedFollowers[index].firstName != null && eventController.invitedFollowers[index].firstName!.isNotEmpty ? ("${eventController.invitedFollowers[index].firstName} ${eventController.invitedFollowers[index].lastName}") : eventController.invitedFollowers[index].email}",
+                                      style: AppTextStyle.bodySmallRegular,
                                     ),
-                                ],
-                              )
-                            ],
+                                    if (eventController.invitedFollowers[index].address != null)
+                                      Text(
+                                        eventController.invitedFollowers[index].address ?? "",
+                                        style: AppTextStyle.bodySmallRegular
+                                            .copyWith(color: AppColors.generalSecondary),
+                                      ),
+                                  ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-                      );
+                        );
+                      } else {
+                        return const SizedBox();
+                      }
                     },
                   ),
                 ],

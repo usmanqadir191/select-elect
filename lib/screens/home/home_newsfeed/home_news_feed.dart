@@ -67,6 +67,8 @@ class HomeNewsFeed extends StatelessWidget {
               actions: [
                 CommonIconButton(
                   onTap: () {
+                    Get.find<DiscoverSearchController>()
+                        .animateSearchTabToRelatedTab(PageTypeEnums.Post);
                     Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                     Get.find<DiscoverSearchController>().searchController.clear();
                     Get.find<DiscoverSearchController>().update();

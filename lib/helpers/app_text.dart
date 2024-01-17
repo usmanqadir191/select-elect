@@ -818,6 +818,7 @@ class AppTexts {
   static const okay = "Okay";
   static const ifYouHaveAnyQueriesPleaseEmail = "If you have any queries, please email us at ";
   static const updatePassword = "Update Password";
+  static const updateCoverPhoto = "Update Cover Photo";
   static const currentPassword = "Current Password";
   static const reportAProblem = "Report a problem";
   static const title = "Title";

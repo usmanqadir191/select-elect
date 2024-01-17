@@ -185,6 +185,7 @@ class ApiHelper {
   String changeCommentStatus = 'post-comments-status';
   String voteOnPoll = 'vote';
   String sharePost = 'post-share';
+  String postSharesListing = 'post-share-users-list';
 
   ///comments end points
   ///
@@ -379,6 +380,7 @@ class ApiHelper {
       changeCommentStatus: Uri.parse("$baseURL/$changeCommentStatus"),
       voteOnPoll: Uri.parse("$baseURL/$voteOnPoll"),
       sharePost: Uri.parse("$baseURL/$sharePost"),
+      postSharesListing: Uri.parse("$baseURL/$postSharesListing"),
 
       ///Jobs URIs
       postJob: Uri.parse("$baseURL/$postJob"),
@@ -539,7 +541,13 @@ class ApiHelper {
   /// get custom states listing params
   ///
   getCustomStatesListingParams(
-      {int? page, int? perPage, String? action, String? type, int? id, String? actionType}) {
+      {int? page,
+      int? perPage,
+      String? action,
+      String? type,
+      int? id,
+      String? actionType,
+      bool? isShare = false}) {
     Map<String, String> params = {};
     params.addAll(followersListingDefaultParams);
     if (page != null) {
@@ -551,13 +559,18 @@ class ApiHelper {
     if (action != null) {
       params.update("action", (value) => action);
     }
-
-    params.addAll({"type": type ?? "User"});
+    if (isShare == false) {
+      params.addAll({"type": type ?? "User"});
+    }
 
     if (actionType != null) {
       params.addAll({"action_type": actionType});
     }
-    params.addAll({"id": "$id"});
+    if (isShare == false) {
+      params.addAll({"id": "$id"});
+    } else {
+      params.addAll({"post_id": "$id"});
+    }
     return params;
   }
 

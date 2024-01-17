@@ -12,6 +12,7 @@ import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/event_widgets/common_event_widget.dart';
@@ -31,10 +32,11 @@ class DiscoverEventMore extends StatelessWidget {
         appBar: customAppBar(centerTitle: false, title: "Discover Events", elevation: 4, actions: [
           GestureDetector(
             onTap: () {
+              discoverSearchController.animateSearchTabToRelatedTab(PageTypeEnums.Event);
               discoverSearchController.getSearchQueriesFromHive();
-              Get.find<DiscoverSearchController>().isGeneralSearch.value = false;
-              Get.find<DiscoverSearchController>().searchController.clear();
-              Get.find<DiscoverSearchController>().update();
+              discoverSearchController.isGeneralSearch.value = false;
+              discoverSearchController.searchController.clear();
+              discoverSearchController.update();
               Get.toNamed(routeSearch, arguments: false);
             },
             child: Padding(

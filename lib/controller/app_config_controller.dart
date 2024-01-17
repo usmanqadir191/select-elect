@@ -46,7 +46,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalVolunteerWorkTypeModel> politicianWorkTypeList = [];
   List<GlobalVolunteerWorkTypeModel> partyWorkTypeList = [];
   List<GlobalVolunteerWorkTypeModel> organizationWorkTypeList = [];
-  RxList<GlobalCategoryModel> eventCategoriesList = <GlobalCategoryModel>[].obs;
+  List<GlobalCategoryModel> eventCategoriesList = <GlobalCategoryModel>[];
   Map<dynamic, dynamic> jobCategoryType = {};
   Map<dynamic, dynamic> jobSalaryType = {};
   Map<dynamic, dynamic> jobTypes = {};
@@ -564,7 +564,7 @@ class AppConfigController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().getCategoryRepo(CategoryType.event);
       if (generalResponseModel?.status?.success == true) {
-        eventCategoriesList.value = List<GlobalCategoryModel>.from(
+        eventCategoriesList = List<GlobalCategoryModel>.from(
             generalResponseModel?.data.map((e) => GlobalCategoryModel.fromJson(e))).toList();
         update();
       } else if (generalResponseModel?.status?.success == false &&

@@ -1,8 +1,10 @@
 import 'dart:developer';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -49,6 +51,7 @@ class PostStatisticsController extends GetxController {
   ///
   postLikesCountOnTap(GlobalTimelineModel globalTimelineModel) {
     Get.put(PostStatisticsController());
+    Get.find<HomeController>().postInfoTabController.animateTo(0);
     Get.find<PostStatisticsController>().dataInitializer(globalTimelineModel, null);
     Get.toNamed(routePostInfo)?.then((value) {
       Future.delayed(const Duration(milliseconds: 500), () {
@@ -67,9 +70,10 @@ class PostStatisticsController extends GetxController {
   ///
   postSharesCountOnTap(GlobalTimelineModel globalTimelineModel) {
     Get.put(PostStatisticsController());
+    Get.find<HomeController>().postInfoTabController.animateTo(1);
     Get.find<PostStatisticsController>().dataInitializer(globalTimelineModel, null);
     Get.toNamed(routePostInfo)?.then((value) {
-      Future.delayed(const Duration(milliseconds: 500), () {
+      Future.delayed(const Duration(seconds: 1), () {
         if (Get.isRegistered<PostStatisticsController>()) {
           Get.find<PostStatisticsController>().postStatisticsData.removeLast();
           Get.find<PostStatisticsController>().update();
@@ -227,8 +231,8 @@ class PostStatisticsController extends GetxController {
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
-          .getStatesListingRepoFunction(ApiHelper()
-              .getCustomStatesListingParams(type: type, id: id, page: currentPage, perPage: 15));
+          .getStatesListingRepoFunction(ApiHelper().getCustomStatesListingParams(
+              type: type, id: id, page: currentPage, perPage: 15, isShare: true));
       update();
       if (generalResponseModel?.status?.success == true) {
         addDataToShares(generalResponseModel, updatePage: updatePage);

@@ -17,8 +17,11 @@ class LocalAddEvent {
   String? startDate;
   String? endDate;
   File? coverPhoto;
+  String? coverPhotoURL;
+  bool? isUpdate;
 
   LocalAddEvent({
+    this.id,
     this.eventName,
     this.category,
     this.partyAffiliation,
@@ -30,5 +33,7 @@ class LocalAddEvent {
     this.endDate,
     this.startDate,
     this.coverPhoto,
+    this.coverPhotoURL,
+    this.isUpdate = false,
   });
 }

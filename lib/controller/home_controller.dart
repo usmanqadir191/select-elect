@@ -53,7 +53,7 @@ import 'package:select_elect/utils/util.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 
 class HomeController extends GetxController
-    with GetSingleTickerProviderStateMixin
+    with GetTickerProviderStateMixin
     implements GetxService {
   late TabController tabController;
   late TabController postInfoTabController;
@@ -127,6 +127,7 @@ class HomeController extends GetxController
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 4, vsync: this);
+    postInfoTabController = TabController(length: 2, vsync: this);
     getNewsFeedListingRequest();
     addListenerToNewsFeedScrolling();
     addListenerToComparePoliticiansScrolling();
