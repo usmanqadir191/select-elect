@@ -66,13 +66,13 @@ class InvitedFollowersTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    AppTexts.members,
+                    AppTexts.followers,
                     style: AppTextStyle.headingH6,
                   ),
                   ListView.builder(
                     itemCount: eventController.searchedInvitedFollowers.length,
                     shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
+                    physics: const ScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       return InkWell(

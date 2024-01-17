@@ -332,6 +332,8 @@ class UserController extends GetxController
     userLocalModel.value.lastName = userModel.value.lastName;
     userLocalModel.value.userId = userModel.value.id;
     userLocalModel.value.address = userModel.value.address;
+    userLocalModel.value.addressController =
+        TextEditingController(text: userModel.value.address ?? "");
     userLocalModel.value.about = userModel.value.about;
     userLocalModel.value.gender = userModel.value.gender;
     userLocalModel.value.dob = userModel.value.dob;
