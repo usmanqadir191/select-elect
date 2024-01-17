@@ -30,7 +30,16 @@ class ProductsListing extends StatelessWidget {
         return Scaffold(
             backgroundColor: fromRoute == true ? AppColors.background : null,
             appBar: fromRoute == true
-                ? customAppBar(title: AppTexts.products, centerTitle: false)
+                ? customAppBar(title: AppTexts.products, centerTitle: false, actions: [
+                    CommonIconButton(
+                      svg: AppAssets.search,
+                      onTap: () {
+                        businessController.getAllCategoryApi();
+                        Get.toNamed(routeProductSearch);
+                      },
+                      showBorder: false,
+                    ),
+                  ])
                 : null,
             body: Stack(
               children: [

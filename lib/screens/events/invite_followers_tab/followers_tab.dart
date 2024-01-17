@@ -121,16 +121,16 @@ class FollowersListingTab extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 30.h),
                       child: NoDataFound(
-                          title: AppTexts.noMemberFoundTitle,
+                          title: AppTexts.noFollowerFound,
                           titleSize: 14.sp,
-                          subTitle: AppTexts.youDontHaveAnyMember),
+                          subTitle: AppTexts.youDoNotHaveAnyFollower),
                     ),
                   )
                 else
                   ListView.builder(
                     itemCount: eventController.followers?.length ?? 0,
                     shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
+                    physics: const ScrollPhysics(),
                     padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       if (eventController.followersSearchController.text.isEmpty ||

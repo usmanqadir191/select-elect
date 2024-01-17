@@ -856,6 +856,8 @@ class AppTexts {
   static const nonPartisan = "Non-Partisan";
   static const noPostFound = "No posts found";
   static const noPostFoundOnThisIssue = "Click on plus icon to add post on this issue";
+  static const noFollowerFound = "Click on plus icon to add post on this issue";
+  static const youDoNotHaveAnyFollower = "You don't have any follower";
 
   static const noDataAvailableToExplore = "No events are available to explore";
   static const noIssueFoundAgainstYourSearch = "No issues found against your search";
