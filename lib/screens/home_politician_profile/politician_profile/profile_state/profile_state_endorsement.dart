@@ -60,28 +60,18 @@ class ProfileStateEndorsement extends StatelessWidget {
                             ? statesController.endorsedScrollController
                             : statesController.endorsementsScrollController,
                         itemCount: (title?.toLowerCase().contains("endorsed") ?? false)
-                            ? (statesController
-                                    .statisticsData.last.endorsedListing?.length ??
-                                0)
-                            : (statesController
-                                    .statisticsData.last.endorsements?.length ??
-                                0),
+                            ? (statesController.statisticsData.last.endorsedListing?.length ?? 0)
+                            : (statesController.statisticsData.last.endorsements?.length ?? 0),
                         shrinkWrap: false,
                         itemBuilder: (context, index) {
                           return Container(
                               width: double.infinity,
                               margin: EdgeInsets.only(bottom: 16.h),
                               child: EndorsementTile(
-                                date: statesController
-                                    .statisticsData
-                                    .last
-                                    .endorsements?[index]
-                                    .endorsedTo
-                                    ?.first
-                                    .pivot
-                                    ?.createdAt,
-                                imagePath: statesController.statisticsData.last
-                                    .endorsements?[index].page?.profileImage,
+                                date: statesController.statisticsData.last.endorsements?[index]
+                                    .endorsedTo?.first.pivot?.createdAt,
+                                imagePath: statesController
+                                    .statisticsData.last.endorsements?[index].profileImage,
                                 title:
                                     "${statesController.statisticsData.last.endorsements?[index].firstName ?? ""} ${statesController.statisticsData.last.endorsements?[index].lastName ?? ""}",
                                 comment:

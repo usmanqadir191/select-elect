@@ -87,14 +87,6 @@ class ProductDetailsScreen extends StatelessWidget {
             showBackButton: true,
             centerTitle: false,
             actions: [
-              CommonIconButton(
-                svg: AppAssets.search,
-                onTap: () {
-                  vendorController.getAllCategoryApi();
-                  Get.toNamed(routeProductSearch);
-                },
-                showBorder: false,
-              ),
               CommonPopUpMenuButton(
                 items: fromProfile == true
                     ? [
