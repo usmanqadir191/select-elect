@@ -51,6 +51,7 @@ class UpcomingMeeting extends StatelessWidget {
                               .toString());
                     } else {
                       meetingController.pastMeetings = null;
+                      meetingController.upComingMeetings = null;
                       meetingController.update();
                       await meetingController.getUserInvitedMeetingsListing();
                     }

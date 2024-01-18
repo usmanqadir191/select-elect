@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -63,6 +65,8 @@ class UserMedia extends StatelessWidget {
                         Get.find<MediaPreviewController>().goToPostDetailsScreen(
                             profileViewController.userProfileDetailsList[profileIndex]
                                 .mediaListing![index].mediaableId!);
+
+                        log("id-->${profileViewController.userProfileDetailsList[profileIndex].mediaListing![index].mediaableId}");
                       },
                       path: profileViewController
                           .userProfileDetailsList[profileIndex].mediaListing![index].mediaPath,
