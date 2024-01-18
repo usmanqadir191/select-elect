@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -485,7 +486,10 @@ class MeetingController extends GetxController {
   ///
   Future<GeneralResponseModel?> createNewMeetingApi() async {
     Util.showLoading(AppTexts.pleaseWait);
-
+    if (localCreateMeetingModel.value.deletedMedia?.isNotEmpty ?? false) {
+      await Get.find<CommonApiController>()
+          .deleteMediaRequestFunction(localCreateMeetingModel.value.deletedMedia ?? []);
+    }
     GeneralResponseModel? generalResponseModel = await MeetingRepository().createMeetingRepo(
         localCreateMeetingModel.value,
         "${Get.find<PartyController>().myPartyDetails?.page?.user?.id} ");
