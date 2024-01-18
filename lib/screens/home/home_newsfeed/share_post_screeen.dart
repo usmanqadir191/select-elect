@@ -138,7 +138,7 @@ class SharePostScreen extends StatelessWidget {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          "${post.user!.firstName!} ${post.user?.lastName ?? ""}",
+                                          returnNameForPost(post.user),
                                           style: AppTextStyle.bodySmallBold,
                                         ),
                                         Row(

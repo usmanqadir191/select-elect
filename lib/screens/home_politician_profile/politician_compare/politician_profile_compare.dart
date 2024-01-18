@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -11,10 +12,10 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/compare_politician_shimmer.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_compare_drawer.dart';
@@ -32,9 +33,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
         key: _scaffoldKey,
         backgroundColor: AppColors.background,
         endDrawer: Drawer(
-            backgroundColor: Colors.white,
-            width: 318.w,
-            child: const PoliticianCompareDrawer()),
+            backgroundColor: Colors.white, width: 318.w, child: const PoliticianCompareDrawer()),
         appBar: customAppBar(
           showBackButton: true,
           onLeadingTap: () {
@@ -43,9 +42,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
             homeController.compareList.clear();
             homeController.update();
           },
-          title: homeController.isCompareSearchOpen.isFalse
-              ? AppTexts.compare
-              : null,
+          title: homeController.isCompareSearchOpen.isFalse ? AppTexts.compare : null,
           titleWidget: homeController.isCompareSearchOpen.isTrue
               ? CommonTextFieldNewWithLabel(
                   outerLabelText: "",
@@ -61,42 +58,44 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                     homeController.isCompareSearchOpen.value = false;
                     homeController.update();
                   },
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
                   fillColor: AppColors.generalBG1,
                   onSaved: (value) {},
                   validator: (value) {
                     return null;
+                  },
+                  onChanged: (value) {
+                    homeController.localCompareFilters.searchKeyword = value;
+                    EasyDebounce.debounce(
+                        'my-debounce', // <-- An ID for this particular debouncer
+                        const Duration(seconds: 1), // <-- The debounce duration
+                        () => homeController.getPoliticiansToCompare(
+                            homeController.localCompareFilters) // <-- The target method
+                        );
                   },
                 )
               : null,
           centerTitle: false,
           actions: homeController.isCompareSearchOpen.isFalse
               ? [
-                  GestureDetector(
+                  CommonIconButton(
                     onTap: () {
                       homeController.isCompareSearchOpen.toggle();
                       homeController.update();
                       log(homeController.isCompareSearchOpen.toString());
                     },
-                    child: SvgPicture.asset(
-                      AppAssets.search,
-                    ),
+                    showBorder: false,
+                    padding: EdgeInsets.symmetric(horizontal: 6.w),
+                    svg: AppAssets.search,
                   ),
-                  WidgetSpacer(
-                    width: 8.w,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      _scaffoldKey.currentState!.openEndDrawer();
-                    },
-                    child: SvgPicture.asset(
-                      AppAssets.filterSvg,
-                    ),
-                  ),
-                  WidgetSpacer(
-                    width: 16.w,
-                  ),
+                  CommonIconButton(
+                      onTap: () {
+                        _scaffoldKey.currentState!.openEndDrawer();
+                      },
+                      iconSize: 28.w,
+                      padding: EdgeInsets.symmetric(horizontal: 9.w),
+                      svg: AppAssets.filterSvg,
+                      showBorder: false),
                 ]
               : null,
         ),
@@ -105,8 +104,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
             children: [
               if (homeController.comparePoliticiansListing == null)
                 const PoliticianCompareListingShimmer(length: 6)
-              else if (homeController.comparePoliticiansListing?.isEmpty ??
-                  true)
+              else if (homeController.comparePoliticiansListing?.isEmpty ?? true)
                 Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 30.h),
@@ -119,13 +117,10 @@ class HomePoliticianProfileCompare extends StatelessWidget {
               else
                 Expanded(
                   child: GridView.builder(
-                      controller:
-                          homeController.comparePoliticiansScrollController,
-                      itemCount:
-                          homeController.comparePoliticiansListing?.length ?? 0,
+                      controller: homeController.comparePoliticiansScrollController,
+                      itemCount: homeController.comparePoliticiansListing?.length ?? 0,
                       physics: const ClampingScrollPhysics(),
-                      padding: EdgeInsets.only(
-                          bottom: 40.h, left: 16.w, right: 16.w),
+                      padding: EdgeInsets.only(bottom: 40.h, left: 16.w, right: 16.w),
                       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                         maxCrossAxisExtent: 240.w,
                         crossAxisSpacing: 16.h,
@@ -137,59 +132,40 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                homeController.updateCompareListFromPoliticians(
-                                    Candidates(
-                                  userId: homeController
-                                      .comparePoliticiansListing![index].id,
-                                  politicianDetail: homeController
-                                      .comparePoliticiansListing![index],
+                                homeController.updateCompareListFromPoliticians(Candidates(
+                                  userId: homeController.comparePoliticiansListing![index].id,
+                                  politicianDetail:
+                                      homeController.comparePoliticiansListing![index],
                                 ));
                               },
                               child: CommonCandidateImage(
                                 image: homeController
-                                    .comparePoliticiansListing![index]
-                                    .page
-                                    ?.profileImage,
+                                    .comparePoliticiansListing![index].page?.profileImage,
                                 index: index,
                                 name: homeController
-                                        .comparePoliticiansListing![index]
-                                        .page
-                                        ?.displayName ??
+                                        .comparePoliticiansListing![index].page?.displayName ??
                                     "",
-                                errorImage: splitFullNameToFirstAndLastName(
-                                    homeController
-                                            .comparePoliticiansListing![index]
-                                            .page
-                                            ?.displayName ??
-                                        ""),
+                                errorImage: splitFullNameToFirstAndLastName(homeController
+                                        .comparePoliticiansListing![index].page?.displayName ??
+                                    ""),
                               ),
                             ),
                             Align(
                                 alignment: Alignment.topRight,
                                 child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 16.h, horizontal: 16.w),
+                                  padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                                   child: GestureDetector(
                                     onTap: () {
-                                      homeController
-                                          .updateCompareListFromPoliticians(
-                                              Candidates(
-                                        userId: homeController
-                                            .comparePoliticiansListing![index]
-                                            .id,
-                                        politicianDetail: homeController
-                                            .comparePoliticiansListing![index],
+                                      homeController.updateCompareListFromPoliticians(Candidates(
+                                        userId: homeController.comparePoliticiansListing![index].id,
+                                        politicianDetail:
+                                            homeController.comparePoliticiansListing![index],
                                       ));
                                     },
-                                    child: SvgPicture.asset(homeController
-                                            .compareList
+                                    child: SvgPicture.asset(homeController.compareList
                                             .where((politician) =>
-                                                politician
-                                                    .politicianDetail?.id ==
-                                                homeController
-                                                    .comparePoliticiansListing![
-                                                        index]
-                                                    .id)
+                                                politician.politicianDetail?.id ==
+                                                homeController.comparePoliticiansListing![index].id)
                                             .toList()
                                             .isNotEmpty
                                         ? AppAssets.checkedRadio
@@ -206,8 +182,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
         bottomNavigationBar: homeController.compareList.isNotEmpty
             ? Container(
                 height: 124.h,
-                decoration:
-                    BoxDecoration(color: AppColors.background, boxShadow: [
+                decoration: BoxDecoration(color: AppColors.background, boxShadow: [
                   BoxShadow(
                     color: AppColors.primary.withOpacity(0.16),
                     blurRadius: 24,
@@ -221,24 +196,22 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                 child: Column(
                   children: [
                     Padding(
-                      padding:
-                          EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 12.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Expanded(
                             flex: 5,
                             child: Text(
-                              homeController.compareList.first.politicianDetail!
-                                      .page?.displayName ??
+                              homeController
+                                      .compareList.first.politicianDetail!.page?.displayName ??
                                   "",
                               style: AppTextStyle.bodySmallRegular,
                               textAlign: TextAlign.center,
                             ),
                           ),
                           Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
                             child: Text(
                               AppTexts.vs,
                               style: AppTextStyle.bodySmallRegular,
@@ -250,11 +223,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                             child: Text(
                               homeController.compareList.length > 1
                                   ? homeController
-                                          .compareList
-                                          .last
-                                          .politicianDetail
-                                          ?.page
-                                          ?.displayName ??
+                                          .compareList.last.politicianDetail?.page?.displayName ??
                                       ""
                                   : "",
                               style: AppTextStyle.bodySmallRegular,
@@ -272,16 +241,12 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                             : homeController.compareList.length == 2
                                 ? AppTexts.compare
                                 : AppTexts.selectOneMorePerson,
-                        isActive: homeController.compareList.length == 2
-                            ? true
-                            : false,
+                        isActive: homeController.compareList.length == 2 ? true : false,
                         onTap: () {
                           if (homeController.compareList.length == 2) {
                             homeController.compareTwoCandidates([
-                              homeController
-                                  .compareList.first.politicianDetail!.id!,
-                              homeController
-                                  .compareList.last.politicianDetail!.id!
+                              homeController.compareList.first.politicianDetail!.id!,
+                              homeController.compareList.last.politicianDetail!.id!
                             ]);
                           }
                         },

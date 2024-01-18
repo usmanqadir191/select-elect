@@ -16,11 +16,8 @@ class UserMedia extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<MediaPreviewController>(builder: (mediaPreviewCon) {
-      return GetBuilder<ProfileViewController>(
-          builder: (profileViewController) {
-        if (profileViewController
-                .userProfileDetailsList[profileIndex].timelineListing ==
-            null) {
+      return GetBuilder<ProfileViewController>(builder: (profileViewController) {
+        if (profileViewController.userProfileDetailsList[profileIndex].timelineListing == null) {
           return const Column(
             children: [
               Expanded(
@@ -52,8 +49,7 @@ class UserMedia extends StatelessWidget {
               Expanded(
                 child: GridView.builder(
                   controller: profileViewController
-                      .userProfileDetailsList[profileIndex]
-                      .mediaScrollController,
+                      .userProfileDetailsList[profileIndex].mediaScrollController,
                   physics: const ClampingScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                       mainAxisSpacing: 2.h,
@@ -64,42 +60,17 @@ class UserMedia extends StatelessWidget {
                     return ProfileMediaWidget(
                       onTap: () {
                         Get.put(MediaPreviewController());
-                        Get.find<MediaPreviewController>()
-                            .getPostDetailsRequest(profileViewController
-                                .userProfileDetailsList[profileIndex]
-                                .mediaListing![index]
-                                .mediaableId!);
-                        Get.toNamed(routeImagePostPreview)?.then((value) {
-                          if (Get.find<MediaPreviewController>()
-                              .postDetailsListing
-                              .isNotEmpty) {
-                            Get.find<MediaPreviewController>()
-                                .postDetailsListing
-                                .removeLast();
-                            if (Get.find<MediaPreviewController>()
-                                .postDetailsListing
-                                .isNotEmpty) {
-                              Get.find<MediaPreviewController>()
-                                      .globalTimelineModel =
-                                  Get.find<MediaPreviewController>()
-                                      .postDetailsListing
-                                      .last;
-                            }
-                          }
-                          Get.find<MediaPreviewController>().update();
-                        });
+                        Get.find<MediaPreviewController>().goToPostDetailsScreen(
+                            profileViewController.userProfileDetailsList[profileIndex]
+                                .mediaListing![index].mediaableId!);
                       },
                       path: profileViewController
-                          .userProfileDetailsList[profileIndex]
-                          .mediaListing![index]
-                          .mediaPath,
+                          .userProfileDetailsList[profileIndex].mediaListing![index].mediaPath,
                       isVideo: false,
                     );
                   },
                   itemCount: profileViewController
-                          .userProfileDetailsList[profileIndex]
-                          .mediaListing
-                          ?.length ??
+                          .userProfileDetailsList[profileIndex].mediaListing?.length ??
                       0,
                 ),
               ),

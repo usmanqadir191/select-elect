@@ -84,6 +84,9 @@ class EventsGoingStatusUpdateFunctions {
         eventController.eventsDetails.every((element) {
           if (element.eventDetails?.id == id) {
             element.eventDetails?.isGoing = status == 1 ? true : false;
+            element.eventDetails?.totalGoing = status == 1
+                ? (element.eventDetails?.totalGoing ?? 0) + 1
+                : (element.eventDetails?.totalGoing ?? 0) - 1;
           }
           return true;
         });

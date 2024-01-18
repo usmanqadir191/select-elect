@@ -71,7 +71,9 @@ class PoliticianProfile extends StatelessWidget {
                         politicianDetail:
                             politicianController.politicianDetailList.last.politicianDetailModel));
                     if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
-                      Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                      Get.find<HomeController>().getPoliticiansToCompare(
+                          Get.find<HomeController>().localCompareFilters,
+                          updatePage: false);
                     }
                     Get.toNamed(routeProfileCompare);
                   }),

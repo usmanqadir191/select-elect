@@ -125,7 +125,8 @@ class ExploreEventDetails extends StatelessWidget {
                     });
                   }
                   if (value == 3) {
-                    //TODO of edit event
+                    Get.find<EventController>().updateEventDataAssignmentFunction(
+                        eventController.eventsDetails.last.eventDetails!);
                   }
                 }),
         ]),
@@ -169,6 +170,10 @@ class ExploreEventDetails extends StatelessWidget {
                                             : 1);
                                   }
                                 : null,
+                            onEventEdit: () {
+                              Get.find<EventController>().updateEventDataAssignmentFunction(
+                                  eventController.eventsDetails.last.eventDetails!);
+                            },
                             endDate: eventController.eventsDetails.last.eventDetails?.endDate ??
                                 DateTime.now().toString(),
                             endTime: eventController.eventsDetails.last.eventDetails?.endTime ??

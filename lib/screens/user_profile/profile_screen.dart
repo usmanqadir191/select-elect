@@ -62,7 +62,9 @@ class ProfileScreen extends StatelessWidget {
                             Get.find<HomeController>().compareList.clear();
                             if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ??
                                 true) {
-                              Get.find<HomeController>().getPoliticiansToCompare(updatePage: false);
+                              Get.find<HomeController>().getPoliticiansToCompare(
+                                  Get.find<HomeController>().localCompareFilters,
+                                  updatePage: false);
                             }
                             Get.toNamed(routeProfileCompare);
                           },

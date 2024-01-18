@@ -100,8 +100,10 @@ class HomeNewsFeed extends StatelessWidget {
                         ),
                       )
                   ],
+                ),
+                WidgetSpacer(
+                  width: 10.w,
                 )
-
                 // AppBarActionButton(onTap: () {}, svg: AppAssets.chatIcon),
                 ///TODO for the time being we are hiding chat icon from home but in future it will be functional
               ],

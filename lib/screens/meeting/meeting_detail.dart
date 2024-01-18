@@ -22,41 +22,42 @@ class MeetingDetailScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: customAppBar(
-          centerTitle: false,
-          title: AppTexts.meetings,
-          actions: Get.find<MeetingController>().meetingDetails?.createdBy ==
-                  Get.find<UserController>().userModel.value.id
-              ? [
-                  CommonIconButton(
-                    onTap: () {
-                      //   Get.toNamed(routeCreateMeeting);
-                    },
-                    svg: AppAssets.addUserSvg,
-                    showBorder: false,
-                    iconColor: AppColors.generalPrimary,
-                    padding: EdgeInsets.symmetric(horizontal: 0.w),
-                  ),
-                  GetBuilder<MeetingController>(builder: (meetingController) {
-                    return CommonPopUpMenuButton(
-                      items: const [
-                        [
-                          AppTexts.deleteMeeting,
-                          AppAssets.delete,
-                        ],
-                      ],
-                      onSelected: (value) async {
-                        if (value == 0 &&
-                            meetingController.meetingDetails?.meetingId !=
-                                null) {
-                          // await shareIndent("Joseph R.Biden", "text");
-                          meetingController.deleteMeetingRequest(
-                              meetingController.meetingDetails!.id!);
-                        }
-                      },
-                    );
-                  }),
-                ]
-              : []),
+        centerTitle: false,
+        title: AppTexts.meetings,
+        // actions: Get.find<MeetingController>().meetingDetails?.createdBy == ///commenting invite and delete meeting for the time being
+        //         Get.find<UserController>().userModel.value.id
+        //     ? [
+        //         CommonIconButton(
+        //           onTap: () {
+        //             //   Get.toNamed(routeCreateMeeting);
+        //           },
+        //           svg: AppAssets.addUserSvg,
+        //           showBorder: false,
+        //           iconColor: AppColors.generalPrimary,
+        //           padding: EdgeInsets.symmetric(horizontal: 0.w),
+        //         ),
+        //         GetBuilder<MeetingController>(builder: (meetingController) {
+        //           return CommonPopUpMenuButton(
+        //             items: const [
+        //               [
+        //                 AppTexts.deleteMeeting,
+        //                 AppAssets.delete,
+        //               ],
+        //             ],
+        //             onSelected: (value) async {
+        //               if (value == 0 &&
+        //                   meetingController.meetingDetails?.meetingId !=
+        //                       null) {
+        //                 // await shareIndent("Joseph R.Biden", "text");
+        //                 meetingController.deleteMeetingRequest(
+        //                     meetingController.meetingDetails!.id!);
+        //               }
+        //             },
+        //           );
+        //         }),
+        //       ]
+        //     : []
+      ),
       body: DefaultTabController(
         length: 2,
         child: Column(

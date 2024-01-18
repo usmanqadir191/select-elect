@@ -54,6 +54,22 @@ class MediaPreviewController extends GetxController
     update();
   }
 
+  ///go to post details screen function
+  ///
+  goToPostDetailsScreen(int id) async {
+    await Get.find<MediaPreviewController>().getPostDetailsRequest(id);
+    Get.toNamed(routeImagePostPreview)?.then((value) {
+      if (Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+        Get.find<MediaPreviewController>().postDetailsListing.removeLast();
+        if (Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+          Get.find<MediaPreviewController>().globalTimelineModel =
+              Get.find<MediaPreviewController>().postDetailsListing.last;
+        }
+      }
+      Get.find<MediaPreviewController>().update();
+    });
+  }
+
   updateImageUrl(String url) {
     imageURL.value = url;
     update();
@@ -61,9 +77,8 @@ class MediaPreviewController extends GetxController
 
   ///update global timeline model
   ///
-  updateGlobalTimelineModel(GlobalTimelineModel timelinePost, TimelineTypeEnums timelineTypeEnums) {
-    globalTimelineModel = GlobalTimelineModel.fromJson(timelinePost.toJson());
-    postDetailsListing.add(GlobalTimelineModel.fromJson(timelinePost.toJson()));
+  updateGlobalTimelineModel(int id, TimelineTypeEnums timelineTypeEnums) async{
+   await getPostDetailsRequest(id);
     postDetailsListing.last.timelineTypeEnums = timelineTypeEnums;
     Get.toNamed(routeImagePostPreview)?.then((value) {
       Future.delayed(const Duration(seconds: 1), () {

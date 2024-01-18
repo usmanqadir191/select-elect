@@ -46,166 +46,170 @@ class FollowersListingTab extends StatelessWidget {
           WidgetSpacer(
             height: 16.h,
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                InkWell(
-                  onTap: () {
-                    eventController.selectAll.toggle();
-                    if (eventController.selectAll.isTrue) {
-                      eventController.invitedFollowers = [];
-                      if (eventController.followersSearchController.text.isEmpty) {
-                        eventController.invitedFollowers.addAll(eventController.followers ?? []);
-                      } else {
-                        eventController.invitedFollowers.addAll(eventController.followers
-                                ?.where((element) => (element.firstName!.toLowerCase().contains(
-                                        eventController.followersSearchController.text
-                                            .toLowerCase()
-                                            .trimRight()) ||
-                                    element.firstName!.toLowerCase().contains(eventController
-                                        .followersSearchController.text
-                                        .toLowerCase()
-                                        .trimRight())))
-                                .toList() ??
-                            []);
-                      }
-                    } else {
-                      if (eventController.followersSearchController.text.isEmpty) {
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  InkWell(
+                    onTap: () {
+                      eventController.selectAll.toggle();
+                      if (eventController.selectAll.isTrue) {
                         eventController.invitedFollowers = [];
+                        if (eventController.followersSearchController.text.isEmpty) {
+                          eventController.invitedFollowers.addAll(eventController.followers ?? []);
+                        } else {
+                          eventController.invitedFollowers.addAll(eventController.followers
+                                  ?.where((element) => (element.firstName!.toLowerCase().contains(
+                                          eventController.followersSearchController.text
+                                              .toLowerCase()
+                                              .trimRight()) ||
+                                      element.firstName!.toLowerCase().contains(eventController
+                                          .followersSearchController.text
+                                          .toLowerCase()
+                                          .trimRight())))
+                                  .toList() ??
+                              []);
+                        }
                       } else {
-                        eventController.invitedFollowers.removeWhere((element) => (element
-                                .firstName!
-                                .toLowerCase()
-                                .contains(eventController.followersSearchController.text
-                                    .toLowerCase()
-                                    .trimRight()) ||
-                            element.firstName!.toLowerCase().contains(eventController
-                                .followersSearchController.text
-                                .toLowerCase()
-                                .trimRight())));
-                      }
-                    }
-                    eventController.update();
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
-                    child: Row(
-                      children: [
-                        CommonRadioButton(selected: eventController.selectAll.value),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        Text(
-                          AppTexts.selectAll,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
-                Text(
-                  AppTexts.followers,
-                  style: AppTextStyle.headingH6,
-                ),
-                if (eventController.followers == null)
-                  const ListViewShimmer(
-                    totalItems: 4,
-                  )
-                else if (eventController.followers?.isEmpty ?? true)
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 30.h),
-                      child: NoDataFound(
-                          title: AppTexts.noFollowerFound,
-                          titleSize: 14.sp,
-                          subTitle: AppTexts.youDoNotHaveAnyFollower),
-                    ),
-                  )
-                else
-                  ListView.builder(
-                    itemCount: eventController.followers?.length ?? 0,
-                    shrinkWrap: true,
-                    physics: const ScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (context, index) {
-                      if (eventController.followersSearchController.text.isEmpty ||
-                          (eventController.followers![index].firstName!.toLowerCase().contains(
-                                  eventController.followersSearchController.text
+                        if (eventController.followersSearchController.text.isEmpty) {
+                          eventController.invitedFollowers = [];
+                        } else {
+                          eventController.invitedFollowers.removeWhere((element) => (element
+                                  .firstName!
+                                  .toLowerCase()
+                                  .contains(eventController.followersSearchController.text
                                       .toLowerCase()
                                       .trimRight()) ||
-                              eventController.followers![index].lastName!.toLowerCase().contains(
-                                  eventController.followersSearchController.text
-                                      .toLowerCase()
-                                      .trimRight()))) {
-                        return InkWell(
-                          onTap: () {
-                            if (eventController.invitedFollowers
-                                .contains(eventController.followers![index])) {
-                              eventController.invitedFollowers
-                                  .remove(eventController.followers![index]);
-                              eventController.selectAll.value = false;
-                            } else {
-                              eventController.invitedFollowers
-                                  .add(eventController.followers![index]);
-                            }
-                            eventController.update();
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            child: Row(
-                              children: [
-                                CommonRadioButton(
-                                    selected: eventController.invitedFollowers
-                                            .contains(eventController.followers![index])
-                                        ? true
-                                        : false),
-                                WidgetSpacer(
-                                  width: 16.w,
-                                ),
-                                ClipOval(
-                                  child: CommonCacheNetworkLetter(
-                                    imgUrl: addBaseUrlToImagePath(
-                                        "${eventController.followers?[index].profileImage}"),
-                                    width: 40.h,
-                                    height: 40.h,
-                                    errorImg: splitFullNameToFirstAndLastName(
-                                        "${eventController.followers?[index].firstName ?? eventController.followers?[index].email}"),
-                                    isPending: false,
-                                  ),
-                                ),
-                                WidgetSpacer(
-                                  width: 16.w,
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "${eventController.followers?[index].firstName != null && eventController.followers![index].firstName!.isNotEmpty ? ("${eventController.followers![index].firstName} ${eventController.followers![index].lastName}") : eventController.followers?[index].email}",
-                                      style: AppTextStyle.bodySmallRegular,
-                                    ),
-                                    if (eventController.followers?[index].address != null)
-                                      Text(
-                                        eventController.followers?[index].address ?? "",
-                                        style: AppTextStyle.bodySmallRegular
-                                            .copyWith(color: AppColors.generalSecondary),
-                                      ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        );
-                      } else {
-                        return const SizedBox();
+                              element.firstName!.toLowerCase().contains(eventController
+                                  .followersSearchController.text
+                                  .toLowerCase()
+                                  .trimRight())));
+                        }
                       }
+                      eventController.update();
                     },
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 8.h, bottom: 4.h),
+                      child: Row(
+                        children: [
+                          CommonRadioButton(selected: eventController.selectAll.value),
+                          WidgetSpacer(
+                            width: 8.w,
+                          ),
+                          Text(
+                            AppTexts.selectAll,
+                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-              ],
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  Text(
+                    AppTexts.followers,
+                    style: AppTextStyle.headingH6,
+                  ),
+                  if (eventController.followers == null)
+                    const ListViewShimmer(
+                      totalItems: 4,
+                    )
+                  else if (eventController.followers?.isEmpty ?? true)
+                    Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 30.h),
+                        child: NoDataFound(
+                            title: AppTexts.noFollowerFound,
+                            titleSize: 14.sp,
+                            subTitle: AppTexts.youDoNotHaveAnyFollower),
+                      ),
+                    )
+                  else
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: eventController.followers?.length ?? 0,
+                        physics: const ScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          if (eventController.followersSearchController.text.isEmpty ||
+                              (eventController.followers![index].firstName!.toLowerCase().contains(
+                                      eventController.followersSearchController.text
+                                          .toLowerCase()
+                                          .trimRight()) ||
+                                  eventController.followers![index].lastName!
+                                      .toLowerCase()
+                                      .contains(eventController.followersSearchController.text
+                                          .toLowerCase()
+                                          .trimRight()))) {
+                            return InkWell(
+                              onTap: () {
+                                if (eventController.invitedFollowers
+                                    .contains(eventController.followers![index])) {
+                                  eventController.invitedFollowers
+                                      .remove(eventController.followers![index]);
+                                  eventController.selectAll.value = false;
+                                } else {
+                                  eventController.invitedFollowers
+                                      .add(eventController.followers![index]);
+                                }
+                                eventController.update();
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(vertical: 12.h),
+                                child: Row(
+                                  children: [
+                                    CommonRadioButton(
+                                        selected: eventController.invitedFollowers
+                                                .contains(eventController.followers![index])
+                                            ? true
+                                            : false),
+                                    WidgetSpacer(
+                                      width: 16.w,
+                                    ),
+                                    ClipOval(
+                                      child: CommonCacheNetworkLetter(
+                                        imgUrl: addBaseUrlToImagePath(
+                                            "${eventController.followers?[index].profileImage}"),
+                                        width: 40.h,
+                                        height: 40.h,
+                                        errorImg: splitFullNameToFirstAndLastName(
+                                            "${eventController.followers?[index].firstName ?? eventController.followers?[index].email}"),
+                                        isPending: false,
+                                      ),
+                                    ),
+                                    WidgetSpacer(
+                                      width: 16.w,
+                                    ),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          "${eventController.followers?[index].firstName != null && eventController.followers![index].firstName!.isNotEmpty ? ("${eventController.followers![index].firstName} ${eventController.followers![index].lastName}") : eventController.followers?[index].email}",
+                                          style: AppTextStyle.bodySmallRegular,
+                                        ),
+                                        if (eventController.followers?[index].address != null)
+                                          Text(
+                                            eventController.followers?[index].address ?? "",
+                                            style: AppTextStyle.bodySmallRegular
+                                                .copyWith(color: AppColors.generalSecondary),
+                                          ),
+                                      ],
+                                    )
+                                  ],
+                                ),
+                              ),
+                            );
+                          } else {
+                            return const SizedBox();
+                          }
+                        },
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ],

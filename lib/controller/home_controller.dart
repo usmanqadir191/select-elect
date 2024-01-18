@@ -40,6 +40,7 @@ import 'package:select_elect/model/local/add_politician/political_exp_model.dart
 import 'package:select_elect/model/local/ballot_result_model.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/create_post_model.dart';
+import 'package:select_elect/model/local/local_compare_filters_model.dart';
 import 'package:select_elect/model/local/local_poll_option.dart';
 import 'package:select_elect/model/local/local_post_media.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
@@ -81,6 +82,8 @@ class HomeController extends GetxController
   final pageController = PageController(
     initialPage: 0,
   );
+
+  LocalCompareFiltersModel localCompareFilters = LocalCompareFiltersModel();
 
   RxBool isSeeMore = false.obs;
   RxBool isSocialOpen = true.obs;
@@ -319,7 +322,7 @@ class HomeController extends GetxController
       if (comparePoliticiansScrollController.position.maxScrollExtent ==
           comparePoliticiansScrollController.position.pixels) {
         if (comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
-          getPoliticiansToCompare(updatePage: true);
+          getPoliticiansToCompare(localCompareFilters, updatePage: true);
         }
       }
     });
@@ -1520,7 +1523,7 @@ class HomeController extends GetxController
 
   ///get politicians listing to compare
   ///
-  getPoliticiansToCompare({bool updatePage = false}) async {
+  getPoliticiansToCompare(LocalCompareFiltersModel filters, {bool updatePage = false}) async {
     try {
       if (updatePage == true &&
           comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
@@ -1530,6 +1533,7 @@ class HomeController extends GetxController
           queryParams: ApiHelper.getQueryParamsWithCustomPage(
         comparePoliticiansPagination.currentPage!,
         perPage: 10,
+        politicianFilters: filters,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {

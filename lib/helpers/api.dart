@@ -11,6 +11,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/local/local_compare_filters_model.dart';
 import 'package:select_elect/utils/util.dart';
 
 class ApiHelper {
@@ -563,7 +564,7 @@ class ApiHelper {
       params.addAll({"type": type ?? "User"});
     }
 
-    if (actionType != null) {
+    if (actionType != null && isShare == false) {
       params.addAll({"action_type": actionType});
     }
     if (isShare == false) {
@@ -869,7 +870,8 @@ class ApiHelper {
       String? partyAffiliationId,
       int? isPublic,
       int? unread,
-      int? isPrivate}) {
+      int? isPrivate,
+      LocalCompareFiltersModel? politicianFilters}) {
     Map<String, String> params = {};
     params.addAll(defaultQueryParams);
     params.update("page", (value) => pageNumber.toString());
@@ -884,6 +886,20 @@ class ApiHelper {
     }
     if (unread != null) {
       params.addAll({"unread": unread.toString()});
+    }
+    if (politicianFilters != null) {
+      if (politicianFilters.searchKeyword?.isNotEmpty ?? false) {
+        params.addAll({"searchKeyword": politicianFilters.searchKeyword!});
+      }
+      if (politicianFilters.stateId != null) {
+        params.addAll({"state_id": politicianFilters.stateId.toString()});
+      }
+      if (politicianFilters.positionId != null) {
+        params.addAll({"position_id": politicianFilters.positionId.toString()});
+      }
+      if (politicianFilters.partyId != null) {
+        params.addAll({"party_id": politicianFilters.partyId.toString()});
+      }
     }
     return params;
   }

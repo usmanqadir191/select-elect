@@ -421,6 +421,7 @@ class MeetingController extends GetxController {
         pastMeetings!.insert(index, GlobalMeetingModel.fromJson(response.data));
       }
     }
+    getMeetingDetails(GlobalMeetingModel.fromJson(response.data).id!);
     update();
     Get.back();
     Get.back();

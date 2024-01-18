@@ -485,6 +485,7 @@ class EventController extends GetxController {
           eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
         } else {
           updateEventReflectionOnEventsListing(eventData.id!, generalResponseModel);
+          updateEventReflectionOnEventsDetails(eventData.id!, generalResponseModel);
         }
         Util.dismiss();
         update();

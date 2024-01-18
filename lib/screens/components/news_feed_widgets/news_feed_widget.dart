@@ -282,7 +282,7 @@ class NewsFeedWidget extends StatelessWidget {
                                   if (showPostStates!) {
                                     Get.put(MediaPreviewController());
                                     Get.find<MediaPreviewController>().updateGlobalTimelineModel(
-                                        globalTimelineModel!, timelineTypeEnum);
+                                        globalTimelineModel!.id!, timelineTypeEnum);
                                     Get.find<MediaPreviewController>().update();
                                   }
                                 },

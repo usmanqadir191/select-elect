@@ -128,7 +128,7 @@ class EventDetailTab extends StatelessWidget {
             style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
           ),
           Text(
-            eventController.eventsDetails.last.eventDetails!.level!.name ?? "",
+            eventController.eventsDetails.last.eventDetails!.level?.name ?? "",
             style: AppTextStyle.bodyNormalRegular,
           ),
           WidgetSpacer(
