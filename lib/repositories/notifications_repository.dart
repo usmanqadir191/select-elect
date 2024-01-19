@@ -10,6 +10,7 @@ class NotificationsRepository extends ApiHelper {
   ///
   Future<GeneralResponseModel?>? getNotificationsListingRepo({Map<String, String>? params}) async {
     try {
+      log("param-->${params.toString()}");
       dynamic resultData = await super.get(
           "notificationsListing",
           super.getApiUrls()[notificationsListing]!.replace(queryParameters: params),

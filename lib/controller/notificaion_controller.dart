@@ -84,17 +84,24 @@ class NotificationController extends GetxController implements GetxService {
 
   ///get notifications listing api function
   ///
-  getNotificationsListingRequest({bool updatePage = false, int? unread, int? currentPage}) async {
+  getNotificationsListingRequest(
+      {bool updatePage = false,
+      int? unread,
+      int? currentPage,
+      int? entityId,
+      String? entityName}) async {
     try {
       if (updatePage == true) {
         notificationsPagination.currentPage = notificationsPagination.currentPage! + 1;
       }
       GeneralResponseModel? generalResponseModel =
           await NotificationsRepository().getNotificationsListingRepo(
-              params: ApiHelper.getQueryParamsWithCustomPage(
+              params: ApiHelper.queryParamForNotification(
         currentPage ?? notificationsPagination.currentPage!,
         perPage: 15,
         unread: unread,
+        entityId: entityId,
+        entityName: entityName,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (notificationsPagination.currentPage != 1) {

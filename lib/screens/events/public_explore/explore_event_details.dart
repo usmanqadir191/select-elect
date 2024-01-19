@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -106,7 +105,9 @@ class ExploreEventDetails extends StatelessWidget {
                         eventController.eventsDetails.last.eventDetails!.page!.user!.id!;
                     Get.find<CommonApiController>().localReportModel?.reportableType =
                         ReportTypeEnums.Event.name;
-
+                    Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+                        eventController.eventsDetails.last.eventDetails!.title;
+                    Get.find<CommonApiController>().update();
                     Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
                   } else if (value == 2 &&
                       eventController.eventsDetails.last.eventDetails!.eventHost?.id ==

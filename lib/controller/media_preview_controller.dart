@@ -77,8 +77,8 @@ class MediaPreviewController extends GetxController
 
   ///update global timeline model
   ///
-  updateGlobalTimelineModel(int id, TimelineTypeEnums timelineTypeEnums) async{
-   await getPostDetailsRequest(id);
+  updateGlobalTimelineModel(int id, TimelineTypeEnums timelineTypeEnums) async {
+    await getPostDetailsRequest(id);
     postDetailsListing.last.timelineTypeEnums = timelineTypeEnums;
     Get.toNamed(routeImagePostPreview)?.then((value) {
       Future.delayed(const Duration(seconds: 1), () {
