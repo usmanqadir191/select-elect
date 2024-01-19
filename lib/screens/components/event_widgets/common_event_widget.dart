@@ -74,7 +74,7 @@ class CommonEventWidget extends StatelessWidget {
               child: CustomCachedNetworkImage(
                 imgUrl: addBaseUrlToImagePath(imageUrl),
                 height: eventImageHeight ?? 180.h,
-                width: eventImageWidth ?? 333.w,
+                width: eventImageWidth ?? Get.width - 32.w,
                 // errorImg: splitFullNameToFirstAndLastName(eventTitle),
                 boxFit: BoxFit.cover,
                 borderRadius: kBorderRadius8,
@@ -84,7 +84,7 @@ class CommonEventWidget extends StatelessWidget {
                 ),
                 errorImage: Container(
                   height: eventImageHeight ?? 180.h,
-                  width: eventImageWidth ?? 333.w,
+                  width: eventImageWidth ?? Get.width - 32.w,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(color: AppColors.secondary100),
                   child: Text(

@@ -863,6 +863,29 @@ class ApiHelper {
     return params;
   }
 
+  static queryParamForNotification(
+    int? page, {
+    int? unread,
+    int? perPage = 12,
+    int? entityId,
+    String? entityName,
+  }) {
+    Map<String, String> params = {};
+    params.addAll({"page": page.toString()});
+    params.addAll({"perPage": perPage.toString()});
+
+    if (unread != null) {
+      params.addAll({"unread": unread.toString()});
+    }
+    if (entityId != null) {
+      params.addAll({"entity_id": entityId.toString()});
+    }
+    if (entityName != null && entityName.isNotEmpty) {
+      params.addAll({"entity_name": entityName});
+    }
+    return params;
+  }
+
   static getQueryParamsWithCustomPage(int pageNumber,
       {int? perPage = 12,
       String? sortingOrder = "Desc",

@@ -40,12 +40,14 @@ class PastMeetings extends StatelessWidget {
                 refreshOnTap: () async {
                   if (isPrivate == true) {
                     meetingController.pastMeetings = null;
+                    meetingController.upComingMeetings = null;
                     meetingController.update();
                     await meetingController.getMeetingListApi(
                         userId:
                             Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString());
                   } else {
                     meetingController.pastMeetings = null;
+                    meetingController.upComingMeetings = null;
                     meetingController.update();
                     await meetingController.getUserInvitedMeetingsListing();
                   }

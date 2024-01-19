@@ -9,7 +9,6 @@ import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/model/global/global_issue_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';

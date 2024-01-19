@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,23 +20,32 @@ class InviteFollowersToEvent extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: customAppBar(title: AppTexts.addInvites, centerTitle: false, actions: [
-        GetBuilder<EventController>(builder: (eventController) {
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-            child: MainButton(
-                onTap: () async {
-                  eventController.addMembersToEvent(
-                      eventController.eventsDetails.last.eventDetails!.id!,
-                      eventController.invitedFollowers.map((e) => e.id!).toList());
-                },
-                padding: EdgeInsets.only(bottom: 3.h, left: 12.w, right: 12.w),
-                textColor: AppColors.white,
-                isActive: eventController.invitedFollowers.isNotEmpty,
-                title: AppTexts.sendInvite),
-          );
-        }),
-      ]),
+      appBar: customAppBar(
+          title: AppTexts.addInvites,
+          onLeadingTap: () {
+            Get.back();
+            Get.find<EventController>().invitedFollowers = [];
+            Get.find<EventController>().update();
+          },
+          centerTitle: false,
+          actions: [
+            GetBuilder<EventController>(builder: (eventController) {
+              log("${eventController.invitedFollowers}");
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                child: MainButton(
+                    onTap: () async {
+                      eventController.addMembersToEvent(
+                          eventController.eventsDetails.last.eventDetails!.id!,
+                          eventController.invitedFollowers.map((e) => e.id!).toList());
+                    },
+                    padding: EdgeInsets.only(bottom: 3.h, left: 12.w, right: 12.w),
+                    textColor: AppColors.white,
+                    isActive: eventController.invitedFollowers.isNotEmpty,
+                    title: AppTexts.sendInvite),
+              );
+            }),
+          ]),
       body: DefaultTabController(
         length: 2,
         child: Column(

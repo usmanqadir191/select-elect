@@ -2322,12 +2322,17 @@ class Util {
                                     : "",
                             radioButtonValue: userController.politicianList?[index].name ?? "",
                             onPressed: () {
+                              notificationController.notifications = null;
+                              notificationController.update();
+                              notificationController.getNotificationsListingRequest(
+                                updatePage: false,
+                                currentPage: 1,
+                                entityId: userController.politicianList?[index].id,
+                                entityName: PageTypeEnums.Politician.name,
+                              );
                               notificationController.updateSelectSortFilter(
                                   userController.politicianList?[index].name ?? "");
-
-                              // homeController.updateEndorseSelectedIndex(index);
-
-                              //log(homeController.selectedEndorseIndex.toString());
+                              Get.back();
                             },
                           ),
                         );
@@ -2349,12 +2354,17 @@ class Util {
                                     : "",
                             radioButtonValue: userController.partyList?[index].name ?? "",
                             onPressed: () {
+                              notificationController.notifications = null;
+                              notificationController.update();
+                              notificationController.getNotificationsListingRequest(
+                                updatePage: false,
+                                currentPage: 1,
+                                entityId: userController.partyList?[index].id,
+                                entityName: PageTypeEnums.Political_Party.name.replaceAll("_", " "),
+                              );
                               notificationController.updateSelectSortFilter(
                                   userController.partyList?[index].name ?? "");
-
-                              // homeController.updateEndorseSelectedIndex(index);
-
-                              //log(homeController.selectedEndorseIndex.toString());
+                              Get.back();
                             },
                           ),
                         );
@@ -2376,12 +2386,17 @@ class Util {
                                     : "",
                             radioButtonValue: userController.organizationList?[index].name ?? "",
                             onPressed: () {
+                              notificationController.notifications = null;
+                              notificationController.update();
+                              notificationController.getNotificationsListingRequest(
+                                updatePage: false,
+                                currentPage: 1,
+                                entityId: userController.organizationList?[index].id,
+                                entityName: PageTypeEnums.Organization.name,
+                              );
                               notificationController.updateSelectSortFilter(
                                   userController.organizationList?[index].name ?? "");
-
-                              // homeController.updateEndorseSelectedIndex(index);
-
-                              //log(homeController.selectedEndorseIndex.toString());
+                              Get.back();
                             },
                           ),
                         );
@@ -2403,12 +2418,17 @@ class Util {
                                     : "",
                             radioButtonValue: userController.businessList?[index].name ?? "",
                             onPressed: () {
+                              notificationController.notifications = null;
+                              notificationController.update();
+                              notificationController.getNotificationsListingRequest(
+                                updatePage: false,
+                                currentPage: 1,
+                                entityId: userController.businessList?[index].id,
+                                entityName: PageTypeEnums.Business.name,
+                              );
                               notificationController.updateSelectSortFilter(
                                   userController.businessList?[index].name ?? "");
-
-                              // homeController.updateEndorseSelectedIndex(index);
-
-                              //log(homeController.selectedEndorseIndex.toString());
+                              Get.back();
                             },
                           ),
                         );
@@ -2430,12 +2450,18 @@ class Util {
                                     : "",
                             radioButtonValue: userController.eventList?[index].name ?? "",
                             onPressed: () {
+                              notificationController.notifications = null;
+                              notificationController.update();
+                              notificationController.getNotificationsListingRequest(
+                                updatePage: false,
+                                currentPage: 1,
+                                entityId: userController.eventList?[index].id,
+                                entityName: PageTypeEnums.Event.name,
+                              );
                               notificationController.updateSelectSortFilter(
                                   userController.eventList?[index].name ?? "");
 
-                              // homeController.updateEndorseSelectedIndex(index);
-
-                              //log(homeController.selectedEndorseIndex.toString());
+                              Get.back();
                             },
                           ),
                         );
