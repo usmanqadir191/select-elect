@@ -1,9 +1,22 @@
 import 'package:get/get.dart';
+import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 
 class AddUpdateRemoveEventBannerImageFunctions {
+  ///added image update function on events
+  ///
+  ///
+  eventRemoveImageReflection(int id) {
+    removeImageReflectionOnEventsListingAndDetails(id);
+  }
+
+  eventAddedImageReflection(int id, GeneralResponseModel response) {
+    addedImageReflectionOnEventsListingAndDetails(id, response);
+    removeImageReflectionOnEventsSearch(id);
+  }
+
   ///added image update function on event details and events listing
   ///
   ///
@@ -62,6 +75,47 @@ class AddUpdateRemoveEventBannerImageFunctions {
         });
       }
       eventController.update();
+    }
+  }
+
+  ///remove image function on search events
+  ///
+  ///
+  removeImageReflectionOnEventsSearch(int id) {
+    if (Get.isRegistered<DiscoverSearchController>()) {
+      DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+
+      if (discoverSearchController.discoverSearchModel?.suggestedEvent?.isNotEmpty ?? false) {
+        discoverSearchController.discoverSearchModel?.suggestedEvent?.every((eventDetail) {
+          eventDetail.page?.bannerImage = null;
+          return true;
+        });
+      }
+      if (discoverSearchController.discoverMainModel?.suggestedEvent?.isNotEmpty ?? false) {
+        discoverSearchController.discoverMainModel?.suggestedEvent?.every((eventsData) {
+          if (eventsData.eventModel!.id == id) {
+            eventsData.page?.bannerImage = null;
+          }
+          return true;
+        });
+      }
+      discoverSearchController.update();
+    }
+  }
+
+  ///remove image function on events see all
+  ///
+  ///
+  removeImageReflectionOnEventsSeeAll(int id) {
+    if (Get.isRegistered<DiscoverSearchController>()) {
+      DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
+      if (discoverSearchController.suggestedEventsListing?.isNotEmpty ?? false) {
+        discoverSearchController.suggestedEventsListing?.every((eventDetail) {
+          eventDetail.page?.bannerImage = null;
+          return true;
+        });
+      }
+      discoverSearchController.update();
     }
   }
 }

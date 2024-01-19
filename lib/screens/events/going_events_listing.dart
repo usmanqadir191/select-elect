@@ -97,7 +97,7 @@ class GoingEventsListing extends StatelessWidget {
                             ///TODO of going on tap
                           },
                           onTap: () {
-                            eventsController.goToEventDetail(event.id!);
+                            eventsController.goToEventDetail(event.userId!, event.id!);
                           },
                         );
                       },

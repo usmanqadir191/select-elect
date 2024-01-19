@@ -172,10 +172,12 @@ class CommentContent extends StatelessWidget {
                         WidgetSpacer(
                           width: 4.w,
                         ),
-                        Text(
-                          AppTexts.commentIsHidden,
-                          style: AppTextStyle.bodyNormalRegular
-                              .copyWith(fontSize: 16.sp, color: AppColors.generalSecondary),
+                        Expanded(
+                          child: Text(
+                            AppTexts.commentIsHidden,
+                            style: AppTextStyle.bodyNormalRegular
+                                .copyWith(fontSize: 15.sp, color: AppColors.generalSecondary),
+                          ),
                         ),
                       ],
                     )

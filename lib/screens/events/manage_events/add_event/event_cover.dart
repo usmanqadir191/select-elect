@@ -111,6 +111,9 @@ class EventCoverPhoto extends StatelessWidget {
                                                 0,
                                                 1,
                                                 PageTypeEnums.Event);
+                                        eventController.updateStep(1);
+                                        eventController.clearAddNewLocalData();
+                                        Get.back();
                                       }
                                       Get.back();
                                       eventController.update();
@@ -125,7 +128,9 @@ class EventCoverPhoto extends StatelessWidget {
                                                     0,
                                                     1,
                                                     PageTypeEnums.Event);
+                                            eventController.clearAddNewLocalData();
                                             eventController.updateStep(1);
+                                            Get.back();
                                             Get.back();
                                           }
                                         }

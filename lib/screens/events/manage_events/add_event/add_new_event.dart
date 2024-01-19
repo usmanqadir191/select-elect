@@ -118,7 +118,7 @@ class AddNewEvent extends StatelessWidget {
                           textColor: AppColors.white,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                          title: eventController.localAddEvent.value.id != null &&
+                          title: eventController.localAddEvent.value.isUpdate == true &&
                                   eventController.currentStep.value != 1
                               ? AppTexts.update
                               : eventController.checkForAddNewEvent() ?? AppTexts.next),

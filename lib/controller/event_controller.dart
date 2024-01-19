@@ -67,6 +67,7 @@ class EventController extends GetxController {
   ///
   ///function to open the events board of any page or User
   goToEvents(int userId, {int isPublic = 1, bool? isPage = false}) {
+    userId = userId;
     eventsDataListing.add(EventsData(
         userId: userId,
         index: eventsDataListing.length,
@@ -114,23 +115,23 @@ class EventController extends GetxController {
 
   ///Function to open the event details
   ///
-  goToEventDetail(int eventId, {int isPublic = 1}) {
-    log("hiii");
-    log("-->event-->${eventsDetails.length}");
-
+  goToEventDetail(int userID, int eventId, {int isPublic = 1}) {
+    userId = userID;
     eventsDetails.add(EventDetailsScreenModel(
+        userId: userID,
         eventId: eventId,
         index: eventsDetails.length,
         timelinePagination: GlobalPaginationModel(),
         timelineScrollController: ScrollController()));
     update();
-    log("hiii");
-    log("-->event-->${eventsDetails.length}");
-
     Get.toNamed(routeExploreEventDetail, arguments: eventsDetails.length - 1)?.then((value) {
       Future.delayed(const Duration(milliseconds: 400), () {
         eventsDetails.removeLast();
+        if (eventsDetails.isNotEmpty) {
+          userId = eventsDetails.last.userId;
+        }
       });
+
       update();
     });
     getEventDetails(eventId, eventsDetails.length - 1, getRelatedData: true);
@@ -482,14 +483,15 @@ class EventController extends GetxController {
           clearAddNewLocalData();
           localAddEvent.value.id = generalResponseModel.data['id'];
           localAddEvent.value.isUpdate = false;
-          eventsDataListing.last.events!.add(GlobalEventModel.fromJson(generalResponseModel.data));
+          if (eventsDataListing.isNotEmpty) {
+            eventsDataListing.last.events!
+                .add(GlobalEventModel.fromJson(generalResponseModel.data));
+          }
         } else {
           updateEventReflectionOnEventsListing(eventData.id!, generalResponseModel);
           updateEventReflectionOnEventsDetails(eventData.id!, generalResponseModel);
         }
         Util.dismiss();
-        update();
-        eventsDataListing.last.events!.last.eventHost = Get.find<UserController>().userModel.value;
         update();
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&
@@ -703,6 +705,7 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
+        Get.back();
         Get.back();
         return true;
       } else if (generalResponseModel?.status?.success == false &&

@@ -202,7 +202,7 @@ class NewsFeedWidget extends StatelessWidget {
                                               fontSize: 12.sp, color: AppColors.generalSecondary),
                                         ),
                                       Text(
-                                        postTimeFormat(globalTimelineModel?.updatedAt ??
+                                        postTimeFormat(globalTimelineModel?.createdAt ??
                                             DateTime.now().toUtc().toString()),
                                         style: AppTextStyle.captionRegular.copyWith(
                                             fontSize: 12.sp, color: AppColors.generalSecondary),

@@ -17,6 +17,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class PartyDrawer extends StatelessWidget {
   final bool? isPrivate;
+
   const PartyDrawer({
     super.key,
     this.isPrivate,
@@ -63,14 +64,8 @@ class PartyDrawer extends StatelessWidget {
                                 Get.back();
                                 Get.find<AppConfigController>().getAllCategoryApi();
                                 Get.put(EventController());
-                                Get.find<EventController>().userId =
-                                    Get.find<PartyController>().partyDetail!.page!.user!.id!;
-                                Get.find<EventController>().getEventsListingRequest(
-                                    Get.find<EventController>().userId!,
-                                    updatePage: false,
-                                    isPublic: 0);
                                 Get.find<EventController>().goToEvents(
-                                    Get.find<EventController>().userId!,
+                                    Get.find<PartyController>().partyDetail!.page!.user!.id!,
                                     isPage: true,
                                     isPublic:
                                         Get.find<PartyController>().partyDetail?.page?.createdBy !=

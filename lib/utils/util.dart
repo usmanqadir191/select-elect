@@ -1526,8 +1526,9 @@ class Util {
                       commentModel.status == 1 ? AppTexts.hideComment : AppTexts.showComment,
                       onTap: () {
                     Get.back();
-                    Get.find<CommentsController>()
-                        .hideShowCommentRequest(commentModel.id!, commentModel.status == 1 ? 0 : 1);
+                    Get.find<CommentsController>().hideShowCommentRequest(
+                        commentModel.id!, commentModel.status == 1 ? 0 : 1,
+                        parentId: commentModel.parentId);
                   }),
               ],
             ),

@@ -187,3 +187,5 @@ enum ReportProblemEnum { title, description }
 enum ReportTypeEnums { Comment, Post, User, Event }
 
 enum IssueTypeEnums { general, custom, report }
+
+enum MeetingStatusEnums { manage, upcoming, past }

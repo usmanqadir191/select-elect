@@ -509,8 +509,8 @@ eventRoutingFromDynamicLinks(Map queryParams) {
   try {
     Get.put(EventController());
     EventController eventController = Get.find<EventController>();
-    eventController.goToEventDetail(int.parse(queryParams['id']),
-        isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
+    // eventController.goToEventDetail(int.parse(queryParams['id']), ///TODO of event details routing
+    //     isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
   } catch (e) {
     log("Exception in profile routing => ${e.toString()}");
   }

@@ -99,9 +99,9 @@ class DiscoverSearchController extends GetxController
     partyController.selectedPartyId.value = id;
     partyController.currentPageId.value = pageId;
     if (isParty!) {
-      partyController.getPartyDetailRequest(id);
+      partyController.getPartyDetailRequest(id, isPrivate: !isPublicView);
     } else {
-      partyController.getOrganizationDetailRequest(id);
+      partyController.getOrganizationDetailRequest(id, isPrivate: !isPublicView);
     }
     Get.toNamed(routeViewPartyScreen, arguments: !isPublicView)?.then((value) {
       if (removeController!) {

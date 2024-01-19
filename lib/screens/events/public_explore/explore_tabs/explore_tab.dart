@@ -161,7 +161,7 @@ class ExploreTab extends StatelessWidget {
                                   event.id!, event.isGoing == true ? 0 : 1);
                             },
                             onTap: () {
-                              eventsController.goToEventDetail(event.id!);
+                              eventsController.goToEventDetail(event.userId!,event.id!);
                             },
                           ),
                         ),
@@ -230,7 +230,7 @@ class ExploreTab extends StatelessWidget {
                                   event.id!, event.isGoing == true ? 0 : 1);
                             },
                             onTap: () {
-                              eventsController.goToEventDetail(event.id!);
+                              eventsController.goToEventDetail(event.userId!,event.id!);
                             },
                           );
                         },

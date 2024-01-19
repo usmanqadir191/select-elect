@@ -57,10 +57,8 @@ class ExploreEventDetails extends StatelessWidget {
                   if (value == 0) {
                     if (eventController.eventsDetails.last.eventDetails!.eventHost?.id ==
                         Get.find<UserController>().userModel.value.id) {
-                      eventController.getFollowersListingRequest(
-                          eventController.eventsDataListing.last.userId,
-                          updatePage: false,
-                          type: PageTypeEnums.Event.name);
+                      eventController.getFollowersListingRequest(eventController.userId!,
+                          updatePage: false, type: PageTypeEnums.Event.name);
                       Get.toNamed(routeInviteFollowers);
                     } else {
                       Uri? profileUrl = await generateDynamicLinkForPageProfile(

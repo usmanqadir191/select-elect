@@ -117,23 +117,12 @@ class DiscoverEventMore extends StatelessWidget {
                                 if (Get.isRegistered<EventController>()) {
                                   Get.find<EventController>().sendEventGoingRequest(
                                       event.id!, event.isGoing == true ? 0 : 1);
-
-                                  // Get.put(EventController());
-                                  // if (Get.isRegistered<EventController>()) {
-                                  //   bool? response = await Get.find<EventController>()
-                                  //       .sendEventGoingRequest(
-                                  //           event.id!, event.isGoing == true ? 0 : 1);
-                                  //   if (response == true) {
-                                  //     log("goinggg true");
-                                  //     discoverSearchController.suggestedEventsListing?[index]
-                                  //         .eventModel!.isGoing = event.isGoing == true ? false : true;
-                                  //     discoverSearchController.update();
-                                  //   }
                                 }
                               },
                               onTap: () {
                                 Get.put(EventController());
-                                Get.find<EventController>().goToEventDetail(event.id!);
+                                Get.find<EventController>()
+                                    .goToEventDetail(event.userId!, event.id!);
                               },
                             );
                           },

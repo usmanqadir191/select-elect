@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
@@ -48,7 +49,8 @@ class ProfileDetailsRouting {
       );
     } else if (user.page?.pageableType == PageTypeEnums.Event.name) {
       Get.put(EventController());
-      Get.find<EventController>().goToEventDetail(user.page!.pageableId!,
+      Get.find<AppConfigController>().getAllCategoryApi();
+      Get.find<EventController>().goToEventDetail(user.id!, user.page!.pageableId!,
           isPublic: user.page!.createdBy != Get.find<UserController>().userModel.value.id ? 1 : 0);
     }
   }

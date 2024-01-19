@@ -33,14 +33,14 @@ class MeetingController extends GetxController {
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
   List<GlobalMeetingModel>? globalMeetingList;
-  List<GlobalMeetingModel>? upComingMeetings;
-  List<GlobalMeetingModel>? pastMeetings;
+  List<GlobalMeetingModel>? userMeetingsList;
   GlobalMeetingModel? meetingDetails;
   String? meetingMinutes;
   GlobalPaginationModel meetingPagination = GlobalPaginationModel();
   GlobalPaginationModel invitedMeetingsPagination = GlobalPaginationModel();
-  ScrollController meetingScrollController = ScrollController();
-  ScrollController invitedMeetingsScrollController = ScrollController();
+  ScrollController manageMeetingScrollController = ScrollController();
+  ScrollController pastMeetingScrollController = ScrollController();
+  ScrollController upcomingMeetingsScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
@@ -54,14 +54,13 @@ class MeetingController extends GetxController {
   void onInit() {
     if (Get.isRegistered<PartyController>()) {
       getMeetingListApi(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString() ?? "");
       addListenerToManageScrolling(
-          userId: Get.find<PartyController>().myPartyDetails?.page?.user?.id.toString() ?? "");
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString() ?? "");
     } else {
       getUserInvitedMeetingsListing();
+      addListenerToInvitedMeetingsScrollController();
     }
-    addListenerToInvitedMeetingsScrollController();
-
     super.onInit();
   }
 
@@ -269,9 +268,25 @@ class MeetingController extends GetxController {
   }
 
   addListenerToManageScrolling({String? userId}) {
-    meetingScrollController.addListener(() {
-      if (meetingScrollController.position.maxScrollExtent ==
-          meetingScrollController.position.pixels) {
+    manageMeetingScrollController.addListener(() {
+      if (manageMeetingScrollController.position.maxScrollExtent ==
+          manageMeetingScrollController.position.pixels) {
+        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
+          getMeetingListApi(updatePage: true, userId: userId);
+        }
+      }
+    });
+    upcomingMeetingsScrollController.addListener(() {
+      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
+          upcomingMeetingsScrollController.position.pixels) {
+        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
+          getMeetingListApi(updatePage: true, userId: userId);
+        }
+      }
+    });
+    pastMeetingScrollController.addListener(() {
+      if (pastMeetingScrollController.position.maxScrollExtent ==
+          pastMeetingScrollController.position.pixels) {
         if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
           getMeetingListApi(updatePage: true, userId: userId);
         }
@@ -280,9 +295,25 @@ class MeetingController extends GetxController {
   }
 
   addListenerToInvitedMeetingsScrollController() {
-    meetingScrollController.addListener(() {
-      if (invitedMeetingsScrollController.position.maxScrollExtent ==
-          invitedMeetingsScrollController.position.pixels) {
+    upcomingMeetingsScrollController.addListener(() {
+      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
+          upcomingMeetingsScrollController.position.pixels) {
+        if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
+          getUserInvitedMeetingsListing(updatePage: true);
+        }
+      }
+    });
+    upcomingMeetingsScrollController.addListener(() {
+      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
+          upcomingMeetingsScrollController.position.pixels) {
+        if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
+          getUserInvitedMeetingsListing(updatePage: true);
+        }
+      }
+    });
+    pastMeetingScrollController.addListener(() {
+      if (pastMeetingScrollController.position.maxScrollExtent ==
+          pastMeetingScrollController.position.pixels) {
         if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
           getUserInvitedMeetingsListing(updatePage: true);
         }
@@ -377,14 +408,6 @@ class MeetingController extends GetxController {
       updateMeetingEffect(response);
     } else {
       globalMeetingList?.insert(0, GlobalMeetingModel.fromJson(response.data));
-      if (isExpired(GlobalMeetingModel.fromJson(response.data).date,
-          GlobalMeetingModel.fromJson(response.data).endTime)) {
-        pastMeetings ??= [];
-        pastMeetings?.insert(0, GlobalMeetingModel.fromJson(response.data));
-      } else {
-        upComingMeetings ??= [];
-        upComingMeetings?.insert(0, GlobalMeetingModel.fromJson(response.data));
-      }
       Get.toNamed(routeInvitationSentSuccess);
       update();
     }
@@ -406,22 +429,6 @@ class MeetingController extends GetxController {
         globalMeetingList!.insert(index, GlobalMeetingModel.fromJson(response.data));
       }
     }
-    if (upComingMeetings?.isNotEmpty ?? false) {
-      int? index = upComingMeetings!
-          .indexWhere((element) => element.id == GlobalMeetingModel.fromJson(response.data).id);
-      if (index != -1) {
-        upComingMeetings!.removeAt(index);
-        upComingMeetings!.insert(index, GlobalMeetingModel.fromJson(response.data));
-      }
-    }
-    if (pastMeetings?.isNotEmpty ?? false) {
-      int? index = pastMeetings!
-          .indexWhere((element) => element.id == GlobalMeetingModel.fromJson(response.data).id);
-      if (index != -1) {
-        pastMeetings!.removeAt(index);
-        pastMeetings!.insert(index, GlobalMeetingModel.fromJson(response.data));
-      }
-    }
     getMeetingDetails(GlobalMeetingModel.fromJson(response.data).id!);
     update();
     Get.back();
@@ -434,43 +441,18 @@ class MeetingController extends GetxController {
   functionToFilterOutMeetingsData(GeneralResponseModel response, bool updatePage) {
     try {
       if (updatePage) {
-        upComingMeetings ??= [];
-        pastMeetings ??= [];
         globalMeetingList ??= [];
-        globalMeetingList?.addAll(List<GlobalMeetingModel>.from(
-                response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-            .where((element) => element.createdBy == Get.find<UserController>().userModel.value.id!)
-            .toList());
-        upComingMeetings?.addAll(
+        globalMeetingList?.addAll(
             List<GlobalMeetingModel>.from(response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-                .where((element) =>
-                    element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                    isExpired(element.date, element.endTime) == false)
-                .toList());
-        pastMeetings?.addAll(
-            List<GlobalMeetingModel>.from(response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-                .where((element) =>
-                    element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                    isExpired(element.date, element.endTime) == true)
                 .toList());
       } else {
-        globalMeetingList = List<GlobalMeetingModel>.from(
-                response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-            .where((element) => element.createdBy == Get.find<UserController>().userModel.value.id!)
-            .toList();
-        upComingMeetings =
+        globalMeetingList =
             List<GlobalMeetingModel>.from(response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-                .where((element) => isExpired(element.date, element.endTime) == false)
-                .toList();
-        pastMeetings =
-            List<GlobalMeetingModel>.from(response.data.map((e) => GlobalMeetingModel.fromJson(e)))
-                .where((element) => isExpired(element.date, element.endTime) == true)
                 .toList();
       }
     } catch (e) {
       log("Exception in meetings data filtration on the base of expiration => ${e.toString()}");
     }
-
     update();
   }
 
@@ -514,6 +496,7 @@ class MeetingController extends GetxController {
     bool updatePage = false,
     String? userId,
   }) async {
+    log("user id => $userId}");
     try {
       if (updatePage == true) {
         meetingPagination.currentPage = meetingPagination.currentPage! + 1;
@@ -540,8 +523,7 @@ class MeetingController extends GetxController {
       log("exception in get meeting list => ${e.toString()}");
     }
     globalMeetingList ??= [];
-    upComingMeetings ??= [];
-    pastMeetings ??= [];
+
     update();
   }
 
@@ -562,34 +544,14 @@ class MeetingController extends GetxController {
       ));
       if (generalResponseModel?.status?.success == true) {
         if (updatePage == false) {
-          upComingMeetings = List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date!, element.endTime) == false)
-              .toList();
-          pastMeetings = List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date!, element.endTime) == true)
-              .toList();
+          userMeetingsList = List<GlobalMeetingModel>.from(
+              generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e))).toList();
           update();
         } else {
-          upComingMeetings ??= [];
-          pastMeetings ??= [];
-          upComingMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, element.endTime) == false)
-              .toList());
-          pastMeetings?.addAll(List<GlobalMeetingModel>.from(
-                  generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e)))
-              .where((element) =>
-                  element.createdBy != Get.find<UserController>().userModel.value.id! &&
-                  isExpired(element.date, element.endTime) == true)
-              .toList());
+          userMeetingsList ??= [];
+          userMeetingsList?.addAll(List<GlobalMeetingModel>.from(
+              generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e))).toList());
+
           update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
@@ -605,8 +567,7 @@ class MeetingController extends GetxController {
     } catch (e) {
       log("exception in get meeting list => ${e.toString()}");
     }
-    upComingMeetings ??= [];
-    pastMeetings ??= [];
+    userMeetingsList ??= [];
     update();
   }
 
@@ -641,8 +602,6 @@ class MeetingController extends GetxController {
         Util.dismiss();
         Get.back();
         globalMeetingList?.removeWhere((element) => element.id == meetingId);
-        upComingMeetings?.removeWhere((element) => element.id == meetingId);
-        pastMeetings?.removeWhere((element) => element.id == meetingId);
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

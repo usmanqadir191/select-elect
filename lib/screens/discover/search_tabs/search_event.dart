@@ -94,8 +94,7 @@ class SearchEvent extends StatelessWidget {
                         onTap: () {
                           log("hoiii");
                           Get.put(EventController());
-                          Get.find<EventController>().goToEventDetail(event.id!);
-                          // discoverSearchController.goToEventDetailScreen(event.id!);
+                          Get.find<EventController>().goToEventDetail(event.userId!, event.id!);
                         },
                       );
                     },

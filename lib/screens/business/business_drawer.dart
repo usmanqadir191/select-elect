@@ -79,17 +79,12 @@ class BusinessDrawer extends StatelessWidget {
                                 Get.back();
                                 Get.find<AppConfigController>().getAllCategoryApi();
                                 Get.put(EventController());
-                                Get.find<EventController>().userId = Get.find<VendorController>()
-                                    .vendorOrBusinessDetail!
-                                    .page!
-                                    .user!
-                                    .id!;
-                                Get.find<EventController>().getEventsListingRequest(
-                                    Get.find<EventController>().userId!,
-                                    updatePage: false,
-                                    isPublic: 0);
                                 Get.find<EventController>().goToEvents(
-                                    Get.find<EventController>().userId!,
+                                    Get.find<VendorController>()
+                                        .vendorOrBusinessDetail!
+                                        .page!
+                                        .user!
+                                        .id!,
                                     isPage: true,
                                     isPublic: Get.find<VendorController>()
                                                 .vendorOrBusinessDetail!
