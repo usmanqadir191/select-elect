@@ -104,8 +104,8 @@ class NotificationScreen extends StatelessWidget {
                       onTap: () {
                         notificationCon.updateSelectedNotificationFilter(AppTexts.unReadAll);
                         notificationCon.notifications = null;
-                        notificationCon.update();
                         notificationCon.localNotificationFilter.value.unread = 1;
+                        notificationCon.update();
                         notificationCon.getNotificationsListingRequest(
                             updatePage: false, currentPage: 1);
                       },
