@@ -19,6 +19,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/local/local_notification_filter.dart';
 import 'package:select_elect/repositories/notifications_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -35,7 +36,7 @@ class NotificationController extends GetxController implements GetxService {
   List<GlobalNotificationModel>? notifications;
   List<GlobalNotificationModel>? unReadNotifications;
   GlobalNotificationModel? myNotificationModel;
-
+  Rx<LocalNotificationFilter> localNotificationFilter = LocalNotificationFilter().obs;
   @override
   onInit() {
     addListenerToNotificationsScrolling();
@@ -50,12 +51,6 @@ class NotificationController extends GetxController implements GetxService {
 
   updateSelectedNotificationFilter(String value) {
     selectedNotificationFilter.value = value;
-    update();
-  }
-
-  clearAllFilter() {
-    selectedNotificationFilter.value = "";
-    selectedSortFilter.value = "";
     update();
   }
 
@@ -84,12 +79,13 @@ class NotificationController extends GetxController implements GetxService {
 
   ///get notifications listing api function
   ///
-  getNotificationsListingRequest(
-      {bool updatePage = false,
-      int? unread,
-      int? currentPage,
-      int? entityId,
-      String? entityName}) async {
+  getNotificationsListingRequest({
+    bool updatePage = false,
+    // int? unread,
+    int? currentPage,
+    // int? entityId,
+    // String? entityName
+  }) async {
     try {
       if (updatePage == true) {
         notificationsPagination.currentPage = notificationsPagination.currentPage! + 1;
@@ -99,9 +95,9 @@ class NotificationController extends GetxController implements GetxService {
               params: ApiHelper.queryParamForNotification(
         currentPage ?? notificationsPagination.currentPage!,
         perPage: 15,
-        unread: unread,
-        entityId: entityId,
-        entityName: entityName,
+        unread: localNotificationFilter.value.unread,
+        entityId: localNotificationFilter.value.entityId,
+        entityName: localNotificationFilter.value.entityName,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (notificationsPagination.currentPage != 1) {
@@ -380,5 +376,22 @@ class NotificationController extends GetxController implements GetxService {
         routeToCommentScreen(Get.find<MediaPreviewController>().globalTimelineModel);
       }
     }
+  }
+
+  checkIfAnyNotificationFilterSelected() {
+    if (localNotificationFilter.value.unread != null ||
+        (localNotificationFilter.value.entityId != null &&
+            localNotificationFilter.value.entityName != null)) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  clearNotificationFilters() {
+    selectedNotificationFilter.value = "";
+    selectedSortFilter.value = "";
+    localNotificationFilter.value = LocalNotificationFilter();
+    update();
   }
 }

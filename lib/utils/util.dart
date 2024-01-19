@@ -2323,12 +2323,14 @@ class Util {
                             radioButtonValue: userController.politicianList?[index].name ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
+                              notificationController.localNotificationFilter.value.entityId =
+                                  userController.politicianList?[index].id;
+                              notificationController.localNotificationFilter.value.entityName =
+                                  PageTypeEnums.Politician.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
                                 updatePage: false,
                                 currentPage: 1,
-                                entityId: userController.politicianList?[index].id,
-                                entityName: PageTypeEnums.Politician.name,
                               );
                               notificationController.updateSelectSortFilter(
                                   userController.politicianList?[index].name ?? "");
@@ -2355,12 +2357,14 @@ class Util {
                             radioButtonValue: userController.partyList?[index].name ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
+                              notificationController.localNotificationFilter.value.entityId =
+                                  userController.partyList?[index].id;
+                              notificationController.localNotificationFilter.value.entityName =
+                                  PageTypeEnums.Political_Party.name.replaceAll("_", " ");
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
                                 updatePage: false,
                                 currentPage: 1,
-                                entityId: userController.partyList?[index].id,
-                                entityName: PageTypeEnums.Political_Party.name.replaceAll("_", " "),
                               );
                               notificationController.updateSelectSortFilter(
                                   userController.partyList?[index].name ?? "");
@@ -2387,12 +2391,15 @@ class Util {
                             radioButtonValue: userController.organizationList?[index].name ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
+                              notificationController.localNotificationFilter.value.entityId =
+                                  userController.organizationList?[index].id;
+                              notificationController.localNotificationFilter.value.entityName =
+                                  PageTypeEnums.Organization.name;
                               notificationController.update();
+
                               notificationController.getNotificationsListingRequest(
                                 updatePage: false,
                                 currentPage: 1,
-                                entityId: userController.organizationList?[index].id,
-                                entityName: PageTypeEnums.Organization.name,
                               );
                               notificationController.updateSelectSortFilter(
                                   userController.organizationList?[index].name ?? "");
@@ -2419,12 +2426,14 @@ class Util {
                             radioButtonValue: userController.businessList?[index].name ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
+                              notificationController.localNotificationFilter.value.entityId =
+                                  userController.businessList?[index].id;
+                              notificationController.localNotificationFilter.value.entityName =
+                                  PageTypeEnums.Business.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
                                 updatePage: false,
                                 currentPage: 1,
-                                entityId: userController.businessList?[index].id,
-                                entityName: PageTypeEnums.Business.name,
                               );
                               notificationController.updateSelectSortFilter(
                                   userController.businessList?[index].name ?? "");
@@ -2451,12 +2460,14 @@ class Util {
                             radioButtonValue: userController.eventList?[index].name ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
+                              notificationController.localNotificationFilter.value.entityId =
+                                  userController.eventList?[index].id;
+                              notificationController.localNotificationFilter.value.entityName =
+                                  PageTypeEnums.Event.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
                                 updatePage: false,
                                 currentPage: 1,
-                                entityId: userController.eventList?[index].id,
-                                entityName: PageTypeEnums.Event.name,
                               );
                               notificationController.updateSelectSortFilter(
                                   userController.eventList?[index].name ?? "");

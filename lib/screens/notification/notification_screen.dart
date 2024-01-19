@@ -81,7 +81,7 @@ class NotificationScreen extends StatelessWidget {
                       notificationCon.selectedSortFilter.value.isNotEmpty)
                     InkWell(
                       onTap: () {
-                        notificationCon.clearAllFilter();
+                        notificationCon.clearNotificationFilters();
                         notificationCon.getNotificationsListingRequest(
                             updatePage: false, currentPage: 1);
                       },
@@ -105,8 +105,9 @@ class NotificationScreen extends StatelessWidget {
                         notificationCon.updateSelectedNotificationFilter(AppTexts.unReadAll);
                         notificationCon.notifications = null;
                         notificationCon.update();
+                        notificationCon.localNotificationFilter.value.unread = 1;
                         notificationCon.getNotificationsListingRequest(
-                            unread: 1, updatePage: false, currentPage: 1);
+                            updatePage: false, currentPage: 1);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),
