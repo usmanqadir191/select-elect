@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class UserStates extends StatelessWidget {
@@ -220,20 +218,23 @@ class UserStates extends StatelessWidget {
                     ),
                   )
                 else
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                    child: MainButtonWithIcon(
-                      onTap: editProfileOnTap,
-                      title: AppTexts.editProfile,
-                      iconPath: AppAssets.editSvg,
-                      isOutlined: true,
-                      isActive: true,
-                      isBefore: true,
-                      iconHeight: 15.94.h,
-                      iconWidth: 15.94.w,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                    ),
+                  WidgetSpacer(
+                    height: 24.h,
                   ),
+                //   Padding(
+                //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                //     child: MainButtonWithIcon(
+                //       onTap: editProfileOnTap,
+                //       title: AppTexts.editProfile,
+                //       iconPath: AppAssets.editSvg,
+                //       isOutlined: true,
+                //       isActive: true,
+                //       isBefore: true,
+                //       iconHeight: 15.94.h,
+                //       iconWidth: 15.94.w,
+                //       mainAxisAlignment: MainAxisAlignment.center,
+                //     ),
+                //   ),
               ],
             )
         ],

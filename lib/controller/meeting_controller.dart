@@ -55,9 +55,9 @@ class MeetingController extends GetxController {
   void onInit() {
     if (Get.isRegistered<PartyController>()) {
       getMeetingListApi(
-          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString() ?? "");
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
       addListenerToManageScrolling(
-          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString() ?? "");
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
     } else {
       getUserInvitedMeetingsListing();
       addListenerToInvitedMeetingsScrollController();

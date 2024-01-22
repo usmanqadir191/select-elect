@@ -79,6 +79,9 @@ class ViewPartyDetailTab extends StatelessWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    partyController.detailList[index][0] == AppTexts.missionStatement
+                        ? const CommonDividerLightColor()
+                        : const SizedBox(),
                     Text(
                       partyController.detailList[index][0],
                       style: partyController.detailList[index][0] == "About" ||
@@ -105,10 +108,8 @@ class ViewPartyDetailTab extends StatelessWidget {
                       ),
                     ),
                     WidgetSpacer(
-                      height: 6.h,
+                      height: 12.h,
                     ),
-                    if (index < partyController.detailList.length - 1)
-                      const CommonDividerLightColor(),
                   ],
                 );
               },
@@ -230,7 +231,7 @@ class ViewPartyDetailTab extends StatelessWidget {
             Column(
               children: [
                 CommonDividerLightColor(
-                  padding: 16.w,
+                  padding: 12.w,
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -315,7 +316,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   WidgetSpacer(
-                    height: 12.h,
+                    height: 4.h,
                   ),
                   const CommonDividerLightColor(),
 

@@ -92,13 +92,13 @@ class NewsFeedWidget extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.h),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    if (showPostUserData == true)
-                      Row(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  if (showPostUserData == true)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -245,16 +245,25 @@ class NewsFeedWidget extends StatelessWidget {
                             )
                         ],
                       ),
-                    if (globalTimelineModel?.pollModel != null)
-                      Padding(
-                        padding: EdgeInsets.only(top: 12.h),
-                        child: PollWidget(
-                          globalTimelineModel: globalTimelineModel!,
-                          onVote: onVote!,
-                        ),
-                      )
-                    else
-                      Column(
+                    ),
+                  if (showPostStates == true)
+                    Divider(
+                      height: 18.h,
+                      thickness: 1,
+                      color: AppColors.generalPlaceHolder.withOpacity(0.3),
+                    ),
+                  if (globalTimelineModel?.pollModel != null)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: PollWidget(
+                        globalTimelineModel: globalTimelineModel!,
+                        onVote: onVote ?? (v) {},
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -321,12 +330,12 @@ class NewsFeedWidget extends StatelessWidget {
                             ),
                         ],
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
               if (showPostStates == true)
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4.5.w),
+                  padding: EdgeInsets.only(left: 4.5.w, right: 4.5.w, top: 10.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,

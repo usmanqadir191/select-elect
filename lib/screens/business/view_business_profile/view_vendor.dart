@@ -19,8 +19,8 @@ import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/screens/business/business_drawer.dart';
 import 'package:select_elect/screens/business/products/products_listing.dart';
 import 'package:select_elect/screens/business/timeline.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/component/vendor_stat.dart';
-import 'package:select_elect/screens/business/view_vendor_profile/vendor_view_detail.dart';
+import 'package:select_elect/screens/business/view_business_profile/component/vendor_stat.dart';
+import 'package:select_elect/screens/business/view_business_profile/vendor_view_detail.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
@@ -191,9 +191,6 @@ class ViewVendorScreen extends StatelessWidget {
                                 vendorController.vendorOrBusinessDetail?.page?.isLiked == true
                                     ? vendorController.unlikeButtonOnTap
                                     : vendorController.likeButtonOnTap,
-                            // editProfileOnTap: () {
-                            //   Get.toNamed(routeEditVendorProfile);
-                            // },
                             followerOnTap: () {
                               Get.find<FollowUnFollowDataController>().businessFollowersCountOnTap(
                                   vendorController.vendorOrBusinessDetail!.page!,

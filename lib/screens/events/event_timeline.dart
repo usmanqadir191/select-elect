@@ -179,7 +179,10 @@ class EventTimeLine extends StatelessWidget {
                 ],
               ),
             if (eventController.eventsDetails.last.eventDetails?.page?.createdBy ==
-                Get.find<UserController>().userModel.value.id)
+                    Get.find<UserController>().userModel.value.id &&
+                isExpired(eventController.eventsDetails.last.eventDetails?.endDate,
+                        eventController.eventsDetails.last.eventDetails?.endTime) ==
+                    false)
               Positioned(
                   bottom: 20.h,
                   left: 0,

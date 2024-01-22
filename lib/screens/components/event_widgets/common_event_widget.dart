@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
-import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -11,7 +10,6 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/screens/components/buttons/common_event_button.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -117,19 +115,19 @@ class CommonEventWidget extends StatelessWidget {
                         style: AppTextStyle.captionMedium.copyWith(color: AppColors.secondary500),
                       ),
                     ),
-                  WidgetSpacer(
-                    height: 8.h,
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 6.h),
+                    child: Text(
+                      eventTitle,
+                      style: AppTextStyle.bodyNormalBold,
+                    ),
                   ),
-                  Text(
-                    pageTitle,
-                    style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
-                  ),
-                  Text(
-                    eventTitle,
-                    style: AppTextStyle.bodyNormalBold,
-                  ),
-                  WidgetSpacer(
-                    height: 8.h,
+                  Padding(
+                    padding: EdgeInsets.only(bottom: 8.h),
+                    child: Text(
+                      pageTitle,
+                      style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                    ),
                   ),
                   Row(
                     children: [
@@ -139,7 +137,7 @@ class CommonEventWidget extends StatelessWidget {
                         height: 16.w,
                       ),
                       WidgetSpacer(
-                        width: 16.w,
+                        width: 6.w,
                       ),
                       SizedBox(
                         width: minusWidth != null ? minusWidth! - 5.w : Get.width - 100.w,
@@ -163,7 +161,7 @@ class CommonEventWidget extends StatelessWidget {
                         height: 16.w,
                       ),
                       WidgetSpacer(
-                        width: 16.w,
+                        width: 6.w,
                       ),
                       Text(
                         dateTime,
@@ -172,15 +170,15 @@ class CommonEventWidget extends StatelessWidget {
                     ],
                   ),
                   WidgetSpacer(
-                    height: 16.h,
+                    height: 12.h,
                   ),
                   Row(
                     children: [
                       ClipOval(
                         child: CommonCacheNetworkLetter(
                           imgUrl: addBaseUrlToImagePath(hostImageUrl),
-                          width: 24.h,
-                          height: 24.h,
+                          width: 18.h,
+                          height: 18.h,
                           showPadding: false,
                           errorImg: splitFullNameToFirstAndLastName(hostName),
                           isPending: false,
@@ -188,58 +186,57 @@ class CommonEventWidget extends StatelessWidget {
                         ),
                       ),
                       WidgetSpacer(
-                        width: 16.w,
+                        width: 6.w,
                       ),
                       Text(
                         hostName,
-                        style: AppTextStyle.bodyNormalMedium,
+                        style: AppTextStyle.captionRegular,
                       ),
                     ],
                   ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
                   if (isPrivate == false)
                     if (isGoing == 0)
-                      MainButton(
-                        width: Get.width,
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
-                        onTap: onGoingTap,
-                        title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
-                        isActive: isExpired(endDate, endTime) ? false : true,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          WidgetSpacer(
+                            height: 16.h,
+                          ),
+                          MainButton(
+                            width: Get.width,
+                            padding: EdgeInsets.symmetric(vertical: 8.h),
+                            onTap: onGoingTap,
+                            title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
+                            isActive: isExpired(endDate, endTime) ? false : true,
+                          ),
+                        ],
                       )
                     else
-                      CommonEventButton(
-                        onTap: isExpired(endDate, endTime) ? null : onGoingTap,
-                        title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
-                        iconPath: AppAssets.checkRadioFilled,
-                        color: isExpired(endDate, endTime)
-                            ? AppColors.generalDisabled
-                            : AppColors.primary100,
-                        isActive: isExpired(endDate, endTime) ? false : true,
-                        isBefore: true,
-                        iconHeight: 15.94.h,
-                        iconWidth: 15.94.w,
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
-                        mainAxisAlignment: MainAxisAlignment.center,
-                      )
-                  else
-                    MainButtonWithIcon(
-                      onTap: () {
-                        Get.find<EventController>().updateEventDataAssignmentFunction(eventModel);
-                      },
-                      title: AppTexts.editEvent,
-                      iconPath: AppAssets.editSvg,
-                      padding: EdgeInsets.symmetric(vertical: 8.h),
-                      isOutlined: true,
-                      isBefore: true,
-                      iconHeight: 15.94.h,
-                      iconWidth: 15.94.w,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                    ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          WidgetSpacer(
+                            height: 16.h,
+                          ),
+                          CommonEventButton(
+                            onTap: isExpired(endDate, endTime) ? null : onGoingTap,
+                            title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
+                            iconPath: AppAssets.checkRadioFilled,
+                            color: isExpired(endDate, endTime)
+                                ? AppColors.generalDisabled
+                                : AppColors.primary100,
+                            isActive: isExpired(endDate, endTime) ? false : true,
+                            isBefore: true,
+                            iconHeight: 15.94.h,
+                            iconWidth: 15.94.w,
+                            padding: EdgeInsets.symmetric(vertical: 8.h),
+                            mainAxisAlignment: MainAxisAlignment.center,
+                          ),
+                        ],
+                      ),
                   if (margin != null)
                     WidgetSpacer(
-                      height: 8.h,
+                      height: 12.h,
                     ),
                 ],
               ),

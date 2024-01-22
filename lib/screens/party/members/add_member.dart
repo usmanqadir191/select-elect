@@ -37,56 +37,56 @@ class AddNewMember extends StatelessWidget {
                 WidgetSpacer(
                   height: 24.h,
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary100,
-                    borderRadius: BorderRadius.circular(8.r),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "${AppTexts.status}: Active",
-                              style: AppTextStyle.bodyNormalBold,
-                            ),
-                            Text(
-                              AppTexts.anInActiveMemberCannotAccess,
-                              style: AppTextStyle.bodySmallRegular
-                                  .copyWith(color: AppColors.generalSecondary),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        height: 40.h,
-                        decoration: BoxDecoration(
-                            color: memberController.isMemberActive.isTrue
-                                ? AppColors.primary
-                                : AppColors.white,
-                            //color: AppColors.white,
-                            border: Border.all(
-                                //  color: AppColors.white,
-                                color: memberController.isMemberActive.isTrue
-                                    ? AppColors.primary
-                                    : AppColors.generalTertiary,
-                                width: 1),
-                            borderRadius: BorderRadius.circular(100.r)),
-                        child: CustomSwitch(
-                            value: memberController.isMemberActive.value,
-                            onChanged: (value) {
-                              memberController.updateIsMemberActive(value);
-                            }),
-                      )
-                    ],
-                  ),
-                ),
-                WidgetSpacer(
-                  height: 16.h,
-                ),
+                // Container( /// TODO Commenting the status section from add admin on behave of the Wasim
+                //   padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 16.w),
+                //   decoration: BoxDecoration(
+                //     color: AppColors.primary100,
+                //     borderRadius: BorderRadius.circular(8.r),
+                //   ),
+                //   child: Row(
+                //     children: [
+                //       Expanded(
+                //         child: Column(
+                //           crossAxisAlignment: CrossAxisAlignment.start,
+                //           children: [
+                //             Text(
+                //               "${AppTexts.status}: Active",
+                //               style: AppTextStyle.bodyNormalBold,
+                //             ),
+                //             Text(
+                //               AppTexts.anInActiveMemberCannotAccess,
+                //               style: AppTextStyle.bodySmallRegular
+                //                   .copyWith(color: AppColors.generalSecondary),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //       Container(
+                //         height: 40.h,
+                //         decoration: BoxDecoration(
+                //             color: memberController.isMemberActive.isTrue
+                //                 ? AppColors.primary
+                //                 : AppColors.white,
+                //             //color: AppColors.white,
+                //             border: Border.all(
+                //                 //  color: AppColors.white,
+                //                 color: memberController.isMemberActive.isTrue
+                //                     ? AppColors.primary
+                //                     : AppColors.generalTertiary,
+                //                 width: 1),
+                //             borderRadius: BorderRadius.circular(100.r)),
+                //         child: CustomSwitch(
+                //             value: memberController.isMemberActive.value,
+                //             onChanged: (value) {
+                //               memberController.updateIsMemberActive(value);
+                //             }),
+                //       )
+                //     ],
+                //   ),
+                // ),
+                // WidgetSpacer(
+                //   height: 16.h,
+                // ),
                 CommonTextFieldNewWithLabel(
                     outerLabelText: AppTexts.email,
                     isRequired: true,

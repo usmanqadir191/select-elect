@@ -51,7 +51,7 @@ class CommonMeetingTile extends StatelessWidget {
                 width: 13.w,
               ),
               WidgetSpacer(
-                width: 16.h,
+                width: 6.h,
               ),
               SizedBox(
                 width: Get.width - 100.w,
@@ -75,7 +75,7 @@ class CommonMeetingTile extends StatelessWidget {
                 width: 13.w,
               ),
               WidgetSpacer(
-                width: 16.h,
+                width: 6.h,
               ),
               Text(
                 dateOrTime,
@@ -92,8 +92,8 @@ class CommonMeetingTile extends StatelessWidget {
               ClipOval(
                 child: CommonCacheNetworkLetter(
                   imgUrl: addBaseUrlToImagePath(imageUrl),
-                  width: 24.h,
-                  height: 24.h,
+                  width: 18.h,
+                  height: 18.h,
                   errorImg: splitFullNameToFirstAndLastName(hostName),
                   isPending: false,
                   showPadding: false,
@@ -101,11 +101,19 @@ class CommonMeetingTile extends StatelessWidget {
                 ),
               ),
               WidgetSpacer(
-                width: 16.h,
+                width: 6.h,
               ),
-              Text(
-                hostName,
-                style: AppTextStyle.bodyNormalMedium,
+              Row(
+                children: [
+                  Text(
+                    "Hosted By: ",
+                    style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalPrimary),
+                  ),
+                  Text(
+                    hostName,
+                    style: AppTextStyle.captionRegular.copyWith(color: AppColors.generalPrimary),
+                  ),
+                ],
               ),
             ],
           )

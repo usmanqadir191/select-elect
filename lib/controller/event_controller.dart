@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:clipboard/clipboard.dart';
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,6 +10,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
@@ -21,6 +23,7 @@ import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_event/local_add_event.dart';
 import 'package:select_elect/model/local/history_models/event_details_screen_model.dart';
 import 'package:select_elect/model/local/history_models/events_data.dart';
+import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
 import 'package:select_elect/statisticsReflectionFunctions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
@@ -111,6 +114,108 @@ class EventController extends GetxController {
     addListenerToGoingEventsListing();
     addListenerToGoingEventsListing();
     addListenerToExploreEvents();
+  }
+
+  ///event details more vert icon items
+  ///
+  eventDetailsMoreVertItems(GlobalEventModel event) {
+    if (event.eventHost?.id == Get.find<UserController>().userModel.value.id) {
+      if (isExpired(event.endDate, event.endTime)) {
+        return [
+          [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+          [AppTexts.share, AppAssets.share1],
+          [AppTexts.copyLink, AppAssets.copy],
+        ];
+      } else {
+        return [
+          [AppTexts.inviteFollowers, AppAssets.addUserSvg],
+          [AppTexts.share, AppAssets.share1],
+          [AppTexts.copyLink, AppAssets.copy],
+          [AppTexts.editEvent, AppAssets.editPencilWhite],
+        ];
+      }
+    } else {
+      return [
+        [AppTexts.share, AppAssets.share1],
+        [AppTexts.copyLink, AppAssets.copy],
+        [AppTexts.report, AppAssets.reportWhiteSvg],
+      ];
+    }
+  }
+
+  ///event menu item selection on tap
+  ///
+  eventMenuItemSelectionOnTap(int value) async {
+    if (value == 0) {
+      if (eventsDetails.last.eventDetails!.eventHost?.id ==
+          Get.find<UserController>().userModel.value.id) {
+        getFollowersListingRequest(userId!, updatePage: false, type: PageTypeEnums.Event.name);
+        Get.toNamed(routeInviteFollowers);
+      } else {
+        Uri? profileUrl = await generateDynamicLinkForPageProfile(
+            eventsDetails.last.eventDetails?.id ?? 0,
+            PageTypeEnums.Event,
+            eventsDetails.last.eventDetails?.eventHost?.id !=
+                    Get.find<UserController>().userModel.value.id
+                ? false
+                : true);
+        await shareIndent(eventsDetails.last.eventDetails?.title, "${profileUrl?.toString()}");
+      }
+    }
+    if (value == 1) {
+      if (eventsDetails.last.eventDetails!.eventHost?.id ==
+          Get.find<UserController>().userModel.value.id) {
+        Uri? profileUrl = await generateDynamicLinkForPageProfile(
+            eventsDetails.last.eventDetails?.id ?? 0,
+            PageTypeEnums.Event,
+            eventsDetails.last.eventDetails?.eventHost?.id !=
+                    Get.find<UserController>().userModel.value.id
+                ? false
+                : true);
+        await shareIndent(eventsDetails.last.eventDetails?.title, "${profileUrl?.toString()}");
+      } else {
+        Uri? profileUrl = await generateDynamicLinkForPageProfile(
+            eventsDetails.last.eventDetails?.id ?? 0,
+            PageTypeEnums.Event,
+            eventsDetails.last.eventDetails?.eventHost?.id !=
+                    Get.find<UserController>().userModel.value.id
+                ? false
+                : true);
+        FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+          Util.showToast("Copied");
+        });
+      }
+    }
+    if (value == 2 &&
+        eventsDetails.last.eventDetails!.eventHost?.id !=
+            Get.find<UserController>().userModel.value.id) {
+      Get.back();
+      Get.find<CommonApiController>().localReportModel = LocalReportModel();
+      Get.find<CommonApiController>().localReportModel?.reportableId =
+          eventsDetails.last.eventDetails!.page!.user!.id!;
+      Get.find<CommonApiController>().localReportModel?.reportableType = ReportTypeEnums.Event.name;
+      Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+          eventsDetails.last.eventDetails!.title;
+      Get.find<CommonApiController>().update();
+      Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
+    } else if (value == 2 &&
+        eventsDetails.last.eventDetails!.eventHost?.id ==
+            Get.find<UserController>().userModel.value.id) {
+      Uri? profileUrl = await generateDynamicLinkForPageProfile(
+          eventsDetails.last.eventDetails?.id ?? 0,
+          PageTypeEnums.Event,
+          eventsDetails.last.eventDetails?.page?.user?.id !=
+                  Get.find<UserController>().userModel.value.id
+              ? false
+              : true);
+      FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+        Util.showToast("Copied");
+      });
+    }
+    if (value == 3) {
+      Get.find<EventController>()
+          .updateEventDataAssignmentFunction(eventsDetails.last.eventDetails!);
+    }
   }
 
   ///Function to open the event details
@@ -689,7 +794,7 @@ class EventController extends GetxController {
       }
     } catch (e) {
       Util.dismiss();
-      log("Exception in send going request for an event");
+      log("Exception in send going request for an event => ${e.toString()}");
       return false;
     }
   }

@@ -12,22 +12,17 @@ class CommonEventDetailTile extends StatelessWidget {
   final Function()? onTap;
 
   const CommonEventDetailTile(
-      {super.key,
-      required this.svg,
-      required this.title,
-      this.showArrow = false,
-      this.onTap});
+      {super.key, required this.svg, required this.title, this.showArrow = false, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: showArrow == true ? onTap : () {},
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        padding: EdgeInsets.symmetric(vertical: 6.h),
         child: Row(
-          mainAxisAlignment: showArrow == true
-              ? MainAxisAlignment.spaceBetween
-              : MainAxisAlignment.start,
+          mainAxisAlignment:
+              showArrow == true ? MainAxisAlignment.spaceBetween : MainAxisAlignment.start,
           children: [
             Expanded(
               child: Row(

@@ -47,14 +47,12 @@ class EventDetailTab extends StatelessWidget {
           CommonEventDetailTile(
               svg: AppAssets.checkEmpty,
               title: "${eventController.eventsDetails.last.eventDetails?.totalGoing} going"),
-          const CommonDividerLightColor(),
           CommonEventDetailTile(
             svg: AppAssets.marker,
             title: eventController.eventsDetails.last.eventDetails?.eventVenue?.address ?? "",
             showArrow: false,
             onTap: () {},
           ),
-          const CommonDividerLightColor(),
           CommonEventDetailTile(
               svg: AppAssets.clockSvg,
               title: "${functionToFormatTheDate(date.toString(), [
@@ -66,13 +64,12 @@ class EventDetailTab extends StatelessWidget {
                     " ",
                     M
                   ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(endTime), context, false)}"),
-          const CommonDividerLightColor(),
+          CommonDividerLightColor(
+            height: 16.h,
+          ),
           Text(
             AppTexts.about,
             style: AppTextStyle.headingH6,
-          ),
-          WidgetSpacer(
-            height: 8.h,
           ),
           GeneralExpandableText(
             max: eventController.eventsDetails.last.eventDetails!.description!.length < 150
@@ -91,7 +88,7 @@ class EventDetailTab extends StatelessWidget {
             },
           ),
           WidgetSpacer(
-            height: 18.h,
+            height: 12.h,
           ),
           Text(
             AppTexts.category,
@@ -101,10 +98,6 @@ class EventDetailTab extends StatelessWidget {
             eventController.eventsDetails.last.eventDetails?.category?.title ?? "",
             style: AppTextStyle.bodyNormalRegular,
           ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
-          const CommonDividerLightColor(),
           WidgetSpacer(
             height: 12.h,
           ),
@@ -119,10 +112,6 @@ class EventDetailTab extends StatelessWidget {
           WidgetSpacer(
             height: 12.h,
           ),
-          const CommonDividerLightColor(),
-          WidgetSpacer(
-            height: 12.h,
-          ),
           Text(
             AppTexts.level,
             style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
@@ -132,8 +121,9 @@ class EventDetailTab extends StatelessWidget {
             style: AppTextStyle.bodyNormalRegular,
           ),
           WidgetSpacer(
-            height: 16.h,
+            height: 4.h,
           ),
+          const CommonDividerLightColor(),
           Text(
             AppTexts.hostedBy,
             style: AppTextStyle.headingH6,

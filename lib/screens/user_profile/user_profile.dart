@@ -210,8 +210,8 @@ class UserProfile extends StatelessWidget {
                       pinned: true,
                       floating: false,
                       delegate: _SliverAppBarDelegate(
-                        maxHeight: 54.h,
-                        minHeight: 54.h,
+                        maxHeight: 40.h,
+                        minHeight: 40.h,
                         child: Container(child: commonTabBar(userProfileTabs)),
                       ),
                     ),

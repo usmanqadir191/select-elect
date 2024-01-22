@@ -1,6 +1,5 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
-
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:file_picker/file_picker.dart';
@@ -731,7 +730,7 @@ Future<String?>? _getAddressFromLatLng(Position position) async {
     return '${place.street}, ${place.subLocality}, ${place.subAdministrativeArea}, ${place.postalCode}';
   }).catchError((e) {
     debugPrint(e.toString());
-    return null;
+    return e.toString();
   });
 }
 

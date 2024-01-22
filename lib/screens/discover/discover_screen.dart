@@ -204,7 +204,7 @@ class DiscoverScreen extends StatelessWidget {
                           Column(
                             children: [
                               CommonDividerLightColor(
-                                padding: 16.w,
+                                // padding: 16.w,
                                 height: 20.h,
                               ),
                               Padding(
@@ -301,7 +301,7 @@ class DiscoverScreen extends StatelessWidget {
                           Column(
                             children: [
                               CommonDividerLightColor(
-                                padding: 16.w,
+                                // padding: 16.w,
                                 height: 20.h,
                               ),
                               Padding(
@@ -429,7 +429,7 @@ class DiscoverScreen extends StatelessWidget {
                           Column(
                             children: [
                               CommonDividerLightColor(
-                                padding: 16.w,
+                                // padding: 16.w,
                                 height: 20.h,
                               ),
                               Padding(
@@ -561,7 +561,7 @@ class DiscoverScreen extends StatelessWidget {
                           Column(
                             children: [
                               CommonDividerLightColor(
-                                padding: 16.w,
+                                // padding: 16.w,
                                 height: 20.h,
                               ),
                               Padding(
@@ -681,8 +681,11 @@ class DiscoverScreen extends StatelessWidget {
                           GetBuilder<IssuesController>(builder: (issueController) {
                             return Column(
                               children: [
+                                WidgetSpacer(
+                                  height: 8.h,
+                                ),
                                 CommonDividerLightColor(
-                                  padding: 16.w,
+                                  // padding: 16.w,
                                   height: 20.h,
                                 ),
                                 Padding(
@@ -783,8 +786,11 @@ class DiscoverScreen extends StatelessWidget {
                             false)
                           Column(
                             children: [
+                              WidgetSpacer(
+                                height: 8.h,
+                              ),
                               CommonDividerLightColor(
-                                padding: 16.w,
+                                // padding: 16.w,
                                 height: 20.h,
                               ),
                               Padding(
@@ -844,7 +850,8 @@ class DiscoverScreen extends StatelessWidget {
                                     return GestureDetector(
                                       onTap: () {
                                         Get.put(EventController());
-                                        Get.find<EventController>().goToEventDetail(event.userId!,event.id!);
+                                        Get.find<EventController>()
+                                            .goToEventDetail(event.userId!, event.id!);
                                       },
                                       child: CommonEventWidget(
                                           minusWidth: Get.width - 130.w,

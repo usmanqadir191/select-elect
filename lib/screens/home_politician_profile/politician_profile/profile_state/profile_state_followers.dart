@@ -172,7 +172,9 @@ class ProfileStateFollowers extends StatelessWidget {
                                       pageType: PageTypeEnums.User,
                                       isGeneralSearch: false);
                                 }
-                              : (statesController.statisticsData.last.followings?.isNotEmpty ??
+                              : isFollowers == false &&
+                                      (statesController
+                                              .statisticsData.last.followings?.isNotEmpty ??
                                           false) &&
                                       statesController.statisticsData.last.followings![index].id !=
                                           Get.find<UserController>().userModel.value.id

@@ -6,7 +6,6 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -15,10 +14,7 @@ import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/local/add_politician/political_exp_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/main_button_with_icon.dart';
-import 'package:select_elect/screens/components/divider/common_divider_light_color.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/politicians/components/admin_list_item.dart';
 import 'package:select_elect/screens/politicians/components/edit_profile_of_list_item.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -74,59 +70,59 @@ class EditPoliticianProfile extends StatelessWidget {
               // WidgetSpacer(
               //   height: 18.h,
               // ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.admins,
-                    style: AppTextStyle.headingH6,
-                  ),
-                  MainButtonWithIcon(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    title: AppTexts.addAdmin,
-                    textColor: AppColors.primary,
-                    iconPath: AppAssets.addPrimary,
-                    iconColor: AppColors.primary,
-                    isBefore: true,
-                    color: Colors.transparent,
-                    onTap: () {
-                      Util.addNewAdmin();
-                    },
-                    isActive: true,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                  )
-                ],
-              ),
-              WidgetSpacer(
-                height: 12.h,
-              ),
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: 1,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.zero,
-                itemBuilder: (context, index) {
-                  return AdminListItem(
-                    showIcon: true,
-                    showBorder: true,
-                    name:
-                        "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
-                    imageUrl: Get.find<UserController>().userModel.value.profileImage ?? "",
-                    onTap: () {
-                      Util().deleteAdmin();
-                      // if (index == adminName.length - 1) {
-                      //   Util().deleteAdmin();
-                      // } else if (index == adminName.length - 2) {
-                      //   Util().deleteAdmin();
-                      // } else {
-                      //   Util().deleteOwner();
-                      // }
-                    },
-                    secondText: "Owner",
-                  );
-                },
-              ),
-              const CommonDividerLightColor(),
+              // Row(   ///TODO commenting add admin flow for the time being
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Text(
+              //       AppTexts.admins,
+              //       style: AppTextStyle.headingH6,
+              //     ),
+              //     MainButtonWithIcon(
+              //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+              //       title: AppTexts.addAdmin,
+              //       textColor: AppColors.primary,
+              //       iconPath: AppAssets.addPrimary,
+              //       iconColor: AppColors.primary,
+              //       isBefore: true,
+              //       color: Colors.transparent,
+              //       onTap: () {
+              //         Util.addNewAdmin();
+              //       },
+              //       isActive: true,
+              //       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              //     )
+              //   ],
+              // ),
+              // WidgetSpacer(
+              //   height: 12.h,
+              // ),
+              // ListView.builder(
+              //   shrinkWrap: true,
+              //   itemCount: 1,
+              //   physics: const NeverScrollableScrollPhysics(),
+              //   padding: EdgeInsets.zero,
+              //   itemBuilder: (context, index) {
+              //     return AdminListItem(
+              //       showIcon: true,
+              //       showBorder: true,
+              //       name:
+              //           "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!} (You)",
+              //       imageUrl: Get.find<UserController>().userModel.value.profileImage ?? "",
+              //       onTap: () {
+              //         Util().deleteAdmin();
+              //         // if (index == adminName.length - 1) {
+              //         //   Util().deleteAdmin();
+              //         // } else if (index == adminName.length - 2) {
+              //         //   Util().deleteAdmin();
+              //         // } else {
+              //         //   Util().deleteOwner();
+              //         // }
+              //       },
+              //       secondText: "Owner",
+              //     );
+              //   },
+              // ),
+              // const CommonDividerLightColor(),
               Text(
                 "${AppTexts.editDetailsOf} ${politicianController.politicianDetailList.last.politicianDetailModel.page?.displayName}",
                 style: AppTextStyle.headingH6,

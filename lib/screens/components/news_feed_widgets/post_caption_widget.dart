@@ -32,30 +32,33 @@ class PostCaptionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (isIssue == true && (issue?.title?.isNotEmpty ?? false))
-          Padding(
-            padding: EdgeInsets.only(top: 12.h),
-            child: GestureDetector(
-              onTap: issue != null
-                  ? () {
-                      Get.find<IssuesController>().goToIssueDetailScreen(issue!.id!.toInt());
-                    }
-                  : null,
-              child: Container(
-                padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
-                decoration: BoxDecoration(
-                  color: AppColors.stateWarning500,
-                  borderRadius: BorderRadius.circular(100.r),
-                ),
-                child: Text(
-                  issue?.title ?? "",
-                  style: AppTextStyle.captionMedium,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              GestureDetector(
+                onTap: issue != null
+                    ? () {
+                        Get.find<IssuesController>().goToIssueDetailScreen(issue!.id!.toInt());
+                      }
+                    : null,
+                child: Container(
+                  margin: EdgeInsets.only(top: 10.h),
+                  padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.stateWarning500,
+                    borderRadius: BorderRadius.circular(100.r),
+                  ),
+                  child: Text(
+                    issue?.title ?? "",
+                    style: AppTextStyle.captionMedium,
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         if (description?.isNotEmpty ?? false)
           Padding(
-            padding: EdgeInsets.only(top: 10.h),
+            padding: EdgeInsets.only(top: 8.h),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [

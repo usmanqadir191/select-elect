@@ -70,7 +70,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                   onChanged: (value) {
                     homeController.comparePoliticiansListing = null;
                     homeController.update();
-                    homeController.localCompareFilters.searchKeyword = value;
+                    homeController.localCompareFilters.searchKeyword = value?.trimRight();
                     EasyDebounce.debounce(
                         'my-debounce', // <-- An ID for this particular debouncer
                         const Duration(seconds: 1), // <-- The debounce duration

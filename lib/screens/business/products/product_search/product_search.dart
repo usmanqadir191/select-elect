@@ -166,8 +166,7 @@ class ProductsSearch extends StatelessWidget {
                                         : false,
                                     isAddToCart: cartController.checkIfProductExistInCart(
                                         vendorController.globalSearchProductList![index].id
-                                                .toString() ??
-                                            "0"),
+                                                .toString()),
                                     name: vendorController
                                             .globalSearchProductList?[index].productTitle ??
                                         "",
