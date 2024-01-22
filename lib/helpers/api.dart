@@ -708,6 +708,7 @@ class ApiHelper {
       int? minPrice,
       int? subCategoryId,
       int? categoryId,
+      int? topProducts,
       String? inActiveProduct}) {
     Map<String, dynamic> params = {};
     if (businessId != null && businessId.isNotEmpty) {
@@ -746,6 +747,9 @@ class ApiHelper {
     }
     if (inActiveProduct != null && inActiveProduct.isNotEmpty) {
       params.addAll({"inactive_products": inActiveProduct});
+    }
+    if (topProducts != null) {
+      params.addAll({"top-products": "1"});
     }
 
     return params;

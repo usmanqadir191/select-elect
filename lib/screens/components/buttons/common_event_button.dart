@@ -9,7 +9,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 class CommonEventButton extends StatelessWidget {
   final String title;
   final TextStyle? titleStyle;
-  final String iconPath;
+  final String? iconPath;
   final bool? isBefore;
   final bool? isActive;
   final Color? color;
@@ -35,7 +35,7 @@ class CommonEventButton extends StatelessWidget {
       this.borderColor,
       this.titleStyle,
       this.textColor,
-      required this.iconPath,
+      this.iconPath,
       this.isBefore,
       this.iconColor,
       this.onTap,
@@ -63,16 +63,17 @@ class CommonEventButton extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (isBefore ?? false)
-                SvgDisplayComponent(
-                  iconPath: iconPath,
-                  color: iconColor,
-                  height: iconHeight,
-                  width: iconWidth,
-                )
-              else
-                const SizedBox(
-                  height: 0,
-                ),
+                if (iconPath != null)
+                  SvgDisplayComponent(
+                    iconPath: iconPath ?? "",
+                    color: iconColor,
+                    height: iconHeight,
+                    width: iconWidth,
+                  )
+                else
+                  const SizedBox(
+                    height: 0,
+                  ),
               if (mainAxisAlignment != null)
                 WidgetSpacer(
                   width: 8.w,
@@ -87,9 +88,9 @@ class CommonEventButton extends StatelessWidget {
                 WidgetSpacer(
                   width: 8.w,
                 ),
-              if (isBefore == false)
+              if (isBefore == false && iconPath != null)
                 SvgDisplayComponent(
-                  iconPath: iconPath,
+                  iconPath: iconPath ?? "",
                   color: iconColor,
                   height: iconHeight,
                   width: iconWidth,
