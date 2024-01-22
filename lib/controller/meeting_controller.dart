@@ -13,6 +13,7 @@ import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/api.dart';
+import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
@@ -54,8 +55,7 @@ class MeetingController extends GetxController {
   @override
   void onInit() {
     if (Get.isRegistered<PartyController>()) {
-      getMeetingListApi(
-          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
+      getMeetingListApi(userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
       addListenerToManageScrolling(
           userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
     } else {
@@ -228,6 +228,21 @@ class MeetingController extends GetxController {
 
       update();
     }
+  }
+
+  ///meeting details pop up menu button
+  ///
+  meetingPopUpMenuButton() {
+    return const [
+      [
+        AppTexts.editMeeting,
+        AppAssets.editPencilWhite,
+      ],
+      [
+        AppTexts.deleteMeeting,
+        AppAssets.delete,
+      ],
+    ];
   }
 
   ///Check validation of create meeting

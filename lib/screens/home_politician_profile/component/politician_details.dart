@@ -141,7 +141,7 @@ class PoliticianDetails extends StatelessWidget {
               ],
             ),
             if (politicianController
-                    .politicianDetailList.last.politicianDetailModel.page?.Issues?.isNotEmpty ??
+                    .politicianDetailList.last.politicianDetailModel.page?.issues?.isNotEmpty ??
                 false)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -164,7 +164,7 @@ class PoliticianDetails extends StatelessWidget {
                         border: Border.all(color: AppColors.generalTertiary)),
                     child: ListView.builder(
                       itemCount: politicianController.politicianDetailList.last
-                              .politicianDetailModel.page?.Issues?.length ??
+                              .politicianDetailModel.page?.issues?.length ??
                           0,
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
@@ -173,22 +173,22 @@ class PoliticianDetails extends StatelessWidget {
                           isBgRequired: false,
                           onExpand: () {
                             politicianController.politicianDetailList.last.politicianDetailModel
-                                    .page?.Issues![index].isOpened =
+                                    .page?.issues![index].isOpened =
                                 !(politicianController.politicianDetailList.last
-                                    .politicianDetailModel.page!.Issues![index].isOpened!);
+                                    .politicianDetailModel.page!.issues![index].isOpened!);
                             homeController.update();
                           },
                           padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                           heading: politicianController.politicianDetailList.last
-                                  .politicianDetailModel.page?.Issues?[index].title ??
+                                  .politicianDetailModel.page?.issues?[index].title ??
                               "",
                           svgImg: politicianController.politicianDetailList.last
-                                      .politicianDetailModel.page?.Issues![index].isOpened ==
+                                      .politicianDetailModel.page?.issues![index].isOpened ==
                                   true
                               ? AppAssets.angleUp
                               : AppAssets.angleDown,
                           expandData: politicianController.politicianDetailList.last
-                                      .politicianDetailModel.page?.Issues![index].isOpened ==
+                                      .politicianDetailModel.page?.issues![index].isOpened ==
                                   true
                               ? Container(
                                   margin: EdgeInsets.only(bottom: 16.h),
@@ -198,7 +198,7 @@ class PoliticianDetails extends StatelessWidget {
                                                 .last
                                                 .politicianDetailModel
                                                 .page!
-                                                .Issues![index]
+                                                .issues![index]
                                                 .description!
                                                 .description!
                                                 .length <
@@ -210,7 +210,7 @@ class PoliticianDetails extends StatelessWidget {
                                             .last
                                             .politicianDetailModel
                                             .page
-                                            ?.Issues![index]
+                                            ?.issues![index]
                                             .description
                                             ?.description ??
                                         "No data found",
@@ -219,7 +219,7 @@ class PoliticianDetails extends StatelessWidget {
                                         .last
                                         .politicianDetailModel
                                         .page
-                                        ?.Issues![index]
+                                        ?.issues![index]
                                         .description
                                         ?.readMore,
                                     onTap: () {
@@ -233,7 +233,7 @@ class PoliticianDetails extends StatelessWidget {
                               : const SizedBox(),
                           showBorder: index ==
                                   politicianController.politicianDetailList.last
-                                          .politicianDetailModel.page!.Issues!.length -
+                                          .politicianDetailModel.page!.issues!.length -
                                       1
                               ? false
                               : true,

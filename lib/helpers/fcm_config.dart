@@ -233,7 +233,7 @@ Future<void> handleNotificationClick(
       log("Go to Volunteer screen");
     }
   } catch (e) {
-    print('OnTap Bg notification $e');
+    log('OnTap Bg notification ${e.toString()}');
   }
 
   ///TODO of background notification click
@@ -303,7 +303,7 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
       }
     }
   } catch (e) {
-    print('onTap Fg Notification $e');
+    log('onTap Fg Notification ${e.toString()}');
   }
 
   ///TODO of notification on tap

@@ -94,13 +94,13 @@ class Page {
     isUnderReview = json['is_official'] == 1 ? false : true;
     if (json['issues'] != null && (json['issues'].isNotEmpty ?? false)) {
       log("in position on issues section");
-      Issues ??= [];
-      Issues = List<PositionOnIssueLocal>.from(
+      issues ??= [];
+      issues = List<PositionOnIssueLocal>.from(
           json['issues'].map((e) => PositionOnIssueLocal.fromJson(e))).toList();
-      if (Issues?.isNotEmpty ?? false) {
-        Issues!.sort((issueFirst, issueSecond) => issueFirst.positionIssueOrder!.orderId!
+      if (issues?.isNotEmpty ?? false) {
+        issues!.sort((issueFirst, issueSecond) => issueFirst.positionIssueOrder!.orderId!
             .compareTo(issueSecond.positionIssueOrder!.orderId!));
-        Issues?.first.isOpened = true;
+        issues?.first.isOpened = true;
       }
     }
     if (json['volunteer'] != null && json['volunteer'] != "") {
@@ -144,7 +144,7 @@ class Page {
   dynamic volunteersCount;
   dynamic volunteeredCount;
   bool? isLiked = false, isVolunteered = false, isUnderReview = false;
-  List<PositionOnIssueLocal>? Issues;
+  List<PositionOnIssueLocal>? issues;
   GlobalVolunteerModel? volunteerModel;
   int? createdBy;
   int? updatedBy;

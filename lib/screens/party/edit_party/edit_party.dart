@@ -221,7 +221,7 @@ class EditPartyDetail extends StatelessWidget {
                     Get.find<CommonApiController>()
                         .getRelatedIssues(partyController.partyDetail!.page!.id!);
                     Get.find<CommonApiController>().updateIssuesFunction(
-                        partyController.partyDetail?.page?.Issues ?? [],
+                        partyController.partyDetail?.page?.issues ?? [],
                         PageTypeEnums.Political_Party,
                         partyController.partyDetail!.page!.id!);
                     Get.toNamed(routePoliticianPositionIssues);

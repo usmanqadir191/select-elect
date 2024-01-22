@@ -122,7 +122,6 @@ class EventController extends GetxController {
     if (event.eventHost?.id == Get.find<UserController>().userModel.value.id) {
       if (isExpired(event.endDate, event.endTime)) {
         return [
-          [AppTexts.inviteFollowers, AppAssets.addUserSvg],
           [AppTexts.share, AppAssets.share1],
           [AppTexts.copyLink, AppAssets.copy],
         ];
@@ -132,6 +131,7 @@ class EventController extends GetxController {
           [AppTexts.share, AppAssets.share1],
           [AppTexts.copyLink, AppAssets.copy],
           [AppTexts.editEvent, AppAssets.editPencilWhite],
+          [AppTexts.deleteEvent, AppAssets.deleteRedSvg],
         ];
       }
     } else {

@@ -247,7 +247,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   }
 
   updatePositionOnIssueSeeMoreLess(bool value, int index) {
-    partyDetail?.page?.Issues![index].description?.readMore = value;
+    partyDetail?.page?.issues![index].description?.readMore = value;
     update();
   }
 

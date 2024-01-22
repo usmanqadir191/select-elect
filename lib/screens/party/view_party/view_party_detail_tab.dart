@@ -309,7 +309,7 @@ class ViewPartyDetailTab extends StatelessWidget {
               ],
             ),
           if (partyController.isParty.isTrue &&
-              (partyController.partyDetail?.page?.Issues?.isNotEmpty ?? false))
+              (partyController.partyDetail?.page?.issues?.isNotEmpty ?? false))
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Column(
@@ -320,7 +320,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                   ),
                   const CommonDividerLightColor(),
 
-                  if (partyController.partyDetail?.page?.Issues?.isNotEmpty ?? false)
+                  if (partyController.partyDetail?.page?.issues?.isNotEmpty ?? false)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -335,42 +335,42 @@ class ViewPartyDetailTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: AppColors.generalTertiary)),
                           child: ListView.builder(
-                            itemCount: partyController.partyDetail?.page?.Issues?.length ?? 0,
+                            itemCount: partyController.partyDetail?.page?.issues?.length ?? 0,
                             shrinkWrap: true,
                             physics: const ClampingScrollPhysics(),
                             itemBuilder: (context, index) {
                               return CommonExpandable(
                                 isBgRequired: false,
                                 onExpand: () {
-                                  partyController.partyDetail?.page?.Issues![index].isOpened =
+                                  partyController.partyDetail?.page?.issues![index].isOpened =
                                       !(partyController
-                                          .partyDetail!.page!.Issues![index].isOpened!);
+                                          .partyDetail!.page!.issues![index].isOpened!);
                                   partyController.update();
                                 },
                                 padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
                                 heading:
-                                    partyController.partyDetail?.page?.Issues?[index].title ?? "",
+                                    partyController.partyDetail?.page?.issues?[index].title ?? "",
                                 svgImg:
-                                    partyController.partyDetail?.page?.Issues![index].isOpened ==
+                                    partyController.partyDetail?.page?.issues![index].isOpened ==
                                             true
                                         ? AppAssets.angleUp
                                         : AppAssets.angleDown,
                                 expandData:
-                                    partyController.partyDetail?.page?.Issues![index].isOpened ==
+                                    partyController.partyDetail?.page?.issues![index].isOpened ==
                                             true
                                         ? Container(
                                             margin: EdgeInsets.only(bottom: 16.h),
                                             child: GeneralExpandableText(
-                                              max: partyController.partyDetail!.page!.Issues![index]
+                                              max: partyController.partyDetail!.page!.issues![index]
                                                           .description!.description!.length <
                                                       190
                                                   ? 1
                                                   : 0.260,
                                               text: partyController.partyDetail?.page
-                                                      ?.Issues![index].description?.description ??
+                                                      ?.issues![index].description?.description ??
                                                   "No data found",
                                               isExpanded: partyController.partyDetail?.page
-                                                  ?.Issues![index].description?.readMore,
+                                                  ?.issues![index].description?.readMore,
                                               onTap: () {
                                                 partyController.updatePositionOnIssueSeeMoreLess(
                                                     true, index);
@@ -383,7 +383,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                                           )
                                         : const SizedBox(),
                                 showBorder:
-                                    index == partyController.partyDetail!.page!.Issues!.length - 1
+                                    index == partyController.partyDetail!.page!.issues!.length - 1
                                         ? false
                                         : true,
                               );

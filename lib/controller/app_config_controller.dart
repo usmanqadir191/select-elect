@@ -434,18 +434,18 @@ class AppConfigController extends GetxController implements GetxService {
         update();
 
         if (appSettingList.isNotEmpty) {
-          appSettingList.forEach((element) {
+          for (var element in appSettingList) {
             if (element.key == "privacy_policy") {
               privacyPolicy.value = element.value ?? "";
               update();
             }
-          });
-          appSettingList.forEach((element) {
+          }
+          for (var element in appSettingList) {
             if (element.key == "terms_conditions") {
               termCondition.value = element.value ?? "";
               update();
             }
-          });
+          }
         }
         update();
       } else if (generalResponseModel?.status?.success == false &&
@@ -504,7 +504,7 @@ class AppConfigController extends GetxController implements GetxService {
     final appConfigBox = Boxes.getConfig();
     dynamic configData = await appConfigBox.get(AppTexts.appConfig);
     if (kDebugMode) {
-      print("config data->${configData}");
+      print("config data->$configData");
     }
     return configData;
   }

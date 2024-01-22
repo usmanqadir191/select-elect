@@ -17,7 +17,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/statisticsReflectionFunctions/business_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/issue_follow_unfollow_reflection%20functions.dart';
+import 'package:select_elect/statisticsReflectionFunctions/issue_follow_unfollow_reflection_functions.dart';
 import 'package:select_elect/statisticsReflectionFunctions/organization_follow_unfollow_reflection_functions.dart';
 import 'package:select_elect/statisticsReflectionFunctions/party_follow_unfollow_reflection_functions.dart';
 import 'package:select_elect/statisticsReflectionFunctions/politician_follow_unfollow_reflection_functions.dart';

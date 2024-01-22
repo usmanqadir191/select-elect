@@ -79,10 +79,10 @@ class CommonApiController extends GetxController implements GetxService {
           .last
           .politicianDetailModel
           .page
-          ?.Issues = issues;
+          ?.issues = issues;
       Get.find<PoliticianController>().update();
     } else if (Get.isRegistered<PartyController>()) {
-      Get.find<PartyController>().partyDetail?.page?.Issues = issues;
+      Get.find<PartyController>().partyDetail?.page?.issues = issues;
       Get.find<PartyController>().update();
     }
     reorderTheIssues(issues);
@@ -97,7 +97,7 @@ class CommonApiController extends GetxController implements GetxService {
       PoliticianController politicianController = Get.find<PoliticianController>();
       politicianController.politicianDetailList.every((element) {
         if (element.pageId == pageId) {
-          element.politicianDetailModel.page?.Issues = issues;
+          element.politicianDetailModel.page?.issues = issues;
           politicianController.update();
         }
         return true;
@@ -108,7 +108,7 @@ class CommonApiController extends GetxController implements GetxService {
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
       if (partyController.partyDetail?.page?.id == pageId) {
-        partyController.partyDetail?.page?.Issues = issues;
+        partyController.partyDetail?.page?.issues = issues;
         partyController.update();
       }
     }

@@ -182,6 +182,6 @@ class EndorsementsDataController extends GetxController implements GetxService {
         }
       }
     });
-    ;
+
   }
 }
