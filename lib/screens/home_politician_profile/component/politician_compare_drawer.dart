@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/model/global/global_state_model.dart';
+import 'package:select_elect/model/local/local_compare_filters_model.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -12,7 +15,9 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import '../../../utils/extra_function.dart';
 
 class PoliticianCompareDrawer extends StatelessWidget {
-  const PoliticianCompareDrawer({super.key});
+  final bool? fromBallot;
+
+  const PoliticianCompareDrawer({super.key, this.fromBallot = false});
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +30,26 @@ class PoliticianCompareDrawer extends StatelessWidget {
             WidgetSpacer(
               height: 60.h,
             ),
-            Text(
-              AppTexts.filter,
-              style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  AppTexts.filter,
+                  style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
+                ),
+                TextButton(
+                    onPressed: () {
+                      homeController.localCompareFilters = LocalCompareFiltersModel();
+                      homeController.comparePoliticiansListing = null;
+                      homeController.update();
+                      Get.back();
+                      homeController.getPoliticiansToCompare(homeController.localCompareFilters);
+                    },
+                    child: Text(
+                      AppTexts.clearAll,
+                      style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary),
+                    )),
+              ],
             ),
             WidgetSpacer(
               height: 24.h,
@@ -40,47 +62,103 @@ class PoliticianCompareDrawer extends StatelessWidget {
                 style: AppTextStyle.bodyNormalRegular
                     .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
               ),
-              items: stats
-                  .map((String item) => DropdownMenuItem<String>(
+              items: Get.find<AppConfigController>()
+                  .states
+                  .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
                         value: item,
                         child: Text(
-                          item,
+                          item.state!,
                           style: AppTextStyle.bodyNormalRegular,
                           // overflow: TextOverflow.ellipsis,
                         ),
                       ))
                   .toList(),
               onChanged: (dynamic value) {
-                homeController.filterState.value = value;
+                homeController.localCompareFilters.stateId = value.id;
                 homeController.update();
                 return null;
               },
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: const SizedBox(),
-              label: AppTexts.position,
-              hintText: Text(
-                AppTexts.egPresident,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+            if (fromBallot == true)
+              Column(
+                children: [
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonDropdownFormField(
+                    dropdownIcon: const SizedBox(),
+                    label: AppTexts.position,
+                    hintText: Text(
+                      AppTexts.egPresident,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: positions
+                        .map((String item) => DropdownMenuItem<String>(
+                              value: item,
+                              child: Text(
+                                item,
+                                style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      return "";
+                    },
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonDropdownFormField(
+                    dropdownIcon: const SizedBox(),
+                    label: AppTexts.party,
+                    hintText: Text(
+                      AppTexts.egDemocrats,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: party
+                        .map((String item) => DropdownMenuItem<String>(
+                              value: item,
+                              child: Text(
+                                item,
+                                style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      return null;
+                    },
+                  ),
+                  WidgetSpacer(
+                    height: 16.h,
+                  ),
+                  CommonDropdownFormField(
+                    dropdownIcon: const SizedBox(),
+                    label: AppTexts.year,
+                    hintText: Text(
+                      AppTexts.eg2024,
+                      style: AppTextStyle.bodyNormalRegular
+                          .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                    ),
+                    items: years
+                        .map((String item) => DropdownMenuItem<String>(
+                              value: item,
+                              child: Text(
+                                item,
+                                style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
+                                // overflow: TextOverflow.ellipsis,
+                              ),
+                            ))
+                        .toList(),
+                    onChanged: (dynamic value) {
+                      return null;
+                    },
+                  ),
+                ],
               ),
-              items: positions
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                return "";
-              },
-            ),
             // WidgetSpacer(
             //   height: 16.h,
             // ),
@@ -92,56 +170,7 @@ class PoliticianCompareDrawer extends StatelessWidget {
             //     return null;
             //   },
             // ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: const SizedBox(),
-              label: AppTexts.party,
-              hintText: Text(
-                AppTexts.egDemocrats,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: party
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                return null;
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: const SizedBox(),
-              label: AppTexts.year,
-              hintText: Text(
-                AppTexts.eg2024,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              items: years
-                  .map((String item) => DropdownMenuItem<String>(
-                        value: item,
-                        child: Text(
-                          item,
-                          style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
-                          // overflow: TextOverflow.ellipsis,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                return null;
-              },
-            ),
+
             WidgetSpacer(
               height: 24.h,
             ),
@@ -154,7 +183,13 @@ class PoliticianCompareDrawer extends StatelessWidget {
                     ? AppColors.white
                     : AppColors.generalOnDisabled,
                 onTap: () {
-                  //Get.toNamed(routeHomeBallotResult);
+                  if (fromBallot!) {
+                  } else {
+                    homeController.comparePoliticiansListing = null;
+                    homeController.update();
+                    homeController.getPoliticiansToCompare(homeController.localCompareFilters);
+                    Get.back();
+                  }
                 },
               ),
             ),

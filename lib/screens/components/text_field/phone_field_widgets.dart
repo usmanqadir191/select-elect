@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_field/country_picker_dialog.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/app_assets.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 
 class PhoneFieldWidgets {
@@ -24,19 +24,24 @@ class PhoneFieldWidgets {
   }) {
     return InputDecoration(
       suffixIcon: suffixSvg != null
-          ? IconButton(
-              onPressed: suffixOnTap,
-              icon: SvgPicture.asset(
-                suffixSvg,
-              ),
-              color: AppColors.background,
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Center(
+                  child: CommonIconButton(
+                    onTap: suffixOnTap ?? () {},
+                    svg: suffixSvg,
+                    showBorder: false,
+                  ),
+                ),
+              ],
             )
           : null,
       filled: filled,
       fillColor: fillColor,
       isDense: true,
-      contentPadding:
-          contentPadding ?? EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
+      contentPadding: contentPadding ?? EdgeInsets.symmetric(vertical: 0, horizontal: 16.w),
       enabledBorder: disableBorder == true
           ? null
           : OutlineInputBorder(
@@ -133,8 +138,8 @@ class PhoneFieldWidgets {
             ],
           ),
           focusColor: AppColors.primary,
-          focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.primary))),
+          focusedBorder:
+              const UnderlineInputBorder(borderSide: BorderSide(color: AppColors.primary))),
     );
   }
 

@@ -6,6 +6,7 @@ import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class CommonTextFieldNewWithLabel extends StatefulWidget {
@@ -79,13 +80,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final List<TextInputFormatter>? inputFormatters;
   final bool? filled;
   final EdgeInsetsGeometry? contentPadding;
-  final bool? readOnly,
-      obscure,
-      enabled,
-      disableBorder,
-      autoFocused,
-      isDense,
-      isRequired;
+  final bool? readOnly, obscure, enabled, disableBorder, autoFocused, isDense, isRequired;
   final FormFieldValidator<String>? validator;
   final FormFieldSetter<String>? onSaved, onFieldSubmit;
   final VoidCallback? onTap;
@@ -106,12 +101,10 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final TextInputAction? textInputAction;
 
   @override
-  State<CommonTextFieldNewWithLabel> createState() =>
-      _CommonTextFieldNewWithLabelState();
+  State<CommonTextFieldNewWithLabel> createState() => _CommonTextFieldNewWithLabelState();
 }
 
-class _CommonTextFieldNewWithLabelState
-    extends State<CommonTextFieldNewWithLabel> {
+class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabel> {
   bool hidePassword = true;
 
   @override
@@ -124,8 +117,7 @@ class _CommonTextFieldNewWithLabelState
                 children: [
                   Text(
                     widget.outerLabelText,
-                    style:
-                        AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
+                    style: AppTextStyle.bodySmallMedium.copyWith(fontSize: 14.sp),
                   ),
                   widget.isRequired == true
                       ? Text(
@@ -150,8 +142,7 @@ class _CommonTextFieldNewWithLabelState
           initialValue: widget.initialText,
           controller: widget.controller,
           // textDirection: TextDirection.rtl,
-          style: widget.textStyle ??
-              AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
+          style: widget.textStyle ?? AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
           obscureText: (widget.obscure ?? false) ? hidePassword : false,
           onChanged: widget.onChanged,
           textInputAction: widget.textInputAction,
@@ -161,8 +152,7 @@ class _CommonTextFieldNewWithLabelState
           autofocus: widget.autoFocused ?? false,
           focusNode: widget.focusNode,
 
-          textCapitalization:
-              widget.capitalization ?? TextCapitalization.sentences,
+          textCapitalization: widget.capitalization ?? TextCapitalization.sentences,
           keyboardType: widget.inputType,
           decoration: InputDecoration(
             isDense: widget.isDense ?? true,
@@ -178,16 +168,15 @@ class _CommonTextFieldNewWithLabelState
                       color: AppColors.primary,
                       width: 1,
                     ),
-                    borderRadius: BorderRadius.circular(
-                        widget.borderRadius ?? kBorderRadius8),
+                    borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
             hintStyle: widget.hintStyle ??
-                AppTextStyle.bodyNormalRegular.copyWith(
-                    color: AppColors.generalPlaceHolder, fontSize: 12.sp),
+                AppTextStyle.bodyNormalRegular
+                    .copyWith(color: AppColors.generalPlaceHolder, fontSize: 12.sp),
             hintTextDirection: widget.hintDirection,
 
-            contentPadding: widget.contentPadding ??
-                EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+            contentPadding:
+                widget.contentPadding ?? EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
             enabledBorder: widget.disableBorder == true
                 ? null
                 : OutlineInputBorder(
@@ -195,8 +184,7 @@ class _CommonTextFieldNewWithLabelState
                       color: AppColors.generalTertiary,
                       width: 1,
                     ),
-                    borderRadius: BorderRadius.circular(
-                        widget.borderRadius ?? kBorderRadius8),
+                    borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
             border: widget.disableBorder == true
                 ? const OutlineInputBorder(
@@ -207,15 +195,13 @@ class _CommonTextFieldNewWithLabelState
                       color: AppColors.generalTertiary,
                       width: 1,
                     ),
-                    borderRadius: BorderRadius.circular(
-                        widget.borderRadius ?? kBorderRadius8),
+                    borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
 
             errorBorder: widget.disableBorder == true
                 ? null
                 : OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                        widget.borderRadius ?? kBorderRadius8),
+                    borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                     borderSide: const BorderSide(
                       color: AppColors.secondary,
                       width: 1,
@@ -230,8 +216,7 @@ class _CommonTextFieldNewWithLabelState
                       color: AppColors.primary,
                       width: 1,
                     ),
-                    borderRadius: BorderRadius.circular(
-                        widget.borderRadius ?? kBorderRadius8),
+                    borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
             // errorStyle: AppTextStyle.fieldErrorTextStyle,
             alignLabelWithHint: true,
@@ -239,30 +224,30 @@ class _CommonTextFieldNewWithLabelState
             hintText: widget.hintText,
             prefixIcon: widget.prefixWidget ??
                 (widget.prefixSvg != null
-                    ? Padding(
-                        padding: widget.prefixPadding ??
-                            EdgeInsets.only(
-                                top: 0.h, bottom: 0.h, left: 0.w, right: 0.w),
-                        child: GestureDetector(
-                          onTap: widget.prefixOnTap,
-                          child: SvgPicture.asset(
-                            widget.prefixSvg!,
-                            height: widget.prefixHeight != null
-                                ? widget.prefixHeight!.h
-                                : 16.h,
-                            width: widget.prefixWidth != null
-                                ? widget.prefixWidth!.h
-                                : 16.h,
-                            color: widget.prefixIconColor,
-                            fit: BoxFit.scaleDown,
-                          ),
-                        ),
+                    ? CommonIconButton(
+                        svg: widget.prefixSvg!,
+                        onTap: widget.prefixOnTap ?? () {},
+                        iconSize: widget.suffixWidth ?? 15.w,
+                        showBorder: false,
                       )
+
+                    // Padding(
+                    //         padding: widget.prefixPadding ??
+                    //             EdgeInsets.only(top: 0.h, bottom: 0.h, left: 0.w, right: 0.w),
+                    //         child: GestureDetector(
+                    //           onTap: widget.prefixOnTap,
+                    //           child: SvgPicture.asset(
+                    //             widget.prefixSvg!,
+                    //             height: widget.prefixHeight != null ? widget.prefixHeight!.h : 16.h,
+                    //             width: widget.prefixWidth != null ? widget.prefixWidth!.h : 16.h,
+                    //             color: widget.prefixIconColor,
+                    //             fit: BoxFit.scaleDown,
+                    //           ),
+                    //         ),
+                    //       )
                     : null),
-            prefixIconConstraints:
-                BoxConstraints(minHeight: 13.h, minWidth: 35.w),
-            suffixIconConstraints:
-                BoxConstraints(minHeight: 13.h, minWidth: 35.w),
+            prefixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 35.w),
+            suffixIconConstraints: BoxConstraints(minHeight: 13.h, minWidth: 35.w),
             suffixIcon: widget.obscure ?? false
                 ? Padding(
                     padding: EdgeInsets.only(right: 4.w),
@@ -279,30 +264,37 @@ class _CommonTextFieldNewWithLabelState
                       //splashRadius: 20.h,
                       icon: SvgPicture.asset(
                         hidePassword ? AppAssets.eyeCross : AppAssets.eye,
-                        height: 20.h,
-                        width: 20.h,
+                        height: 15.h,
+                        width: 15.h,
                         // color: AppColors.secondary,
                       ),
                     ),
                   )
                 : widget.suffixSvg != null
-                    ? Padding(
-                        padding:
-                            widget.suffixPadding ?? EdgeInsets.only(right: 8.w),
-                        child: GestureDetector(
-                          onTap: widget.suffixOnTap,
-                          child: SvgPicture.asset(widget.suffixSvg!,
-                              height: widget.suffixHeight != null
-                                  ? widget.suffixHeight!.h
-                                  : 16.h,
-                              width: widget.suffixWidth != null
-                                  ? widget.suffixWidth!.h
-                                  : 16.w,
-                              fit: BoxFit.scaleDown,
-                              color: widget.suffixIconColor),
-                          //  color: AppColors.background,
-                        ),
+                    ? CommonIconButton(
+                        onTap: widget.suffixOnTap ?? () {},
+                        svg: widget.suffixSvg!,
+                        showBorder: false,
+                        iconSize: widget.prefixWidth ?? 15.w,
                       )
+                    // Padding(
+                    //             padding: widget.suffixPadding ?? EdgeInsets.only(right: 8.w),
+                    //             child:
+
+                    // GestureDetector(
+                    //   onTap: widget.suffixOnTap,
+                    //   child: SvgPicture.asset(widget.suffixSvg!,
+                    //       height: widget.suffixHeight != null
+                    //           ? widget.suffixHeight!.h
+                    //           : 16.h,
+                    //       width: widget.suffixWidth != null
+                    //           ? widget.suffixWidth!.h
+                    //           : 16.w,
+                    //       fit: BoxFit.scaleDown,
+                    //       color: widget.suffixIconColor),
+                    //   //  color: AppColors.background,
+                    // ),
+                    // )
                     : null,
           ),
           readOnly: widget.readOnly ?? false,

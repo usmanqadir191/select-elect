@@ -83,6 +83,27 @@ class AuthenticationRepository extends ApiHelper {
     }
   }
 
+  ///register with apple id
+  ///
+  Future<GeneralResponseModel?> signUpWithApple(UserLocalModel userModel) async {
+    try {
+      Map<String, dynamic> body = {
+        "signup_by": userModel.signUpBy,
+        "first_name": userModel.firstName,
+        "last_name": userModel.lastName,
+        "email": userModel.email,
+        "accessToken": userModel.accessToken,
+        "accessId": userModel.accessId,
+      };
+      dynamic resultData = await super.post(
+          "register with apple", super.getApiUrls()[signUpWithGoogle]!, super.defaultHeader, body);
+      Get.find<AuthenticationController>().isSocialSignup.value = false;
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      return null;
+    }
+  }
+
   ///Login with email function
   ///
   Future<GeneralResponseModel?> loginWithEmailRepo(String email, password) async {
@@ -129,14 +150,16 @@ class AuthenticationRepository extends ApiHelper {
 
   ///Login with apple function
   ///
-  Future<dynamic> loginWithAppleRepo(String phone, String name, String email, password) async {
+  Future<GeneralResponseModel?> loginWithAppleRepo(
+      String name, String email, String identityToken) async {
     try {
-      dynamic resultData = await super.post(
-          "login", super.getApiUrls()[signUpWithEmail]!, super.defaultHeader, <String, dynamic>{
-        "email": name,
-        "password": password,
+      dynamic resultData = await super.post("login with apple", super.getApiUrls()[appleLogin]!,
+          super.defaultHeader, <String, dynamic>{
+        "name": name.trim().isNotEmpty ? name : "User Name",
+        "email": email,
+        "identity_token": identityToken,
       });
-      return resultData;
+      return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       return null;
     }
@@ -220,7 +243,7 @@ class AuthenticationRepository extends ApiHelper {
   }
 
   ///sign in with apple
-  appleAuthenticator() async {
+  Future<UserLocalModel?> appleAuthenticator() async {
     try {
       final credential = await SignInWithApple.getAppleIDCredential(scopes: [
         AppleIDAuthorizationScopes.email,
@@ -235,29 +258,20 @@ class AuthenticationRepository extends ApiHelper {
       log("credential familyName=> ${credential.familyName}");
       log("credential identityToken=> ${credential.identityToken}");
       log("credential state=> ${credential.state}");
-
-      print(
-          " apple auth provider => ${AppleAuthProvider.credential(credential.authorizationCode).toString()}");
       final authCredential = OAuthProvider("apple.com")
           .addScope(AppleIDAuthorizationScopes.email.name)
           .addScope(AppleIDAuthorizationScopes.fullName.name)
           .credential(idToken: credential.identityToken, accessToken: credential.authorizationCode);
-      log("credential authCredential=> ${authCredential.rawNonce}");
-      log("credential authCredential=> ${authCredential.idToken}");
-      log("credential authCredential=> ${authCredential.secret}");
-      log("credential authCredential=> ${authCredential.providerId}");
       final user = await FirebaseAuth.instance.signInWithCredential(authCredential);
-      if (kDebugMode) {
-        print("firebase user => ${user.credential}");
-        print("firebase user => ${user.additionalUserInfo}");
-        print("firebase user => ${user.user}");
+      if (user.user != null) {
+        return UserLocalModel(
+            firstName: credential.givenName,
+            lastName: credential.familyName,
+            email: user.user?.email,
+            accessToken: credential.identityToken);
+      } else {
+        return null;
       }
-
-      AuthenticationRepository().signInWithApple(
-          credential.familyName ??
-              " ${credential.givenName != null ? credential.givenName ?? " " : ""}",
-          user.user!.email!,
-          credential.identityToken!);
     } catch (e) {
       log("in exception => ${e.toString()}");
       if (kDebugMode) {

@@ -1528,6 +1528,8 @@ class HomeController extends GetxController
       if (updatePage == true &&
           comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
         comparePoliticiansPagination.currentPage = comparePoliticiansPagination.currentPage! + 1;
+      } else {
+        comparePoliticiansPagination = GlobalPaginationModel();
       }
       GeneralResponseModel? generalResponseModel = await PoliticianRepository().getPoliticiansRepo(
           queryParams: ApiHelper.getQueryParamsWithCustomPage(

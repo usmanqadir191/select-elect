@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -74,14 +75,12 @@ class BottomNavBarState extends State<BottomNavBar> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<DashboardController>(builder: (dashboardController) {
-      return WillPopScope(
-        onWillPop: () async {
+      return PopScope(
+        onPopInvoked: (value) async {
           if (dashboardController.currentIndex.value != 0) {
             dashboardController.updateCurrentIndex(0);
-            return false;
           } else {
             Util.closeAppDialog();
-            return false;
           }
         },
         child: Scaffold(
@@ -110,6 +109,14 @@ class BottomNavBarState extends State<BottomNavBar> {
                   flex: 2,
                   child: InkWell(
                     onTap: () {
+                      if (dashboardController.currentIndex.value == 0) {
+                        Get.find<HomeController>().newsFeedScrollController.animateTo(0.0,
+                            duration: Duration(
+                                milliseconds:
+                                    ((Get.find<HomeController>().newsFeedListing?.length ?? 0) *
+                                        15)),
+                            curve: Curves.easeInOut);
+                      }
                       dashboardController.updateCurrentIndex(0);
                     },
                     child: Column(

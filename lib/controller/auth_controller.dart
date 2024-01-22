@@ -8,6 +8,7 @@ import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
+import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/user_local_model.dart';
 import 'package:select_elect/repositories/auth_repository.dart';
 import '../helpers/enums.dart';
@@ -235,9 +236,17 @@ class AuthenticationController extends GetxController implements GetxService {
       connectedWith.value = AppTexts.connectedWithApple;
       isSocialSignup.value = true;
       userLocaleModel.value = userModel;
+      Get.find<AuthenticationController>().isSocialSignup.value = true;
+      userLocaleModel.value.signUpBy = "apple";
+      GeneralResponseModel? response =
+          await Get.find<AuthApiController>().loginWithApple(userModel);
+      if (response?.status?.code == "400") {
+        Get.toNamed(routeSignUp);
+      }
+      return userModel;
     }
     update();
-    return userModel;
+    return null;
   }
 
   ///send otp to phone

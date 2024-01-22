@@ -56,7 +56,10 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                   suffixSvg: AppAssets.cross,
                   suffixOnTap: () {
                     homeController.isCompareSearchOpen.value = false;
+                    homeController.localCompareFilters.searchKeyword = null;
+                    homeController.comparePoliticiansListing = null;
                     homeController.update();
+                    homeController.getPoliticiansToCompare(homeController.localCompareFilters);
                   },
                   contentPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
                   fillColor: AppColors.generalBG1,
@@ -65,6 +68,8 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                     return null;
                   },
                   onChanged: (value) {
+                    homeController.comparePoliticiansListing = null;
+                    homeController.update();
                     homeController.localCompareFilters.searchKeyword = value;
                     EasyDebounce.debounce(
                         'my-debounce', // <-- An ID for this particular debouncer

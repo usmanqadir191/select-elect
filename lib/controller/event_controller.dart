@@ -66,10 +66,10 @@ class EventController extends GetxController {
   ///Function to open events board
   ///
   ///function to open the events board of any page or User
-  goToEvents(int userId, {int isPublic = 1, bool? isPage = false}) {
-    userId = userId;
+  goToEvents(int userID, {int isPublic = 1, bool? isPage = false}) {
+    userId = userID;
     eventsDataListing.add(EventsData(
-        userId: userId,
+        userId: userID,
         index: eventsDataListing.length,
         isPublic: isPublic == 1 ? true : false,
         eventsPagination: GlobalPaginationModel(),
@@ -613,7 +613,7 @@ class EventController extends GetxController {
     update();
   }
 
-  ///delete meeting Request
+  ///delete event Request
   ///
   ///Controller function to delete event
   deleteEventRequest(int eventId) async {

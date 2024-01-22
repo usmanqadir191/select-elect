@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
@@ -14,6 +16,19 @@ import 'package:select_elect/utils/util.dart';
 class AuthApiController extends GetxController implements GetxService {
   AuthenticationRepository authenticationRepository = AuthenticationRepository();
 
+  ///post login/signup functions      --> This function basically save the user basic info and and route the user to home screen after login and signup
+  ///
+  postLoginSignupFunctions(GeneralResponseModel response) async {
+    Util.dismiss();
+    Get.find<AuthenticationController>().resetUserLocalModel();
+    await Get.find<UserController>()
+        .loginAsUserLocally(UserGlobal.fromJson(response.data!['user']), response.data!['token']);
+    Util.dismiss();
+    Get.find<NotificationController>().saveUserDeviceInfoRequest(
+        response.data!['user']['id'], await FCMNotifications().getFCMDeviceToken() ?? "");
+    Get.offAllNamed(routeDashboard);
+  }
+
   ///sign up with email function
   ///
   Future<GeneralResponseModel?> signUpWithEmail(UserLocalModel userModel) async {
@@ -21,11 +36,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithEmailRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
-      Util.dismiss();
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      Get.back();
-      Get.toNamed(routeLogin);
+      postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
@@ -45,11 +56,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithPhoneRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      Util.dismiss();
-      Get.back();
-      Get.offAllNamed(routeLogin);
+      postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
@@ -69,15 +76,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithEmailRepo(userModel.email!, userModel.password!);
     if (generalResponseModel?.status?.success == true) {
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      await Get.find<UserController>().loginAsUserLocally(
-          UserGlobal.fromJson(generalResponseModel?.data!['user']),
-          generalResponseModel?.data!['token']);
-      Util.dismiss();
-      Get.find<NotificationController>().saveUserDeviceInfoRequest(
-          generalResponseModel!.data!['user']['id'],
-          await FCMNotifications().getFCMDeviceToken() ?? "");
-      Get.offAllNamed(routeDashboard);
+      postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
@@ -97,15 +96,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithPhoneNumberRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      Util.showToast(generalResponseModel!.status!.message!);
-      await Get.find<UserController>().loginAsUserLocally(
-          UserGlobal.fromJson(generalResponseModel.data!['user']),
-          generalResponseModel.data!['token']);
-      Util.dismiss();
-      Get.find<NotificationController>().saveUserDeviceInfoRequest(
-          generalResponseModel.data!['user']['id'],
-          await FCMNotifications().getFCMDeviceToken() ?? "");
+      postLoginSignupFunctions(generalResponseModel!);
       Util.dismiss();
       Get.offAllNamed(routeDashboard);
     } else if (generalResponseModel?.status?.success == false &&
@@ -128,13 +119,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.signUpWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Util.showToast(generalResponseModel!.status!.message!);
-      await Get.find<UserController>().loginAsUserLocally(
-          UserGlobal.fromJson(generalResponseModel.data!['user']),
-          generalResponseModel.data!['token']);
-      Util.dismiss();
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      Get.offAllNamed(routeDashboard);
+      postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
@@ -145,6 +130,33 @@ class AuthApiController extends GetxController implements GetxService {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
     return null;
+  }
+
+  ///signup with apple
+  ///
+  Future<GeneralResponseModel?>? signupWithApple(UserLocalModel userLocalModel) async {
+    Util.showLoading(AppTexts.pleaseWait);
+    try {
+      GeneralResponseModel? generalResponseModel =
+          await authenticationRepository.signUpWithApple(userLocalModel);
+      if (generalResponseModel?.status?.success == true) {
+        postLoginSignupFunctions(generalResponseModel!);
+      } else if (generalResponseModel?.status?.success == false &&
+          (generalResponseModel?.error?.isEmpty ?? true) &&
+          generalResponseModel?.status?.message != null) {
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        return generalResponseModel;
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+        return null;
+      }
+      return null;
+    } catch (e) {
+      log("Exception in signup with apple");
+      return null;
+    }
   }
 
   ///change password request
@@ -175,20 +187,37 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithGoogleRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      Get.find<AuthenticationController>().resetUserLocalModel();
-      await Get.find<UserController>().loginAsUserLocally(
-          UserGlobal.fromJson(generalResponseModel?.data!['user']),
-          generalResponseModel?.data!['token']);
-      Util.dismiss();
-      Get.offAllNamed(routeDashboard);
-      Get.find<NotificationController>().saveUserDeviceInfoRequest(
-          generalResponseModel!.data!['user']['id'],
-          await FCMNotifications().getFCMDeviceToken() ?? "");
+      postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null) {
       Util.dismiss();
       Util.showToast(generalResponseModel!.status!.message!);
+      return generalResponseModel;
+    } else {
+      Util.dismiss();
+      Util.showToast(AppTexts.errorTryAGainLater);
+    }
+    return null;
+  }
+
+  ///login with apple
+  ///
+  Future<GeneralResponseModel?> loginWithApple(UserLocalModel userModel) async {
+    Util.showLoading(AppTexts.verifying);
+    GeneralResponseModel? generalResponseModel = await authenticationRepository.loginWithAppleRepo(
+        (userModel.firstName ?? " ${userModel.lastName ?? ""}"),
+        userModel.email!,
+        userModel.accessToken!);
+    if (generalResponseModel?.status?.success == true) {
+      postLoginSignupFunctions(generalResponseModel!);
+    } else if (generalResponseModel?.status?.success == false &&
+        generalResponseModel?.status?.message != null) {
+      if (generalResponseModel?.status?.code == "400") {
+      } else {
+        Util.showToast(generalResponseModel!.status!.message!);
+      }
+      Util.dismiss();
       return generalResponseModel;
     } else {
       Util.dismiss();

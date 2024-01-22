@@ -199,14 +199,8 @@ class ProfileScreen extends StatelessWidget {
                             } else if (Get.find<UserController>().isLogin.isTrue) {
                               Get.find<AppConfigController>().getAllCategoryApi();
                               Get.put(EventController());
-                              Get.find<EventController>().userId =
-                                  Get.find<UserController>().userModel.value.id!;
-                              Get.find<EventController>().getEventsListingRequest(
-                                  Get.find<EventController>().userId!,
-                                  updatePage: false,
-                                  isPublic: 0);
                               Get.find<EventController>()
-                                  .goToEvents(Get.find<EventController>().userId!);
+                                  .goToEvents(Get.find<UserController>().userModel.value.id!);
                             }
                           },
                           svg: AppAssets.eventSvg,

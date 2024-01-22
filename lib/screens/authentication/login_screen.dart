@@ -20,8 +20,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -50,8 +49,7 @@ class LoginScreen extends StatelessWidget {
                   height: 24.h,
                 ),
                 EmailPhoneSwapping(
-                  isEmailSelected:
-                      authenticationController.isEmailSelected.value,
+                  isEmailSelected: authenticationController.isEmailSelected.value,
                   onEmailTap: () {
                     authenticationController.isEmailSelected.value = true;
                     authenticationController.update();
@@ -84,16 +82,13 @@ class LoginScreen extends StatelessWidget {
                     ),
                     InkWell(
                       onTap: () {
-                        Get.find<AuthenticationController>()
-                            .isSocialSignup
-                            .value = false;
+                        Get.find<AuthenticationController>().isSocialSignup.value = false;
                         Get.find<AuthenticationController>().update();
                         Get.toNamed(routeSignUp);
                       },
                       child: Text(
                         AppTexts.signUp,
-                        style: AppTextStyle.bodyNormalBold
-                            .copyWith(color: AppColors.secondary500),
+                        style: AppTextStyle.bodyNormalBold.copyWith(color: AppColors.secondary500),
                       ),
                     )
                   ],
