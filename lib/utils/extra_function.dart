@@ -176,10 +176,8 @@ isExpired(String? date, String? time) {
       int.parse(hM.isNotEmpty ? hM.first : DateTime.now().hour.toString()),
       int.parse(hM.length > 1 ? hM[1] : DateTime.now().minute.toString()));
   if (DateTime.now().toLocal().isBefore(expirationDate)) {
-    log("false");
     return false;
   } else {
-    log("true");
     return true;
   }
 }
