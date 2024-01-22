@@ -116,6 +116,7 @@ class DetailScreenTab extends StatelessWidget {
                     Padding(
                       padding: EdgeInsets.symmetric(vertical: 12.h),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           SvgPicture.asset(
                             AppAssets.clockSvg,
@@ -125,13 +126,25 @@ class DetailScreenTab extends StatelessWidget {
                           WidgetSpacer(
                             width: 16.h,
                           ),
-                          Text(
-                            "${functionToFormatTheDate(meetingController.meetingDetails?.date ?? "", [
-                                  "dd",
-                                  " ",
-                                  "M",
-                                ])} at ${formatMeetingTime(meetingController.meetingDetails?.startTime ?? "00:00:00")} – ${formatMeetingTime(meetingController.meetingDetails?.endTime ?? "00:00:00")}",
-                            style: AppTextStyle.bodyNormalRegular,
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${functionToFormatTheDate(meetingController.meetingDetails?.date ?? "", [
+                                      "dd",
+                                      " ",
+                                      "M",
+                                    ])} at ${formatMeetingTime(meetingController.meetingDetails?.startTime ?? "00:00:00")} – ${formatMeetingTime(meetingController.meetingDetails?.endTime ?? "00:00:00")}",
+                                style: AppTextStyle.bodyNormalRegular,
+                              ),
+                              if (isExpired(meetingController.meetingDetails!.date!,
+                                  meetingController.meetingDetails!.endTime))
+                                Text(
+                                  AppTexts.meetingHasEnded,
+                                  style: AppTextStyle.captionRegular
+                                      .copyWith(color: AppColors.statesError500),
+                                )
+                            ],
                           ),
                         ],
                       ),
@@ -143,9 +156,39 @@ class DetailScreenTab extends StatelessWidget {
                       ),
                     if (meetingController.meetingDetails?.meetingMinutes != null &&
                         meetingController.meetingDetails!.meetingMinutes!.isNotEmpty)
-                      CommonInfoNote(
-                          title: AppTexts.meetingMinutes,
-                          description: meetingController.meetingDetails!.meetingMinutes)
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        decoration: BoxDecoration(
+                            color: AppColors.primary100, borderRadius: BorderRadius.circular(8)),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              AppTexts.meetingMinutes,
+                              style: AppTextStyle.headingH6,
+                            ),
+                            WidgetSpacer(
+                              height: 8.h,
+                            ),
+                            GeneralExpandableText(
+                              onTap: () {
+                                meetingController.updateMeetingMinutesSeeMore(true);
+                              },
+                              lessOnTap: () {
+                                meetingController.updateMeetingMinutesSeeMore(false);
+                              },
+                              mainTextStyle: AppTextStyle.bodyNormalRegular,
+                              isExpanded: meetingController.meetingMeetingSeeMore.value,
+                              text: meetingController.meetingDetails!.meetingMinutes ?? "",
+                              lineHeight: 1.5,
+                            ),
+                          ],
+                        ),
+                      )
+
+                    // CommonInfoNote(
+                    //     title: AppTexts.meetingMinutes,
+                    //     description: meetingController.meetingDetails!.meetingMinutes)
                     else if (meetingController.meetingDetails?.createdBy ==
                             Get.find<UserController>().userModel.value.id &&
                         isExpired(meetingController.meetingDetails!.date!,
@@ -159,23 +202,26 @@ class DetailScreenTab extends StatelessWidget {
                       ),
                     if (meetingController.meetingDetails?.createdBy ==
                         Get.find<UserController>().userModel.value.id)
-                      Container(
-                        margin: EdgeInsets.symmetric(vertical: 8.h),
-                        child: MainButtonWithIcon(
-                          onTap: () {
-                            meetingController
-                                .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
-                          },
-                          title: AppTexts.editMeeting,
-                          iconPath: AppAssets.editSvg,
-                          isOutlined: true,
-                          isActive: true,
-                          isBefore: true,
-                          iconHeight: 15.94.h,
-                          iconWidth: 15.94.w,
-                          mainAxisAlignment: MainAxisAlignment.center,
+                      if (isExpired(meetingController.meetingDetails!.date!,
+                              meetingController.meetingDetails!.endTime) ==
+                          false)
+                        Container(
+                          margin: EdgeInsets.symmetric(vertical: 8.h),
+                          child: MainButtonWithIcon(
+                            onTap: () {
+                              meetingController
+                                  .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
+                            },
+                            title: AppTexts.editMeeting,
+                            iconPath: AppAssets.editSvg,
+                            isOutlined: true,
+                            isActive: true,
+                            isBefore: true,
+                            iconHeight: 15.94.h,
+                            iconWidth: 15.94.w,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                          ),
                         ),
-                      ),
                     WidgetSpacer(
                       height: 12.h,
                     ),

@@ -25,6 +25,7 @@ class InviteFollowersToEvent extends StatelessWidget {
           onLeadingTap: () {
             Get.back();
             Get.find<EventController>().invitedFollowers = [];
+            Get.find<EventController>().selectAll.value = false;
             Get.find<EventController>().update();
           },
           centerTitle: false,
