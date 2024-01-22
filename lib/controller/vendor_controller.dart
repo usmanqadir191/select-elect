@@ -1024,12 +1024,10 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           getProductListApi(
             businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
           );
-          if (vendorOrBusinessDetail!.page!.createdBy ==
+          if (vendorOrBusinessDetail?.page?.createdBy ==
               Get.find<UserController>().userModel.value.id) {
-            log("publicBusiness");
             getTopProductListApi();
           }
-
           getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!, isPrivate: isPrivate);
         }
         update();
@@ -1367,18 +1365,38 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
                 ? null
                 : 1,
         sortOrder: "Desc",
-        inActiveProduct: inActiveProduct, //0- hidden and 1 -all
+        inActiveProduct: inActiveProduct, //// 0- hidden and 1 -all
       ));
       if (generalResponseModel?.status?.success == true) {
         if (productPagination.currentPage == 1) {
           globalProductList = List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
           update();
+          if (vendorOrBusinessDetail?.page?.createdBy !=
+              Get.find<UserController>().userModel.value.id) {
+            globalProductList?.removeWhere((element) {
+              if (element.isTopProduct == 1) {
+                globalTopProductList.add(element);
+                return true;
+              }
+              return false;
+            });
+          }
         } else {
           globalProductList ??= [];
           globalProductList?.addAll(List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList());
           update();
+          if (vendorOrBusinessDetail?.page?.createdBy !=
+              Get.find<UserController>().userModel.value.id) {
+            globalProductList?.removeWhere((element) {
+              if (element.isTopProduct == 1) {
+                globalTopProductList.add(element);
+                return true;
+              }
+              return false;
+            });
+          }
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           productPagination = generalResponseModel!.globalPaginationModel!;
@@ -1400,9 +1418,13 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   getTopProductListApi({String? inActiveProduct}) async {
     try {
       GeneralResponseModel? generalResponseModel = await VendorRepository().getTopProductRepo(
-          queryParams: ApiHelper.getTopProductParam(
+          queryParams: ApiHelper.getProductQueryParam(
         businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "0",
         inActiveProduct: inActiveProduct,
+        topProducts: 1,
+        //perPage: 5,
+        // page: productPagination.currentPage,
+        // sortField: "created_at",
         // isPublic:
         //     vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
         //         ? null

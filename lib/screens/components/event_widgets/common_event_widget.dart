@@ -212,7 +212,7 @@ class CommonEventWidget extends StatelessWidget {
                       CommonEventButton(
                         onTap: isExpired(endDate, endTime) ? null : onGoingTap,
                         title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
-                        iconPath: AppAssets.checkRadioFilled,
+                        iconPath: isExpired(endDate, endTime) ? null : AppAssets.checkRadioFilled,
                         color: isExpired(endDate, endTime)
                             ? AppColors.generalDisabled
                             : AppColors.primary100,
@@ -220,6 +220,9 @@ class CommonEventWidget extends StatelessWidget {
                         isBefore: true,
                         iconHeight: 15.94.h,
                         iconWidth: 15.94.w,
+                        textColor: isExpired(endDate, endTime)
+                            ? AppColors.generalOnDisabled
+                            : AppColors.generalPrimary,
                         padding: EdgeInsets.symmetric(vertical: 8.h),
                         mainAxisAlignment: MainAxisAlignment.center,
                       )

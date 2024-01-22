@@ -119,12 +119,15 @@ class CommonEventDetailHeader extends StatelessWidget {
             child: CommonEventButton(
               onTap: goingOnTap,
               title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
-              iconPath: AppAssets.checkRadioFilled,
-              color: AppColors.primary100,
+              iconPath: isExpired(endDate, endTime) ? null : AppAssets.checkRadioFilled,
+              color: isExpired(endDate, endTime) ? AppColors.generalDisabled : AppColors.primary100,
               isActive: isExpired(endDate, endTime) ? false : true,
               isBefore: true,
               iconHeight: 15.94.h,
               iconWidth: 15.94.w,
+              textColor: isExpired(endDate, endTime)
+                  ? AppColors.generalOnDisabled
+                  : AppColors.generalPrimary,
               mainAxisAlignment: MainAxisAlignment.center,
             ),
           ),
