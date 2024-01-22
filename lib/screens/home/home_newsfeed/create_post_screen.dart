@@ -57,7 +57,7 @@ class CreatePostScreen extends StatelessWidget {
                           onTap: () {
                             closeKeyBoard(context);
                             if (homeController.createPostModel.value.id != null) {
-                              if ((homeController.createPostModel.value.previousMedia?.isNotEmpty ??
+                              if ((homeController.createPostModel.value.postMedia?.isNotEmpty ??
                                       false) ||
                                   (homeController.createPostModel.value.postText?.isNotEmpty ??
                                       false)) {
@@ -320,7 +320,6 @@ class CreatePostScreen extends StatelessWidget {
                           WidgetSpacer(
                             height: 8.h,
                           ),
-
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [

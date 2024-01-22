@@ -172,12 +172,14 @@ isExpired(String? date, String? time) {
   DateTime? expirationDate = DateTime(
       int.parse(yMD.isNotEmpty ? yMD.first : DateTime.now().year.toString()),
       int.parse(yMD.length > 1 ? yMD[1] : DateTime.now().month.toString()),
-      int.parse(yMD.length > 2 ? yMD.last : DateTime.now().month.toString()),
+      int.parse(yMD.length > 2 ? yMD.last : DateTime.now().day.toString()),
       int.parse(hM.isNotEmpty ? hM.first : DateTime.now().hour.toString()),
       int.parse(hM.length > 1 ? hM[1] : DateTime.now().minute.toString()));
   if (DateTime.now().toLocal().isBefore(expirationDate)) {
+    log("false");
     return false;
   } else {
+    log("true");
     return true;
   }
 }

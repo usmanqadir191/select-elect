@@ -49,6 +49,7 @@ class MeetingController extends GetxController {
   RxBool isPrivate = false.obs;
   TextEditingController searchKeyword = TextEditingController();
   RxBool meetingDetailSeeMore = false.obs;
+  RxBool meetingMeetingSeeMore = false.obs;
 
   @override
   void onInit() {
@@ -323,6 +324,11 @@ class MeetingController extends GetxController {
 
   updateMeetingDetailSeeMore(bool value) {
     meetingDetailSeeMore.value = value;
+    update();
+  }
+
+  updateMeetingMinutesSeeMore(bool value) {
+    meetingMeetingSeeMore.value = value;
     update();
   }
 
