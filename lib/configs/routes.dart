@@ -873,7 +873,7 @@ class Routes {
               MembersListing(),
             ),
         binding: BindingsBuilder(() {
-          Get.put(MemberController());
+          Get.put(MemberController(isPrivate: true.obs));
         })),
     GetPage(
       name: routeAddNewMember,
@@ -903,7 +903,7 @@ class Routes {
         name: routeAddInvitees,
         page: () => const TKDismiss(AddInvites()),
         binding: BindingsBuilder(() {
-          Get.put(MemberController());
+          Get.put(MemberController(isPrivate: true.obs));
         })),
     GetPage(
       name: routeInvitationSentSuccess,

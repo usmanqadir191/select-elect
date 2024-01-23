@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:path/path.dart' as p;
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
@@ -19,6 +20,7 @@ import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
+import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/comment_model.dart';
 import 'package:select_elect/model/local/issue_description.dart';
 import 'package:select_elect/model/local/local_report_model.dart';
@@ -595,6 +597,49 @@ class CommonApiController extends GetxController implements GetxService {
       Util.dismiss();
     }
     return null;
+  }
+
+  ///get single volunteer
+  getSingleVolunteerRequest(String pageId, String userId) async {
+    try {
+      Util.showLoading(AppTexts.pleaseWait);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().getSingleVolunteerRepo(pageId, userId);
+      if (generalResponseModel?.status?.success == true) {
+        Get.put(StatesController());
+        Get.find<StatesController>().selectedVolunteer = GlobalVolunteers();
+        Get.find<StatesController>().selectedVolunteer?.userGlobal =
+            UserGlobal.fromJson(generalResponseModel?.data['user'] ?? {});
+        Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel =
+            GlobalVolunteerModel.fromJson(generalResponseModel?.data ?? {});
+        Get.find<StatesController>().update();
+
+        Get.toNamed(routeVolunteerInfo, arguments: [
+          false,
+          Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel?.status
+        ]);
+
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel =
+            GlobalVolunteerModel();
+        Util.dismiss();
+        Util.showToast(generalResponseModel!.status!.message!);
+        update();
+      } else {
+        Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel =
+            GlobalVolunteerModel();
+        update();
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel = GlobalVolunteerModel();
+      log("exception in accept/reject a volunteer request => ${e.toString()}");
+      Util.dismiss();
+    }
+    update();
   }
 
   ///common function to get timeline listing of any page

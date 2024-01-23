@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/member_controller.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -14,103 +20,142 @@ class MemberInvitationFromNotification extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: customAppBar(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Column(
-          children: [
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            Text(
-              AppTexts.youAreInvitedToBecomeAMember,
-              style: AppTextStyle.headingH6,
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
-              decoration: BoxDecoration(
-                  color: AppColors.primary100,
-                  borderRadius: BorderRadius.circular(8.r)),
-              child: Column(
-                children: [
-                  ClipOval(
-                    child: CommonCacheNetworkLetter(
-                      imgUrl: addBaseUrlToImagePath(""),
-                      width: 100.h,
-                      height: 100.h,
-                      errorImg: splitFullNameToFirstAndLastName("New Party"),
-                      isPending: false,
-                      errorImageSize: 32.sp,
-                    ),
-                  ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  Text(
-                    "DEMOCRATS",
-                    style: AppTextStyle.captionBold
-                        .copyWith(color: AppColors.primary),
-                  ),
-                  Text(
-                    "New Party",
-                    style: AppTextStyle.headingsH5,
-                  ),
-                  Text(
-                    "National Level Party",
-                    style: AppTextStyle.bodyNormalMedium,
-                  ),
-                  Text(
-                    "Idaho · Ada County",
-                    style: AppTextStyle.captionRegular
-                        .copyWith(color: AppColors.generalSecondary),
-                  ),
-                  WidgetSpacer(
-                    height: 16.h,
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: MainButton(
-                          title: AppTexts.decline,
-                          isActive: true,
-                          isOutlined: true,
-                          textColor: AppColors.generalPrimary,
-                          onTap: () {},
-                        ),
-                      ),
-                      WidgetSpacer(
-                        width: 8.w,
-                      ),
-                      Expanded(
-                        child: MainButton(
-                          title: AppTexts.accept,
-                          isActive: true,
-                          onTap: () {},
-                        ),
-                      ),
-                    ],
-                  ),
-                  WidgetSpacer(
-                    height: 8.h,
-                  ),
-                  MainButton(
-                    title: AppTexts.viewParty,
-                    isActive: true,
-                    color: AppColors.secondary500,
-                    onTap: () {},
-                  ),
-                ],
+    return GetBuilder<PartyController>(builder: (partyController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            children: [
+              WidgetSpacer(
+                height: 16.h,
               ),
-            )
-          ],
+              Text(
+                partyController.isParty.isTrue
+                    ? AppTexts.youAreInvitedToBecomeAMember
+                    : AppTexts.youAreInvitedToBecomeAMemberOrg,
+                style: AppTextStyle.headingH6,
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
+                decoration: BoxDecoration(
+                    color: AppColors.primary100, borderRadius: BorderRadius.circular(8.r)),
+                child: Column(
+                  children: [
+                    ClipOval(
+                      child: CommonCacheNetworkLetter(
+                        imgUrl: addBaseUrlToImagePath(
+                            "${partyController.partyDetail?.page?.profileImage}"),
+                        width: 100.h,
+                        height: 100.h,
+                        errorImg: splitFullNameToFirstAndLastName(
+                            "${partyController.partyDetail?.page?.name}"),
+                        isPending: false,
+                        errorImageSize: 32.sp,
+                      ),
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    if (partyController.partyDetail != null &&
+                        partyController.partyDetail!.page!.partyAffiliationId != null)
+                      Text(
+                        Get.find<AppConfigController>().getPartyNameFromId(
+                            partyController.partyDetail?.page?.partyAffiliationId ?? 0),
+                        style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                      ),
+                    Text(
+                      partyController.partyDetail?.page?.name ?? "",
+                      style: AppTextStyle.headingsH5,
+                    ),
+                    Text(
+                      partyController.partyDetail?.level?.name ?? "",
+                      style: AppTextStyle.bodyNormalMedium,
+                    ),
+                    Text(
+                      "${partyController.partyDetail?.state?.state ?? ""} ${(partyController.partyDetail?.county != null && partyController.partyDetail!.county!.countyName!.isNotEmpty) && (partyController.partyDetail?.state != null && partyController.partyDetail!.state!.state!.isNotEmpty) ? " · " : ""} ${partyController.partyDetail?.county?.countyName ?? ""}",
+                      style:
+                          AppTextStyle.captionRegular.copyWith(color: AppColors.generalSecondary),
+                    ),
+                    WidgetSpacer(
+                      height: 16.h,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: MainButton(
+                            title: AppTexts.decline,
+                            isActive: true,
+                            isOutlined: true,
+                            textColor: AppColors.generalPrimary,
+                            onTap: () {
+                              Get.put(MemberController(isPrivate: false.obs));
+                              Get.find<MemberController>().memberStatusUpdateRequest(
+                                  partyController.partyDetail?.page?.id.toString() ?? "",
+                                  Get.find<NotificationController>()
+                                          .myNotificationModel
+                                          ?.modelId
+                                          .toString() ??
+                                      "",
+                                  "rejected");
+                            },
+                          ),
+                        ),
+                        WidgetSpacer(
+                          width: 8.w,
+                        ),
+                        Expanded(
+                          child: MainButton(
+                            title: AppTexts.accept,
+                            isActive: true,
+                            onTap: () {
+                              Get.put(MemberController(isPrivate: false.obs));
+                              Get.find<MemberController>().memberStatusUpdateRequest(
+                                  partyController.partyDetail?.page?.id.toString() ?? "",
+                                  Get.find<NotificationController>()
+                                          .myNotificationModel
+                                          ?.modelId
+                                          .toString() ??
+                                      "",
+                                  "accepted");
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    WidgetSpacer(
+                      height: 8.h,
+                    ),
+                    MainButton(
+                      title: partyController.isParty.isTrue
+                          ? AppTexts.viewParty
+                          : AppTexts.viewOrganization,
+                      isActive: true,
+                      color: AppColors.secondary500,
+                      onTap: () {
+                        if (partyController.isParty.isTrue) {
+                          partyController.isPublic.value = true;
+                          Get.toNamed(routeViewPartyScreen, arguments: false);
+                          Get.find<PartyController>().updateIsParty(true);
+                        } else {
+                          partyController.isPublic.value = true;
+                          Get.toNamed(routeViewPartyScreen, arguments: false);
+                          Get.find<PartyController>().updateIsParty(false);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

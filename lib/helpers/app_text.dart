@@ -10,6 +10,8 @@ class AppTexts {
 
   ///success - error messages
   static const String postAddSuccess = "";
+  static const String youHaveDeclinedTheInvitation = "You have declined the invitation";
+  static const String youHaveAcceptedTheInvitation = "You have accepted the invitation";
 
   ///splash and on boarding app texts
   ///
@@ -694,6 +696,7 @@ class AppTexts {
   static const addMember = "Add Member";
   static const status = "Status";
   static const viewParty = "View Party";
+  static const viewOrganization = "View Organization";
   static const accept = "Accept";
   static const upcoming = "Upcoming";
   static const createMeeting = "Create a Meeting";
@@ -723,6 +726,8 @@ class AppTexts {
   static const anInActiveMemberCannotAccess = "An inactive member cannot access your page";
   static const youAreInvitedToBecomeAMember =
       "You are invited to become a member for the following party: ";
+  static const youAreInvitedToBecomeAMemberOrg =
+      "You are invited to become a member for the following organization: ";
   static const myEvents = "My Events";
   static const manageEvent = "Manage Event";
   static const eventsYourAreGoingTo = "Events you are going to";
