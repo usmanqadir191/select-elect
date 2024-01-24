@@ -75,6 +75,8 @@ class CommonEventDetailHeader extends StatelessWidget {
             child: MainButton(
               title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
               onTap: goingOnTap,
+              height: 40.h,
+              width: double.maxFinite,
               isActive: isExpired(endDate, endTime) ? false : true,
             ),
           )

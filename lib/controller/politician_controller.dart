@@ -158,6 +158,88 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     });
   }
 
+  ///create politician on tap
+  ///
+  createPoliticianOnTap() async {
+    if (checkForAddPoliticianButtonState() == AppTexts.next ||
+        checkForAddPoliticianButtonState() == AppTexts.skip) {
+      if (currentStep.value == 1) {
+        if (validatePoliticianNamesForm()) {
+          updateStep(currentStep.value + 1);
+        }
+      } else if (currentStep.value == 2) {
+        Get.find<AppConfigController>().getConfigDataRequest(getFromServer: true);
+        if (validatePoliticianOfficialInfoForm()) {
+          createPoliticianRequest(localPoliticianModel.value);
+        }
+      } else if (currentStep.value == 8) {
+        if (localPoliticianModel.value.profilePhoto != null ||
+            localPoliticianModel.value.coverPhoto != null) {
+          GeneralResponseModel? generalResponseModel = await uploadProfileAndBannerImagesRequest(
+              localPoliticianModel.value,
+              type: PageTypeEnums.Politician.name);
+          if (generalResponseModel?.status?.success == true) {
+            updateStep(currentStep.value + 1);
+          }
+        } else {
+          Get.find<AppConfigController>().clearPositionsData();
+          updateStep(currentStep.value + 1);
+        }
+      } else {
+        Get.find<AppConfigController>().clearPositionsData();
+        updateStep(currentStep.value + 1);
+      }
+    } else {
+      if (localVerificationModel.value.documentValue != null) {
+        if (localVerificationModel.value.documentType?.toLowerCase() != "skip" &&
+            localVerificationModel.value.documentValue != null) {
+          localVerificationModel.value.pageId = currentPageId.value;
+          addUpdateVerificationDocumentsRequest(localVerificationModel.value);
+        } else {
+          Get.find<AppConfigController>().clearPositionsData();
+          Get.toNamed(routeAddPoliticianRequestSubmitted);
+        }
+      } else {
+        Get.toNamed(routeAddPoliticianRequestSubmitted);
+      }
+    }
+  }
+
+  ///update politician personal info like names(first, last, middle, prefix, suffix on tap
+  ///
+  updatePoliticianPersonalInfoOnTap() {
+    if (validatePoliticianNamesForm()) {
+      if (localPoliticianModel.value.politicianNames?.isUpdate ?? false) {
+        if (politicianNamesKey.currentState!.validate()) {
+          politicianNamesKey.currentState!.save();
+          localPoliticianModel.value.officialInfo = OfficialInfoModel();
+          localPoliticianModel.value.officialInfo?.dateOfBirth =
+              politicianDetailList.last.politicianDetailModel.dob;
+          updatePoliticianNamesRequest(localPoliticianModel.value);
+        }
+      }
+    }
+  }
+
+  ///update contact info on tap
+  ///
+  updateContactInfo() {
+    if (validatePoliticianOfficialInfoForm()) {
+      if (localPoliticianModel.value.officialInfo?.isUpdate ?? false) {
+        if (politicianOfficialKey.currentState!.validate()) {
+          politicianOfficialKey.currentState!.save();
+
+          localPoliticianModel.value.politicianNames = PoliticianNameMD();
+          localPoliticianModel.value.politicianNames?.firstName =
+              politicianDetailList.last.politicianDetailModel.firstName;
+          localPoliticianModel.value.politicianNames?.lastName =
+              politicianDetailList.last.politicianDetailModel.lastName;
+          updatePoliticianOfficialInfoRequest(localPoliticianModel.value, fromProfile: true);
+        }
+      }
+    }
+  }
+
   ///update profile privacy function
   ///not used anywhere
   // updateProfilePrivacy(bool value) {

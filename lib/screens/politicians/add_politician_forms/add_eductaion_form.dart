@@ -229,7 +229,6 @@ class AddEducationForm extends StatelessWidget {
                             }
                           },
                           isActive: politicianController.checkAddEducationFormButtonState(),
-                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                           title: (politicianController.localEducationModel.value.isUpdate ?? false)
                               ? AppTexts.update
                               : AppTexts.addEducation)),

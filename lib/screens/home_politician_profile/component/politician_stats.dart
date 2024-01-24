@@ -267,6 +267,7 @@ class PoliticianStats extends StatelessWidget {
                       width: 8.w,
                     ),
                     CommonIconButton(
+                        iconSize: 20.5.h,
                         svg: isLiked == 1 ? AppAssets.likedSvg : AppAssets.linkSvg,
                         onTap: likeOnTap ?? () {}),
                   ],
@@ -274,23 +275,18 @@ class PoliticianStats extends StatelessWidget {
               ],
             ),
           ),
-        // WidgetSpacer(
-        //   height: 8.w,
-        // ),
+
         if (!isPrivateView!)
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-            child: SizedBox(
-              width: double.infinity,
-              child: MainButton(
-                  title: isVolunteered! ? AppTexts.editVolunteerDetails : AppTexts.becomeAVolunteer,
-                  isActive: true,
-                  height: 40.h,
-                  isOutlined: false,
-                  color: AppColors.secondary500,
-                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
-                  onTap: becomeVolunteerOnTap),
-            ),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
+            child: MainButton(
+                title: isVolunteered! ? AppTexts.editVolunteerDetails : AppTexts.becomeAVolunteer,
+                isActive: true,
+                isOutlined: false,
+                width: Get.width,
+                color: AppColors.secondary500,
+                titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
+                onTap: becomeVolunteerOnTap),
           ),
         // else
         //   Padding(
@@ -310,53 +306,48 @@ class PoliticianStats extends StatelessWidget {
         if ((isPrivateView ?? false) && isPolitician == true && isOfficial == false)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            child: SizedBox(
-              height: 40.h,
-              width: double.infinity,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: MainButton(
-                        onTap: removeCandidacyOnTap ??
-                            () {
-                              Get.find<AppConfigController>().positionStates = [];
-                              Get.find<PoliticianController>().localAnnounceCandidacy.value =
-                                  AnnounceCandidacyModel();
-                              Get.find<AppConfigController>().getCandidacyRelatedData();
-                              Get.find<AppConfigController>().positions = [];
-                              Get.find<AppConfigController>().update();
-                              Get.toNamed(routeAnnounceCandidacy, arguments: true);
-                            },
-                        isActive: true,
-                        color: removeCandidacyOnTap != null
-                            ? AppColors.statesError500
-                            : AppColors.primary,
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
-                        title: removeCandidacyOnTap != null
-                            ? AppTexts.removeCandidacy
-                            : AppTexts.announceCandidacy),
-                  ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: MainButton(
+                      onTap: removeCandidacyOnTap ??
+                          () {
+                            Get.find<AppConfigController>().positionStates = [];
+                            Get.find<PoliticianController>().localAnnounceCandidacy.value =
+                                AnnounceCandidacyModel();
+                            Get.find<AppConfigController>().getCandidacyRelatedData();
+                            Get.find<AppConfigController>().positions = [];
+                            Get.find<AppConfigController>().update();
+                            Get.toNamed(routeAnnounceCandidacy, arguments: true);
+                          },
+                      isActive: true,
+                      color: removeCandidacyOnTap != null
+                          ? AppColors.statesError500
+                          : AppColors.primary,
+                      title: removeCandidacyOnTap != null
+                          ? AppTexts.removeCandidacy
+                          : AppTexts.announceCandidacy),
+                ),
 
-                  ///Todo :- Removing campaign button from mid-dec release
-                  // WidgetSpacer(
-                  //   width: 8.w,
-                  // ),
-                  // if (removeCandidacyOnTap != null)
-                  //   Expanded(
-                  //       child: MainButton(
-                  //     onTap: () {
-                  //       ///Todo :- Campaign
-                  //       // Get.toNamed(
-                  //       //   routeIntroduceCampaign,
-                  //       // );
-                  //     },
-                  //     isActive: true,
-                  //     color: AppColors.primary,
-                  //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
-                  //     title: AppTexts.createCampaign,
-                  //   ))
-                ],
-              ),
+                ///Todo :- Removing campaign button from mid-dec release
+                // WidgetSpacer(
+                //   width: 8.w,
+                // ),
+                // if (removeCandidacyOnTap != null)
+                //   Expanded(
+                //       child: MainButton(
+                //     onTap: () {
+                //       ///Todo :- Campaign
+                //       // Get.toNamed(
+                //       //   routeIntroduceCampaign,
+                //       // );
+                //     },
+                //     isActive: true,
+                //     color: AppColors.primary,
+                //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 9.h),
+                //     title: AppTexts.createCampaign,
+                //   ))
+              ],
             ),
           ),
       ],

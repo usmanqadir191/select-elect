@@ -85,7 +85,7 @@ class HomeFindBallot extends StatelessWidget {
                       svg: AppAssets.bellDarker,
                       showBorder: false,
                     ),
-                    if (notificationCon.unReadNotifications?.isNotEmpty ?? false)
+                    if ((notificationCon.notifications?.where((element) => element.status == NotificationStatuses.unread.name).toList().length ?? 0) > 0)
                       Positioned(
                         right: 8.w,
                         top: 20.h,

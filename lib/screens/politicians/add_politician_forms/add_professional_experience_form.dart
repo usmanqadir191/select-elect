@@ -250,7 +250,6 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                           },
                           isActive:
                               politicianController.checkProfessionalExperienceFormButtonState(),
-                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                           title: (politicianController.localProfessionalExperience.value.isUpdate ??
                                   false)
                               ? AppTexts.update

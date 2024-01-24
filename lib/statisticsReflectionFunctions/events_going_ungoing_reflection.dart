@@ -14,65 +14,88 @@ class EventsGoingStatusUpdateFunctions {
   }
 
   static updateStatusInSearchAndDiscover(int id, int status) {
-    log("update going in discover");
-    log("id => $id");
     DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
-    discoverSearchController.discoverSearchModel?.suggestedEvent?.every((element) {
-      log("in if id => ${element.eventModel?.id}");
-      if (element.eventModel?.id == id) {
-        element.eventModel?.isGoing = status == 1 ? true : false;
+    try {
+      if (discoverSearchController.discoverSearchModel?.suggestedEvent?.isNotEmpty ?? false) {
+        discoverSearchController.discoverSearchModel?.suggestedEvent?.every((element) {
+          if (element.eventModel?.id == id) {
+            element.eventModel?.isGoing = status == 1 ? true : false;
+          }
+          return true;
+        });
+        discoverSearchController.update();
       }
-      return true;
-    });
 
-    ///updating going status in discover
-    discoverSearchController.discoverMainModel?.suggestedEvent?.every((element) {
-      log("in if id => ${element.eventModel?.id}");
-      if (element.eventModel?.id == id) {
-        element.eventModel?.isGoing = status == 1 ? true : false;
+      ///updating going status in discover
+      if (discoverSearchController.discoverMainModel?.suggestedEvent?.isNotEmpty ?? false) {
+        discoverSearchController.discoverMainModel?.suggestedEvent?.every((element) {
+          if (element.eventModel?.id == id) {
+            element.eventModel?.isGoing = status == 1 ? true : false;
+          }
+          return true;
+        });
+        discoverSearchController.update();
       }
-      return true;
-    });
-    discoverSearchController.update();
+    } catch (e) {
+      log("exception in discover events status change => ${e.toString()}");
+    }
   }
 
   ///updating going status in discover see all
   static updateEventGoingStatusInDiscoverSeeAll(int id, int status) {
     DiscoverSearchController discoverSearchController = Get.find<DiscoverSearchController>();
-    discoverSearchController.suggestedEventsListing?.every((element) {
-      if (element.page?.pageableId == id) {
-        element.eventModel?.isGoing = status == 1 ? true : false;
+    try {
+      if (discoverSearchController.suggestedEventsListing?.isNotEmpty ?? false) {
+        discoverSearchController.suggestedEventsListing?.every((element) {
+          if (element.page?.pageableId == id) {
+            element.eventModel?.isGoing = status == 1 ? true : false;
+          }
+          return true;
+        });
+        discoverSearchController.update();
       }
-      return true;
-    });
-    discoverSearchController.update();
+    } catch (e) {
+      log("exception in discover see all listing => ${e.toString()}");
+    }
   }
 
   ///updating going status in explore events
   static updateEventGoingStatusInExplore(int id, int status) {
-    if (Get.isRegistered<EventController>()) {
-      EventController eventController = Get.find<EventController>();
-      eventController.exploreEventsListing?.every((element) {
-        if (element.page?.pageableId == id) {
-          element.isGoing = status == 1 ? true : false;
+    try {
+      if (Get.isRegistered<EventController>()) {
+        EventController eventController = Get.find<EventController>();
+        if (eventController.exploreEventsListing?.isNotEmpty ?? false) {
+          eventController.exploreEventsListing?.every((element) {
+            if (element.page?.pageableId == id) {
+              element.isGoing = status == 1 ? true : false;
+            }
+            return true;
+          });
+          eventController.update();
         }
-        return true;
-      });
-      eventController.update();
+      }
+    } catch (e) {
+      log("exception in explore events listing => ${e.toString()}");
     }
   }
 
   ///updating going status in explore events
   static updateEventGoingStatusInGoing(int id, int status) {
-    if (Get.isRegistered<EventController>()) {
-      EventController eventController = Get.find<EventController>();
-      eventController.goingEventsListing?.every((element) {
-        if (element.page?.pageableId == id && status == 0) {
-          eventController.goingEventsListing?.remove(element);
+    try {
+      if (Get.isRegistered<EventController>()) {
+        EventController eventController = Get.find<EventController>();
+        if (eventController.goingEventsListing?.isNotEmpty ?? false) {
+          eventController.goingEventsListing?.every((element) {
+            if (element.page?.pageableId == id && status == 0) {
+              eventController.goingEventsListing?.remove(element);
+            }
+            return true;
+          });
+          eventController.update();
         }
-        return true;
-      });
-      eventController.update();
+      }
+    } catch (e) {
+      log("exception in going events listing => ${e.toString()}");
     }
   }
 

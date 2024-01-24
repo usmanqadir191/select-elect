@@ -336,6 +336,7 @@ class AppTexts {
   static const String internetNotAvailable = "Internet is not available";
   static const String copyLink = "Copy link";
   static const String noPartyFound = "You don’t have any parties";
+  static const String noPagesFound = "You don’t have any pages yet";
   static const String addParty = "Press the plus button on the top to introduce your own party";
 
   static const String introduceParty = "Introduce a Party";

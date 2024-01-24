@@ -123,7 +123,8 @@ enum FollowablePlaces {
   pageLikesListing,
   postCommentsLikesListing,
   postSharesListing,
-  evenHost
+  evenHost,
+  associatedPoliticians
 }
 
 ///verification documents enums

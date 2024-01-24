@@ -53,6 +53,7 @@ class NewsFeedWidget extends StatelessWidget {
   final Color? postBgColor;
   final bool? showCreatedBy;
   final Function()? parentPostOnTap;
+  final bool? isShare ;
 
   const NewsFeedWidget({
     super.key,
@@ -76,17 +77,18 @@ class NewsFeedWidget extends StatelessWidget {
     this.postBgColor,
     this.showCreatedBy = false,
     this.parentPostOnTap,
+    this.isShare = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: showPostStates! ? null : parentPostOnTap,
       child: Container(
         decoration: BoxDecoration(
             color: postBgColor ?? AppColors.background,
             borderRadius: BorderRadius.circular(8.r),
-            border: showPostStates == false ? Border.all(color: AppColors.generalTertiary) : null),
+            border: showPostStates == false && isShare == false? Border.all(color: AppColors.generalTertiary) : null),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h),
           child: Column(

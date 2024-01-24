@@ -18,6 +18,7 @@ import 'package:select_elect/utils/extra_function.dart';
 
 class PoliticianVolunteer extends StatelessWidget {
   final String? type;
+
   const PoliticianVolunteer({super.key, this.type});
 
   @override
@@ -36,9 +37,9 @@ class PoliticianVolunteer extends StatelessWidget {
               actions: [
                 UnconstrainedBox(
                   child: MainButton(
-                    padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                     title: AppTexts.submit,
                     isActive: true,
+                    height: 37.h,
                     titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                     textColor: AppColors.background,
                     onTap: () {

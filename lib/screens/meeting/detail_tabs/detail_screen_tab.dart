@@ -112,7 +112,7 @@ class DetailScreenTab extends StatelessWidget {
                       ),
                     ),
                     Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      padding: EdgeInsets.symmetric(vertical: 6.h),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -147,86 +147,6 @@ class DetailScreenTab extends StatelessWidget {
                         ],
                       ),
                     ),
-                    // if (Get.find<MeetingController>().meetingDetails?.createdBy ==
-                    //     Get.find<UserController>().userModel.value.id)
-                    //   WidgetSpacer(
-                    //     height: 16.h,
-                    //   ),
-                    // if (meetingController.meetingDetails?.meetingMinutes != null &&
-                    //     meetingController.meetingDetails!.meetingMinutes!.isNotEmpty)
-                    //   Container(
-                    //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                    //     decoration: BoxDecoration(
-                    //         color: AppColors.primary100, borderRadius: BorderRadius.circular(8)),
-                    //     child: Column(
-                    //       crossAxisAlignment: CrossAxisAlignment.start,
-                    //       children: [
-                    //         Text(
-                    //           AppTexts.meetingMinutes,
-                    //           style: AppTextStyle.headingH6,
-                    //         ),
-                    //         WidgetSpacer(
-                    //           height: 8.h,
-                    //         ),
-                    //         GeneralExpandableText(
-                    //           onTap: () {
-                    //             meetingController.updateMeetingMinutesSeeMore(true);
-                    //           },
-                    //           lessOnTap: () {
-                    //             meetingController.updateMeetingMinutesSeeMore(false);
-                    //           },
-                    //           mainTextStyle: AppTextStyle.bodyNormalRegular,
-                    //           isExpanded: meetingController.meetingMeetingSeeMore.value,
-                    //           text: meetingController.meetingDetails!.meetingMinutes ?? "",
-                    //           lineHeight: 1.5,
-                    //         ),
-                    //       ],
-                    //     ),
-                    //   )
-                    //
-                    // // CommonInfoNote(
-                    // //     title: AppTexts.meetingMinutes,
-                    // //     description: meetingController.meetingDetails!.meetingMinutes)
-                    // else if (meetingController.meetingDetails?.createdBy ==
-                    //         Get.find<UserController>().userModel.value.id &&
-                    //     isExpired(meetingController.meetingDetails!.date!,
-                    //         meetingController.meetingDetails!.endTime))
-                    //   MainButton(
-                    //     title: AppTexts.sendMeetingMinut,
-                    //     isActive: true,
-                    //     onTap: () {
-                    //       Get.toNamed(routeSendMinutesOfMeeting);
-                    //     },
-                    //   ),
-                    // if (meetingController.meetingDetails?.createdBy ==
-                    //     Get.find<UserController>().userModel.value.id)
-                    //   if (isExpired(meetingController.meetingDetails!.date!,
-                    //           meetingController.meetingDetails!.endTime) ==
-                    //       false)
-                    //     Container(
-                    //       margin: EdgeInsets.symmetric(vertical: 8.h),
-                    //       child: MainButtonWithIcon(
-                    //         onTap: () {
-                    //           meetingController
-                    //               .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
-                    //         },
-                    //         title: AppTexts.editMeeting,
-                    //         iconPath: AppAssets.editSvg,
-                    //         isOutlined: true,
-                    //         isActive: true,
-                    //         isBefore: true,
-                    //         iconHeight: 15.94.h,
-                    //         iconWidth: 15.94.w,
-                    //         mainAxisAlignment: MainAxisAlignment.center,
-                    //       ),
-                    //     ),
-                    // WidgetSpacer(
-                    //   height: 12.h,
-                    // ),
-                    // Text(
-                    //   AppTexts.hostedBy,
-                    //   style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalSecondary),
-                    // ),
                     Container(
                       margin: EdgeInsets.only(top: 8.h),
                       child: Row(
@@ -241,6 +161,7 @@ class DetailScreenTab extends StatelessWidget {
                                 "${meetingController.meetingDetails?.meetingHost?.firstName} ${meetingController.meetingDetails?.meetingHost?.lastName ?? ""}"),
                             isPending: false,
                             showPadding: false,
+                            errorImageSize: 9.w,
                           ),
                           WidgetSpacer(
                             width: 16.w,
@@ -267,95 +188,86 @@ class DetailScreenTab extends StatelessWidget {
                     ),
                     if (isExpired(meetingController.meetingDetails!.date!,
                         meetingController.meetingDetails!.endTime))
+                      if (meetingController.meetingDetails?.createdBy ==
+                              Get.find<UserController>().userModel.value.id ||
+                          (meetingController.meetingDetails?.meetingMinutes != null &&
+                              meetingController.meetingDetails!.meetingMinutes!.isNotEmpty))
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Divider(
+                              height: 24.h,
+                              color: AppColors.generalPrimary.withOpacity(0.3),
+                            ),
+                            Text(AppTexts.meetingMinutes, style: AppTextStyle.headingH6),
+                            if (meetingController.meetingDetails?.meetingMinutes != null &&
+                                meetingController.meetingDetails!.meetingMinutes!.isNotEmpty)
+                              Column(
+                                children: [
+                                  WidgetSpacer(
+                                    height: 16.h,
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                                    decoration: BoxDecoration(
+                                        color: AppColors.primary100,
+                                        borderRadius: BorderRadius.circular(8)),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        GeneralExpandableText(
+                                          onTap: () {
+                                            meetingController.updateMeetingMinutesSeeMore(true);
+                                          },
+                                          lessOnTap: () {
+                                            meetingController.updateMeetingMinutesSeeMore(false);
+                                          },
+                                          mainTextStyle: AppTextStyle.bodyNormalRegular,
+                                          isExpanded: meetingController.meetingMeetingSeeMore.value,
+                                          text: meetingController.meetingDetails!.meetingMinutes,
+                                          lineHeight: 1.5,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              )
+                            else if (meetingController.meetingDetails?.createdBy ==
+                                    Get.find<UserController>().userModel.value.id &&
+                                isExpired(meetingController.meetingDetails!.date!,
+                                    meetingController.meetingDetails!.endTime))
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  WidgetSpacer(
+                                    height: 12.h,
+                                  ),
+                                  MainButton(
+                                    title: AppTexts.sendMeetingMinut,
+                                    isActive: true,
+                                    onTap: () {
+                                      Get.toNamed(routeSendMinutesOfMeeting);
+                                    },
+                                  ),
+                                ],
+                              ),
+                          ],
+                        ),
+                    WidgetSpacer(
+                      height: 6.h,
+                    ),
+
+                    if (meetingController.meetingDetails?.description != null)
                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Divider(
                             height: 24.h,
                             color: AppColors.generalPrimary.withOpacity(0.3),
                           ),
-                          Text(AppTexts.meetingMinutes, style: AppTextStyle.headingH6),
-                          if (meetingController.meetingDetails?.meetingMinutes != null &&
-                              meetingController.meetingDetails!.meetingMinutes!.isNotEmpty)
-                            Column(
-                              children: [
-                                WidgetSpacer(
-                                  height: 16.h,
-                                ),
-                                Container(
-                                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                                  decoration: BoxDecoration(
-                                      color: AppColors.primary100,
-                                      borderRadius: BorderRadius.circular(8)),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      GeneralExpandableText(
-                                        onTap: () {
-                                          meetingController.updateMeetingMinutesSeeMore(true);
-                                        },
-                                        lessOnTap: () {
-                                          meetingController.updateMeetingMinutesSeeMore(false);
-                                        },
-                                        mainTextStyle: AppTextStyle.bodyNormalRegular,
-                                        isExpanded: meetingController.meetingMeetingSeeMore.value,
-                                        text:
-                                            "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-                                            "Pellentesque iaculis erat ut massa blandit, tristique aliquam ante pulvinar."
-                                            "Nullam tempor erat eget nulla euismod sagittis."
-                                            "In sit amet sem nec nulla porttitor pulvinar."
-                                            "Nunc quis augue venenatis, suscipit lacus et, tempor justo."
-                                            "Sed at dui tempor, posuere risus vitae, tempor nulla."
-                                            "Proin quis sapien et mauris sodales feugiat non consectetur diam."
-                                            "Quisque efficitur enim sit amet tincidunt consectetur."
-                                            "Nulla semper erat et volutpat porta."
-                                            "Nam ac purus sit amet ex aliquet sodales."
-                                            "Phasellus id nisi finibus, aliquam eros at, porta quam."
-                                            " In at massa faucibus, fermentum ipsum viverra, scelerisque odio."
-                                            "Integer et sapien sollicitudin, commodo mauris sollicitudin, maximus velit."
-                                            "Cras finibus tortor finibus consectetur faucibus."
-                                            "Suspendisse id purus maximus ante egestas ultrices."
-                                            "Praesent vitae quam faucibus, ornare metus non, dignissim urna."
-                                            "Nunc non magna id libero convallis elementum."
-                                            "Nam interdum diam id diam gravida convallis sit amet sit amet purus."
-                                            " Maecenas venenatis sapien non lacinia tincidunt.",
-                                        lineHeight: 1.5,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            )
-                          else if (meetingController.meetingDetails?.createdBy ==
-                                  Get.find<UserController>().userModel.value.id &&
-                              isExpired(meetingController.meetingDetails!.date!,
-                                  meetingController.meetingDetails!.endTime))
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                WidgetSpacer(
-                                  height: 12.h,
-                                ),
-                                MainButton(
-                                  title: AppTexts.sendMeetingMinut,
-                                  isActive: true,
-                                  onTap: () {
-                                    Get.toNamed(routeSendMinutesOfMeeting);
-                                  },
-                                ),
-                              ],
-                            ),
+                          Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingH6),
                         ],
                       ),
-                    WidgetSpacer(
-                      height: 6.h,
-                    ),
-                    Divider(
-                      height: 24.h,
-                      color: AppColors.generalPrimary.withOpacity(0.3),
-                    ),
-                    if (meetingController.meetingDetails?.description != null)
-                      Text(AppTexts.aboutTheMeeting, style: AppTextStyle.headingH6),
                     if (meetingController.meetingDetails?.description != null)
                       WidgetSpacer(
                         height: 8.h,

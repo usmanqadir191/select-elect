@@ -222,6 +222,49 @@ class EventController extends GetxController {
     }
   }
 
+  ///add event on tap
+  ///
+  addEventOnTap(BuildContext context) async {
+    if (checkForAddNewEvent() == AppTexts.next) {
+      if (currentStep.value == 1 || currentStep.value == 2) {
+        if (currentStep.value == 1) {
+          if (validateEventDetailsForm()) {
+            closeKeyBoard(context);
+            if (addressSearchController.text.trim().isEmpty) {
+              Util.showErrorSnackBar(AppTexts.addressIsRequired);
+            } else {
+              updateStep(currentStep.value + 1);
+            }
+          }
+        } else if (currentStep.value == 2) {
+          closeKeyBoard(context);
+          if (validateEventScheduleForm()) {
+            GeneralResponseModel? response = await createNewEvent(localAddEvent.value, userId!);
+            if (response?.status?.success == true) {
+              updateStep(currentStep.value + 1);
+            }
+          }
+        } else {
+          updateStep(currentStep.value + 1);
+        }
+      }
+    } else {
+      closeKeyBoard(context);
+      GeneralResponseModel? response =
+          await uploadProfileAndBannerImagesRequest(localAddEvent.value);
+      if (response?.status?.success == true) {
+        if (localAddEvent.value.isUpdate == false) {
+          currentStep.value = 1;
+          Get.toNamed(routeEventAddedSuccess);
+        } else {
+          currentStep.value = 1;
+          clearAddNewLocalData();
+          Get.back();
+        }
+      }
+    }
+  }
+
   ///Function to open the event details
   ///
   goToEventDetail(int userID, int eventId, {int isPublic = 1}) {
@@ -282,7 +325,7 @@ class EventController extends GetxController {
             updatePage: true,
             isGoing: 1,
           );
-        }else {
+        } else {
           goingEventsRefreshController.loadNoData();
         }
       }

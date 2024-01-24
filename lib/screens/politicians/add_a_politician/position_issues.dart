@@ -21,7 +21,7 @@ class PositionOnIssues extends StatelessWidget {
           scrollUnderElevation: 3.0,
           actions: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -31,10 +31,7 @@ class PositionOnIssues extends StatelessWidget {
                     child: MainButton(
                       title: AppTexts.addIssue,
                       isActive: true,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-                      titleStyle: AppTextStyle.bodyNormalBold
-                          .copyWith(color: AppColors.background),
+                      titleStyle: AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
                       onTap: () {
                         Util.addNewPositionOnIssue();
                       },

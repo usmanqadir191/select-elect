@@ -35,7 +35,7 @@ class UserMeetingListing extends StatelessWidget {
                     .isEmpty)
               Expanded(
                 child: NoDataFound(
-                  title: AppTexts.noPastMeetingsTitle,
+                  title: isPast ? AppTexts.noPastMeetingsTitle : AppTexts.noUpComingMeetingsTitle,
                   subTitle: AppTexts.noMeetingsDescription,
                   showRefreshButton: true,
                   refreshOnTap: () async {

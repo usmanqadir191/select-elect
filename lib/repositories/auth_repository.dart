@@ -93,7 +93,6 @@ class AuthenticationRepository extends ApiHelper {
         "last_name": userModel.lastName,
         "email": userModel.email,
         "accessToken": userModel.accessToken,
-        "accessId": userModel.accessId,
       };
       dynamic resultData = await super.post(
           "register with apple", super.getApiUrls()[signUpWithGoogle]!, super.defaultHeader, body);

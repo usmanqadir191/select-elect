@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -31,7 +32,7 @@ class AddDetailPlaceHolder extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: height ?? 160.h,
-      width: width ?? 358.w,
+      width: width ?? Get.width,
       child: InkWell(
         onTap: onPressed,
         child: DottedBorder(
@@ -47,8 +48,8 @@ class AddDetailPlaceHolder extends StatelessWidget {
                 children: [
                   Container(
                     padding: EdgeInsets.all(20.h),
-                    decoration: const BoxDecoration(
-                        shape: BoxShape.circle, color: AppColors.primary100),
+                    decoration:
+                        const BoxDecoration(shape: BoxShape.circle, color: AppColors.primary100),
                     child: SvgDisplayComponent(
                       iconPath: iconPath ?? AppAssets.add,
                       height: 24.h,
@@ -63,12 +64,10 @@ class AddDetailPlaceHolder extends StatelessWidget {
                     Text(
                       isAddMore == true ? AppTexts.upload : title!,
                       style: isAddMore == true
-                          ? AppTextStyle.captionBold.copyWith(
-                              fontSize: 12.sp,
-                              color: AppColors.generalSecondary)
-                          : AppTextStyle.captionRegular.copyWith(
-                              fontSize: 12.sp,
-                              color: AppColors.generalSecondary),
+                          ? AppTextStyle.captionBold
+                              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary)
+                          : AppTextStyle.captionRegular
+                              .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                       textAlign: TextAlign.center,
                     )
                 ],

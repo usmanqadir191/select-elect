@@ -217,28 +217,31 @@ class OnBoarding extends StatelessWidget {
                               ),
 
                               //spacer
-                              WidgetSpacer(
-                                width: 16.h,
-                              ),
+                              if (GetPlatform.isIOS)
+                                WidgetSpacer(
+                                  width: 16.h,
+                                ),
 
                               //sign in with apple button GestureDetector
-                              GestureDetector(
-                                onTap: () async {
-                                  authController.connectedWith.value = AppTexts.connectedWithApple;
-                                  authController.isSocialSignup.value = true;
-                                  await authController.appleSignIn();
-                                  authController.update();
-                                  // Get.toNamed(routeSignUp);
-                                },
-                                child: CircleBorderedBox(
-                                    child: Center(
-                                  child: ImageDisplayComponent(
-                                    imagePath: AppAssets.appleLogo,
-                                    height: 24.h,
-                                    width: 24.w,
-                                  ),
-                                )),
-                              )
+                              if (GetPlatform.isIOS)
+                                GestureDetector(
+                                  onTap: () async {
+                                    authController.connectedWith.value =
+                                        AppTexts.connectedWithApple;
+                                    authController.isSocialSignup.value = true;
+                                    await authController.appleSignIn();
+                                    authController.update();
+                                    // Get.toNamed(routeSignUp);
+                                  },
+                                  child: CircleBorderedBox(
+                                      child: Center(
+                                    child: ImageDisplayComponent(
+                                      imagePath: AppAssets.appleLogo,
+                                      height: 24.h,
+                                      width: 24.w,
+                                    ),
+                                  )),
+                                )
                             ],
                           ),
                           //spacer

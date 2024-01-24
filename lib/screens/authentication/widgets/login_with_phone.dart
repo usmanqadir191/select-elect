@@ -18,13 +18,11 @@ import 'package:select_elect/utils/extra_function.dart';
 class PhoneLoginWidget extends StatelessWidget {
   final GlobalKey<FormState> phoneFormKey;
 
-  const PhoneLoginWidget({Key? key, required this.phoneFormKey})
-      : super(key: key);
+  const PhoneLoginWidget({Key? key, required this.phoneFormKey}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthenticationController>(
-        builder: (authenticationController) {
+    return GetBuilder<AuthenticationController>(builder: (authenticationController) {
       return Form(
         key: phoneFormKey,
         child: Column(
@@ -39,16 +37,14 @@ class PhoneLoginWidget extends StatelessWidget {
               decoration: PhoneFieldWidgets.phoneFieldInputDecoration(),
               autofocus: true,
               textInputAction: TextInputAction.done,
-              pickerDialogStyle:
-                  PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+              pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
               inputFormatters: phoneInputFormatters(),
               dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
               validator: (value) {
                 return phoneValidator(value?.completeNumber, null);
               },
               onChanged: (value) {
-                authenticationController.updateUserLocaleModel(
-                    value.number, UserDataEnums.phone);
+                authenticationController.updateUserLocaleModel(value.number, UserDataEnums.phone);
               },
               onSaved: (value) {
                 authenticationController.updateUserLocaleModel(
@@ -58,27 +54,24 @@ class PhoneLoginWidget extends StatelessWidget {
             WidgetSpacer(
               height: 24.h,
             ),
-            SizedBox(
-              width: double.infinity,
-              child: MainButton(
-                isActive: authenticationController.isPhoneLoginButtonActive(),
-                onTap: () async {
-                  FocusScope.of(context).unfocus();
-                  if (phoneFormKey.currentState!.validate()) {
-                    phoneFormKey.currentState!.save();
-                    GeneralResponseModel? generalResponseModel =
-                        await Get.find<AuthApiController>().isPhoneSignedUp(
-                            authenticationController.userLocaleModel.value);
-                    if (generalResponseModel?.status?.success == true) {
-                      authenticationController.sendOTPToPhone(
-                          authenticationController.userLocaleModel.value.phone!,
-                          isLogin: true);
-                    } else {}
-                  }
-                },
-                title: AppTexts.continueText,
-                textColor: AppColors.white,
-              ),
+            MainButton(
+              isActive: authenticationController.isPhoneLoginButtonActive(),
+              onTap: () async {
+                FocusScope.of(context).unfocus();
+                if (phoneFormKey.currentState!.validate()) {
+                  phoneFormKey.currentState!.save();
+                  GeneralResponseModel? generalResponseModel = await Get.find<AuthApiController>()
+                      .isPhoneSignedUp(authenticationController.userLocaleModel.value);
+                  if (generalResponseModel?.status?.success == true) {
+                    authenticationController.sendOTPToPhone(
+                        authenticationController.userLocaleModel.value.phone!,
+                        isLogin: true);
+                  } else {}
+                }
+              },
+              width: Get.width,
+              title: AppTexts.continueText,
+              textColor: AppColors.white,
             ),
           ],
         ),

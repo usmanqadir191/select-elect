@@ -50,16 +50,18 @@ class CreateNewProduct extends StatelessWidget {
             elevation: 5,
             actions: [
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-                child: MainButton(
-                    onTap: () async {
-                      FocusScope.of(context).unfocus();
-                      await vendorController.createNewProductApi();
-                    },
-                    padding: EdgeInsets.only(bottom: 3.h, left: 6.w, right: 6.w),
-                    textColor: AppColors.white,
-                    isActive: vendorController.createProductValidation(),
-                    title: fromEdit ? AppTexts.edit : AppTexts.create),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Center(
+                  child: MainButton(
+                      onTap: () async {
+                        FocusScope.of(context).unfocus();
+                        await vendorController.createNewProductApi();
+                      },
+                      height: 36.h,
+                      textColor: AppColors.white,
+                      isActive: vendorController.createProductValidation(),
+                      title: fromEdit ? AppTexts.edit : AppTexts.create),
+                ),
               )
             ]),
         body: SingleChildScrollView(
@@ -356,6 +358,7 @@ class CreateNewProduct extends StatelessWidget {
                         );
                       } else {
                         return ImageSelectedWidget(
+                          width: 358.w,
                           networkImagePath: vendorController
                                   .functionToDisplayMediaFromPreviousListOrCurrentMediaList(index)
                               ? vendorController

@@ -161,6 +161,7 @@ class OrganizationStats extends StatelessWidget {
                       child: MainButton(
                           title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
+                          height: 44.h,
                           titleStyle:
                               AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                           onTap: followOnTap),
@@ -168,21 +169,8 @@ class OrganizationStats extends StatelessWidget {
                     WidgetSpacer(
                       width: 8.w,
                     ),
-                    // Expanded(
-                    //   child: MainButton(
-                    //       title: isEndorsed!
-                    //           ? AppTexts.endorsed
-                    //           : AppTexts.endorse,
-                    //       isActive: true,
-                    //       isOutlined: true,
-                    //       titleStyle: AppTextStyle.bodySmallBold
-                    //           .copyWith(color: AppColors.generalPrimary),
-                    //       onTap: isEndorsed! ? null : endorseOnTap),
-                    // ),
-                    // WidgetSpacer(
-                    //   width: 8.w,
-                    // ),
                     CommonIconButton(
+                        iconSize: 19.h,
                         svg: isLiked! ? AppAssets.likedSvg : AppAssets.linkSvg,
                         onTap: likeOnTap ?? () {}),
                   ],
@@ -198,28 +186,13 @@ class OrganizationStats extends StatelessWidget {
               child: MainButton(
                   title: isVolunteered! ? AppTexts.editVolunteerDetails : AppTexts.becomeAVolunteer,
                   isActive: true,
-                  height: 40.h,
+                  height: 44.h,
                   isOutlined: false,
                   color: AppColors.secondary500,
                   titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   onTap: becomeVolunteerOnTap),
             ),
           ),
-        // else
-        //   Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        //     child: MainButtonWithIcon(
-        //       onTap: editProfileOnTap,
-        //       title: AppTexts.editProfile,
-        //       iconPath: AppAssets.editSvg,
-        //       isOutlined: true,
-        //       isActive: true,
-        //       isBefore: true,
-        //       iconHeight: 15.94.h,
-        //       iconWidth: 15.94.w,
-        //       mainAxisAlignment: MainAxisAlignment.center,
-        //     ),
-        //   ),
       ],
     );
   }

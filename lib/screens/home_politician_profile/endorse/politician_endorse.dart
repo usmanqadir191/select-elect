@@ -42,23 +42,18 @@ class PoliticianEndorse extends StatelessWidget {
                 child: MainButton(
                   title: AppTexts.submit,
                   isActive: true,
-                  titleStyle: AppTextStyle.bodySmallBold
-                      .copyWith(color: AppColors.white),
-                  padding:
-                      EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                  height: 37.h,
+                  titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                   textColor: AppColors.background,
                   onTap: () {
-                    if (stateController.statesFormKey.currentState!
-                        .validate()) {
+                    if (stateController.statesFormKey.currentState!.validate()) {
                       stateController.statesFormKey.currentState!.save();
                       Get.find<CommonApiController>().endorseRequest(
                           PageTypeEnums.Page.name,
-                          stateController
-                              .localEndorsementModel!.endorseAbleModel!.id!,
+                          stateController.localEndorsementModel!.endorseAbleModel!.id!,
                           Get.find<UserController>().userModel.value.id!,
                           stateController.localEndorsementModel!.message!,
-                          pageTypeEnums: stateController
-                              .localEndorsementModel?.pageTypeEnums);
+                          pageTypeEnums: stateController.localEndorsementModel?.pageTypeEnums);
                     }
                   },
                 ),
@@ -80,13 +75,13 @@ class PoliticianEndorse extends StatelessWidget {
                       height: 16.h,
                     ),
                     PoliticianProfileContents(
-                        profileImage: stateController.localEndorsementModel!
-                                .endorseAbleModel?.profileImage ??
-                            "",
-                        partyName: stateController.localEndorsementModel!
-                            .endorseAbleModel!.partyName!,
-                        politicianName: stateController.localEndorsementModel!
-                            .endorseAbleModel!.displayName!,
+                        profileImage:
+                            stateController.localEndorsementModel!.endorseAbleModel?.profileImage ??
+                                "",
+                        partyName:
+                            stateController.localEndorsementModel!.endorseAbleModel!.partyName!,
+                        politicianName:
+                            stateController.localEndorsementModel!.endorseAbleModel!.displayName!,
                         position: Get.find<PoliticianController>()
                                 .currentPositionStatus
                                 .value
@@ -107,126 +102,123 @@ class PoliticianEndorse extends StatelessWidget {
                         outerLabelText: AppTexts.endorseMessage,
                         hintText: "",
                         // isRequired: true,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w, vertical: 12.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                         onSaved: (value) {
-                          stateController.localEndorsementModel?.message =
-                              value;
+                          stateController.localEndorsementModel?.message = value;
                           stateController.update();
                         },
                         validator: (value) {
                           return simpleValidator(value, null);
                         },
                         onChanged: (value) {
-                          stateController.localEndorsementModel?.message =
-                              value;
+                          stateController.localEndorsementModel?.message = value;
                           stateController.update();
                         },
                         maxLines: 6,
                         minLines: 4,
                         filled: false),
-                    WidgetSpacer(
-                      height: 16.h,
-                    ),
-                    Text(
-                      AppTexts.whoIsEndorsing,
-                      style: AppTextStyle.bodySmallMedium,
-                    ),
-                    ListView.builder(
-                      itemCount: whoIsEndorsing.length,
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            Container(
-                              margin: EdgeInsets.only(top: 8.h),
-                              child: CommonRadioTile(
-                                isImageRequired: false,
-                                selectedValue: homeController
-                                        .selectedEndorseType.value.isNotEmpty
-                                    ? homeController.selectedEndorseType.value
-                                    : "",
-                                radioButtonValue: whoIsEndorsing[index],
-                                onPressed: () {
-                                  homeController.updateSelectEndorsingType(
-                                      whoIsEndorsing[index]);
-                                  homeController
-                                      .updateEndorseSelectedIndex(index);
-
-                                  log(homeController.selectedEndorseIndex
-                                      .toString());
-                                },
-                              ),
-                            ),
-                            if (index != 0 &&
-                                index ==
-                                    homeController.selectedEndorseIndex.value)
-                              if (homeController.selectedEndorseType.value ==
-                                      "My Page" ||
-                                  homeController.selectedEndorseType.value ==
-                                      "My Parties" ||
-                                  homeController.selectedEndorseType.value ==
-                                      "My Organizations")
-                                Container(
-                                  margin: EdgeInsets.only(top: 8.h),
-                                  padding: EdgeInsets.symmetric(
-                                      vertical: 12.h, horizontal: 16.w),
-                                  decoration: BoxDecoration(
-                                      borderRadius:
-                                          BorderRadius.circular(kBorderRadius8),
-                                      border: Border.all(
-                                          color: AppColors.generalTertiary)),
-                                  child: ListView.builder(
-                                    itemCount: whoIsEndorsingGroups.length,
-                                    shrinkWrap: true,
-                                    padding: EdgeInsets.zero,
-                                    itemBuilder: (context, index) {
-                                      return Container(
-                                        margin: EdgeInsets.only(top: 8.h),
-                                        child: Column(
-                                          children: [
-                                            CommonRadioTile(
-                                              isImageRequired: true,
-                                              selectedValue: homeController
-                                                      .selectedEndorseGroup
-                                                      .value
-                                                      .isNotEmpty
-                                                  ? homeController
-                                                      .selectedEndorseGroup
-                                                      .value
-                                                  : "",
-                                              radioButtonValue:
-                                                  whoIsEndorsingGroups[index],
-                                              onPressed: () {
-                                                homeController
-                                                    .updateSelectEndorsingTypeGroup(
-                                                        whoIsEndorsingGroups[
-                                                            index]);
-                                              },
-                                            ),
-                                            if (index !=
-                                                whoIsEndorsingGroups.length - 1)
-                                              WidgetSpacer(
-                                                height: 12.h,
-                                              ),
-                                            index !=
-                                                    whoIsEndorsingGroups
-                                                            .length -
-                                                        1
-                                                ? const CommonDivider()
-                                                : const SizedBox(),
-                                          ],
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                )
-                          ],
-                        );
-                      },
-                    ),
+                    // WidgetSpacer( ///TODO commenting who is endorsing for the time being
+                    //   height: 16.h,
+                    // ),
+                    // Text(
+                    //   AppTexts.whoIsEndorsing,
+                    //   style: AppTextStyle.bodySmallMedium,
+                    // ),
+                    // ListView.builder(
+                    //   itemCount: whoIsEndorsing.length,
+                    //   shrinkWrap: true,
+                    //   padding: EdgeInsets.zero,
+                    //   physics: const NeverScrollableScrollPhysics(),
+                    //   itemBuilder: (context, index) {
+                    //     return Column(
+                    //       children: [
+                    //         Container(
+                    //           margin: EdgeInsets.only(top: 8.h),
+                    //           child: CommonRadioTile(
+                    //             isImageRequired: false,
+                    //             selectedValue: homeController
+                    //                     .selectedEndorseType.value.isNotEmpty
+                    //                 ? homeController.selectedEndorseType.value
+                    //                 : "",
+                    //             radioButtonValue: whoIsEndorsing[index],
+                    //             onPressed: () {
+                    //               homeController.updateSelectEndorsingType(
+                    //                   whoIsEndorsing[index]);
+                    //               homeController
+                    //                   .updateEndorseSelectedIndex(index);
+                    //
+                    //               log(homeController.selectedEndorseIndex
+                    //                   .toString());
+                    //             },
+                    //           ),
+                    //         ),
+                    //         if (index != 0 &&
+                    //             index ==
+                    //                 homeController.selectedEndorseIndex.value)
+                    //           if (homeController.selectedEndorseType.value ==
+                    //                   "My Page" ||
+                    //               homeController.selectedEndorseType.value ==
+                    //                   "My Parties" ||
+                    //               homeController.selectedEndorseType.value ==
+                    //                   "My Organizations")
+                    //             Container(
+                    //               margin: EdgeInsets.only(top: 8.h),
+                    //               padding: EdgeInsets.symmetric(
+                    //                   vertical: 12.h, horizontal: 16.w),
+                    //               decoration: BoxDecoration(
+                    //                   borderRadius:
+                    //                       BorderRadius.circular(kBorderRadius8),
+                    //                   border: Border.all(
+                    //                       color: AppColors.generalTertiary)),
+                    //               child: ListView.builder(
+                    //                 itemCount: whoIsEndorsingGroups.length,
+                    //                 shrinkWrap: true,
+                    //                 padding: EdgeInsets.zero,
+                    //                 itemBuilder: (context, index) {
+                    //                   return Container(
+                    //                     margin: EdgeInsets.only(top: 8.h),
+                    //                     child: Column(
+                    //                       children: [
+                    //                         CommonRadioTile(
+                    //                           isImageRequired: true,
+                    //                           selectedValue: homeController
+                    //                                   .selectedEndorseGroup
+                    //                                   .value
+                    //                                   .isNotEmpty
+                    //                               ? homeController
+                    //                                   .selectedEndorseGroup
+                    //                                   .value
+                    //                               : "",
+                    //                           radioButtonValue:
+                    //                               whoIsEndorsingGroups[index],
+                    //                           onPressed: () {
+                    //                             homeController
+                    //                                 .updateSelectEndorsingTypeGroup(
+                    //                                     whoIsEndorsingGroups[
+                    //                                         index]);
+                    //                           },
+                    //                         ),
+                    //                         if (index !=
+                    //                             whoIsEndorsingGroups.length - 1)
+                    //                           WidgetSpacer(
+                    //                             height: 12.h,
+                    //                           ),
+                    //                         index !=
+                    //                                 whoIsEndorsingGroups
+                    //                                         .length -
+                    //                                     1
+                    //                             ? const CommonDivider()
+                    //                             : const SizedBox(),
+                    //                       ],
+                    //                     ),
+                    //                   );
+                    //                 },
+                    //               ),
+                    //             )
+                    //       ],
+                    //     );
+                    //   },
+                    // ),
                     WidgetSpacer(
                       height: Platform.isIOS ? 40.h : 16.h,
                     ),

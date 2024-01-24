@@ -83,7 +83,7 @@ class NotificationScreen extends StatelessWidget {
                       onTap: () {
                         notificationCon.clearNotificationFilters();
                         notificationCon.getNotificationsListingRequest(
-                            updatePage: false, currentPage: 1);
+                            updatePage: false);
                       },
                       child: Padding(
                         padding: EdgeInsets.only(right: 8.w),
@@ -107,7 +107,7 @@ class NotificationScreen extends StatelessWidget {
                         notificationCon.localNotificationFilter.value.unread = 1;
                         notificationCon.update();
                         notificationCon.getNotificationsListingRequest(
-                            updatePage: false, currentPage: 1);
+                            updatePage: false);
                       },
                       child: Container(
                         margin: EdgeInsets.only(right: 8.h),

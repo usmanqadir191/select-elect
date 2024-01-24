@@ -74,8 +74,7 @@ class UsersListItemWidget extends StatelessWidget {
                           padding: EdgeInsets.only(top: 4.h),
                           child: Text(
                             subTitle!,
-                            style:
-                                AppTextStyle.bodyNormalRegular.copyWith(fontSize: 12.sp),
+                            style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 12.sp),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -91,10 +90,10 @@ class UsersListItemWidget extends StatelessWidget {
           MainButton(
             onTap: isFollowed! ? unfollowOnTap : onFollowTap,
             title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
-            padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
             textColor: AppColors.white,
-            titleStyle: AppTextStyle.bodySmallBold
-                .copyWith(color: AppColors.white, fontSize: 14.sp),
+            height: 36.h,
+            titleStyle:
+                AppTextStyle.bodySmallBold.copyWith(color: AppColors.white, fontSize: 14.sp),
             isActive: true,
           )
         else if (showArrowForward == true)

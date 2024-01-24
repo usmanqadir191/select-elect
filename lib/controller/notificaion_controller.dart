@@ -39,9 +39,9 @@ class NotificationController extends GetxController implements GetxService {
   GlobalPaginationModel notificationsPagination = GlobalPaginationModel();
   ScrollController notificationsScrollController = ScrollController();
   List<GlobalNotificationModel>? notifications;
-  List<GlobalNotificationModel>? unReadNotifications;
   GlobalNotificationModel? myNotificationModel;
   Rx<LocalNotificationFilter> localNotificationFilter = LocalNotificationFilter().obs;
+
   @override
   onInit() {
     addListenerToNotificationsScrolling();
@@ -86,10 +86,6 @@ class NotificationController extends GetxController implements GetxService {
   ///
   getNotificationsListingRequest({
     bool updatePage = false,
-    // int? unread,
-    int? currentPage,
-    // int? entityId,
-    // String? entityName
   }) async {
     try {
       if (updatePage == true) {
@@ -98,7 +94,7 @@ class NotificationController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await NotificationsRepository().getNotificationsListingRepo(
               params: ApiHelper.queryParamForNotification(
-        currentPage ?? notificationsPagination.currentPage!,
+        updatePage ? notificationsPagination.currentPage! + 1 : 1,
         perPage: 15,
         unread: localNotificationFilter.value.unread,
         entityId: localNotificationFilter.value.entityId,
@@ -109,27 +105,10 @@ class NotificationController extends GetxController implements GetxService {
           notifications?.addAll(List<GlobalNotificationModel>.from(
               generalResponseModel?.data.map((e) => GlobalNotificationModel.fromJson(e))).toList());
           update();
-
-          notifications?.forEach((element) {
-            if (element.status == "unread") {
-              unReadNotifications = [];
-              update();
-              unReadNotifications?.add(element);
-              update();
-            }
-          });
         } else {
           notifications = List<GlobalNotificationModel>.from(
               generalResponseModel?.data.map((e) => GlobalNotificationModel.fromJson(e))).toList();
           update();
-          notifications?.forEach((element) {
-            if (element.status == "unread") {
-              unReadNotifications = [];
-              update();
-              unReadNotifications?.add(element);
-              update();
-            }
-          });
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           notificationsPagination = generalResponseModel!.globalPaginationModel!;
@@ -177,8 +156,6 @@ class NotificationController extends GetxController implements GetxService {
       GeneralResponseModel? generalResponseModel =
           await NotificationsRepository().markAsReadOneOrAllRepo(notificationId, "read");
       if (generalResponseModel?.status?.success == true) {
-        ///TODO of mark all as read success
-        unReadNotifications = null;
         update();
         updateNotificationsStatusToRead(notificationId);
       }

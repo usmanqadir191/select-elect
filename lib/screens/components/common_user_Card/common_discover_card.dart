@@ -104,7 +104,7 @@ class CommonDiscoverCard extends StatelessWidget {
                     MainButton(
                       title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
                       isActive: true,
-                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                      height: 35.h,
                       titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                       onTap: followOnTap,
                     ),

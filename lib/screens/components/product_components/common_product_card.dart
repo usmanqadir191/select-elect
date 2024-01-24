@@ -57,11 +57,9 @@ class CommonProductCard extends StatelessWidget {
               borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(6), topRight: Radius.circular(6)),
               child: CustomCachedNetworkImage(
-                imgUrl: imageUrl.contains("http")
-                    ? imageUrl
-                    : addBaseUrlToImagePath(imageUrl),
+                imgUrl: imageUrl.contains("http") ? imageUrl : addBaseUrlToImagePath(imageUrl),
                 height: 140.h,
-                width: 190.w,
+                width: double.infinity,
                 errorImg: splitFullNameToFirstAndLastName(name),
                 boxFit: BoxFit.cover,
                 borderRadius: kBorderRadius8,
@@ -70,11 +68,10 @@ class CommonProductCard extends StatelessWidget {
                   topRight: Radius.circular(kBorderRadius8),
                 ),
                 errorImage: Container(
-                  width: 173.w,
+                  width: double.infinity,
                   height: 140.h,
                   alignment: Alignment.center,
-                  decoration:
-                      const BoxDecoration(color: AppColors.secondary100),
+                  decoration: const BoxDecoration(color: AppColors.secondary100),
                   child: Text(
                     splitFullNameToFirstAndLastName(name),
                     textAlign: TextAlign.center,
@@ -99,8 +96,8 @@ class CommonProductCard extends StatelessWidget {
                       children: [
                         Text(
                           name,
-                          style: AppTextStyle.bodyNormalBold
-                              .copyWith(color: AppColors.generalPrimary),
+                          style:
+                              AppTextStyle.bodyNormalBold.copyWith(color: AppColors.generalPrimary),
                           maxLines: 2,
                         ),
                         const SizedBox(
@@ -123,42 +120,51 @@ class CommonProductCard extends StatelessWidget {
             if (isAddToCart == false && isPrivate == false)
               orderOnTap != null
                   ? Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w),
-                      child: MainButton(
-                        title: AppTexts.addToCart,
-                        icon: AppAssets.add,
-                        isIconLeft: true,
-                        isActive: true,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 16.w, vertical: 6.h),
-                        titleStyle: AppTextStyle.bodyNormalBold.copyWith(
-                            fontSize: 16.sp, color: AppColors.background),
-                        onTap: orderOnTap,
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: MainButton(
+                              title: AppTexts.addToCart,
+                              icon: AppAssets.add,
+                              isIconLeft: true,
+                              height: 38.h,
+                              isActive: true,
+                              titleStyle: AppTextStyle.bodyNormalBold
+                                  .copyWith(fontSize: 16.sp, color: AppColors.background),
+                              onTap: orderOnTap,
+                            ),
+                          ),
+                        ],
                       ),
                     )
                   : const SizedBox()
             else if (isPrivate == false)
               Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   child: AddToCartButton(
                       text: "$quantity",
                       minusOnTap: minusOnTap ?? () {},
                       plusOnTap: plusOnTap ?? () {}))
             else
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: MainButton(
-                  title: AppTexts.editProduct,
-                  icon: AppAssets.editPencilWhite,
-                  isIconLeft: true,
-                  isActive: true,
-                  padding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-                  titleStyle: AppTextStyle.bodyNormalBold
-                      .copyWith(fontSize: 16.sp, color: AppColors.background),
-                  onTap: editProductOnTap,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 12.w),
+                      child: MainButton(
+                        title: AppTexts.editProduct,
+                        icon: AppAssets.editPencilWhite,
+                        isIconLeft: true,
+                        isActive: true,
+                        height: 40.h,
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        onTap: editProductOnTap,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             WidgetSpacer(
               height: 8.h,

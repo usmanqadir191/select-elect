@@ -230,6 +230,27 @@ class HomeController extends GetxController
     update();
   }
 
+  ///create/update post button on tap
+  ///
+  createUpdatePostButtonOnTap() {
+    if (createPostModel.value.id != null) {
+      if ((createPostModel.value.postMedia?.isNotEmpty ?? false) ||
+          (createPostModel.value.postText?.isNotEmpty ?? false)) {
+        updatePostFunction(createPostModel.value,
+            createPostModel.value.timelineTypeEnum ?? TimelineTypeEnums.UserTimeline, null);
+      } else {
+        Util.showToast("Post caption and media both cannot be empty");
+      }
+    } else {
+      if ((createPostModel.value.postText?.isEmpty ?? true) &&
+          (createPostModel.value.postMedia?.isEmpty ?? true)) {
+        Util.showToast("Post caption and media both cannot be empty");
+      } else {
+        createPostRequest(createPostModel.value);
+      }
+    }
+  }
+
   ///share as setter function
   ///
   shareAsDataSetter(page.Page page) {

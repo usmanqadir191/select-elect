@@ -277,7 +277,6 @@ class AddVolunteerExperienceForm extends StatelessWidget {
                             }
                           },
                           isActive: true,
-                          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                           title:
                               (politicianController.localVolunteerExperienceModel.value.isUpdate ??
                                       false)

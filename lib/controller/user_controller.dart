@@ -127,6 +127,7 @@ class UserController extends GetxController
     isLogin.value = true;
     isGuest.value = false;
     updateLocalValues(userModel, tempToken);
+    getUserAllPagesRequest();
     update();
   }
 
@@ -669,6 +670,7 @@ class UserController extends GetxController
   ///get user all pages
   Future<GeneralResponseModel?> getUserAllPagesRequest() async {
     partyList = [];
+    allPagesList = [];
     politicianList = [];
     politicianList = [];
     eventList = [];
@@ -702,7 +704,7 @@ class UserController extends GetxController
         businessList = List<page.Page>.from(
             generalResponseModel?.data['Business'].map((e) => page.Page.fromJson(e))).toList();
       }
-      allPagesList = [];
+
       allPagesList.addAll(politicianList ?? []);
       allPagesList.addAll(partyList ?? []);
       allPagesList.addAll(organizationList ?? []);

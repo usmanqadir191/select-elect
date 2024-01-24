@@ -9,7 +9,6 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/model/local/add_politician/politician_name_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/common_radio_tile/common_radio_tile.dart';
@@ -398,35 +397,11 @@ class PoliticianOfficialInfo extends StatelessWidget {
                     ),
                   if (showAppBar == true)
                     SizedBox(
-                      height: 52.h,
                       width: double.infinity,
                       child: MainButton(
                           onTap: () {
                             closeKeyBoard(context);
-                            if (politiciansController.validatePoliticianOfficialInfoForm()) {
-                              if (politiciansController
-                                      .localPoliticianModel.value.officialInfo?.isUpdate ??
-                                  false) {
-                                if (politiciansController.politicianOfficialKey.currentState!
-                                    .validate()) {
-                                  politiciansController.politicianOfficialKey.currentState!.save();
-
-                                  politiciansController.localPoliticianModel.value.politicianNames =
-                                      PoliticianNameMD();
-                                  politiciansController
-                                          .localPoliticianModel.value.politicianNames?.firstName =
-                                      politiciansController.politicianDetailList.last
-                                          .politicianDetailModel.firstName;
-                                  politiciansController
-                                          .localPoliticianModel.value.politicianNames?.lastName =
-                                      politiciansController
-                                          .politicianDetailList.last.politicianDetailModel.lastName;
-                                  politiciansController.updatePoliticianOfficialInfoRequest(
-                                      politiciansController.localPoliticianModel.value,
-                                      fromProfile: true);
-                                }
-                              }
-                            }
+                            politiciansController.updateContactInfo();
                           },
                           isActive: politiciansController
                               .checkForPoliticianOfficialInfoUpdateButtonState(),

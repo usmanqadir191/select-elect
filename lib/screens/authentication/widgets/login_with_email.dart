@@ -39,16 +39,14 @@ class EmailLoginWidget extends StatelessWidget {
                 capitalization: TextCapitalization.none,
                 contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 onSaved: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.email);
+                  authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
                 },
                 validator: (value) {
                   return emailValidator(value, null);
                 },
                 onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),
                 onChanged: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.email);
+                  authenticationController.updateUserLocaleModel(value, UserDataEnums.email);
                 },
                 filled: false),
             WidgetSpacer(
@@ -63,15 +61,13 @@ class EmailLoginWidget extends StatelessWidget {
                 obscure: authenticationController.checkPasswordEyeIconVisibility(),
                 contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                 onSaved: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.password);
+                  authenticationController.updateUserLocaleModel(value, UserDataEnums.password);
                 },
                 validator: (value) {
                   return passwordValidator(value, null);
                 },
                 onChanged: (value) {
-                  authenticationController.updateUserLocaleModel(
-                      value, UserDataEnums.password);
+                  authenticationController.updateUserLocaleModel(value, UserDataEnums.password);
                 },
                 filled: false),
             WidgetSpacer(
@@ -94,21 +90,19 @@ class EmailLoginWidget extends StatelessWidget {
             WidgetSpacer(
               height: 24.h,
             ),
-            SizedBox(
-              width: double.infinity,
-              child: MainButton(
-                onTap: () {
-                  FocusScope.of(context).unfocus();
-                  if (emailFormKey.currentState!.validate()) {
-                    emailFormKey.currentState!.save();
-                    Get.find<AuthApiController>()
-                        .loginWithEmail(authenticationController.userLocaleModel.value);
-                  }
-                },
-                isActive: authenticationController.isEmailLoginButtonActive(),
-                title: AppTexts.login,
-                textColor: AppColors.white,
-              ),
+            MainButton(
+              onTap: () {
+                FocusScope.of(context).unfocus();
+                if (emailFormKey.currentState!.validate()) {
+                  emailFormKey.currentState!.save();
+                  Get.find<AuthApiController>()
+                      .loginWithEmail(authenticationController.userLocaleModel.value);
+                }
+              },
+              width: Get.width,
+              isActive: authenticationController.isEmailLoginButtonActive(),
+              title: AppTexts.login,
+              textColor: AppColors.white,
             ),
           ],
         ),

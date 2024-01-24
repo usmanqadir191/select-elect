@@ -52,6 +52,7 @@ import 'package:select_elect/screens/components/icon_image_component/image_compo
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/job_components/job_type_data.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
+import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/position_on_issues_title_field.dart';
@@ -1122,104 +1123,110 @@ class Util {
                       WidgetSpacer(
                         height: 12.h,
                       ),
-                      SizedBox(
-                        height: 70.h *
-                            (userController.allPagesList.length > 3
-                                ? 4
-                                : userController.allPagesList.length),
-                        width: Get.width,
-                        child: ListView.builder(
-                          physics: const ScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                InkWell(
-                                  onTap: () {
-                                    homeController
-                                        .shareAsDataSetter(userController.allPagesList[index]);
-                                    setState(() {});
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 12.h),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            CommonCacheNetworkLetter(
-                                              imgUrl: addBaseUrlToImagePath(
-                                                  userController.allPagesList[index].profileImage ??
-                                                      ""),
-                                              height: 40.w,
-                                              width: 40.w,
-                                              errorImg: splitFullNameToFirstAndLastName(
-                                                  userController.allPagesList[index].displayName ??
-                                                      ""),
-                                              isPending: index == 1 ? true : false,
-                                              secImage: index == 1 ? AppAssets.commentSvg : null,
-                                            ),
-                                            WidgetSpacer(
-                                              width: 16.w,
-                                            ),
-                                            Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              mainAxisAlignment: MainAxisAlignment.center,
-                                              children: [
-                                                SizedBox(
-                                                  width: Get.width / 2.3,
-                                                  child: Text(
+                      if (userController.allPagesList.isEmpty)
+                        const NoDataFound(title: AppTexts.noPagesFound)
+                      else
+                        SizedBox(
+                          height: 70.h *
+                              (userController.allPagesList.length > 3
+                                  ? 4
+                                  : userController.allPagesList.length),
+                          width: Get.width,
+                          child: ListView.builder(
+                            physics: const ScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  InkWell(
+                                    onTap: () {
+                                      homeController
+                                          .shareAsDataSetter(userController.allPagesList[index]);
+                                      setState(() {});
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              CommonCacheNetworkLetter(
+                                                imgUrl: addBaseUrlToImagePath(userController
+                                                        .allPagesList[index].profileImage ??
+                                                    ""),
+                                                height: 40.w,
+                                                width: 40.w,
+                                                errorImg: splitFullNameToFirstAndLastName(
                                                     userController
                                                             .allPagesList[index].displayName ??
-                                                        "",
-                                                    style: AppTextStyle.bodyNormalRegular
-                                                        .copyWith(fontSize: 16.sp),
-                                                  ),
-                                                ),
-                                                if (userController
-                                                        .allPagesList[index].address?.isNotEmpty ??
-                                                    false)
+                                                        ""),
+                                                isPending: index == 1 ? true : false,
+                                                secImage: index == 1 ? AppAssets.commentSvg : null,
+                                              ),
+                                              WidgetSpacer(
+                                                width: 16.w,
+                                              ),
+                                              Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                children: [
                                                   SizedBox(
                                                     width: Get.width / 2.3,
                                                     child: Text(
-                                                      userController.allPagesList[index].address!,
-                                                      style: AppTextStyle.bodySmallRegular.copyWith(
-                                                          color: AppColors.generalSecondary),
-                                                      overflow: TextOverflow.ellipsis,
-                                                      maxLines: 1,
+                                                      userController
+                                                              .allPagesList[index].displayName ??
+                                                          "",
+                                                      style: AppTextStyle.bodyNormalRegular
+                                                          .copyWith(fontSize: 16.sp),
                                                     ),
                                                   ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                        CommonCheckboxButton(
-                                          svg: homeController.createPostModel.value.typeId !=
-                                                  userController.allPagesList[index].user?.id
-                                              ? AppAssets.checkEmpty
-                                              : AppAssets.check,
-                                          showBorder: false,
-                                          fillColor: homeController.createPostModel.value.typeId !=
-                                                  userController.allPagesList[index].user?.id
-                                              ? Colors.transparent
-                                              : AppColors.primary,
-                                          boxShape: BoxShape.circle,
-                                          splashRadius: 20,
-                                          height: 24.h,
-                                          width: 24.w,
-                                        )
-                                      ],
+                                                  if (userController.allPagesList[index].address
+                                                          ?.isNotEmpty ??
+                                                      false)
+                                                    SizedBox(
+                                                      width: Get.width / 2.3,
+                                                      child: Text(
+                                                        userController.allPagesList[index].address!,
+                                                        style: AppTextStyle.bodySmallRegular
+                                                            .copyWith(
+                                                                color: AppColors.generalSecondary),
+                                                        overflow: TextOverflow.ellipsis,
+                                                        maxLines: 1,
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                          CommonCheckboxButton(
+                                            svg: homeController.createPostModel.value.typeId !=
+                                                    userController.allPagesList[index].user?.id
+                                                ? AppAssets.checkEmpty
+                                                : AppAssets.check,
+                                            showBorder: false,
+                                            fillColor:
+                                                homeController.createPostModel.value.typeId !=
+                                                        userController.allPagesList[index].user?.id
+                                                    ? Colors.transparent
+                                                    : AppColors.primary,
+                                            boxShape: BoxShape.circle,
+                                            splashRadius: 20,
+                                            height: 24.h,
+                                            width: 24.w,
+                                          )
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                                const CommonDivider(),
-                              ],
-                            );
-                          },
-                          itemCount: userController.allPagesList.length,
-                        ),
-                      )
+                                  const CommonDivider(),
+                                ],
+                              );
+                            },
+                            itemCount: userController.allPagesList.length,
+                          ),
+                        )
                     ],
                   );
                 }),
@@ -2330,9 +2337,7 @@ class Util {
                                   PageTypeEnums.Politician.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
-                                updatePage: false,
-                                currentPage: 1,
-                              );
+                                  updatePage: false);
                               notificationController.updateSelectSortFilter(
                                   userController.politicianList?[index].name ?? "");
                               Get.back();
@@ -2364,9 +2369,7 @@ class Util {
                                   PageTypeEnums.Political_Party.name.replaceAll("_", " ");
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
-                                updatePage: false,
-                                currentPage: 1,
-                              );
+                                  updatePage: false);
                               notificationController.updateSelectSortFilter(
                                   userController.partyList?[index].name ?? "");
                               Get.back();
@@ -2399,9 +2402,7 @@ class Util {
                               notificationController.update();
 
                               notificationController.getNotificationsListingRequest(
-                                updatePage: false,
-                                currentPage: 1,
-                              );
+                                  updatePage: false);
                               notificationController.updateSelectSortFilter(
                                   userController.organizationList?[index].name ?? "");
                               Get.back();
@@ -2433,9 +2434,7 @@ class Util {
                                   PageTypeEnums.Business.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
-                                updatePage: false,
-                                currentPage: 1,
-                              );
+                                  updatePage: false);
                               notificationController.updateSelectSortFilter(
                                   userController.businessList?[index].name ?? "");
                               Get.back();
@@ -2467,9 +2466,7 @@ class Util {
                                   PageTypeEnums.Event.name;
                               notificationController.update();
                               notificationController.getNotificationsListingRequest(
-                                updatePage: false,
-                                currentPage: 1,
-                              );
+                                  updatePage: false);
                               notificationController.updateSelectSortFilter(
                                   userController.eventList?[index].name ?? "");
 

@@ -120,7 +120,7 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: 345.h,
-                                width: double.infinity,
+                                width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController
                                           .discoverMainModel?.suggestedPoliticians?.length ??
@@ -246,7 +246,7 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: 325.h,
-                                width: double.infinity,
+                                width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController
                                           .discoverMainModel?.suggestedUsers?.length ??
@@ -346,7 +346,7 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: 170.h,
-                                width: double.infinity,
+                                width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController
                                       .discoverMainModel?.suggestedParties!.length,
@@ -472,7 +472,7 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: 160.h,
-                                width: double.infinity,
+                                width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController
                                       .discoverMainModel?.suggestedOrganizations!.length,
@@ -604,7 +604,7 @@ class DiscoverScreen extends StatelessWidget {
                               ),
                               SizedBox(
                                 height: 160.h,
-                                width: double.infinity,
+                                width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController
                                       .discoverMainModel?.suggestedVendors!.length,
@@ -728,7 +728,7 @@ class DiscoverScreen extends StatelessWidget {
                                 ),
                                 SizedBox(
                                   height: 160.h,
-                                  width: double.infinity,
+                                  width: Get.width,
                                   child: ListView.builder(
                                     itemCount: issueController.issuesListing!.length,
                                     shrinkWrap: true,

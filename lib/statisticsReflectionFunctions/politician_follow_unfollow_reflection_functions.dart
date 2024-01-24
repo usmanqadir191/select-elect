@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
@@ -26,6 +27,7 @@ class PoliticianFollowUnfollowReflectionFunctions {
     UserFollowUnfollowReflectionFunctions.followUnFollowEffectOnUserFollowingsCount(user, response,
         isUnfollow: isUnfollow);
     unfollowFollowEffectOnFollowedPoliticians(user, response);
+    unfollowFollowEffectOnAssociatedPoliticians(user, response);
   }
 
   ///functions to reflect user's unfollow action
@@ -76,6 +78,24 @@ class PoliticianFollowUnfollowReflectionFunctions {
         return true;
       });
       politicianController.update();
+    }
+  }
+
+  ///check for unfollow effect on associated politicians if user
+  ///unfollow/follow a politician which exits in associated politicians
+  static unfollowFollowEffectOnAssociatedPoliticians(UserGlobal user, UserGlobal response) {
+    log(" in associated politicians");
+    if (Get.isRegistered<PartyController>()) {
+      log(" in associated politicians");
+      PartyController partyController = Get.find<PartyController>();
+      partyController.associatedPoliticians?.every((element) {
+        if (element.user?.id == response.id) {
+          element.user?.isFollowed = response.isFollowed;
+          element.user?.followersCount = response.followersCount;
+        }
+        return true;
+      });
+      partyController.update();
     }
   }
 

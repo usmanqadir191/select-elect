@@ -37,6 +37,7 @@ class CommonUserCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        width: 240.w,
         decoration: BoxDecoration(
             border: Border.all(color: AppColors.generalTertiary),
             borderRadius: BorderRadius.circular(kBorderRadius8)),
@@ -83,9 +84,8 @@ class CommonUserCard extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Container(
-                    width: 208.w,
-                    padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -115,22 +115,30 @@ class CommonUserCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (followOnTap != null)
-              WidgetSpacer(
-                height: partyName == null ? 18.h : 16.h,
+            Expanded(
+              flex: 3,
+              child: Column(
+                children: [
+                  if (followOnTap != null)
+                    WidgetSpacer(
+                      height: partyName == null ? 18.h : 16.h,
+                    ),
+                  if (followOnTap != null)
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: MainButton(
+                        title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
+                        isActive: true,
+                        height: 40.h,
+                        width: double.maxFinite,
+                        titleStyle: AppTextStyle.bodyNormalBold
+                            .copyWith(fontSize: 16.sp, color: AppColors.background),
+                        onTap: followOnTap,
+                      ),
+                    ),
+                ],
               ),
-            if (followOnTap != null)
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: MainButton(
-                  title: isFollowed == 1 ? AppTexts.unfollow : AppTexts.follow,
-                  isActive: true,
-                  padding: EdgeInsets.symmetric(horizontal: 80.w, vertical: 6.h),
-                  titleStyle: AppTextStyle.bodyNormalBold
-                      .copyWith(fontSize: 16.sp, color: AppColors.background),
-                  onTap: followOnTap,
-                ),
-              ),
+            ),
             WidgetSpacer(
               height: 8.h,
             ),

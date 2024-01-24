@@ -51,37 +51,14 @@ class CreatePostScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
-                      child: Center(
+                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                      child: SizedBox(
+                        height: 35.h,
                         child: MainButton(
                           onTap: () {
                             closeKeyBoard(context);
-                            if (homeController.createPostModel.value.id != null) {
-                              if ((homeController.createPostModel.value.postMedia?.isNotEmpty ??
-                                      false) ||
-                                  (homeController.createPostModel.value.postText?.isNotEmpty ??
-                                      false)) {
-                                homeController.updatePostFunction(
-                                    homeController.createPostModel.value,
-                                    homeController.createPostModel.value.timelineTypeEnum ??
-                                        TimelineTypeEnums.UserTimeline,
-                                    null);
-                              } else {
-                                Util.showToast("Post caption and media both cannot be empty");
-                              }
-                            } else {
-                              if ((homeController.createPostModel.value.postText?.isEmpty ??
-                                      true) &&
-                                  (homeController.createPostModel.value.postMedia?.isEmpty ??
-                                      true)) {
-                                Util.showToast("Post caption and media both cannot be empty");
-                              } else {
-                                homeController
-                                    .createPostRequest(homeController.createPostModel.value);
-                              }
-                            }
+                            homeController.createUpdatePostButtonOnTap();
                           },
-                          padding: EdgeInsets.symmetric(vertical: 0.h, horizontal: 12.w),
                           textColor: AppColors.white,
                           isActive: true,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(
@@ -206,8 +183,7 @@ class CreatePostScreen extends StatelessWidget {
                           if (homeController.createPostModel.value.postPrivacy ==
                               PostPrivacyEnum.public)
                             if (homeController.createPostModel.value.pageType !=
-                                    PageTypeEnums.Issue &&
-                                homeController.createPostModel.value.globalIssueModel == null)
+                                PageTypeEnums.Issue)
                               Column(
                                 children: [
                                   Row(
@@ -269,6 +245,9 @@ class CreatePostScreen extends StatelessWidget {
                                             ),
                                           )
                                     ],
+                                  ),
+                                  WidgetSpacer(
+                                    height: 8.h,
                                   ),
 
                                   ///Todo:- Change List here with Issue Listing

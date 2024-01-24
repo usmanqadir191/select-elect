@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
+import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_expandable/common_expandable.dart';
 import 'package:select_elect/screens/components/common_info/common_info_tile.dart';
@@ -248,7 +250,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                         color: Colors.white,
                         child: InkWell(
                           onTap: () {
-                            ///TODO of see all associated politicians
+                            Get.toNamed(routeAssociatedPoliticians);
                           },
                           child: Text(
                             AppTexts.seeAll,
@@ -301,9 +303,20 @@ class ViewPartyDetailTab extends StatelessWidget {
                                           .associatedPoliticians?[index].user?.followersCount
                                           .toString() ??
                                       "0",
+                                  isFollowed: partyController
+                                              .associatedPoliticians?[index].user?.isFollowed ==
+                                          true
+                                      ? 1
+                                      : 0,
                                   imageUrl:
                                       partyController.associatedPoliticians?[index].profileImage ??
                                           "",
+                                  followOnTap: () {
+                                    followUnFollowDataController.followUnFollowOnTap(
+                                        partyController.associatedPoliticians![index].user!,
+                                        FollowablePlaces.associatedPoliticians,
+                                        pageType: PageTypeEnums.Politician);
+                                  },
                                 );
                               },
                             ),

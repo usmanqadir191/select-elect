@@ -181,16 +181,18 @@ class EventDetailTab extends StatelessWidget {
                         height: 16.h,
                       ),
                       MainButton(
-                        title:
-                            eventController.eventsDetails.last.eventDetails!.eventHost!.isFollowed!
-                                ? AppTexts.unfollow
-                                : AppTexts.follow,
                         onTap: () {
                           followUnFollowDataController.followUnFollowOnTap(
                               eventController.eventsDetails.last.eventDetails!.eventHost!,
                               FollowablePlaces.evenHost,
                               pageType: PageTypeEnums.User);
                         },
+                        height: 40.h,
+                        title:
+                            eventController.eventsDetails.last.eventDetails!.eventHost!.isFollowed!
+                                ? AppTexts.unfollow
+                                : AppTexts.follow,
+                        width: double.maxFinite,
                         isActive: true,
                       ),
                     ],

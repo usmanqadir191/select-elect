@@ -112,6 +112,7 @@ import 'package:select_elect/screens/party/add_party/add_party_details.dart';
 import 'package:select_elect/screens/party/add_party/add_party_submit_success.dart';
 import 'package:select_elect/screens/party/add_party/introduce_party.dart';
 import 'package:select_elect/screens/party/add_party/party_verify_document.dart';
+import 'package:select_elect/screens/party/associated_politicians_listing.dart';
 import 'package:select_elect/screens/party/edit_party/edit_party.dart';
 import 'package:select_elect/screens/party/members/add_member.dart';
 import 'package:select_elect/screens/party/members/member_detail.dart';
@@ -210,6 +211,7 @@ const routePartyUploadManifesto = '/routePartyUploadManifesto';
 const routeViewPartyScreen = '/routeViewPartyScreen';
 const routeViewPartyStat = '/routeViewPartyStat';
 const routeVerifyPartyDocuments = '/PartyVerifyDocument';
+const routeAssociatedPoliticians = '/routeAssociatedPoliticians';
 
 ///organization routes
 const routeOrganizationDetail = '/routeOrganizationDetail';
@@ -636,6 +638,10 @@ class Routes {
       page: () => TKDismiss(PartyVerifyDocument(
         showAppBar: Get.arguments as bool,
       )),
+    ),
+    GetPage(
+      name: routeAssociatedPoliticians,
+      page: () => const TKDismiss(AssociatedPoliticiansListing()),
     ),
     GetPage(
       name: routeViewPartyStat,

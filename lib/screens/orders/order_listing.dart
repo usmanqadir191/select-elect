@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:avatar_stack/avatar_stack.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/order_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -65,9 +64,21 @@ class OrderListing extends StatelessWidget {
                           color: AppColors.primary,
                           onRefresh: () async {
                             Future.delayed(const Duration(seconds: 1), () {
-                              orderController.getOrderListing(
-                                  updatePage: false,
-                                  userId: Get.find<UserController>().userModel.value.id.toString());
+                              if (fromBusinessDrawer) {
+                                orderController.getOrderListing(
+                                    updatePage: false,
+                                    userId: Get.find<VendorController>()
+                                        .vendorOrBusinessDetail!
+                                        .page!
+                                        .user!
+                                        .id
+                                        .toString());
+                              } else {
+                                orderController.getOrderListing(
+                                    updatePage: false,
+                                    userId:
+                                        Get.find<UserController>().userModel.value.id.toString());
+                              }
                             });
 
                             return;

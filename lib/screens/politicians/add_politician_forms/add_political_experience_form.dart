@@ -357,7 +357,6 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                             },
                             isActive:
                                 politicianController.checkAddPoliticalExperienceFormButtonState(),
-                            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.5.h),
                             title: (politicianController.localPoliticalExperience.value.isUpdate ??
                                     false)
                                 ? AppTexts.update
@@ -376,7 +375,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                       iconColor: AppColors.generalPrimary,
                       fillColor: AppColors.background,
                       svg: AppAssets.delete,
-                      padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 11.h),
+                      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     )
                   ],
                 )
