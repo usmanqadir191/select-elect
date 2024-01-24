@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -14,7 +15,9 @@ import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/utils/util.dart';
 
 class MemberController extends GetxController {
+  MemberController({required this.isPrivate});
   RxBool isMemberActive = false.obs;
+  RxBool isPrivate = true.obs;
   Rx<LocalMemberModel> localCreateMember = LocalMemberModel().obs;
   List<GlobalMemberModel>? globalMemberList;
   List<GlobalMemberModel>? volunteersList;
@@ -24,10 +27,13 @@ class MemberController extends GetxController {
 
   @override
   void onInit() {
-    getMemberListApi(
-        pageId: Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
-    addListenerToMemberScrolling(
-        Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
+    if (isPrivate.isTrue) {
+      getMemberListApi(
+          pageId: Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
+      addListenerToMemberScrolling(
+          Get.find<PartyController>().myPartyDetails?.page?.id?.toString() ?? "");
+    }
+
     super.onInit();
   }
 
@@ -205,6 +211,46 @@ class MemberController extends GetxController {
         Util.showToast("Member removed successfully");
         Util.dismiss();
         Get.back();
+        update();
+      } else if (generalResponseModel?.status?.success == false &&
+          generalResponseModel?.status?.message != null) {
+        Util.showToast(generalResponseModel?.status?.message ?? "Here is an error");
+        Util.dismiss();
+      } else {
+        Util.dismiss();
+        Util.showToast(AppTexts.errorTryAGainLater);
+      }
+    } catch (e) {
+      Util.dismiss();
+
+      log("exception in remove member  => ${e.toString()}");
+    }
+    update();
+  }
+
+  memberStatusUpdateRequest(String pageId, String userId, String status) async {
+    try {
+      Util.showLoading(AppTexts.loading);
+      GeneralResponseModel? generalResponseModel =
+          await CommonRepository().updateMemberStatusRepo(userId, pageId, status);
+      if (generalResponseModel?.status?.success == true) {
+        if (status == "accepted") {
+          Util.showErrorSnackBar(AppTexts.youHaveAcceptedTheInvitation);
+          if (Get.find<PartyController>().isParty.isTrue) {
+            Get.find<PartyController>().isPublic.value = true;
+            Get.toNamed(routeViewPartyScreen, arguments: false);
+            Get.find<PartyController>().updateIsParty(true);
+          } else {
+            Get.find<PartyController>().isPublic.value = true;
+            Get.toNamed(routeViewPartyScreen, arguments: false);
+            Get.find<PartyController>().updateIsParty(false);
+          }
+        } else {
+          Get.back();
+          Util.showErrorSnackBar(AppTexts.youHaveDeclinedTheInvitation);
+        }
+        Util.dismiss();
+
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

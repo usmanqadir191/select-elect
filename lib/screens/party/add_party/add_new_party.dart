@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -65,6 +67,7 @@ class AddNewParty extends StatelessWidget {
                               }
                             } else if (partyController.currentStep.value == 2) {
                               if (isParty ?? false) {
+                                log("hereee");
                                 if (partyController.validatePartyContactInfoForm()) {
                                   partyController
                                       .createPartyRequest(partyController.localAddParty.value);

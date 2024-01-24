@@ -119,7 +119,7 @@ class PoliticianDetails extends StatelessWidget {
                         .politicianDetailList.last.politicianDetailModel.dob?.isNotEmpty ??
                     false)
                   CommonInfoTile(
-                    svg: AppAssets.globe,
+                    svg: AppAssets.cakeSvg,
                     data: functionToFormatTheDate(
                         politicianController.politicianDetailList.last.politicianDetailModel.dob!,
                         [M, " ", dd, ", ", yyyy]),

@@ -148,6 +148,10 @@ class VendorViewDetailTab extends StatelessWidget {
                       style: AppTextStyle.headingH6.copyWith(fontSize: 20.sp),
                     ),
                   if (vendorController.vendorOrBusinessDetail?.page?.tags?.isNotEmpty ?? false)
+                    WidgetSpacer(
+                      height: 12.h,
+                    ),
+                  if (vendorController.vendorOrBusinessDetail?.page?.tags?.isNotEmpty ?? false)
                     Container(
                       height: 26.h,
                       margin: EdgeInsets.only(bottom: 12.h),
@@ -165,7 +169,9 @@ class VendorViewDetailTab extends StatelessWidget {
                               borderRadius: BorderRadius.circular(400.4),
                             ),
                             child: Text(
-                              vendorController.vendorOrBusinessDetail?.page?.tags?[index].name ??
+                              vendorController.vendorOrBusinessDetail?.page?.tags?[index].name
+                                      .toString()
+                                      .capitalize ??
                                   "",
                               style: AppTextStyle.captionMedium.copyWith(color: AppColors.white),
                             ),

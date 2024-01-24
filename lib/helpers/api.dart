@@ -208,6 +208,7 @@ class ApiHelper {
   String getMembersVolunteer = "page-members-volunteers";
   String pageMember = "page-users";
   String removeMember = "delete-member";
+  String memberStatusUpdate = "member-status-update";
 
   ///Meeting
   String addMeeting = "meetings";
@@ -410,6 +411,7 @@ class ApiHelper {
       getMembersVolunteer: Uri.parse("$baseURL/$getMembersVolunteer"),
       removeMember: Uri.parse("$baseURL/$removeMember"),
       pageMember: Uri.parse("$baseURL/$pageMember"),
+      memberStatusUpdate: Uri.parse("$baseURL/$memberStatusUpdate"),
 
       ///Meeting
       addMeeting: Uri.parse("$baseURL/$addMeeting"),
