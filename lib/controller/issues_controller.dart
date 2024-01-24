@@ -258,9 +258,8 @@ class IssuesController extends GetxController
         issueDetailsList.last.issueTimeline = List<GlobalTimelineModel>.from(
                 generalResponseModel?.data.map((element) => GlobalTimelineModel.fromJson(element)))
             .toList();
-        issueDetailsList.last.issueTimelinePagination =
-            generalResponseModel!.globalPaginationModel!;
       }
+      issueDetailsList.last.issueTimelinePagination = generalResponseModel!.globalPaginationModel!;
     }
     issueDetailsList.last.issueTimeline ??= [];
     update();
