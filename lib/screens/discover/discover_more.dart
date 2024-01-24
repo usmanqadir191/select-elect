@@ -421,7 +421,8 @@ class DiscoverMore extends StatelessWidget {
                                                           '${discoverSearchController.suggestedVendorsListing?[index].page?.user?.followersCount}',
                                                       imageUrl:
                                                           "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
-                                                      errorImage: 'AC',
+                                                      errorImage: splitFullNameToFirstAndLastName(
+                                                          '${discoverSearchController.suggestedVendorsListing?[index].page?.displayName ?? ""}'),
                                                       about: discoverSearchController
                                                               .suggestedVendorsListing?[index]
                                                               .page
@@ -609,7 +610,8 @@ class DiscoverMore extends StatelessWidget {
                                                             '0',
                                                         imageUrl:
                                                             "${discoverSearchController.suggestedUsersListing?[index].profileImage}",
-                                                        errorImage: 'AC',
+                                                        errorImage: splitFullNameToFirstAndLastName(
+                                                            " ${discoverSearchController.suggestedUsersListing?[index].firstName} ${discoverSearchController.suggestedUsersListing?[index].lastName ?? ""}"),
                                                         about: discoverSearchController
                                                                 .suggestedUsersListing?[index]
                                                                 .about ??

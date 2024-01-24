@@ -142,6 +142,15 @@ class CommonUserCard extends StatelessWidget {
             WidgetSpacer(
               height: 8.h,
             ),
+            // SizedBox(
+            //   width: 200.w,
+            //   child: MainButton(
+            //     title: "Follow",
+            //     padding: EdgeInsets.symmetric(vertical: 8.h),
+            //     onTap: () {},
+            //     isActive: true,
+            //   ),
+            // )
           ],
         ),
       ),

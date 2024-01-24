@@ -861,7 +861,7 @@ class Routes {
               fromBusinessDrawer: Get.arguments as bool,
             )),
         binding: BindingsBuilder(() {
-          Get.put(OrderController(isPrivate: RxBool(Get.arguments as bool))).onInit();
+          Get.put(OrderController(isPrivate: RxBool(Get.arguments as bool)));
         })),
     GetPage(
       name: routeOrderDetails,
