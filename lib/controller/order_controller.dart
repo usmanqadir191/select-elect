@@ -28,13 +28,12 @@ class OrderController extends GetxController {
     if (isPrivate.isTrue) {
       getOrderListingBusiness(
           userId: Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString());
-      addListenerToMyOrderScrolling(
-          Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString() ?? "");
     } else {
       getOrderListing(userId: Get.find<UserController>().userModel.value.id.toString());
-      addListenerToMyOrderScrolling(Get.find<UserController>().userModel.value.id.toString());
     }
-
+    addListenerToMyOrderScrolling(isPrivate.isTrue
+        ? Get.find<VendorController>().vendorOrBusinessDetail!.page!.user!.id.toString()
+        : Get.find<UserController>().userModel.value.id.toString());
     super.onInit();
   }
 
@@ -67,19 +66,19 @@ class OrderController extends GetxController {
     String? userId,
   }) async {
     try {
-      if (updatePage) {
-        myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
-      }
+      // if (updatePage) {
+      //   myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
+      // }
       GeneralResponseModel? generalResponseModel = await VendorRepository().getOrderListingRepo(
           queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
         perPage: 5,
-        page: myOrderPagination.currentPage,
+        page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         sortOrder: "Desc",
       ));
       if (generalResponseModel?.status?.success == true) {
-        if (myOrderPagination.currentPage == 1) {
+        if (!updatePage) {
           globalOrderList = List<GlobalOrderModel>.from(
               generalResponseModel?.data.map((e) => GlobalOrderModel.fromJson(e))).toList();
           update();
