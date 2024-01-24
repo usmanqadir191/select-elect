@@ -7,6 +7,7 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
@@ -31,6 +32,9 @@ import 'package:select_elect/utils/util.dart';
 class MeetingController extends GetxController {
   MeetingController(this.isPrivate);
 
+  RefreshController userPastMeetingsRefreshController = RefreshController();
+  RefreshController userUpcomingMeetingsRefreshController = RefreshController();
+  RefreshController pageMeetingsRefreshController = RefreshController();
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
   List<GlobalMeetingModel>? globalMeetingList;
@@ -40,8 +44,8 @@ class MeetingController extends GetxController {
   GlobalPaginationModel meetingPagination = GlobalPaginationModel();
   GlobalPaginationModel invitedMeetingsPagination = GlobalPaginationModel();
   ScrollController manageMeetingScrollController = ScrollController();
-  ScrollController pastMeetingScrollController = ScrollController();
-  ScrollController upcomingMeetingsScrollController = ScrollController();
+  ScrollController userPastMeetingsScrollController = ScrollController();
+  ScrollController userUpcomingMeetingsScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
   TextEditingController endTime = TextEditingController();
@@ -284,55 +288,38 @@ class MeetingController extends GetxController {
   }
 
   addListenerToManageScrolling({String? userId}) {
-    manageMeetingScrollController.addListener(() {
+    manageMeetingScrollController.addListener(() async {
       if (manageMeetingScrollController.position.maxScrollExtent ==
           manageMeetingScrollController.position.pixels) {
         if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
-          getMeetingListApi(updatePage: true, userId: userId);
-        }
-      }
-    });
-    upcomingMeetingsScrollController.addListener(() {
-      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
-          upcomingMeetingsScrollController.position.pixels) {
-        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
-          getMeetingListApi(updatePage: true, userId: userId);
-        }
-      }
-    });
-    pastMeetingScrollController.addListener(() {
-      if (pastMeetingScrollController.position.maxScrollExtent ==
-          pastMeetingScrollController.position.pixels) {
-        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
-          getMeetingListApi(updatePage: true, userId: userId);
+          await getMeetingListApi(updatePage: true, userId: userId);
+        } else {
+          pageMeetingsRefreshController.refreshCompleted();
+          update();
         }
       }
     });
   }
 
   addListenerToInvitedMeetingsScrollController() {
-    upcomingMeetingsScrollController.addListener(() {
-      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
-          upcomingMeetingsScrollController.position.pixels) {
+    userPastMeetingsScrollController.addListener(() async {
+      if (userPastMeetingsScrollController.position.maxScrollExtent ==
+          userPastMeetingsScrollController.position.pixels) {
         if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
-          getUserInvitedMeetingsListing(updatePage: true);
+          log("add listener to user meetings scrolling");
+          await getUserInvitedMeetingsListing(updatePage: true);
         }
+        userPastMeetingsRefreshController.refreshCompleted();
       }
     });
-    upcomingMeetingsScrollController.addListener(() {
-      if (upcomingMeetingsScrollController.position.maxScrollExtent ==
-          upcomingMeetingsScrollController.position.pixels) {
+    userUpcomingMeetingsScrollController.addListener(() async {
+      if (userUpcomingMeetingsScrollController.position.maxScrollExtent ==
+          userUpcomingMeetingsScrollController.position.pixels) {
         if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
-          getUserInvitedMeetingsListing(updatePage: true);
+          log("add listener to user meetings scrolling");
+          await getUserInvitedMeetingsListing(updatePage: true);
         }
-      }
-    });
-    pastMeetingScrollController.addListener(() {
-      if (pastMeetingScrollController.position.maxScrollExtent ==
-          pastMeetingScrollController.position.pixels) {
-        if (invitedMeetingsPagination.currentPage! < invitedMeetingsPagination.lastPage!) {
-          getUserInvitedMeetingsListing(updatePage: true);
-        }
+        userUpcomingMeetingsRefreshController.refreshCompleted();
       }
     });
   }
@@ -519,13 +506,10 @@ class MeetingController extends GetxController {
   }) async {
     log("user id => $userId}");
     try {
-      if (updatePage == true) {
-        meetingPagination.currentPage = meetingPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
         userId: userId,
-        page: meetingPagination.currentPage,
+        page: updatePage ? meetingPagination.currentPage! + 1 : 1,
         perPage: 15,
       ));
       if (generalResponseModel?.status?.success == true) {
@@ -555,30 +539,23 @@ class MeetingController extends GetxController {
     bool updatePage = false,
   }) async {
     try {
-      if (updatePage == true) {
-        invitedMeetingsPagination.currentPage = invitedMeetingsPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
-        page: invitedMeetingsPagination.currentPage,
+        page: updatePage ? invitedMeetingsPagination.currentPage! + 1 : 1,
         perPage: 15,
       ));
       if (generalResponseModel?.status?.success == true) {
         if (updatePage == false) {
           userMeetingsList = List<GlobalMeetingModel>.from(
               generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e))).toList();
-          update();
         } else {
           userMeetingsList ??= [];
           userMeetingsList?.addAll(List<GlobalMeetingModel>.from(
               generalResponseModel?.data.map((e) => GlobalMeetingModel.fromJson(e))).toList());
-
-          update();
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           invitedMeetingsPagination = generalResponseModel!.globalPaginationModel!;
         }
-        update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
         Util.showToast(generalResponseModel!.status!.message!);

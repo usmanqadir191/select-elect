@@ -5,6 +5,7 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
@@ -44,7 +45,9 @@ class EventController extends GetxController {
   GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
   GlobalPaginationModel goingEventsListingPagination = GlobalPaginationModel();
   ScrollController goingEventsScrollController = ScrollController();
+  RefreshController goingEventsRefreshController = RefreshController();
   ScrollController exploreEventsScrollController = ScrollController();
+  RefreshController exploreEventsRefreshController = RefreshController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
@@ -76,7 +79,8 @@ class EventController extends GetxController {
         index: eventsDataListing.length,
         isPublic: isPublic == 1 ? true : false,
         eventsPagination: GlobalPaginationModel(),
-        eventsScrollController: ScrollController()));
+        eventsScrollController: ScrollController(),
+        eventsRefreshController: RefreshController()));
     if (isPage == true) {
       Get.toNamed(routeEventScreen, arguments: eventsDataListing.length - 1)?.then((value) {
         Future.delayed(const Duration(milliseconds: 150), () {
@@ -112,7 +116,7 @@ class EventController extends GetxController {
       }
     }
     addListenerToGoingEventsListing();
-    addListenerToGoingEventsListing();
+    addListenerToMyEventsListing(eventsDataListing.length - 1);
     addListenerToExploreEvents();
   }
 
@@ -269,7 +273,7 @@ class EventController extends GetxController {
   ///listing scroll controller
   ///
   addListenerToGoingEventsListing() {
-    goingEventsScrollController.addListener(() {
+    goingEventsScrollController.addListener(() async {
       if (goingEventsScrollController.position.maxScrollExtent ==
           goingEventsScrollController.position.pixels) {
         if (goingEventsListingPagination.currentPage! < goingEventsListingPagination.lastPage!) {
@@ -278,18 +282,22 @@ class EventController extends GetxController {
             updatePage: true,
             isGoing: 1,
           );
+        }else {
+          goingEventsRefreshController.loadNoData();
         }
       }
     });
   }
 
   addListenerToExploreEvents() {
-    exploreEventsScrollController.addListener(() {
+    exploreEventsScrollController.addListener(() async {
       if (exploreEventsScrollController.position.maxScrollExtent ==
           exploreEventsScrollController.position.pixels) {
         if (exploreEventsListingPagination.currentPage! <
             exploreEventsListingPagination.lastPage!) {
-          getEventsListingRequest(null, isPublic: 1, updatePage: true);
+          await getEventsListingRequest(null, isPublic: 1, updatePage: true);
+        } else {
+          exploreEventsRefreshController.loadNoData();
         }
       }
     });
@@ -299,12 +307,14 @@ class EventController extends GetxController {
   ///listing scroll controller
   ///
   addListenerToMyEventsListing(int index) {
-    eventsDataListing[index].eventsScrollController.addListener(() {
+    eventsDataListing[index].eventsScrollController.addListener(() async {
       if (eventsDataListing[index].eventsScrollController.position.maxScrollExtent ==
           eventsDataListing[index].eventsScrollController.position.pixels) {
         if (eventsDataListing[index].eventsPagination.currentPage! <
             eventsDataListing[index].eventsPagination.lastPage!) {
-          getEventsListingRequest(eventsDataListing[index].userId, updatePage: true);
+          await getEventsListingRequest(eventsDataListing[index].userId, updatePage: true);
+        } else {
+          eventsDataListing[index].eventsRefreshController.loadNoData();
         }
       }
     });
@@ -637,6 +647,7 @@ class EventController extends GetxController {
               exploreEventsListing?.addAll(List<GlobalEventModel>.from(
                   generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
             } else {
+              goingEventsListing ??= [];
               goingEventsListing?.addAll(List<GlobalEventModel>.from(
                   generalResponseModel?.data.map((e) => GlobalEventModel.fromJson(e))).toList());
             }

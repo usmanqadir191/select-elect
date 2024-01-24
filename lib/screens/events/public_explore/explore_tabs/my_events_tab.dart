@@ -2,6 +2,7 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
@@ -40,15 +41,20 @@ class MyEventTabs extends StatelessWidget {
               )
             else
               Expanded(
-                child: RefreshIndicator(
+                child: SmartRefresher(
+                  controller: eventsController.eventsDataListing[index].eventsRefreshController,
+                  scrollController:
+                      eventsController.eventsDataListing[index].eventsScrollController,
                   onRefresh: () async {
                     await eventsController.getEventsListingRequest(
                         eventsController.eventsDataListing.last.userId,
                         isPublic: 0,
                         updatePage: false);
+                    eventsController.eventsDataListing[index].eventsRefreshController
+                        .refreshCompleted();
                   },
+                  enablePullUp: true,
                   child: ListView.builder(
-                    controller: eventsController.eventsDataListing[index].eventsScrollController,
                     itemCount: eventsController.eventsDataListing.last.events?.length ?? 0,
                     physics: const ClampingScrollPhysics(),
                     padding: EdgeInsets.only(bottom: 40.h),
@@ -89,7 +95,7 @@ class MyEventTabs extends StatelessWidget {
                           ///TODO of going on tap
                         },
                         onTap: () {
-                          eventsController.goToEventDetail(event.userId!,event.id!);
+                          eventsController.goToEventDetail(event.userId!, event.id!);
                         },
                       );
                     },

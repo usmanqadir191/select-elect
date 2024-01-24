@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
@@ -100,6 +101,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
       getPoliticiansListingRequest();
       getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!);
       addListenerToPoliticiansScrolling();
+      addListenerToFollowingPoliticiansScrolling();
     }
     super.onInit();
   }
@@ -182,12 +184,12 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///listing scroll controller
   ///
   addListenerToFollowingPoliticiansScrolling() {
-    followingPoliticiansScrollController.addListener(() {
+    followingPoliticiansScrollController.addListener(() async {
       if (followingPoliticiansScrollController.position.maxScrollExtent ==
           followingPoliticiansScrollController.position.pixels) {
         if (followingPoliticiansPagination.currentPage! <
             followingPoliticiansPagination.lastPage!) {
-          getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!,
+          await getFollowingPoliticiansListing(Get.find<UserController>().userModel.value.id!,
               updatePage: true);
         }
       }
@@ -1134,14 +1136,9 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
   ///
   getPoliticiansListingRequest({bool updatePage = false}) async {
     try {
-      if (updatePage == true &&
-          myPoliticiansListingPagination.currentPage! < myPoliticiansListingPagination.lastPage!) {
-        myPoliticiansListingPagination.currentPage =
-            myPoliticiansListingPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel = await politicianRepository.getPoliticiansRepo(
           queryParams: ApiHelper.getQueryParamsWithCustomPage(
-              myPoliticiansListingPagination.currentPage!,
+              updatePage ? myPoliticiansListingPagination.currentPage! + 1 : 1,
               perPage: 15,
               isPrivate: 1));
       if (generalResponseModel?.status?.success == true) {

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -56,14 +59,23 @@ class MeetingScreen extends StatelessWidget {
             commonTabBar(meetingTabs,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
             Expanded(
-              child: Container(
-                color: AppColors.background,
-                child: const TabBarView(
-                  children: [
-                    ManageMeeting(meetingStatusEnums: MeetingStatusEnums.manage),
-                    ManageMeeting(meetingStatusEnums: MeetingStatusEnums.upcoming),
-                    ManageMeeting(meetingStatusEnums: MeetingStatusEnums.past),
-                  ],
+              child: SmartRefresher(
+                controller: Get.find<MeetingController>().pageMeetingsRefreshController,
+                scrollController: Get.find<MeetingController>().manageMeetingScrollController,
+                onRefresh: () async {
+                  await Get.find<MeetingController>().getMeetingListApi(
+                      userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
+                  Get.find<MeetingController>().pageMeetingsRefreshController.refreshCompleted();
+                },
+                child: Container(
+                  color: AppColors.background,
+                  child: const TabBarView(
+                    children: [
+                      ManageMeeting(meetingStatusEnums: MeetingStatusEnums.manage),
+                      ManageMeeting(meetingStatusEnums: MeetingStatusEnums.upcoming),
+                      ManageMeeting(meetingStatusEnums: MeetingStatusEnums.past),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -1,7 +1,12 @@
+import 'dart:developer';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
 
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
@@ -19,55 +24,57 @@ class UserMeetingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
-        // CommonIconButton(
-        //   onTap: () {
-        //     ///TODO fo search from meeting dashboard
-        //   },
-        //   svg: AppAssets.search,
-        //   showBorder: false,
-        //   iconColor: AppColors.generalPrimary,
-        //   padding: (Get.find<PartyController>().partyDetail?.page?.createdBy !=
-        //           Get.find<UserController>().userModel.value.id)
-        //       ? EdgeInsets.symmetric(horizontal: 4.w)
-        //       : EdgeInsets.symmetric(horizontal: 16.w),
-        // ),
-        // if (Get.find<PartyController>().partyDetail?.page?.createdBy ==
-        //     Get.find<UserController>().userModel.value.id)
+    return GetBuilder<MeetingController>(builder: (meetingController) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: customAppBar(centerTitle: false, title: AppTexts.meetings, actions: [
+          // CommonIconButton(
+          //   onTap: () {
+          //     ///TODO fo search from meeting dashboard
+          //   },
+          //   svg: AppAssets.search,
+          //   showBorder: false,
+          //   iconColor: AppColors.generalPrimary,
+          //   padding: (Get.find<PartyController>().partyDetail?.page?.createdBy !=
+          //           Get.find<UserController>().userModel.value.id)
+          //       ? EdgeInsets.symmetric(horizontal: 4.w)
+          //       : EdgeInsets.symmetric(horizontal: 16.w),
+          // ),
+          // if (Get.find<PartyController>().partyDetail?.page?.createdBy ==
+          //     Get.find<UserController>().userModel.value.id)
 
-        if (isPrivate == true)
-          CommonIconButton(
-            onTap: () {
-              Get.toNamed(routeCreateMeeting);
-            },
-            svg: AppAssets.add,
-            showBorder: false,
-            iconColor: AppColors.generalPrimary,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-          ),
-      ]),
-      body: DefaultTabController(
-        length: 2,
-        child: Column(
-          children: [
-            commonTabBar(userMeetingsTabs,
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
-            Expanded(
-              child: Container(
-                color: AppColors.background,
-                child: const TabBarView(
-                  children: [
-                    UserMeetingListing(isPast: false),
-                    UserMeetingListing(isPast: true),
-                  ],
+          if (isPrivate == true)
+            CommonIconButton(
+              onTap: () {
+                Get.toNamed(routeCreateMeeting);
+              },
+              svg: AppAssets.add,
+              showBorder: false,
+              iconColor: AppColors.generalPrimary,
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
+            ),
+        ]),
+        body: DefaultTabController(
+          length: 2,
+          child: Column(
+            children: [
+              commonTabBar(userMeetingsTabs,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
+              Expanded(
+                child: Container(
+                  color: AppColors.background,
+                  child: const TabBarView(
+                    children: [
+                      UserMeetingListing(isPast: false),
+                      UserMeetingListing(isPast: true),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

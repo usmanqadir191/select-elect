@@ -207,7 +207,7 @@ class CreatePostScreen extends StatelessWidget {
                               PostPrivacyEnum.public)
                             if (homeController.createPostModel.value.pageType !=
                                     PageTypeEnums.Issue &&
-                                homeController.createPostModel.value.globalIssueModel != null)
+                                homeController.createPostModel.value.globalIssueModel == null)
                               Column(
                                 children: [
                                   Row(

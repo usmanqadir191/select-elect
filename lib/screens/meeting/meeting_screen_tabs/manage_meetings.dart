@@ -19,6 +19,7 @@ class ManageMeeting extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<MeetingController>(builder: (meetingController) {
       return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           WidgetSpacer(
             height: 16.h,
@@ -32,7 +33,36 @@ class ManageMeeting extends StatelessWidget {
                 ),
               ),
             )
-          else if (meetingController.globalMeetingList!.isEmpty)
+          else if (meetingController.globalMeetingList!.isEmpty &&
+              meetingStatusEnums == MeetingStatusEnums.manage)
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: NoDataFound(
+                    title: AppTexts.noMeetingsYet,
+                    titleSize: 14.sp,
+                    subTitle: AppTexts.tapOnPlusButtonToCreateMeeting),
+              ),
+            )
+          else if (meetingController.globalMeetingList!
+                  .where((element) => isExpired(element.date, element.endTime) == false)
+                  .toList()
+                  .isEmpty &&
+              meetingStatusEnums == MeetingStatusEnums.upcoming)
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: NoDataFound(
+                    title: AppTexts.noMeetingsYet,
+                    titleSize: 14.sp,
+                    subTitle: AppTexts.tapOnPlusButtonToCreateMeeting),
+              ),
+            )
+          else if (meetingController.globalMeetingList!
+                  .where((element) => isExpired(element.date, element.endTime) == true)
+                  .toList()
+                  .isEmpty &&
+              meetingStatusEnums == MeetingStatusEnums.past)
             Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -47,11 +77,6 @@ class ManageMeeting extends StatelessWidget {
               child: ListView.builder(
                 itemCount: meetingController.globalMeetingList?.length ?? 0,
                 physics: const ClampingScrollPhysics(),
-                controller: meetingStatusEnums == MeetingStatusEnums.manage
-                    ? meetingController.manageMeetingScrollController
-                    : meetingStatusEnums == MeetingStatusEnums.past
-                        ? meetingController.pastMeetingScrollController
-                        : meetingController.upcomingMeetingsScrollController,
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 itemBuilder: (context, index) {
                   if (meetingStatusEnums == MeetingStatusEnums.manage) {

@@ -2,6 +2,7 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
@@ -21,13 +22,16 @@ class ExploreTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<EventController>(builder: (eventsController) {
-      return RefreshIndicator(
+      return SmartRefresher(
+        controller: eventsController.exploreEventsRefreshController,
+        scrollController: eventsController.exploreEventsScrollController,
+        enablePullUp: true,
         onRefresh: () async {
           await eventsController.getEventsListingRequest(null, isPublic: 1);
-          eventsController.getEventsListingRequest(null, isGoing: 1);
+          eventsController.getEventsListingRequest(null, isPublic: 1);
+          eventsController.exploreEventsRefreshController.refreshCompleted();
         },
         child: SingleChildScrollView(
-          controller: eventsController.exploreEventsScrollController,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -161,7 +165,7 @@ class ExploreTab extends StatelessWidget {
                                   event.id!, event.isGoing == true ? 0 : 1);
                             },
                             onTap: () {
-                              eventsController.goToEventDetail(event.userId!,event.id!);
+                              eventsController.goToEventDetail(event.userId!, event.id!);
                             },
                           ),
                         ),
@@ -230,7 +234,7 @@ class ExploreTab extends StatelessWidget {
                                   event.id!, event.isGoing == true ? 0 : 1);
                             },
                             onTap: () {
-                              eventsController.goToEventDetail(event.userId!,event.id!);
+                              eventsController.goToEventDetail(event.userId!, event.id!);
                             },
                           );
                         },

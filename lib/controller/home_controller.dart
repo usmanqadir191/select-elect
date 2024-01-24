@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
@@ -105,6 +106,7 @@ class HomeController extends GetxController
   List<FindYourBallot>? findYourBallotListing;
   GlobalPaginationModel newsFeedPagination = GlobalPaginationModel();
   ScrollController newsFeedScrollController = ScrollController();
+  RefreshController newsFeedRefreshController = RefreshController();
   List<GlobalTimelineModel>? newsFeedListing;
 
   ///ToolTip

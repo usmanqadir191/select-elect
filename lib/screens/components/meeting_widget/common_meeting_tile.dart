@@ -97,7 +97,7 @@ class CommonMeetingTile extends StatelessWidget {
                   errorImg: splitFullNameToFirstAndLastName(hostName),
                   isPending: false,
                   showPadding: false,
-                  errorImageSize: 11.sp,
+                  errorImageSize: 7.sp,
                 ),
               ),
               WidgetSpacer(

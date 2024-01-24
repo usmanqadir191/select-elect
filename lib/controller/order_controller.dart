@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -14,8 +15,10 @@ import 'package:select_elect/utils/util.dart';
 
 class OrderController extends GetxController {
   OrderController({required this.isPrivate});
+
   GlobalPaginationModel myOrderPagination = GlobalPaginationModel();
   ScrollController? myOrderScrollController = ScrollController();
+  RefreshController? ordersRefreshController = RefreshController();
   List<GlobalOrderModel>? globalOrderList;
   GlobalOrderModel? orderDetail;
   RxBool isPrivate = false.obs;
@@ -64,14 +67,11 @@ class OrderController extends GetxController {
     String? userId,
   }) async {
     try {
-      if (updatePage == true) {
-        myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel = await VendorRepository().getOrderListingRepo(
           queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
         perPage: 5,
-        page: myOrderPagination.currentPage,
+        page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         sortOrder: "Desc",
       ));
@@ -108,20 +108,17 @@ class OrderController extends GetxController {
     String? userId,
   }) async {
     try {
-      if (updatePage == true) {
-        myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel =
           await VendorRepository().getOrderListingBusinessRepo(
               queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
         perPage: 5,
-        page: myOrderPagination.currentPage,
+        page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         sortOrder: "Desc",
       ));
       if (generalResponseModel?.status?.success == true) {
-        if (myOrderPagination.currentPage == 1) {
+        if (updatePage) {
           globalOrderList = List<GlobalOrderModel>.from(
               generalResponseModel?.data.map((e) => GlobalOrderModel.fromJson(e))).toList();
           update();

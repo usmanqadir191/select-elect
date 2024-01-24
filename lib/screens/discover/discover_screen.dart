@@ -859,10 +859,12 @@ class DiscoverScreen extends StatelessWidget {
                                               "${addBaseUrlToImagePath(discoverSearchController.discoverMainModel?.suggestedEvent?[index].page?.bannerImage)}",
                                           eventTitle:
                                               "${discoverSearchController.discoverMainModel?.suggestedEvent?[index].eventModel?.title}",
-                                          pageTitle: Get.find<AppConfigController>()
-                                              .getPartyNameFromId(event.partyAffiliationId!)
-                                              .toString()
-                                              .toUpperCase(),
+                                          pageTitle: event.partyAffiliationId != null
+                                              ? Get.find<AppConfigController>()
+                                                  .getPartyNameFromId(event.partyAffiliationId!)
+                                                  .toString()
+                                                  .toUpperCase()
+                                              : "",
                                           location: discoverSearchController.discoverMainModel
                                                   ?.suggestedEvent?[index].page?.address ??
                                               AppTexts.notAvailable,

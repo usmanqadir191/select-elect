@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
@@ -208,13 +209,19 @@ class HomeNewsFeed extends StatelessWidget {
                         )
                       else
                         Expanded(
-                          child: RefreshIndicator(
-                            color: AppColors.primary,
+                          child: SmartRefresher(
+                            controller: homeController.newsFeedRefreshController,
+                            scrollController: homeController.newsFeedScrollController,
                             onRefresh: () async {
                               await homeController.getNewsFeedListingRequest(updatePage: false);
+                              homeController.newsFeedRefreshController.refreshCompleted();
+                            },
+                            enablePullUp: true,
+                            onTwoLevel: (value) async {
+                              await homeController.getNewsFeedListingRequest(updatePage: true);
+                              homeController.newsFeedRefreshController.refreshCompleted();
                             },
                             child: ListView.builder(
-                                controller: homeController.newsFeedScrollController,
                                 itemCount: homeController.newsFeedListing?.length ?? 0,
                                 physics: const ClampingScrollPhysics(),
                                 padding: EdgeInsets.symmetric(vertical: 4.h),

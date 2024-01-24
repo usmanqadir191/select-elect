@@ -182,7 +182,7 @@ class CommonEventWidget extends StatelessWidget {
                           showPadding: false,
                           errorImg: splitFullNameToFirstAndLastName(hostName),
                           isPending: false,
-                          errorImageSize: 10.sp,
+                          errorImageSize: 7.sp,
                         ),
                       ),
                       WidgetSpacer(

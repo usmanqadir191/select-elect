@@ -50,15 +50,12 @@ class PoliticiansScreen extends StatelessWidget {
                   controller: politiciansCon.tabController,
                   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
               Expanded(
-                child: Container(
-                  color: AppColors.background,
-                  child: TabBarView(
-                    controller: politiciansCon.tabController,
-                    children: const [
-                      FollowingPoliticiansListing(),
-                      MyPoliticiansListing(),
-                    ],
-                  ),
+                child: TabBarView(
+                  controller: politiciansCon.tabController,
+                  children: const [
+                    FollowingPoliticiansListing(),
+                    MyPoliticiansListing(),
+                  ],
                 ),
               ),
             ],

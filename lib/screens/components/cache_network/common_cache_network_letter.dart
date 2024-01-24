@@ -50,8 +50,8 @@ class CommonCacheNetworkLetter extends StatelessWidget {
               errorWidget: (context, url, error) => ClipRRect(
                 borderRadius: BorderRadius.circular(2),
                 child: Container(
-                  width: 90.w,
-                  height: 90.w,
+                  width: width,
+                  height: height,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
                       color: AppColors.secondary100, shape: BoxShape.circle),
