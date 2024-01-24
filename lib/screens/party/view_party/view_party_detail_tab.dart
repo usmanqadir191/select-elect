@@ -1,11 +1,11 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -293,6 +293,21 @@ class ViewPartyDetailTab extends StatelessWidget {
                               padding: EdgeInsets.only(right: 16.w),
                               itemBuilder: (context, index) {
                                 return CommonUserCard(
+                                  followOnTap: () {},
+                                  onTap: () {
+                                    Get.put(PoliticianController(
+                                        isPrivateView: partyController
+                                                    .associatedPoliticians?[index].createdBy !=
+                                                Get.find<UserController>().userModel.value.id
+                                            ? false.obs
+                                            : true.obs));
+
+                                    Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
+                                        partyController.associatedPoliticians?[index].createdBy !=
+                                            Get.find<UserController>().userModel.value.id,
+                                        partyController.associatedPoliticians?[index].pageableId ??
+                                            0);
+                                  },
                                   isPolitician: true,
                                   partyName: partyController.partyDetail?.page?.displayName,
                                   name: partyController.associatedPoliticians?[index].displayName ??

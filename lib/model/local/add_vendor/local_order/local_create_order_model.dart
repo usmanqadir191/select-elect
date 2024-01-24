@@ -3,8 +3,16 @@ class LocalCreateOrderModel {
   String? amount;
   String? totalItems;
   List<Map>? orderItem;
+  String? phoneNumber;
+  String? email;
 
-  LocalCreateOrderModel({this.note, this.amount, this.totalItems, this.orderItem});
+  LocalCreateOrderModel(
+      {this.note,
+      this.amount,
+      this.totalItems,
+      this.orderItem,
+      this.phoneNumber = "",
+      this.email = ""});
 }
 
 class OrderItems {

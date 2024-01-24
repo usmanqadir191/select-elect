@@ -23,36 +23,39 @@ class NoDataFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          title,
-          style: AppTextStyle.headingsH5.copyWith(fontSize: titleSize ?? 16.sp, height: 1.6),
-          textAlign: TextAlign.center,
-        ),
-        if (subTitle != null)
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
           Text(
-            subTitle ?? "",
-            style: AppTextStyle.bodySmallRegular
-                .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+            title,
+            style: AppTextStyle.headingsH5.copyWith(fontSize: titleSize ?? 16.sp, height: 1.6),
             textAlign: TextAlign.center,
           ),
-        if (showRefreshButton == true)
-          const WidgetSpacer(
-            height: 16,
-          ),
-        if (showRefreshButton == true)
-          SizedBox(
-            width: 100.w,
-            child: MainButton(
-              title: "Refresh",
-              isActive: true,
-              onTap: refreshOnTap,
+          if (subTitle != null)
+            Text(
+              subTitle ?? "",
+              style: AppTextStyle.bodySmallRegular
+                  .copyWith(fontSize: 14.sp, color: AppColors.generalSecondary),
+              textAlign: TextAlign.center,
             ),
-          ),
-      ],
+          if (showRefreshButton == true)
+            const WidgetSpacer(
+              height: 16,
+            ),
+          if (showRefreshButton == true)
+            SizedBox(
+              width: 100.w,
+              child: MainButton(
+                title: "Refresh",
+                isActive: true,
+                onTap: refreshOnTap,
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -528,10 +528,12 @@ class AppTexts {
   static const decline = "Decline";
   static const approve = "Approve";
   static const volunteerType = "Volunteer Type";
-  static const goToDiscoverToFollowParties = "Go to discover and follow the parties you like";
+  static const goToDiscoverToFollowParties =
+      "You are not following to any parties yet, Please go to discover section and follow the politicians you like";
   static const goToDiscoverToFollowOrganization =
-      "Go to discover and follow the organizations you like";
-  static const goToDiscoverToFollowVendor = "Go to discover and follow the businesses you like";
+      "You are not following to any organization yet, Please go to discover section and follow the politicians you like";
+  static const goToDiscoverToFollowVendor =
+      "You are not following to any business yet, Please go to discover section and follow the politicians you like";
   static const noSuggestedOrganizationsFound = "No suggested organizations found";
   static const noSuggestedPartiesFound = "No suggested parties found";
   static const noSuggestedVendorsFound = "No suggested businesses found";
@@ -871,4 +873,11 @@ class AppTexts {
   static const commentTurnOn = "Comments has been turned on for this post";
   static const selectInviteesFirst = "Please select the invitees first";
   static const noTextToCopy = "No text to copy ";
+  static const phoneNumberIsRequired = "Phone number is required ";
+  static const noFollowersFound = "No followers found";
+  static const noFollowingFound = "No following found";
+  static const youDontHaveAnyFollowersYet =
+      "You don't have any followers yet, Complete your profile to reach more people";
+  static const youAreNotFollowingYet =
+      "You are not following any page yet, Complete your profile to reach more people";
 }

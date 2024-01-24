@@ -62,14 +62,18 @@ class NotificationWidget extends StatelessWidget {
                             fontSize: FontSize(16),
                             textAlign: TextAlign.left,
                           ),
-                          '*': Style(margin: Margins.zero),
+                          '*': Style(
+                              margin: Margins.zero,
+                              maxLines: 3,
+                              textOverflow: TextOverflow.ellipsis),
                         },
                       ),
                     ),
-                    TextSpan(
-                        text: " ${description ?? ""}",
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 14.sp))
+                    // TextSpan(
+                    //     text: " ${description ?? ""}",
+                    //     style: AppTextStyle.bodyNormalRegular
+                    //         .copyWith(fontSize: 14.sp)
+                    // )
                   ]),
                 ),
                 WidgetSpacer(
@@ -77,8 +81,7 @@ class NotificationWidget extends StatelessWidget {
                 ),
                 Text(
                   date ?? "",
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 )
               ],
             ),
