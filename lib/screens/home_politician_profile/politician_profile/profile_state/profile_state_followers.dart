@@ -54,12 +54,13 @@ class ProfileStateFollowers extends StatelessWidget {
             else if (isFollowers!
                 ? statesController.statisticsData.last.followers?.isEmpty ?? true
                 : statesController.statisticsData.last.followings?.isEmpty ?? true)
-              const Expanded(
+              Expanded(
                 child: Center(
                   child: NoDataFound(
-                    title: "No Followers found",
-                    subTitle:
-                        "You don't have any followers yet, Complete your profile to reach more people",
+                    title: isFollowers! ? AppTexts.noFollowersFound : AppTexts.noFollowingFound,
+                    subTitle: isFollowers!
+                        ? AppTexts.youDontHaveAnyFollowersYet
+                        : AppTexts.youAreNotFollowingYet,
                   ),
                 ),
               ),

@@ -247,7 +247,10 @@ class NotificationScreen extends StatelessWidget {
                                   : notificationCon.notifications![index].description!
                                           .contains("Post Like")
                                       ? AppAssets.likeIconSvg
-                                      : null,
+                                      : notificationCon.notifications![index].description!
+                                              .contains("Volunteer Request")
+                                          ? AppAssets.volunteerIconSvg
+                                          : null,
                         ),
                       );
                     },

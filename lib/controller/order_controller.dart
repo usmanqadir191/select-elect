@@ -67,11 +67,14 @@ class OrderController extends GetxController {
     String? userId,
   }) async {
     try {
+      if (updatePage) {
+        myOrderPagination.currentPage = myOrderPagination.currentPage! + 1;
+      }
       GeneralResponseModel? generalResponseModel = await VendorRepository().getOrderListingRepo(
           queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
         perPage: 5,
-        page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
+        page: myOrderPagination.currentPage,
         sortField: "created_at",
         sortOrder: "Desc",
       ));

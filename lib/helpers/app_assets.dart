@@ -166,6 +166,7 @@ class AppAssets {
   static const editProfileSvg = "${assetsIcon}editProfile.svg";
   static const settingSlider = "${assetsIcon}setting_slider.svg";
   static const interrogationSvg = "${assetsIcon}interrogation.svg";
+  static const volunteerIconSvg = "${assetsIcon}volunteer_icon.svg";
 
   ///Business Drawer
   static const productSvg = "${assetsIcon}products.svg";

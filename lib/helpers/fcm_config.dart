@@ -273,6 +273,13 @@ Future<void> handleNotificationClick(
       Get.find<NotificationController>()
           .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
     }
+
+    ///post like - routing---->
+    if (message.data['body'].toString().contains("Liked your Post") &&
+        message.data['model_name'] == "Post") {
+      Get.find<NotificationController>()
+          .goToPostLikeScreen(int.parse(message.data['model_id'].toString()));
+    }
   } catch (e) {
     log('OnTap Bg notification ${e.toString()}');
   }
@@ -382,6 +389,13 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
       if (message.data['entity_name'] == "Meeting") {
         Get.find<NotificationController>()
             .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
+      }
+
+      ///post like - routing---->
+      if (message.data['body'].toString().contains("Liked your Post") &&
+          message.data['model_name'] == "Post") {
+        Get.find<NotificationController>()
+            .goToPostLikeScreen(int.parse(message.data['model_id'].toString()));
       }
     }
   } catch (e) {

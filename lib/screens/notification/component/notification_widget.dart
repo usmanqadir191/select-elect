@@ -62,7 +62,10 @@ class NotificationWidget extends StatelessWidget {
                             fontSize: FontSize(16),
                             textAlign: TextAlign.left,
                           ),
-                          '*': Style(margin: Margins.zero),
+                          '*': Style(
+                              margin: Margins.zero,
+                              maxLines: 3,
+                              textOverflow: TextOverflow.ellipsis),
                         },
                       ),
                     ),

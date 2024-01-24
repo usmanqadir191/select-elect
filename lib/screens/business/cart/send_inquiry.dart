@@ -121,7 +121,7 @@ class SendInquiry extends StatelessWidget {
                   inputFormatters: phoneInputFormatters(),
                   dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
                   validator: (value) {
-                    return phoneValidator(value?.number, null);
+                    return phoneValidator(value?.completeNumber, null);
                   },
                   onChanged: (value) {
                     if (Get.find<UserController>().userModel.value.phoneNumber != null) {
@@ -172,6 +172,7 @@ class SendInquiry extends StatelessWidget {
                   isActive: true,
                   onTap: () {
                     closeKeyBoard(context);
+
                     if (formkey.currentState!.validate()) {
                       formkey.currentState!.save();
                       if (cartController.localCreateOrder.value.phoneNumber!.isNotEmpty) {

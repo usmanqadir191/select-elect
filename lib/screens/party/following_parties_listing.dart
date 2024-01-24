@@ -46,14 +46,12 @@ class FollowingPartiesListing extends StatelessWidget {
                       const Align(
                           alignment: Alignment.center,
                           child: NoDataFound(
-                            title: AppTexts.notFound,
+                            title: AppTexts.noDataFound,
                             subTitle: AppTexts.goToDiscoverToFollowParties,
                           ))
                       : ListView.builder(
-                          controller:
-                              partyController.followingPartiesScrollController,
-                          itemCount:
-                              partyController.followingParties?.length ?? 0,
+                          controller: partyController.followingPartiesScrollController,
+                          itemCount: partyController.followingParties?.length ?? 0,
                           padding: EdgeInsets.symmetric(horizontal: 12.w),
                           itemBuilder: (context, index) {
                             return Container(
@@ -62,22 +60,19 @@ class FollowingPartiesListing extends StatelessWidget {
                                   isPolitician: true,
                                   partyName: partyController.checkForPartyAffiliationName(
                                       partyController.followingParties![index]),
-                                  name: partyController.followingParties?[index]
-                                          .page?.displayName ??
-                                      "",
-                                  isFollowed: partyController.followingParties?[index].isFollowed == true
-                                      ? 1
-                                      : 0,
-                                  followers: partyController
-                                          .followingParties?[index]
-                                          .followersCount
+                                  name:
+                                      partyController.followingParties?[index].page?.displayName ??
+                                          "",
+                                  isFollowed:
+                                      partyController.followingParties?[index].isFollowed == true
+                                          ? 1
+                                          : 0,
+                                  followers: partyController.followingParties?[index].followersCount
                                           ?.toString() ??
                                       "0",
-                                  imageUrl: partyController
-                                          .followingParties?[index]
-                                          .page
-                                          ?.profileImage ??
-                                      "",
+                                  imageUrl:
+                                      partyController.followingParties?[index].page?.profileImage ??
+                                          "",
                                   errorImage: splitFullNameToFirstAndLastName(
                                       partyController.followingParties![index].page!.displayName!),
                                   about: partyController.followingParties?[index].page?.about,
@@ -85,23 +80,17 @@ class FollowingPartiesListing extends StatelessWidget {
                                     partyController.partyDetail = null;
                                     partyController.isPublic.value = true;
                                     partyController.getPartyDetailRequest(
-                                        partyController.followingParties![index]
-                                            .page!.pageableId!,
+                                        partyController.followingParties![index].page!.pageableId!,
                                         isPrivate: false);
-                                    Get.toNamed(routeViewPartyScreen,
-                                        arguments: false);
+                                    Get.toNamed(routeViewPartyScreen, arguments: false);
                                   },
                                   followOnTap: () {
-                                    UserGlobal user = partyController
-                                        .followingParties![index];
-                                    user.page = partyController
-                                        .followingParties![index].page!;
-                                    followUnFollowDataController
-                                        .followUnFollowOnTap(
-                                            user, FollowablePlaces.partyDetails,
-                                            pageType:
-                                                PageTypeEnums.Political_Party,
-                                            isGeneralSearch: false);
+                                    UserGlobal user = partyController.followingParties![index];
+                                    user.page = partyController.followingParties![index].page!;
+                                    followUnFollowDataController.followUnFollowOnTap(
+                                        user, FollowablePlaces.partyDetails,
+                                        pageType: PageTypeEnums.Political_Party,
+                                        isGeneralSearch: false);
                                   }),
                             );
                           }),
