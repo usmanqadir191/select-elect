@@ -42,7 +42,7 @@ class AddPolitician extends StatelessWidget {
                           onTap: politiciansController.createPoliticianOnTap,
                           textColor: AppColors.white,
                           isActive: true,
-                          height: 40.h,
+                          height: 36.h,
                           titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                           title: politiciansController.checkForAddPoliticianButtonState() ??
                               AppTexts.next),

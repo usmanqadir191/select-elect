@@ -1300,7 +1300,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
             pageNumber: updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
-            isPublic: isPrivate == true ? 0 : 1);
+            isPublic: isPrivate == true ? 0 : 1,);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
@@ -1338,14 +1338,12 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///
 
   getAssociatedPoliticiansListingRequest(int partyId, {bool? updatePage = false}) async {
-    if (updatePage == true) {
-      associatedPoliticiansPag.currentPage = associatedPoliticiansPag.currentPage! + 1;
-    }
     GeneralResponseModel? generalResponseModel = await PartyRepository().getAssociatePolitician(
-        queryParams: ApiHelper.getQueryParamsWithCustomPage(associatedPoliticiansPag.currentPage!,
+        queryParams: ApiHelper.getQueryParamsWithCustomPage(
+            updatePage! ? associatedPoliticiansPag.currentPage! + 1 : 1,
             partyAffiliationId: partyId.toString()));
     if (generalResponseModel?.status?.success == true) {
-      if (associatedPoliticiansPag.currentPage == 1) {
+      if (!updatePage) {
         associatedPoliticians =
             List<page.Page>.from(generalResponseModel?.data.map((e) => page.Page.fromJson(e)))
                 .toList();

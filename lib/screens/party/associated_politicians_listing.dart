@@ -3,12 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
-import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
@@ -21,7 +21,7 @@ class AssociatedPoliticiansListing extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
+    return GetBuilder<PartyController>(builder: (partyController) {
       return Scaffold(
         backgroundColor: AppColors.background,
         appBar: customAppBar(
@@ -34,12 +34,12 @@ class AssociatedPoliticiansListing extends StatelessWidget {
             WidgetSpacer(
               height: 16.h,
             ),
-            discoverSearchController.suggestedPoliticiansListing == null
+            partyController.associatedPoliticians == null
                 ? const Expanded(
                     child: ListViewShimmer(
                     totalItems: 8,
                   ))
-                : (discoverSearchController.suggestedPoliticiansListing?.isEmpty ?? true)
+                : (partyController.associatedPoliticians?.isEmpty ?? true)
                     ? const Expanded(
                         child: Center(
                             child: NoDataFound(
@@ -51,14 +51,13 @@ class AssociatedPoliticiansListing extends StatelessWidget {
                           child: RefreshIndicator(
                             color: AppColors.primary,
                             onRefresh: () async {
-                              await discoverSearchController.getSuggestedSeeAllListing(
-                                  updatePage: false, pageType: PageTypeEnums.Politician.name);
+                              await partyController.getAssociatedPoliticiansListingRequest(
+                                  partyController.partyDetail!.id!,
+                                  updatePage: false);
                             },
                             child: ListView.builder(
-                              controller:
-                                  discoverSearchController.suggestedPoliticiansScrollController,
-                              itemCount:
-                                  discoverSearchController.suggestedPoliticiansListing?.length ?? 0,
+                              controller: partyController.associatedPoliticiansScrollController,
+                              itemCount: partyController.associatedPoliticians?.length ?? 0,
                               // shrinkWrap: true,
                               physics: const BouncingScrollPhysics(),
                               itemBuilder: (context, index) {
@@ -66,81 +65,61 @@ class AssociatedPoliticiansListing extends StatelessWidget {
                                   margin: EdgeInsets.only(bottom: 12.h),
                                   child: CommonDiscoverCard(
                                     isPolitician: true,
-                                    partyName: discoverSearchController
-                                                    .suggestedPoliticiansListing?[index]
-                                                    .page
-                                                    ?.partyAffiliationId !=
+                                    partyName: partyController.associatedPoliticians?[index]
+                                                    .partyAffiliationId !=
                                                 null &&
-                                            discoverSearchController
-                                                    .suggestedPoliticiansListing?[index]
-                                                    .page
-                                                    ?.partyAffiliationId !=
+                                            partyController.associatedPoliticians?[index]
+                                                    .partyAffiliationId !=
                                                 "0"
                                         ? Get.find<AppConfigController>().getPartyNameFromId(
-                                            discoverSearchController
-                                                .suggestedPoliticiansListing![index]
-                                                .page!
-                                                .partyAffiliationId)
+                                            partyController
+                                                .associatedPoliticians![index].partyAffiliationId)
                                         : "",
-                                    isFollowed: discoverSearchController
-                                                .suggestedPoliticiansListing?[index]
-                                                .page
-                                                ?.user
-                                                ?.isFollowed ==
+                                    isFollowed: partyController
+                                                .associatedPoliticians?[index].user?.isFollowed ==
                                             true
                                         ? 1
                                         : 0,
-                                    name: discoverSearchController
-                                            .suggestedPoliticiansListing?[index]
-                                            .page
-                                            ?.displayName ??
-                                        "",
+                                    name:
+                                        partyController.associatedPoliticians?[index].displayName ??
+                                            "",
                                     followers:
-                                        '${discoverSearchController.suggestedPoliticiansListing?[index].page?.user?.followersCount ?? 0}',
-                                    imageUrl: discoverSearchController
-                                            .suggestedPoliticiansListing?[index]
-                                            .page
-                                            ?.profileImage ??
+                                        '${partyController.associatedPoliticians?[index].user?.followersCount ?? 0}',
+                                    imageUrl: partyController
+                                            .associatedPoliticians?[index].profileImage ??
                                         "",
                                     errorImage: splitFullNameToFirstAndLastName(
-                                        discoverSearchController.suggestedPoliticiansListing?[index]
-                                                .page?.displayName ??
+                                        partyController.associatedPoliticians?[index].displayName ??
                                             ""),
-                                    about: discoverSearchController
-                                        .suggestedPoliticiansListing?[index].page?.about,
+                                    about: partyController.associatedPoliticians?[index].about,
                                     followOnTap: () {
-                                      UserGlobal user = discoverSearchController
-                                          .suggestedPoliticiansListing![index].page!.user!;
-                                      user.page = discoverSearchController
-                                          .suggestedPoliticiansListing![index].page;
                                       followUnFollowDataController.followUnFollowOnTap(
-                                          user, FollowablePlaces.discoverSeeAll,
+                                          partyController.associatedPoliticians![index].user!,
+                                          FollowablePlaces.discoverSeeAll,
                                           pageType: PageTypeEnums.Politician,
                                           isGeneralSearch: false);
                                     },
                                     onTap: () {
-                                      Get.put(PoliticianController(isPrivateView: false.obs));
-
-                                      ///Todo :-- Page id is not available- navigation is not working
+                                      Get.put(PoliticianController(
+                                          isPrivateView: partyController
+                                                      .associatedPoliticians![index].createdBy !=
+                                                  Get.find<UserController>().userModel.value.id
+                                              ? false.obs
+                                              : true.obs));
                                       if (Get.isRegistered<PoliticianController>()) {
                                         Get.find<PoliticianController>()
                                             .goToMyPoliticianDetailScreen(
-                                                true,
-                                                discoverSearchController
-                                                    .suggestedPoliticiansListing![index]
-                                                    .politicianDetails!
-                                                    .id!);
+                                                partyController.associatedPoliticians![index]
+                                                            .createdBy !=
+                                                        Get.find<UserController>()
+                                                            .userModel
+                                                            .value
+                                                            .id
+                                                    ? true
+                                                    : false,
+                                                partyController
+                                                    .associatedPoliticians![index].pageableId!);
                                       }
-                                      // discoverSearchController
-                                      //     .addListenerToSuggestedPoliticiansScrollController();
-                                      // discoverSearchController.goToPoliticiansDetailsScreen(
-                                      //     discoverSearchController
-                                      //         .suggestedPoliticiansListing![index]
-                                      //         .politicianDetails!
-                                      //         .id!,
-                                      //     discoverSearchController
-                                      //         .suggestedPoliticiansListing![index].page!.id!,
-                                      //     removeController: hideAppBar == true ? false : true);
                                     },
                                   ),
                                 );

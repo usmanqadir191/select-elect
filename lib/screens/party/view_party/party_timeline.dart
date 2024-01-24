@@ -26,8 +26,7 @@ class PartyTimeLine extends StatelessWidget {
   final bool? fromProfile;
   final bool? isPrivateView;
 
-  const PartyTimeLine(
-      {super.key, this.fromProfile, this.isPrivateView = false});
+  const PartyTimeLine({super.key, this.fromProfile, this.isPrivateView = false});
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +75,7 @@ class PartyTimeLine extends StatelessWidget {
                         itemCount: partyController.timelineListing?.length ?? 0,
                         physics: const ClampingScrollPhysics(),
                         shrinkWrap: true,
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(bottom: 50.h),
                         itemBuilder: (context, index) {
                           return Padding(
                             padding: EdgeInsets.only(bottom: 8.h),
@@ -85,96 +84,64 @@ class PartyTimeLine extends StatelessWidget {
                               fromProfile: true,
                               showCreatedBy: true,
                               timelineTypeEnum: TimelineTypeEnums.PartyTimeline,
-                              title: returnNameForPost(
-                                  partyController.timelineListing?[index].user),
-                              globalTimelineModel:
-                                  partyController.timelineListing?[index],
-                              isLiked: partyController
-                                  .timelineListing?[index].isLiked,
+                              title:
+                                  returnNameForPost(partyController.timelineListing?[index].user),
+                              globalTimelineModel: partyController.timelineListing?[index],
+                              isLiked: partyController.timelineListing?[index].isLiked,
                               captionReadMoreOnTap: () {
-                                partyController.readMorePostCaption(
-                                    partyController.timelineListing?[index]);
+                                partyController
+                                    .readMorePostCaption(partyController.timelineListing?[index]);
                               },
                               captionReadLessOnTap: () {
-                                partyController.readLessPostCaption(
-                                    partyController.timelineListing?[index]);
+                                partyController
+                                    .readLessPostCaption(partyController.timelineListing?[index]);
                               },
                               likeOnTap: () {
-                                partyController
-                                            .timelineListing?[index].isLiked ==
-                                        true
-                                    ? Get.find<HomeController>().unlikeAPost(
-                                        partyController
-                                            .timelineListing![index].id!)
-                                    : Get.find<HomeController>().likeAPost(
-                                        partyController
-                                            .timelineListing![index].id!);
+                                partyController.timelineListing?[index].isLiked == true
+                                    ? Get.find<HomeController>()
+                                        .unlikeAPost(partyController.timelineListing![index].id!)
+                                    : Get.find<HomeController>()
+                                        .likeAPost(partyController.timelineListing![index].id!);
                               },
                               pageTypeEnums: partyController.isParty.isTrue
                                   ? PageTypeEnums.Political_Party
                                   : PageTypeEnums.Organization,
                               onVote: (PollOption pollOption) async {
-                                int id = Get.find<HomeController>()
-                                    .findVotedAnswerId(partyController
-                                        .timelineListing![index]
-                                        .pollModel!
-                                        .poleAnswers!);
+                                int id = Get.find<HomeController>().findVotedAnswerId(
+                                    partyController
+                                        .timelineListing![index].pollModel!.poleAnswers!);
                                 GeneralResponseModel? response =
-                                    await Get.find<CommonApiController>()
-                                        .voteOnPoll(
-                                            Get.find<UserController>()
-                                                .userModel
-                                                .value
-                                                .id!,
-                                            partyController
-                                                .timelineListing![index]
-                                                .pollModel!
-                                                .id!,
-                                            int.parse(
-                                                pollOption.id.toString()));
+                                    await Get.find<CommonApiController>().voteOnPoll(
+                                        Get.find<UserController>().userModel.value.id!,
+                                        partyController.timelineListing![index].pollModel!.id!,
+                                        int.parse(pollOption.id.toString()));
                                 if (id == 0) {
                                   if (response?.status?.success == true) {
                                     PoleAnswers poleAnswer = partyController
-                                        .timelineListing![index]
-                                        .pollModel!
-                                        .poleAnswers!
-                                        .where((element) =>
-                                            element.id.toString() ==
-                                            pollOption.id)
+                                        .timelineListing![index].pollModel!.poleAnswers!
+                                        .where((element) => element.id.toString() == pollOption.id)
                                         .toList()
                                         .first;
-                                    poleAnswer.votesCount =
-                                        poleAnswer.votesCount! + 1;
+                                    poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                     poleAnswer.isVoted = 1;
-                                    partyController.timelineListing![index]
-                                        .votesCount = partyController
-                                            .timelineListing![index]
-                                            .votesCount! +
-                                        1;
+                                    partyController.timelineListing![index].votesCount =
+                                        partyController.timelineListing![index].votesCount! + 1;
                                   }
                                 } else {
                                   log("in else");
                                   PoleAnswers votedAnswer = partyController
-                                      .timelineListing![index]
-                                      .pollModel!
-                                      .poleAnswers!
+                                      .timelineListing![index].pollModel!.poleAnswers!
                                       .where((element) => element.id == id)
                                       .toList()
                                       .first;
-                                  votedAnswer.votesCount =
-                                      votedAnswer.votesCount! - 1;
+                                  votedAnswer.votesCount = votedAnswer.votesCount! - 1;
                                   votedAnswer.isVoted = 0;
                                   PoleAnswers poleAnswer = partyController
-                                      .timelineListing![index]
-                                      .pollModel!
-                                      .poleAnswers!
-                                      .where((element) =>
-                                          element.id.toString() ==
-                                          pollOption.id)
+                                      .timelineListing![index].pollModel!.poleAnswers!
+                                      .where((element) => element.id.toString() == pollOption.id)
                                       .toList()
                                       .first;
-                                  poleAnswer.votesCount =
-                                      poleAnswer.votesCount! + 1;
+                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                   poleAnswer.isVoted = 1;
                                 }
                                 partyController.update();
@@ -194,8 +161,7 @@ class PartyTimeLine extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
-                        decoration:
-                            BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
                           CustomBoxShadow.boxShadow(
                               color: AppColors.primary700.withOpacity(
                                 0.32,

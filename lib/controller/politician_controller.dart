@@ -287,7 +287,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
             politicianDetailList[index].timelinePagination!.lastPage!) {
           getPoliticiansTimelineListing(
               politicianDetailList[index].politicianDetailModel.page!.user!.id!,
-              isPrivate: isPrivate);
+              isPrivate: isPrivate,
+              updatePage: true);
         }
       }
     });
@@ -1292,7 +1293,8 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
-            pageNumber: updatePage! ? politicianDetailList.last.timelinePagination!.currentPage : 1,
+            pageNumber:
+                updatePage! ? politicianDetailList.last.timelinePagination!.currentPage! + 1 : 1,
             isPublic: isPrivate == true ? 0 : 1);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {

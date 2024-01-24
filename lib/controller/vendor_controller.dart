@@ -62,7 +62,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   GlobalPaginationModel myTimelinePagination = GlobalPaginationModel();
   List<GlobalTimelineModel>? myTimelineListing;
   List<GlobalTimelineModel>? timelinePosts = [];
-  ScrollController? timelineScrollController = ScrollController();
+  ScrollController timelineScrollController = ScrollController();
 
   ///global variables and objects to hold data that
   ///we are getting from APIs or using or multiple screens
@@ -98,7 +98,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   GlobalPaginationModel productSearchPagination = GlobalPaginationModel();
   RxList<GlobalCategoryModel> globalCategoryList = <GlobalCategoryModel>[].obs;
   RxList<GlobalCategoryModel> globalSubCategoryList = <GlobalCategoryModel>[].obs;
-  ScrollController? myProductController = ScrollController();
+  ScrollController myProductController = ScrollController();
   ScrollController myProductSearchController = ScrollController();
   RxBool descriptionSeeLess = false.obs;
   List<GlobalCategoryModel> subCategoryList = [];
@@ -120,6 +120,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     addListenerToFollowingVendorsScrolling();
     addListenerToMyVendorProductScrolling();
     addListenerToProductSearchScrolling();
+    addListenerBusinessTimeline();
     super.onInit();
   }
 
@@ -146,10 +147,11 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   /// Scrolling Controller - Infinite Scroll
   ///
   addListenerToMyVendorProductScrolling() {
-    myProductController!.addListener(() {
-      if (myProductController!.position.maxScrollExtent == myProductController!.position.pixels) {
+    myProductController.addListener(() {
+      if (myProductController.position.maxScrollExtent == myProductController.position.pixels) {
         if (productPagination.currentPage! < productPagination.lastPage!) {
-          getProductListApi(updatePage: true);
+          getProductListApi(
+              businessId: vendorOrBusinessDetail!.page!.user!.id!.toString(), updatePage: true);
         }
       }
     });
@@ -169,18 +171,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     });
   }
 
-  /// add listener for business search infinte scrolling
-  addListenerToBusinessSearchScrolling() {
-    businessSearchController!.addListener(() {
-      if (businessSearchController!.position.maxScrollExtent ==
-          businessSearchController!.position.pixels) {
-        if (businessSearchPagination.currentPage! < businessSearchPagination.lastPage!) {
-          getBusinessSearchListingRequest(updatePage: true);
-        }
-      }
-    });
-  }
-
   /// Infinite scroll listener to search product
   addListenerToProductSearchScrolling() {
     myProductSearchController.addListener(() {
@@ -190,6 +180,21 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           searchFromProducts(
             updatePage: true,
           );
+        }
+      }
+    });
+  }
+
+  /// Infinite scroll listener to business's timeline
+  addListenerBusinessTimeline() {
+    timelineScrollController.addListener(() {
+      if (timelineScrollController.position.maxScrollExtent ==
+          timelineScrollController.position.pixels) {
+        if (timelinePagination.currentPage! < timelinePagination.lastPage!) {
+          getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!,
+              updatePage: true,
+              isPrivate: vendorOrBusinessDetail!.page!.user!.id! ==
+                  Get.find<UserController>().userModel.value.id);
         }
       }
     });
@@ -1351,14 +1356,11 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     String? inActiveProduct,
   }) async {
     try {
-      if (updatePage == true) {
-        productPagination.currentPage = productPagination.currentPage! + 1;
-      }
       GeneralResponseModel? generalResponseModel = await VendorRepository().getProductListingRepo(
           queryParams: ApiHelper.getProductQueryParam(
         businessId: businessId,
         perPage: 5,
-        page: productPagination.currentPage,
+        page: updatePage ? productPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         isPublic:
             vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
@@ -1368,7 +1370,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         inActiveProduct: inActiveProduct, //// 0- hidden and 1 -all
       ));
       if (generalResponseModel?.status?.success == true) {
-        if (productPagination.currentPage == 1) {
+        if (!updatePage) {
           globalProductList = List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
           update();

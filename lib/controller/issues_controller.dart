@@ -243,9 +243,8 @@ class IssuesController extends GetxController
   getIssueTimeline(int userId, {bool? updatePage = false, int? sortingIndex}) async {
     GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
         .getTimelineRequestForAllTypeOfPages(userId,
-            pageNumber: updatePage!
-                ? issueDetailsList.last.issueTimelinePagination.currentPage! + 1
-                : issueDetailsList.last.issueTimelinePagination.currentPage!,
+            pageNumber:
+                updatePage! ? issueDetailsList.last.issueTimelinePagination.currentPage! + 1 : 1,
             issueId: userId,
             sortingIndex: sortingIndex);
     if (generalResponseModel?.status?.success == true) {

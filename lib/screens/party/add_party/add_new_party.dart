@@ -48,9 +48,9 @@ class AddNewParty extends StatelessWidget {
               showBackButton: true,
               centerTitle: false,
               actions: [
-                Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Center(
                     child: MainButton(
                         onTap: () async {
                           if (partyController.checkForAddPoliticianButtonState() == AppTexts.next ||
@@ -141,9 +141,9 @@ class AddNewParty extends StatelessWidget {
                             }
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
                         textColor: AppColors.white,
                         isActive: true,
+                        height: 36.h,
                         titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                         title: partyController.checkForAddPoliticianButtonState() ?? AppTexts.next),
                   ),

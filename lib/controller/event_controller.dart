@@ -45,9 +45,7 @@ class EventController extends GetxController {
   GlobalPaginationModel exploreEventsListingPagination = GlobalPaginationModel();
   GlobalPaginationModel goingEventsListingPagination = GlobalPaginationModel();
   ScrollController goingEventsScrollController = ScrollController();
-  RefreshController goingEventsRefreshController = RefreshController();
   ScrollController exploreEventsScrollController = ScrollController();
-  RefreshController exploreEventsRefreshController = RefreshController();
   TextEditingController eventStartDate = TextEditingController();
   TextEditingController eventEndDate = TextEditingController();
   TextEditingController startTime = TextEditingController();
@@ -325,8 +323,6 @@ class EventController extends GetxController {
             updatePage: true,
             isGoing: 1,
           );
-        } else {
-          goingEventsRefreshController.loadNoData();
         }
       }
     });
@@ -339,8 +335,6 @@ class EventController extends GetxController {
         if (exploreEventsListingPagination.currentPage! <
             exploreEventsListingPagination.lastPage!) {
           await getEventsListingRequest(null, isPublic: 1, updatePage: true);
-        } else {
-          exploreEventsRefreshController.loadNoData();
         }
       }
     });

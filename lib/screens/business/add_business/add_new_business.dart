@@ -47,9 +47,9 @@ class AddNewVendor extends StatelessWidget {
               showBackButton: true,
               centerTitle: false,
               actions: [
-                Center(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Center(
                     child: MainButton(
                         onTap: () async {
                           if (vendorController.checkForAddVendorState() == AppTexts.next ||
@@ -100,7 +100,7 @@ class AddNewVendor extends StatelessWidget {
                                 vendorController.localVerificationModel.value);
                           }
                         },
-                        padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 12.w),
+                        height: 36.h,
                         textColor: AppColors.white,
                         isActive: true,
                         titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),

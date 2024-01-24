@@ -30,220 +30,191 @@ class PoliticianTimeLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PoliticianController>(builder: (politicianController) {
-      return Stack(
-        children: [
-          if (politicianController.politicianDetailList.last.timelineListing ==
-              null)
-            const Column(
-              children: [
-                Expanded(
-                  child: NewsFeedListingShimmer(
-                    totalCount: 8,
+      return RefreshIndicator(
+        onRefresh: () async {
+          await politicianController.getPoliticiansTimelineListing(
+              politicianController.politicianDetailList.last.politicianDetailModel.page!.user!.id!,
+              isPrivate: politicianController
+                      .politicianDetailList.last.politicianDetailModel.page?.createdBy ==
+                  Get.find<UserController>().userModel.value.id);
+        },
+        child: Stack(
+          children: [
+            if (politicianController.politicianDetailList.last.timelineListing == null)
+              const Column(
+                children: [
+                  Expanded(
+                    child: NewsFeedListingShimmer(
+                      totalCount: 8,
+                    ),
                   ),
-                ),
-              ],
-            )
-          else if (politicianController
-              .politicianDetailList.last.timelineListing!.isEmpty)
+                ],
+              )
+            else if (politicianController.politicianDetailList.last.timelineListing!.isEmpty)
 
-            ///no politician
-            ///found widget
-            Column(
-              children: [
-                Expanded(
-                  child: Align(
-                      alignment: Alignment.center,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: NoDataFound(
-                          title: AppTexts.noPostsHeading,
-                          subTitle: fromProfile!
-                              ? AppTexts.tapOnPlusButtonToCreatePost
-                              : AppTexts.nothingPostedYetFromThisUser,
-                        ),
-                      )),
-                ),
-              ],
-            )
-          else
-            Column(
-              children: [
-                Expanded(
-                  child: ListView.builder(
-                      itemCount: politicianController.politicianDetailList.last
-                              .timelineListing?.length ??
-                          0,
-                      physics: const ClampingScrollPhysics(),
-                      shrinkWrap: false,
-                      padding: EdgeInsets.zero,
-                      controller: politicianController
-                          .politicianDetailList.last.timelineScrollController,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: EdgeInsets.only(bottom: 8.h),
-                          child: NewsFeedWidget(
-                            index: index,
-                            fromProfile: true,
-                            showCreatedBy: true,
-                            timelineTypeEnum:
-                                TimelineTypeEnums.PoliticianTimeline,
-                            title: returnNameForPost(politicianController
-                                .politicianDetailList
-                                .last
-                                .timelineListing?[index]
-                                .user),
-                            globalTimelineModel: politicianController
-                                .politicianDetailList
-                                .last
-                                .timelineListing?[index],
-                            captionReadMoreOnTap: () {
-                              politicianController.readMorePostCaption(
-                                  politicianController.politicianDetailList.last
-                                      .timelineListing?[index]);
-                            },
-                            isLiked: politicianController.politicianDetailList
-                                .last.timelineListing?[index].isLiked,
-                            captionReadLessOnTap: () {
-                              politicianController.readLessPostCaption(
-                                  politicianController.politicianDetailList.last
-                                      .timelineListing?[index]);
-                            },
-                            likeOnTap: () {
-                              politicianController.politicianDetailList.last
-                                          .timelineListing?[index].isLiked ==
-                                      true
-                                  ? Get.find<HomeController>().unlikeAPost(
-                                      politicianController.politicianDetailList
-                                          .last.timelineListing![index].id!)
-                                  : Get.find<HomeController>().likeAPost(
-                                      politicianController.politicianDetailList
-                                          .last.timelineListing![index].id!);
-                            },
-                            onVote: (PollOption pollOption) async {
-                              int id = Get.find<HomeController>()
-                                  .findVotedAnswerId(politicianController
-                                      .politicianDetailList
-                                      .last
-                                      .timelineListing![index]
-                                      .pollModel!
-                                      .poleAnswers!);
-                              GeneralResponseModel? response =
-                                  await Get.find<CommonApiController>()
-                                      .voteOnPoll(
-                                          Get.find<UserController>()
-                                              .userModel
-                                              .value
-                                              .id!,
-                                          politicianController
-                                              .politicianDetailList
-                                              .last
-                                              .timelineListing![index]
-                                              .pollModel!
-                                              .id!,
-                                          int.parse(pollOption.id.toString()));
-                              if (id == 0) {
-                                if (response?.status?.success == true) {
-                                  PoleAnswers poleAnswer = politicianController
+              ///no politician
+              ///found widget
+              Column(
+                children: [
+                  Expanded(
+                    child: Align(
+                        alignment: Alignment.center,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: NoDataFound(
+                            title: AppTexts.noPostsHeading,
+                            subTitle: fromProfile!
+                                ? AppTexts.tapOnPlusButtonToCreatePost
+                                : AppTexts.nothingPostedYetFromThisUser,
+                          ),
+                        )),
+                  ),
+                ],
+              )
+            else
+              Column(
+                children: [
+                  Expanded(
+                    child: ListView.builder(
+                        itemCount: politicianController
+                                .politicianDetailList.last.timelineListing?.length ??
+                            0,
+                        physics: const ClampingScrollPhysics(),
+                        shrinkWrap: false,
+                        padding: EdgeInsets.only(bottom: 50.h),
+                        controller:
+                            politicianController.politicianDetailList.last.timelineScrollController,
+                        itemBuilder: (context, index) {
+                          return Padding(
+                            padding: EdgeInsets.only(bottom: 8.h),
+                            child: NewsFeedWidget(
+                              index: index,
+                              fromProfile: true,
+                              showCreatedBy: true,
+                              timelineTypeEnum: TimelineTypeEnums.PoliticianTimeline,
+                              title: returnNameForPost(politicianController
+                                  .politicianDetailList.last.timelineListing?[index].user),
+                              globalTimelineModel: politicianController
+                                  .politicianDetailList.last.timelineListing?[index],
+                              captionReadMoreOnTap: () {
+                                politicianController.readMorePostCaption(politicianController
+                                    .politicianDetailList.last.timelineListing?[index]);
+                              },
+                              isLiked: politicianController
+                                  .politicianDetailList.last.timelineListing?[index].isLiked,
+                              captionReadLessOnTap: () {
+                                politicianController.readLessPostCaption(politicianController
+                                    .politicianDetailList.last.timelineListing?[index]);
+                              },
+                              likeOnTap: () {
+                                politicianController.politicianDetailList.last
+                                            .timelineListing?[index].isLiked ==
+                                        true
+                                    ? Get.find<HomeController>().unlikeAPost(politicianController
+                                        .politicianDetailList.last.timelineListing![index].id!)
+                                    : Get.find<HomeController>().likeAPost(politicianController
+                                        .politicianDetailList.last.timelineListing![index].id!);
+                              },
+                              onVote: (PollOption pollOption) async {
+                                int id = Get.find<HomeController>().findVotedAnswerId(
+                                    politicianController.politicianDetailList.last
+                                        .timelineListing![index].pollModel!.poleAnswers!);
+                                GeneralResponseModel? response =
+                                    await Get.find<CommonApiController>().voteOnPoll(
+                                        Get.find<UserController>().userModel.value.id!,
+                                        politicianController.politicianDetailList.last
+                                            .timelineListing![index].pollModel!.id!,
+                                        int.parse(pollOption.id.toString()));
+                                if (id == 0) {
+                                  if (response?.status?.success == true) {
+                                    PoleAnswers poleAnswer = politicianController
+                                        .politicianDetailList
+                                        .last
+                                        .timelineListing![index]
+                                        .pollModel!
+                                        .poleAnswers!
+                                        .where((element) => element.id.toString() == pollOption.id)
+                                        .toList()
+                                        .first;
+                                    poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                    poleAnswer.isVoted = 1;
+                                    politicianController.politicianDetailList.last
+                                        .timelineListing![index].votesCount = politicianController
+                                            .politicianDetailList
+                                            .last
+                                            .timelineListing![index]
+                                            .votesCount! +
+                                        1;
+                                  }
+                                } else {
+                                  log("in else");
+                                  PoleAnswers votedAnswer = politicianController
                                       .politicianDetailList
                                       .last
                                       .timelineListing![index]
                                       .pollModel!
                                       .poleAnswers!
-                                      .where((element) =>
-                                          element.id.toString() ==
-                                          pollOption.id)
+                                      .where((element) => element.id == id)
                                       .toList()
                                       .first;
-                                  poleAnswer.votesCount =
-                                      poleAnswer.votesCount! + 1;
+                                  votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                  votedAnswer.isVoted = 0;
+                                  PoleAnswers poleAnswer = politicianController.politicianDetailList
+                                      .last.timelineListing![index].pollModel!.poleAnswers!
+                                      .where((element) => element.id.toString() == pollOption.id)
+                                      .toList()
+                                      .first;
+                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                   poleAnswer.isVoted = 1;
-                                  politicianController
-                                      .politicianDetailList
-                                      .last
-                                      .timelineListing![index]
-                                      .votesCount = politicianController
-                                          .politicianDetailList
-                                          .last
-                                          .timelineListing![index]
-                                          .votesCount! +
-                                      1;
                                 }
-                              } else {
-                                log("in else");
-                                PoleAnswers votedAnswer = politicianController
-                                    .politicianDetailList
-                                    .last
-                                    .timelineListing![index]
-                                    .pollModel!
-                                    .poleAnswers!
-                                    .where((element) => element.id == id)
-                                    .toList()
-                                    .first;
-                                votedAnswer.votesCount =
-                                    votedAnswer.votesCount! - 1;
-                                votedAnswer.isVoted = 0;
-                                PoleAnswers poleAnswer = politicianController
-                                    .politicianDetailList
-                                    .last
-                                    .timelineListing![index]
-                                    .pollModel!
-                                    .poleAnswers!
-                                    .where((element) =>
-                                        element.id.toString() == pollOption.id)
-                                    .toList()
-                                    .first;
-                                poleAnswer.votesCount =
-                                    poleAnswer.votesCount! + 1;
-                                poleAnswer.isVoted = 1;
-                              }
-                              politicianController.update();
-                            },
-                            pageTypeEnums: PageTypeEnums.Politician,
-                          ),
-                        );
-                      }),
-                ),
-              ],
-            ),
-          if (fromProfile!)
-            Positioned(
-                bottom: 20.h,
-                left: 0,
-                right: 16.w,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      decoration:
-                          BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                        CustomBoxShadow.boxShadow(
-                            color: AppColors.primary700.withOpacity(
-                              0.32,
+                                politicianController.update();
+                              },
+                              pageTypeEnums: PageTypeEnums.Politician,
                             ),
-                            blurRadius: 40,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 12)),
-                      ]),
-                      child: CommonIconButton(
-                        onTap: () {
-                          Util().createPostOrPoll(
-                              politicianController.politicianDetailList.last
-                                  .politicianDetailModel.page!.user!.id!,
-                              PageTypeEnums.Politician,
-                              TimelineTypeEnums.PoliticianTimeline);
-                        },
-                        svg: AppAssets.add,
-                        showBorder: false,
-                        boxShape: BoxShape.circle,
-                        iconSize: 20.h,
-                        padding: EdgeInsets.all(18.h),
-                        fillColor: AppColors.primary,
-                        iconColor: AppColors.white,
+                          );
+                        }),
+                  ),
+                ],
+              ),
+            if (fromProfile!)
+              Positioned(
+                  bottom: 20.h,
+                  left: 0,
+                  right: 16.w,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                          CustomBoxShadow.boxShadow(
+                              color: AppColors.primary700.withOpacity(
+                                0.32,
+                              ),
+                              blurRadius: 40,
+                              spreadRadius: 0,
+                              offset: const Offset(0, 12)),
+                        ]),
+                        child: CommonIconButton(
+                          onTap: () {
+                            Util().createPostOrPoll(
+                                politicianController.politicianDetailList.last.politicianDetailModel
+                                    .page!.user!.id!,
+                                PageTypeEnums.Politician,
+                                TimelineTypeEnums.PoliticianTimeline);
+                          },
+                          svg: AppAssets.add,
+                          showBorder: false,
+                          boxShape: BoxShape.circle,
+                          iconSize: 20.h,
+                          padding: EdgeInsets.all(18.h),
+                          fillColor: AppColors.primary,
+                          iconColor: AppColors.white,
+                        ),
                       ),
-                    ),
-                  ],
-                ))
-        ],
+                    ],
+                  ))
+          ],
+        ),
       );
     });
   }

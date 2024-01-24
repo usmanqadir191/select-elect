@@ -31,117 +31,143 @@ class EventTimeLine extends StatelessWidget {
     return Container(
       color: AppColors.generalBG1,
       child: GetBuilder<EventController>(builder: (eventController) {
-        return Stack(
-          children: [
-            if (eventController.eventsDetails.last.eventTimeline == null)
-              const Column(
-                children: [
-                  Expanded(
-                    child: ListViewShimmer(
-                      totalItems: 8,
+        return RefreshIndicator(
+          onRefresh: () async {
+            await eventController
+                .getEventTimeline(eventController.eventsDetails.last.eventDetails!.page!.user!.id!);
+          },
+          child: Stack(
+            children: [
+              if (eventController.eventsDetails.last.eventTimeline == null)
+                const Column(
+                  children: [
+                    Expanded(
+                      child: ListViewShimmer(
+                        totalItems: 8,
+                      ),
                     ),
-                  ),
-                ],
-              )
-            else if (eventController.eventsDetails.last.eventTimeline!.isEmpty)
+                  ],
+                )
+              else if (eventController.eventsDetails.last.eventTimeline!.isEmpty)
 
-              ///no posts
-              ///found widget
-              Column(
-                children: [
-                  Expanded(
-                    child: Align(
-                        alignment: Alignment.center,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
-                          child: NoDataFound(
-                            title: AppTexts.noPostsHeading,
-                            subTitle: fromProfile!
-                                ? AppTexts.tapOnPlusButtonToCreatePost
-                                : AppTexts.nothingPostedYetFromThisUser,
-                          ),
-                        )),
-                  ),
-                ],
-              )
-            else
-              Column(
-                children: [
-                  Expanded(
-                    child: ListView.builder(
-                        controller: eventController.eventsDetails[index].timelineScrollController,
-                        itemCount: eventController.eventsDetails.last.eventTimeline?.length ?? 0,
-                        physics: const ClampingScrollPhysics(),
-                        shrinkWrap: false,
-                        padding: EdgeInsets.zero,
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            padding: EdgeInsets.only(bottom: 8.h),
-                            child: NewsFeedWidget(
-                              index: index,
-                              showCreatedBy: true,
-                              fromProfile: true,
-                              timelineTypeEnum: TimelineTypeEnums.EventTimeline,
-                              title: returnNameForPost(
-                                  eventController.eventsDetails.last.eventTimeline?[index].user),
-                              globalTimelineModel:
-                                  eventController.eventsDetails.last.eventTimeline?[index],
-                              captionReadMoreOnTap: () {
-                                eventController
-                                    .eventsDetails.last.eventTimeline?[index].isExpanded = true;
-                                eventController.update();
-                              },
-                              isLiked:
-                                  eventController.eventsDetails.last.eventTimeline?[index].isLiked,
-                              captionReadLessOnTap: () {
-                                eventController
-                                    .eventsDetails.last.eventTimeline?[index].isExpanded = false;
-                                eventController.update();
-                              },
-                              likeOnTap: () async {
-                                if (eventController
-                                        .eventsDetails.last.eventTimeline?[index].isLiked ==
-                                    true) {
-                                  GeneralResponseModel? response = await Get.find<HomeController>()
-                                      .unlikeAPost(eventController
-                                          .eventsDetails.last.eventTimeline![index].id!);
-                                  if (response?.status?.success == true) {
-                                    eventController
-                                        .eventsDetails.last.eventTimeline?[index].isLiked = false;
-                                    eventController.eventsDetails.last.eventTimeline?[index]
-                                        .likesCount = eventController
-                                            .eventsDetails.last.eventTimeline![index].likesCount! -
-                                        1;
-                                    eventController.update();
+                ///no posts
+                ///found widget
+                Column(
+                  children: [
+                    Expanded(
+                      child: Align(
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w),
+                            child: NoDataFound(
+                              title: AppTexts.noPostsHeading,
+                              subTitle: fromProfile!
+                                  ? AppTexts.tapOnPlusButtonToCreatePost
+                                  : AppTexts.nothingPostedYetFromThisUser,
+                            ),
+                          )),
+                    ),
+                  ],
+                )
+              else
+                Column(
+                  children: [
+                    Expanded(
+                      child: ListView.builder(
+                          controller: eventController.eventsDetails[index].timelineScrollController,
+                          itemCount: eventController.eventsDetails.last.eventTimeline?.length ?? 0,
+                          physics: const ClampingScrollPhysics(),
+                          shrinkWrap: false,
+                          padding: EdgeInsets.only(bottom: 50.h),
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 8.h),
+                              child: NewsFeedWidget(
+                                index: index,
+                                showCreatedBy: true,
+                                fromProfile: true,
+                                timelineTypeEnum: TimelineTypeEnums.EventTimeline,
+                                title: returnNameForPost(
+                                    eventController.eventsDetails.last.eventTimeline?[index].user),
+                                globalTimelineModel:
+                                    eventController.eventsDetails.last.eventTimeline?[index],
+                                captionReadMoreOnTap: () {
+                                  eventController
+                                      .eventsDetails.last.eventTimeline?[index].isExpanded = true;
+                                  eventController.update();
+                                },
+                                isLiked: eventController
+                                    .eventsDetails.last.eventTimeline?[index].isLiked,
+                                captionReadLessOnTap: () {
+                                  eventController
+                                      .eventsDetails.last.eventTimeline?[index].isExpanded = false;
+                                  eventController.update();
+                                },
+                                likeOnTap: () async {
+                                  if (eventController
+                                          .eventsDetails.last.eventTimeline?[index].isLiked ==
+                                      true) {
+                                    GeneralResponseModel? response =
+                                        await Get.find<HomeController>().unlikeAPost(eventController
+                                            .eventsDetails.last.eventTimeline![index].id!);
+                                    if (response?.status?.success == true) {
+                                      eventController
+                                          .eventsDetails.last.eventTimeline?[index].isLiked = false;
+                                      eventController.eventsDetails.last.eventTimeline?[index]
+                                          .likesCount = eventController.eventsDetails.last
+                                              .eventTimeline![index].likesCount! -
+                                          1;
+                                      eventController.update();
+                                    }
+                                  } else {
+                                    GeneralResponseModel? response =
+                                        await Get.find<HomeController>().likeAPost(eventController
+                                            .eventsDetails.last.eventTimeline![index].id!);
+                                    if (response?.status?.success == true) {
+                                      eventController
+                                          .eventsDetails.last.eventTimeline?[index].isLiked = true;
+                                      eventController.eventsDetails.last.eventTimeline?[index]
+                                          .likesCount = eventController.eventsDetails.last
+                                              .eventTimeline![index].likesCount! +
+                                          1;
+                                      eventController.update();
+                                    }
                                   }
-                                } else {
-                                  GeneralResponseModel? response = await Get.find<HomeController>()
-                                      .likeAPost(eventController
-                                          .eventsDetails.last.eventTimeline![index].id!);
-                                  if (response?.status?.success == true) {
-                                    eventController
-                                        .eventsDetails.last.eventTimeline?[index].isLiked = true;
-                                    eventController.eventsDetails.last.eventTimeline?[index]
-                                        .likesCount = eventController
-                                            .eventsDetails.last.eventTimeline![index].likesCount! +
-                                        1;
-                                    eventController.update();
-                                  }
-                                }
-                              },
-                              pageTypeEnums: PageTypeEnums.Event,
-                              onVote: (PollOption pollOption) async {
-                                int id = Get.find<HomeController>().findVotedAnswerId(
-                                    eventController.eventsDetails.last.eventTimeline![index]
-                                        .pollModel!.poleAnswers!);
-                                GeneralResponseModel? response =
-                                    await Get.find<CommonApiController>().voteOnPoll(
-                                        Get.find<UserController>().userModel.value.id!,
-                                        eventController.eventsDetails.last.eventTimeline![index]
-                                            .pollModel!.id!,
-                                        int.parse(pollOption.id.toString()));
-                                if (id == 0) {
-                                  if (response?.status?.success == true) {
+                                },
+                                pageTypeEnums: PageTypeEnums.Event,
+                                onVote: (PollOption pollOption) async {
+                                  int id = Get.find<HomeController>().findVotedAnswerId(
+                                      eventController.eventsDetails.last.eventTimeline![index]
+                                          .pollModel!.poleAnswers!);
+                                  GeneralResponseModel? response =
+                                      await Get.find<CommonApiController>().voteOnPoll(
+                                          Get.find<UserController>().userModel.value.id!,
+                                          eventController.eventsDetails.last.eventTimeline![index]
+                                              .pollModel!.id!,
+                                          int.parse(pollOption.id.toString()));
+                                  if (id == 0) {
+                                    if (response?.status?.success == true) {
+                                      PoleAnswers poleAnswer = eventController.eventsDetails.last
+                                          .eventTimeline![index].pollModel!.poleAnswers!
+                                          .where(
+                                              (element) => element.id.toString() == pollOption.id)
+                                          .toList()
+                                          .first;
+                                      poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                                      poleAnswer.isVoted = 1;
+                                      eventController.eventsDetails.last.eventTimeline![index]
+                                          .votesCount = eventController.eventsDetails.last
+                                              .eventTimeline![index].votesCount! +
+                                          1;
+                                    }
+                                  } else {
+                                    PoleAnswers votedAnswer = eventController.eventsDetails.last
+                                        .eventTimeline![index].pollModel!.poleAnswers!
+                                        .where((element) => element.id == id)
+                                        .toList()
+                                        .first;
+                                    votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                                    votedAnswer.isVoted = 0;
                                     PoleAnswers poleAnswer = eventController.eventsDetails.last
                                         .eventTimeline![index].pollModel!.poleAnswers!
                                         .where((element) => element.id.toString() == pollOption.id)
@@ -149,76 +175,57 @@ class EventTimeLine extends StatelessWidget {
                                         .first;
                                     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
                                     poleAnswer.isVoted = 1;
-                                    eventController.eventsDetails.last.eventTimeline![index]
-                                        .votesCount = eventController
-                                            .eventsDetails.last.eventTimeline![index].votesCount! +
-                                        1;
                                   }
-                                } else {
-                                  PoleAnswers votedAnswer = eventController.eventsDetails.last
-                                      .eventTimeline![index].pollModel!.poleAnswers!
-                                      .where((element) => element.id == id)
-                                      .toList()
-                                      .first;
-                                  votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-                                  votedAnswer.isVoted = 0;
-                                  PoleAnswers poleAnswer = eventController.eventsDetails.last
-                                      .eventTimeline![index].pollModel!.poleAnswers!
-                                      .where((element) => element.id.toString() == pollOption.id)
-                                      .toList()
-                                      .first;
-                                  poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                                  poleAnswer.isVoted = 1;
-                                }
-                                eventController.update();
-                              },
-                            ),
-                          );
-                        }),
-                  ),
-                ],
-              ),
-            if (eventController.eventsDetails.last.eventDetails?.page?.createdBy ==
-                    Get.find<UserController>().userModel.value.id &&
-                isExpired(eventController.eventsDetails.last.eventDetails?.endDate,
-                        eventController.eventsDetails.last.eventDetails?.endTime) ==
-                    false)
-              Positioned(
-                  bottom: 20.h,
-                  left: 0,
-                  right: 16.w,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
-                          CustomBoxShadow.boxShadow(
-                              color: AppColors.primary700.withOpacity(
-                                0.32,
+                                  eventController.update();
+                                },
                               ),
-                              blurRadius: 40,
-                              spreadRadius: 0,
-                              offset: const Offset(0, 12)),
-                        ]),
-                        child: CommonIconButton(
-                          onTap: () {
-                            Util().createPostOrPoll(
-                                eventController.eventsDetails.last.eventDetails!.page!.user!.id!,
-                                PageTypeEnums.Event,
-                                TimelineTypeEnums.EventTimeline);
-                          },
-                          svg: AppAssets.add,
-                          showBorder: false,
-                          boxShape: BoxShape.circle,
-                          iconSize: 20.h,
-                          padding: EdgeInsets.all(18.h),
-                          fillColor: AppColors.primary,
-                          iconColor: AppColors.white,
+                            );
+                          }),
+                    ),
+                  ],
+                ),
+              if (eventController.eventsDetails.last.eventDetails?.page?.createdBy ==
+                      Get.find<UserController>().userModel.value.id &&
+                  isExpired(eventController.eventsDetails.last.eventDetails?.endDate,
+                          eventController.eventsDetails.last.eventDetails?.endTime) ==
+                      false)
+                Positioned(
+                    bottom: 20.h,
+                    left: 0,
+                    right: 16.w,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [
+                            CustomBoxShadow.boxShadow(
+                                color: AppColors.primary700.withOpacity(
+                                  0.32,
+                                ),
+                                blurRadius: 40,
+                                spreadRadius: 0,
+                                offset: const Offset(0, 12)),
+                          ]),
+                          child: CommonIconButton(
+                            onTap: () {
+                              Util().createPostOrPoll(
+                                  eventController.eventsDetails.last.eventDetails!.page!.user!.id!,
+                                  PageTypeEnums.Event,
+                                  TimelineTypeEnums.EventTimeline);
+                            },
+                            svg: AppAssets.add,
+                            showBorder: false,
+                            boxShape: BoxShape.circle,
+                            iconSize: 20.h,
+                            padding: EdgeInsets.all(18.h),
+                            fillColor: AppColors.primary,
+                            iconColor: AppColors.white,
+                          ),
                         ),
-                      ),
-                    ],
-                  ))
-          ],
+                      ],
+                    ))
+            ],
+          ),
         );
       }),
     );

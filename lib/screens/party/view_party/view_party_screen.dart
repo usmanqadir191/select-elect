@@ -362,11 +362,11 @@ class ViewPartyScreen extends StatelessWidget {
                                   RefreshIndicator(
                                       onRefresh: () async {
                                         if (partyController.isParty.isTrue) {
-                                          partyController.refreshThePartyProfile(
+                                          await partyController.refreshThePartyProfile(
                                             isPrivate: isPrivateView,
                                           );
                                         } else {
-                                          partyController.refreshTheOrganizationProfile(
+                                          await partyController.refreshTheOrganizationProfile(
                                             isPrivate: isPrivateView,
                                           );
                                         }
@@ -374,7 +374,7 @@ class ViewPartyScreen extends StatelessWidget {
                                       child: const ViewPartyDetailTab()),
                                   RefreshIndicator(
                                     onRefresh: () async {
-                                      partyController.getPartyOrgTimelineListing(
+                                      await partyController.getPartyOrgTimelineListing(
                                           partyController.partyDetail!.page!.user!.id!,
                                           isPrivate: isPrivateView);
                                     },

@@ -27,15 +27,14 @@ class PositionOnIssues extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Center(
-                    child: MainButton(
-                      title: AppTexts.addIssue,
-                      isActive: true,
-                      titleStyle: AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
-                      onTap: () {
-                        Util.addNewPositionOnIssue();
-                      },
-                    ),
+                  MainButton(
+                    title: AppTexts.addIssue,
+                    isActive: true,
+                    height: 38.h,
+                    titleStyle: AppTextStyle.bodyNormalBold.copyWith(color: AppColors.background),
+                    onTap: () {
+                      Util.addNewPositionOnIssue();
+                    },
                   ),
                 ],
               ),

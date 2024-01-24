@@ -408,7 +408,7 @@ class ViewIssueScreen extends StatelessWidget {
                             issueController.issueDetailsList[index].issueTimeline?.length ?? 0,
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
-                        padding: EdgeInsets.symmetric(vertical: 4.h),
+                        padding: EdgeInsets.only(bottom: 50.h, top: 4.h),
                         itemBuilder: (context, index) {
                           return Padding(
                             padding: EdgeInsets.symmetric(vertical: 4.h),
