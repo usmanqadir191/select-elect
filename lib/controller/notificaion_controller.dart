@@ -6,7 +6,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/meeting_controller.dart';
+import 'package:select_elect/controller/order_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -15,6 +19,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
@@ -282,17 +287,19 @@ class NotificationController extends GetxController implements GetxService {
       } else if (myNotificationModel!.title!.contains("followed") &&
           myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.modelId!);
+      } else {}
+
+      ///Volunteer Request Navigation---->
+      if (myNotificationModel!.title!.contains("sent a volunteer request")) {
+        log('Volunteer request');
+        goToVolunteerDetailScreen(myNotificationModel?.entityId.toString() ?? "",
+            myNotificationModel?.volunteerId.toString() ?? "");
       }
 
-      if (myNotificationModel!.title!.contains("volunteer request")) {
-        log('Volunteer Data');
-        if (myNotificationModel!.entityName == PageTypeEnums.Politician.name) {
-        } else if (myNotificationModel!.entityName == PageTypeEnums.Political_Party.name) {
-        } else if (myNotificationModel!.entityName == PageTypeEnums.Organization.name) {}
-      }
-
+      ///post like Navigation---->
       if (myNotificationModel!.title!.contains("Liked your Post")) {
-        log('Post Like');
+        ///Todo :- need discuss design
+        goToPostLikeScreen(myNotificationModel!.modelId!);
       }
 
       ///Like-Page navigation--------->>>>>
@@ -309,6 +316,34 @@ class NotificationController extends GetxController implements GetxService {
       } else if (myNotificationModel!.modelName == "Like" &&
           myNotificationModel?.entityName == PageTypeEnums.Business.name) {
         routeToBusinessProfile(myNotificationModel!.entityId!);
+      } else {}
+
+      ///Order Detail Navigation----->>>
+      if (myNotificationModel!.modelName == "Order" &&
+          myNotificationModel!.resourceName == "OrderResource") {
+        log("GoTOOrderDetail");
+        goToOrderDetailScreen(myNotificationModel!.modelId!);
+      }
+
+      /// Member Page - request accept/ decline
+      if (myNotificationModel!.title!.contains("member request")) {
+        if (myNotificationModel!.entityName ==
+            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+          goToMemberRequestScreen(true, myNotificationModel!.entityId!);
+        } else {
+          goToMemberRequestScreen(false, myNotificationModel!.entityId!);
+        }
+      }
+
+      ///Event invites - Navigation
+      if (myNotificationModel!.entityName == "Event" &&
+          myNotificationModel!.title!.contains("sent an invitation")) {
+        goToEventDetailScreen(myNotificationModel!.entityId!);
+      }
+
+      ///Meeting invites - Navigation
+      if (myNotificationModel!.entityName == "Meeting") {
+        goToMeetingDetailScreen(myNotificationModel!.entityId!);
       }
     }
   }
@@ -365,9 +400,7 @@ class NotificationController extends GetxController implements GetxService {
     });
   }
 
-  ///Go to volunteer Screen - For Politician & Party /Org
-  routeToVolunteerInfoScreen() {}
-
+  ///Go to Comment Screen
   goToCommentScreen(int commentId) async {
     Get.put(MediaPreviewController());
     if (Get.isRegistered<MediaPreviewController>()) {
@@ -378,6 +411,68 @@ class NotificationController extends GetxController implements GetxService {
     }
   }
 
+  ///Go to Volunteer Screen
+  goToVolunteerDetailScreen(String pageId, String userId) {
+    Get.put(CommonApiController());
+    Get.find<CommonApiController>().getSingleVolunteerRequest(pageId, userId);
+  }
+
+  ///Go to Order detail Screen
+  goToOrderDetailScreen(int orderId) {
+    Get.put(VendorController());
+    Get.put(OrderController(isPrivate: true.obs));
+    Get.find<OrderController>().getOrderDetailRequest(orderId);
+    Get.toNamed(routeOrderDetails, arguments: true)!.then((value) {
+      Get.delete<OrderController>();
+      Get.delete<VendorController>();
+    });
+  }
+
+  ///Go to Member request screen
+  goToMemberRequestScreen(bool isParty, int id) {
+    Get.put(PartyController(isParty: isParty == true ? true.obs : false.obs));
+    if (isParty == true) {
+      Get.find<PartyController>()
+          .getPartyDetailRequest(id, isPrivate: false, getOtherDetails: false);
+    } else {
+      Get.find<PartyController>()
+          .getOrganizationDetailRequest(id, isPrivate: false, getOtherDetails: false);
+    }
+    Future.delayed(Duration(milliseconds: 500), () {
+      Get.toNamed(routeAddNewMemberInvitation)!.then((value) {
+        Get.delete<PartyController>();
+      });
+    });
+  }
+
+  /// Go to Event Detail Screen
+  goToEventDetailScreen(int eventId) async {
+    Get.put(EventController());
+    GeneralResponseModel? model = await Get.find<EventController>().getEventDetails(eventId, null);
+    if (model != null && model.data != null) {
+      Get.find<EventController>()
+          .goToEventDetail(GlobalEventModel.fromJson(model.data).userId!, eventId);
+    }
+  }
+
+  ///Go to meeting detail screen
+  goToMeetingDetailScreen(int meetingId) {
+    Get.put(MeetingController(false.obs));
+    Get.find<MeetingController>().getMeetingDetails(meetingId);
+    Get.toNamed(routeMeetingDetail)!.then((value) {
+      Get.delete<MeetingController>();
+    });
+  }
+
+  ///Post like
+  goToPostLikeScreen(int postId) {
+    Get.put(MediaPreviewController());
+    Get.find<MediaPreviewController>()
+        .updateGlobalTimelineModel(postId, TimelineTypeEnums.Newsfeed);
+    Get.find<MediaPreviewController>().update();
+  }
+
+  ////
   checkIfAnyNotificationFilterSelected() {
     if (localNotificationFilter.value.unread != null ||
         (localNotificationFilter.value.entityId != null &&

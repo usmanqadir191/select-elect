@@ -11,6 +11,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/utils/util.dart';
 
 final _firebaseMessaging = FirebaseMessaging.instance;
@@ -228,9 +229,49 @@ Future<void> handleNotificationClick(
     }
 
     ///Volunteer Navigation --------->
-    if (message.data['entity_name'] == "Volunteer" &&
-        message.data['body'].toString().contains("sent a volunteer request")) {
-      log("Go to Volunteer screen");
+    if (message.data['body'].toString().contains("sent a volunteer request")) {
+      Get.find<NotificationController>().goToVolunteerDetailScreen(
+          message.data['entity_id'].toString(), message.data['volunteer_id'].toString());
+    }
+
+    ///Order detail Navigation--->
+    if (message.data['model_name'] == "Order" &&
+        message.data['entity_name'] == PageTypeEnums.Business.name) {
+      Get.find<NotificationController>()
+          .goToOrderDetailScreen(int.parse(message.data['model_id'].toString()));
+    }
+
+    ///member request Navigation -------->
+    if (message.data['body'].toString().contains("member request")) {
+      if (message.data['entity_name'] == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+        Get.find<NotificationController>().myNotificationModel = GlobalNotificationModel();
+        Get.find<NotificationController>().myNotificationModel?.modelId =
+            int.parse(message.data['model_id'].toString());
+
+        Get.find<NotificationController>().update();
+        Get.find<NotificationController>()
+            .goToMemberRequestScreen(true, int.parse(message.data['entity_id'].toString()));
+      } else {
+        Get.find<NotificationController>().myNotificationModel = GlobalNotificationModel();
+        Get.find<NotificationController>().myNotificationModel?.modelId =
+            int.parse(message.data['model_id'].toString());
+        Get.find<NotificationController>().update();
+        Get.find<NotificationController>()
+            .goToMemberRequestScreen(false, int.parse(message.data['entity_id'].toString()));
+      }
+    }
+
+    ///Event Invitation routing---->
+    if (message.data['entity_name'] == "Event" &&
+        message.data['body'].toString().contains(" sent an invitation")) {
+      Get.find<NotificationController>()
+          .goToEventDetailScreen(int.parse(message.data['entity_id'].toString()));
+    }
+
+    ///Meeting invite Routing ---->
+    if (message.data['entity_name'] == "Meeting") {
+      Get.find<NotificationController>()
+          .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
     }
   } catch (e) {
     log('OnTap Bg notification ${e.toString()}');
@@ -297,9 +338,50 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
       }
 
       ///Volunteer Navigation --------->
-      if (message.data['entity_name'] == "Volunteer" &&
-          message.data['body'].toString().contains("sent a volunteer request")) {
-        log("Go to Volunteer screen");
+      if (message.data['body'].toString().contains("sent a volunteer request")) {
+        Get.find<NotificationController>().goToVolunteerDetailScreen(
+            message.data['entity_id'].toString(), message.data['volunteer_id'].toString());
+      }
+
+      ///Order detail Navigation--->
+      if (message.data['model_name'] == "Order" &&
+          message.data['entity_name'] == PageTypeEnums.Business.name) {
+        Get.find<NotificationController>()
+            .goToOrderDetailScreen(int.parse(message.data['model_id'].toString()));
+      }
+
+      ///member request Navigation -------->
+      if (message.data['body'].toString().contains("member request")) {
+        if (message.data['entity_name'] ==
+            PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
+          Get.find<NotificationController>().myNotificationModel = GlobalNotificationModel();
+          Get.find<NotificationController>().myNotificationModel?.modelId =
+              int.parse(message.data['model_id'].toString());
+
+          Get.find<NotificationController>().update();
+          Get.find<NotificationController>()
+              .goToMemberRequestScreen(true, int.parse(message.data['entity_id'].toString()));
+        } else {
+          Get.find<NotificationController>().myNotificationModel = GlobalNotificationModel();
+          Get.find<NotificationController>().myNotificationModel?.modelId =
+              int.parse(message.data['model_id'].toString());
+          Get.find<NotificationController>().update();
+          Get.find<NotificationController>()
+              .goToMemberRequestScreen(false, int.parse(message.data['entity_id'].toString()));
+        }
+      }
+
+      ///Event Invitation routing
+      if (message.data['entity_name'] == "Event" &&
+          message.data['body'].toString().contains(" sent an invitation")) {
+        Get.find<NotificationController>()
+            .goToEventDetailScreen(int.parse(message.data['entity_id'].toString()));
+      }
+
+      ///Meeting invite Routing ---->
+      if (message.data['entity_name'] == "Meeting") {
+        Get.find<NotificationController>()
+            .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
       }
     }
   } catch (e) {

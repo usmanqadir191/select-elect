@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_cached_pdfview/flutter_cached_pdfview.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -389,7 +391,7 @@ class ViewPartyDetailTab extends StatelessWidget {
                               );
                             },
                           ),
-                        )
+                        ),
                       ],
                     ),
 
@@ -439,6 +441,9 @@ class ViewPartyDetailTab extends StatelessWidget {
                 ],
               ),
             ),
+          WidgetSpacer(
+            height: 32.h,
+          )
         ],
       );
     });

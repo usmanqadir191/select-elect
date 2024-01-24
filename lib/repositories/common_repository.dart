@@ -578,6 +578,26 @@ class CommonRepository extends ApiHelper {
     }
   }
 
+  ///Update Member status
+  Future<GeneralResponseModel?> updateMemberStatusRepo(
+      String userId, String pageId, String status) async {
+    try {
+      dynamic resultData = await super.post(
+          "update member status",
+          Uri.parse("${super.getApiUrls()[memberStatusUpdate]!}"),
+          super.getAuthHeader(), <String, dynamic>{
+        "user_id": userId,
+        "page_id": pageId,
+        "status": status,
+      });
+      log("status-->${resultData.toString()}");
+      return GeneralResponseModel.fromJson(resultData);
+    } catch (e) {
+      log("update member status repo exception => ${e.toString()}");
+      return null;
+    }
+  }
+
   Future<GeneralResponseModel?> getMemberVolunteer(String id) async {
     try {
       dynamic resultData = await super.get(

@@ -704,17 +704,20 @@ class EventController extends GetxController {
   ///Get event details
   ///
   ///Controller function to get event detail
-  getEventDetails(int eventId, int index, {bool getRelatedData = false}) async {
+  getEventDetails(int eventId, int? index, {bool getRelatedData = false}) async {
     try {
       GeneralResponseModel? generalResponseModel =
           await EventRepository().getEventDetailRepo(eventId.toString());
       if (generalResponseModel?.status?.success == true) {
-        eventsDetails.last.eventDetails = GlobalEventModel.fromJson(generalResponseModel!.data);
-        if (getRelatedData == true) {
-          log("true-> getRelatedDAT");
-          addListenerToEventsTimeline(
-              eventsDetails.last.eventDetails!.page!.user!.id!, eventsDetails.length - 1);
-          getEventTimeline(eventsDetails.last.eventDetails!.page!.user!.id!);
+        if (index == null) {
+          return generalResponseModel;
+        } else {
+          eventsDetails.last.eventDetails = GlobalEventModel.fromJson(generalResponseModel!.data);
+          if (getRelatedData == true) {
+            addListenerToEventsTimeline(
+                eventsDetails.last.eventDetails!.page!.user!.id!, eventsDetails.length - 1);
+            getEventTimeline(eventsDetails.last.eventDetails!.page!.user!.id!);
+          }
         }
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

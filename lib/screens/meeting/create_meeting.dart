@@ -43,7 +43,7 @@ class CreateMeeting extends StatelessWidget {
                     onTap: () async {
                       if (meetingController.createMeetingFormKey.currentState!.validate()) {
                         meetingController.createMeetingFormKey.currentState!.save();
-                        Get.put(MemberController());
+                        Get.put(MemberController(isPrivate: true.obs));
                         Get.find<MemberController>().getMemberVolunteerListApi(
                             pageId: Get.find<PartyController>().partyDetail?.page?.id?.toString());
                         Get.toNamed(routeAddInvitees);

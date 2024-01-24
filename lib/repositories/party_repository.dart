@@ -20,7 +20,7 @@ class PartyRepository extends ApiHelper {
     Map<String, dynamic> body = <String, dynamic>{
       "name": addPartyModel.partyDetails.partyName,
       "level_id": addPartyModel.partyDetails.partyLevel?.id.toString(),
-      "party_affiliation_id": addPartyModel.partyDetails.affiliation!.id.toString(),
+      "party_affiliation_id": addPartyModel.partyDetails.affiliation?.id.toString(),
       "ideology": addPartyModel.partyDetails.ideology?.id.toString(),
       "mission_statement": addPartyModel.partyDetails.missionStatement,
       "email": addPartyModel.partyContactInfo?.emails ?? [],

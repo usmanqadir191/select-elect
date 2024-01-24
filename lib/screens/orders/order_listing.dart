@@ -80,7 +80,6 @@ class OrderListing extends StatelessWidget {
                               itemCount: orderController.globalOrderList?.length,
                               physics: const ScrollPhysics(),
                               itemBuilder: (context, index) {
-                                log("-->${orderController.globalOrderList?[index].createdBy}");
                                 return GestureDetector(
                                   onTap: () {
                                     Get.toNamed(routeOrderDetails, arguments: fromBusinessDrawer);
@@ -113,7 +112,8 @@ class OrderListing extends StatelessWidget {
                                                     " ",
                                                     "am",
                                                   ])}",
-                                              style: AppTextStyle.captionRegular,
+                                              style: AppTextStyle.captionRegular
+                                                  .copyWith(color: AppColors.generalSecondary),
                                             ),
                                             if (orderController
                                                     .globalOrderList![index].orderItems?.length ==
@@ -151,7 +151,7 @@ class OrderListing extends StatelessWidget {
                                                               color: AppColors.white, width: 2)),
                                                       child: Center(
                                                         child: Text(
-                                                          "+${orderController.globalOrderList![index].orderItems!.length}",
+                                                          "+$val",
                                                           style: AppTextStyle.captionBold.copyWith(
                                                               color: AppColors.secondary500),
                                                         ),
@@ -186,7 +186,8 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   "${AppTexts.order} #",
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle.captionRegular
+                                                      .copyWith(color: AppColors.generalSecondary),
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].inquiry?.orderId}",
@@ -199,7 +200,8 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   AppTexts.items,
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle.captionRegular
+                                                      .copyWith(color: AppColors.generalSecondary),
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].totalItems}",
@@ -212,7 +214,8 @@ class OrderListing extends StatelessWidget {
                                               children: [
                                                 Text(
                                                   AppTexts.price,
-                                                  style: AppTextStyle.captionRegular,
+                                                  style: AppTextStyle.captionRegular
+                                                      .copyWith(color: AppColors.generalSecondary),
                                                 ),
                                                 Text(
                                                   "${orderController.globalOrderList?[index].totalAmount}",
@@ -231,7 +234,8 @@ class OrderListing extends StatelessWidget {
                                                 null)
                                           Text(
                                             AppTexts.note,
-                                            style: AppTextStyle.captionRegular,
+                                            style: AppTextStyle.captionRegular
+                                                .copyWith(color: AppColors.generalSecondary),
                                           ),
                                         if (orderController.globalOrderList?[index].inquiry !=
                                                 null &&
