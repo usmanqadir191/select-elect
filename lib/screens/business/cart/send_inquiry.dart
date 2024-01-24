@@ -12,6 +12,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/components/text_field/phone_field_widgets.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class SendInquiry extends StatelessWidget {
   SendInquiry({super.key});
@@ -31,24 +32,18 @@ class SendInquiry extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.name,
                   hintText: "John doe",
+                  isRequired: true,
                   autoFocused: false,
                   // readOnly: true,
                   enabled:
-                      Get.find<UserController>().userModel.value.firstName ==
-                              null
-                          ? true
-                          : false,
+                      Get.find<UserController>().userModel.value.firstName == null ? true : false,
                   readOnly:
-                      Get.find<UserController>().userModel.value.firstName ==
-                              null
-                          ? false
-                          : true,
+                      Get.find<UserController>().userModel.value.firstName == null ? false : true,
                   initialText:
                       "${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName} ",
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   onSaved: (value) {},
                   validator: (value) {
                     return null;
@@ -57,10 +52,7 @@ class SendInquiry extends StatelessWidget {
                   onChanged: (value) {},
 
                   filled:
-                      Get.find<UserController>().userModel.value.firstName ==
-                              null
-                          ? false
-                          : true,
+                      Get.find<UserController>().userModel.value.firstName == null ? false : true,
                   fillColor: AppColors.generalDisabled,
                 ),
                 WidgetSpacer(
@@ -69,78 +61,85 @@ class SendInquiry extends StatelessWidget {
                 CommonTextFieldNewWithLabel(
                   outerLabelText: AppTexts.email,
                   hintText: "",
+                  isRequired: true,
                   autoFocused: false,
-                  enabled:
-                      Get.find<UserController>().userModel.value.email == null
-                          ? true
-                          : false,
-                  readOnly:
-                      Get.find<UserController>().userModel.value.email == null
-                          ? false
-                          : true,
+                  enabled: Get.find<UserController>().userModel.value.email == null ? true : false,
+                  readOnly: Get.find<UserController>().userModel.value.email == null ? false : true,
                   initialText: Get.find<UserController>().userModel.value.email,
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                  onSaved: (value) {},
+                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  onSaved: (value) {
+                    if (Get.find<UserController>().userModel.value.email != null) {
+                      cartController.localCreateOrder.value.email =
+                          Get.find<UserController>().userModel.value.email;
+                      cartController.update();
+                    } else {
+                      cartController.localCreateOrder.value.email = value ?? "";
+                      cartController.update();
+                    }
+                  },
                   validator: (value) {
                     return emailValidator(value, null);
                   },
                   onChanged: (value) {
-                    // authenticationController.updateUserLocaleModel(
-                    //     value, UserDataEnums.email);
+                    if (Get.find<UserController>().userModel.value.email != null) {
+                      cartController.localCreateOrder.value.email =
+                          Get.find<UserController>().userModel.value.email;
+                    } else {
+                      cartController.localCreateOrder.value.email = value ?? "";
+                    }
+                    cartController.update();
                   },
-                  filled:
-                      Get.find<UserController>().userModel.value.email == null
-                          ? false
-                          : true,
+                  filled: Get.find<UserController>().userModel.value.email == null ? false : true,
                   fillColor: AppColors.generalDisabled,
                 ),
                 WidgetSpacer(
                   height: 16.h,
                 ),
                 PhoneFieldWidgets.phoneFieldLabel(
-                    labelText: AppTexts.phoneNumber, isRequired: false),
+                    labelText: AppTexts.phoneNumber, isRequired: true),
                 WidgetSpacer(
                   height: 6.h,
                 ),
                 IntlPhoneField(
                   disableLengthCheck: true,
                   decoration: PhoneFieldWidgets.phoneFieldInputDecoration(
-                    filled: Get.find<UserController>()
-                                .userModel
-                                .value
-                                .phoneNumber ==
-                            null
+                    filled: Get.find<UserController>().userModel.value.phoneNumber == null
                         ? false
                         : true,
                     fillColor: AppColors.generalDisabled,
                   ),
                   readOnly:
-                      Get.find<UserController>().userModel.value.phoneNumber ==
-                              null
-                          ? false
-                          : true,
+                      Get.find<UserController>().userModel.value.phoneNumber == null ? false : true,
                   enabled:
-                      Get.find<UserController>().userModel.value.phoneNumber ==
-                              null
-                          ? true
-                          : false,
-                  initialValue:
-                      Get.find<UserController>().userModel.value.phoneNumber,
+                      Get.find<UserController>().userModel.value.phoneNumber == null ? true : false,
+                  initialValue: Get.find<UserController>().userModel.value.phoneNumber,
                   autofocus: false,
                   textInputAction: TextInputAction.done,
-                  pickerDialogStyle:
-                      PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
+                  pickerDialogStyle: PhoneFieldWidgets.phoneFieldPickerDialogStyle(),
                   inputFormatters: phoneInputFormatters(),
-                  dropdownDecoration:
-                      PhoneFieldWidgets.phoneFieldBoxDecoration(),
+                  dropdownDecoration: PhoneFieldWidgets.phoneFieldBoxDecoration(),
                   validator: (value) {
-                    return phoneValidator(value?.completeNumber, null);
+                    return phoneValidator(value?.number, null);
                   },
-                  onChanged: (value) {},
-                  onSaved: (value) {},
+                  onChanged: (value) {
+                    if (Get.find<UserController>().userModel.value.phoneNumber != null) {
+                      cartController.localCreateOrder.value.phoneNumber =
+                          Get.find<UserController>().userModel.value.phoneNumber;
+                    } else {
+                      cartController.localCreateOrder.value.phoneNumber =
+                          value.completeNumber ?? "";
+                    }
+                  },
+                  onSaved: (value) {
+                    if (Get.find<UserController>().userModel.value.phoneNumber != null) {
+                      cartController.localCreateOrder.value.phoneNumber =
+                          Get.find<UserController>().userModel.value.phoneNumber;
+                    } else {
+                      cartController.localCreateOrder.value.phoneNumber = value?.number ?? "";
+                    }
+                  },
                 ),
                 WidgetSpacer(
                   height: 16.h,
@@ -151,8 +150,7 @@ class SendInquiry extends StatelessWidget {
                   autoFocused: false,
                   textInputAction: TextInputAction.next,
                   capitalization: TextCapitalization.none,
-                  contentPadding:
-                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                  contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                   onSaved: (value) {
                     cartController.localCreateOrder.value.note = value;
                   },
@@ -173,9 +171,14 @@ class SendInquiry extends StatelessWidget {
                   title: AppTexts.submit,
                   isActive: true,
                   onTap: () {
+                    closeKeyBoard(context);
                     if (formkey.currentState!.validate()) {
                       formkey.currentState!.save();
-                      cartController.createNewOrderApi();
+                      if (cartController.localCreateOrder.value.phoneNumber!.isNotEmpty) {
+                        cartController.createNewOrderApi();
+                      } else {
+                        Util.showErrorSnackBar(AppTexts.phoneNumberIsRequired);
+                      }
                     }
 
                     ///TODO of Continue

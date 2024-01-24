@@ -8,6 +8,7 @@ import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/product_components/common_detail_item.dart';
 import 'package:select_elect/screens/components/product_components/common_order_detail_tile.dart';
+import 'package:select_elect/screens/components/shimmer/order_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -25,7 +26,7 @@ class OrderDetails extends StatelessWidget {
         body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: orderController.orderDetail == null
-              ? const Center(child: CircularProgressIndicator.adaptive())
+              ? const OrderDetailShimmers()
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

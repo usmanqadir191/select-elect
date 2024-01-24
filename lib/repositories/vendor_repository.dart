@@ -269,6 +269,8 @@ class VendorRepository extends ApiHelper {
       "total_amount": int.parse(localOrder.amount ?? "0"),
       "total_items": int.parse(localOrder.totalItems?.toString() ?? "0"),
       "order_items": localOrder.orderItem,
+      "phone_number": localOrder.phoneNumber,
+      "email": localOrder.email
     });
     return GeneralResponseModel.fromJson(resultData);
   }

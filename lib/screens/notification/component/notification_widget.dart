@@ -66,10 +66,11 @@ class NotificationWidget extends StatelessWidget {
                         },
                       ),
                     ),
-                    TextSpan(
-                        text: " ${description ?? ""}",
-                        style: AppTextStyle.bodyNormalRegular
-                            .copyWith(fontSize: 14.sp))
+                    // TextSpan(
+                    //     text: " ${description ?? ""}",
+                    //     style: AppTextStyle.bodyNormalRegular
+                    //         .copyWith(fontSize: 14.sp)
+                    // )
                   ]),
                 ),
                 WidgetSpacer(
@@ -77,8 +78,7 @@ class NotificationWidget extends StatelessWidget {
                 ),
                 Text(
                   date ?? "",
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(color: AppColors.generalSecondary),
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 )
               ],
             ),
