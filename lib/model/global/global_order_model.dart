@@ -8,10 +8,13 @@ class GlobalOrderModel {
   int? totalTax;
   int? totalItems;
   UserGlobal? user;
+  UserGlobal? customer;
   Inquiry? inquiry;
   List<OrderItems>? orderItems;
-  String? createdBy;
-  String? updatedBy;
+  int? createdBy;
+  int? updatedBy;
+  String? createdAt;
+  String? updatedAt;
 
   GlobalOrderModel(
       {this.id,
@@ -32,9 +35,9 @@ class GlobalOrderModel {
     totalTax = json['total_tax'];
     totalItems = json['total_items'];
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
+    customer = json['customer'] != null ? UserGlobal.fromJson(json['customer']) : null;
 
-    inquiry =
-        json['inquiry'] != null ? Inquiry.fromJson(json['inquiry']) : null;
+    inquiry = json['inquiry'] != null ? Inquiry.fromJson(json['inquiry']) : null;
     if (json['orderItems'] != null) {
       orderItems = <OrderItems>[];
       json['orderItems'].forEach((v) {
@@ -43,6 +46,8 @@ class GlobalOrderModel {
     }
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
   }
 
   Map<String, dynamic> toJson() {
@@ -69,15 +74,26 @@ class Inquiry {
   int? id;
   int? orderId;
   String? note;
+  String? email;
+  String? phoneNumber;
   int? createdBy;
   int? updatedBy;
 
-  Inquiry({this.id, this.orderId, this.note, this.createdBy, this.updatedBy});
+  Inquiry(
+      {this.id,
+      this.orderId,
+      this.note,
+      this.email,
+      this.phoneNumber,
+      this.createdBy,
+      this.updatedBy});
 
   Inquiry.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     orderId = json['order_id'];
     note = json['note'];
+    email = json['email'];
+    phoneNumber = json['phone_number'];
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
   }
@@ -87,6 +103,8 @@ class Inquiry {
     data['id'] = id;
     data['order_id'] = orderId;
     data['note'] = note;
+    data['email'] = email;
+    data['phone_number'] = phoneNumber;
     data['created_by'] = createdBy;
     data['updated_by'] = updatedBy;
     return data;
@@ -127,9 +145,7 @@ class OrderItems {
     id = json['id'];
     orderId = json['order_id'];
     productId = json['product_id'];
-    product = json['product'] != null
-        ? GlobalProductModel.fromJson(json['product'])
-        : null;
+    product = json['product'] != null ? GlobalProductModel.fromJson(json['product']) : null;
     quantity = json['quantity'];
     price = json['price'];
     totalAmount = json['total_amount'];

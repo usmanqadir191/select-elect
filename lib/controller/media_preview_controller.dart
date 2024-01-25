@@ -16,6 +16,8 @@ import 'package:select_elect/repositories/home_repository.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:video_player/video_player.dart';
 
+import 'comments_controller.dart';
+
 class MediaPreviewController extends GetxController
     with GetSingleTickerProviderStateMixin
     implements GetxService {
@@ -90,6 +92,31 @@ class MediaPreviewController extends GetxController
         }
       });
     });
+    update();
+  }
+
+  /// go to single post screen from notification only
+  updateGlobalTimelineModelForNotification(int id, TimelineTypeEnums timelineTypeEnums) async {
+    await getPostDetailsRequest(id);
+    postDetailsListing.last.timelineTypeEnums = timelineTypeEnums;
+
+    if (globalTimelineModel != null) {
+      Get.find<CommentsController>().goToCommentsScreen(globalTimelineModel!, fromSinglePost: true);
+      Get.find<CommentsController>().getCommentsListingRequest(id);
+      Get.toNamed(routeSinglePostScreen,
+              arguments: Get.find<CommentsController>().commentsHistoryListing.length - 1)
+          ?.then((value) {
+        Future.delayed(const Duration(seconds: 1), () {
+          if (postDetailsListing.isNotEmpty) {
+            postDetailsListing.removeLast();
+            update();
+          } else {
+            Get.delete<MediaPreviewController>();
+          }
+        });
+      });
+    }
+
     update();
   }
 

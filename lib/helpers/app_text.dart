@@ -531,11 +531,11 @@ class AppTexts {
   static const approve = "Approve";
   static const volunteerType = "Volunteer Type";
   static const goToDiscoverToFollowParties =
-      "You are not following to any parties yet, Please go to discover section and follow the politicians you like";
+      "You are not following to any parties yet, Please go to discover section and follow the parties you like";
   static const goToDiscoverToFollowOrganization =
-      "You are not following to any organization yet, Please go to discover section and follow the politicians you like";
+      "You are not following to any organization yet, Please go to discover section and follow the organization you like";
   static const goToDiscoverToFollowVendor =
-      "You are not following to any business yet, Please go to discover section and follow the politicians you like";
+      "You are not following to any business yet, Please go to discover section and follow the business you like";
   static const noSuggestedOrganizationsFound = "No suggested organizations found";
   static const noSuggestedPartiesFound = "No suggested parties found";
   static const noSuggestedVendorsFound = "No suggested businesses found";

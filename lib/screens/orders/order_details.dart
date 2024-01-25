@@ -40,7 +40,7 @@ class OrderDetails extends StatelessWidget {
                     CommonOrderDetailTile(
                         heading: AppTexts.placedOn,
                         text:
-                            "${functionToFormatTheDate(orderController.orderDetail!.createdBy ?? "", [
+                            "${functionToFormatTheDate(orderController.orderDetail!.createdAt.toString() ?? "", [
                               "M",
                               " ",
                               "dd",
@@ -84,31 +84,33 @@ class OrderDetails extends StatelessWidget {
                       CommonOrderDetailTile(
                           heading: AppTexts.name,
                           text:
-                              "${orderController.orderDetail?.user?.firstName ?? ""} ${orderController.orderDetail?.user?.lastName ?? ""}"),
+                              "${orderController.orderDetail?.customer?.firstName ?? ""} ${orderController.orderDetail?.user?.lastName ?? ""}"),
                     if (fromBusinessDrawer)
-                      orderController.orderDetail?.user?.email != null &&
-                              orderController.orderDetail!.user!.email!.isNotEmpty
+                      orderController.orderDetail?.customer?.email != null &&
+                              orderController.orderDetail!.customer!.email!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.email,
-                              text: "${orderController.orderDetail?.user?.email}",
+                              text: "${orderController.orderDetail?.customer?.email}",
                               showArrow: true,
+                              showDivider:
+                                  orderController.orderDetail?.customer?.phoneNumber != null,
                               onTap: () async {
                                 await sendEmail(
-                                    "${orderController.orderDetail?.user?.email}", "", "");
+                                    "${orderController.orderDetail?.customer?.email}", "", "");
                               },
                             )
                           : const SizedBox(),
                     if (fromBusinessDrawer)
-                      orderController.orderDetail?.user?.phoneNumber != null &&
-                              orderController.orderDetail!.user!.phoneNumber!.isNotEmpty
+                      orderController.orderDetail?.customer?.phoneNumber != null &&
+                              orderController.orderDetail!.customer!.phoneNumber!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.phoneNo,
-                              text: "${orderController.orderDetail?.user?.phoneNumber}",
+                              text: "${orderController.orderDetail?.customer?.phoneNumber}",
                               showArrow: true,
                               showDivider: false,
                               onTap: () async {
                                 await launchCaller(
-                                    "${orderController.orderDetail?.user?.phoneNumber}");
+                                    "${orderController.orderDetail?.customer?.phoneNumber}");
                               },
                             )
                           : const SizedBox(),
