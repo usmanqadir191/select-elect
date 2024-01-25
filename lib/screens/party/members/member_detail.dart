@@ -73,6 +73,7 @@ class MemberDetail extends StatelessWidget {
                     MainButton(
                       title: AppTexts.removeMember,
                       isActive: true,
+                      width: Get.width,
                       isOutlined: true,
                       textColor: AppColors.generalPrimary,
                       onTap: () async {

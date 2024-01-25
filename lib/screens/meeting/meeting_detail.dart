@@ -11,6 +11,7 @@ import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dar
 import 'package:select_elect/screens/meeting/detail_tabs/detail_screen_tab.dart';
 import 'package:select_elect/screens/meeting/detail_tabs/meeting_invitees.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class MeetingDetailScreen extends StatelessWidget {
   const MeetingDetailScreen({super.key});
@@ -43,8 +44,12 @@ class MeetingDetailScreen extends StatelessWidget {
                               .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
                         } else if (value == 1 &&
                             meetingController.meetingDetails?.meetingId != null) {
-                          meetingController
-                              .deleteMeetingRequest(meetingController.meetingDetails!.id!);
+                          Util.deletePoliticianPage(
+                              AppTexts.deleteMeeting, AppTexts.areYouSureYouWantToDelete, () {
+                            Get.back();
+                            meetingController
+                                .deleteMeetingRequest(meetingController.meetingDetails!.id!);
+                          });
                         }
                       },
                     )
