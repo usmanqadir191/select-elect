@@ -175,44 +175,32 @@ Future<void> handleNotificationClick(
 ) async {
   try {
     ///like pages--------->
-    if (message.data['model_name'] == "Like" &&
-        message.data['entity_name'] == PageTypeEnums.Politician.name) {
+    if (message.data['model_name'] == "Like" && message.data['title'] == "Page Liked") {
       Get.find<NotificationController>()
-          .routeToPoliticianProfile(int.parse(message.data['entity_id'].toString()));
-    } else if (message.data['model_name'] == "Like" &&
-        message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
-      Get.find<NotificationController>()
-          .routeToPartyProfile(int.parse(message.data['entity_id'].toString()));
-    } else if (message.data['model_name'] == "Like" &&
-        message.data['entity_name'] == PageTypeEnums.Organization.name) {
-      Get.find<NotificationController>()
-          .routeToOrganizationProfile(int.parse(message.data['entity_id'].toString()));
-    } else if (message.data['model_name'] == "Like" &&
-        message.data['entity_name'] == PageTypeEnums.Business.name) {
-      Get.find<NotificationController>()
-          .routeToBusinessProfile(int.parse(message.data['entity_id'].toString()));
-    } else {}
+          .routeToOtherUserProfile(int.parse(message.data['entity_id'].toString()));
+    }
 
     ///follow  navigation ----->
     if (message.data['body'].toString().contains("followed") &&
         message.data['entity_name'] == PageTypeEnums.Politician.name) {
       Get.find<NotificationController>()
-          .routeToPoliticianProfile(int.parse(message.data['model_id'].toString()));
+          .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed") &&
         message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
       Get.find<NotificationController>()
-          .routeToPartyProfile(int.parse(message.data['model_id'].toString()));
+          .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed") &&
         message.data['entity_name'] == PageTypeEnums.Organization.name) {
       Get.find<NotificationController>()
-          .routeToOrganizationProfile(int.parse(message.data['model_id'].toString()));
+          .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed") &&
         message.data['entity_name'] == PageTypeEnums.Business.name) {
       Get.find<NotificationController>()
-          .routeToBusinessProfile(int.parse(message.data['model_id'].toString()));
+          .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed you") &&
         message.data['entity_name'] == "User") {
-      Get.find<NotificationController>().routeToUserProfile();
+      Get.find<NotificationController>()
+          .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else {}
 
     ///comment Navigation--------->
@@ -226,6 +214,12 @@ Future<void> handleNotificationClick(
       log("Go to Politician Comment screen");
       Get.find<NotificationController>()
           .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+    }
+
+    ///Comment like Navigation ----->
+    if (message.data['title'].toString().contains("Comment Like")) {
+      Get.find<NotificationController>()
+          .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
     }
 
     ///Volunteer Navigation --------->
@@ -291,44 +285,32 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
   try {
     if (message != null) {
       ///like pages--------->
-      if (message.data['model_name'] == "Like" &&
-          message.data['entity_name'] == PageTypeEnums.Politician.name) {
+      if (message.data['model_name'] == "Like" && message.data['title'] == "Page Liked") {
         Get.find<NotificationController>()
-            .routeToPoliticianProfile(int.parse(message.data['entity_id'].toString()));
-      } else if (message.data['model_name'] == "Like" &&
-          message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
-        Get.find<NotificationController>()
-            .routeToPartyProfile(int.parse(message.data['entity_id'].toString()));
-      } else if (message.data['model_name'] == "Like" &&
-          message.data['entity_name'] == PageTypeEnums.Organization.name) {
-        Get.find<NotificationController>()
-            .routeToOrganizationProfile(int.parse(message.data['entity_id'].toString()));
-      } else if (message.data['model_name'] == "Like" &&
-          message.data['entity_name'] == PageTypeEnums.Business.name) {
-        Get.find<NotificationController>()
-            .routeToBusinessProfile(int.parse(message.data['entity_id'].toString()));
-      } else {}
+            .routeToOtherUserProfile(int.parse(message.data['entity_id'].toString()));
+      }
 
       ///follow  navigation ----->
       if (message.data['body'].toString().contains("followed") &&
           message.data['entity_name'] == PageTypeEnums.Politician.name) {
         Get.find<NotificationController>()
-            .routeToPoliticianProfile(int.parse(message.data['model_id'].toString()));
+            .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed") &&
           message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
         Get.find<NotificationController>()
-            .routeToPartyProfile(int.parse(message.data['model_id'].toString()));
+            .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed") &&
           message.data['entity_name'] == PageTypeEnums.Organization.name) {
         Get.find<NotificationController>()
-            .routeToOrganizationProfile(int.parse(message.data['model_id'].toString()));
+            .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed") &&
           message.data['entity_name'] == PageTypeEnums.Business.name) {
         Get.find<NotificationController>()
-            .routeToBusinessProfile(int.parse(message.data['model_id'].toString()));
+            .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed you") &&
           message.data['entity_name'] == "User") {
-        Get.find<NotificationController>().routeToUserProfile();
+        Get.find<NotificationController>()
+            .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else {}
 
       ///comment Navigation--------->
@@ -339,9 +321,14 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
             .goToCommentScreen(int.parse(message.data['model_id'].toString()));
       } else if (message.data['model_name'] == "Comment" &&
           message.data['body'].toString().contains("commented on")) {
-        log("Go to Politician Comment screen");
         Get.find<NotificationController>()
             .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+      }
+
+      ///Comment like Navigation ----->
+      if (message.data['title'].toString().contains("Comment Like")) {
+        Get.find<NotificationController>()
+            .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
       }
 
       ///Volunteer Navigation --------->

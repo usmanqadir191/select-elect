@@ -49,11 +49,11 @@ class NewsFeedWidget extends StatelessWidget {
   final TimelineTypeEnums timelineTypeEnum;
   final int index;
   final Function(PollOption)? onVote;
-  final bool? showPostUserData, showPostStates;
+  final bool? showPostUserData, showPostStates, fromPostDetailScreen;
   final Color? postBgColor;
   final bool? showCreatedBy;
   final Function()? parentPostOnTap;
-  final bool? isShare ;
+  final bool? isShare;
 
   const NewsFeedWidget({
     super.key,
@@ -67,6 +67,7 @@ class NewsFeedWidget extends StatelessWidget {
     this.captionReadMoreOnTap,
     this.pageTypeEnums,
     this.likeOnTap,
+    this.fromPostDetailScreen = false,
     this.isLiked = false,
     required this.index,
     required this.timelineTypeEnum,
@@ -88,7 +89,9 @@ class NewsFeedWidget extends StatelessWidget {
         decoration: BoxDecoration(
             color: postBgColor ?? AppColors.background,
             borderRadius: BorderRadius.circular(8.r),
-            border: showPostStates == false && isShare == false? Border.all(color: AppColors.generalTertiary) : null),
+            border: showPostStates == false && isShare == false
+                ? Border.all(color: AppColors.generalTertiary)
+                : null),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h),
           child: Column(
@@ -231,20 +234,21 @@ class NewsFeedWidget extends StatelessWidget {
                             ],
                           ),
                           if (showPostStates == true)
-                            CommonIconButton(
-                              onTap: () {
-                                Util.feedPostActionButtonSheet(
-                                  context,
-                                  globalTimelineModel!,
-                                  timelineTypeEnum,
-                                  fromProfile: fromProfile,
-                                  isPoll: globalTimelineModel?.pollModel != null ? true : false,
-                                );
-                              },
-                              svg: AppAssets.menu,
-                              showBorder: false,
-                              splashRadius: 0.1,
-                            )
+                            if (fromPostDetailScreen == false)
+                              CommonIconButton(
+                                onTap: () {
+                                  Util.feedPostActionButtonSheet(
+                                    context,
+                                    globalTimelineModel!,
+                                    timelineTypeEnum,
+                                    fromProfile: fromProfile,
+                                    isPoll: globalTimelineModel?.pollModel != null ? true : false,
+                                  );
+                                },
+                                svg: AppAssets.menu,
+                                showBorder: false,
+                                splashRadius: 0.1,
+                              )
                         ],
                       ),
                     ),

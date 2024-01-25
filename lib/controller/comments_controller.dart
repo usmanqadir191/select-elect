@@ -48,7 +48,7 @@ class CommentsController extends GetxController {
     }
   }
 
-  goToCommentsScreen(GlobalTimelineModel globalTimelineModel) {
+  goToCommentsScreen(GlobalTimelineModel globalTimelineModel, {bool? fromSinglePost = false}) {
     CommentsHistoryModel commentsHistoryModel = CommentsHistoryModel(
         globalTimelineModel: globalTimelineModel,
         commentLocaleModel: CommentModel(
@@ -63,18 +63,22 @@ class CommentsController extends GetxController {
         commentsScrollerController: ScrollController());
     commentsHistoryListing.add(commentsHistoryModel);
     addListenerToCommentsScrolling(globalTimelineModel.id!);
-    getCommentsListingRequest(globalTimelineModel.id!);
-    Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
-      Future.delayed(const Duration(seconds: 1), () {
-        commentsHistoryListing.last.commentsScrollerController.dispose();
-        commentsHistoryListing.last.commentTextController.clear();
-        commentsHistoryListing.last.commentTextController.dispose();
-        commentsHistoryListing.removeLast();
-        if (commentsHistoryListing.isEmpty) {
-          Get.delete<CommentsController>();
-        }
+    // getCommentsListingRequest(globalTimelineModel.id!);
+    if (fromSinglePost == false) {
+      getCommentsListingRequest(globalTimelineModel.id!);
+      Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
+        Future.delayed(const Duration(seconds: 1), () {
+          commentsHistoryListing.last.commentsScrollerController.dispose();
+          commentsHistoryListing.last.commentTextController.clear();
+          commentsHistoryListing.last.commentTextController.dispose();
+          commentsHistoryListing.removeLast();
+          if (commentsHistoryListing.isEmpty) {
+            Get.delete<CommentsController>();
+          }
+        });
       });
-    });
+    } else {}
+
     update();
   }
 
@@ -90,6 +94,39 @@ class CommentsController extends GetxController {
           getCommentsListingRequest(postId, updatePage: true);
         }
       }
+    });
+  }
+
+  ///add comment to listing locally
+  ///
+  addNewCommentToListing(int profileId, int postId, GeneralResponseModel response) {
+    commentsHistoryListing[profileId].commentTextController.clear();
+    commentsHistoryListing.every((element) {
+      if (element.globalTimelineModel?.id == postId) {
+        element.commentsListing ??= [];
+        element.commentsListing?.add(GlobalCommentModel.fromJson(response.data));
+        update();
+      }
+      return true;
+    });
+  }
+
+  ///add new reply to replies listing locally
+  ///
+  addNewReplyToListing(int profileId, int postId, GeneralResponseModel response) {
+    commentsHistoryListing[profileId].commentTextController.clear();
+    commentsHistoryListing.every((element) {
+      if (element.globalTimelineModel?.id == postId) {
+        element.commentsListing?.every((element) {
+          if (element.id == GlobalCommentModel.fromJson(response.data).parentId) {
+            element.replies ??= [];
+            element.replies?.add(GlobalCommentModel.fromJson(response.data));
+            update();
+          }
+          return true;
+        });
+      }
+      return true;
     });
   }
 
@@ -194,19 +231,13 @@ class CommentsController extends GetxController {
 
   ///add reply to a comment
   ///
-  addAReplyToAComment(CommentModel commentModel) async {
+  addAReplyToAComment(int profileId, CommentModel commentModel) async {
     isLoading = true;
     update();
     GeneralResponseModel? generalResponse =
         await Get.find<CommonApiController>().addCommentRequest(commentModel);
     if (generalResponse?.status?.success == true) {
-      int? index = commentsHistoryListing.last.commentsListing
-          ?.indexWhere((element) => element.id == commentModel.parentId);
-      if (index != null && index != -1) {
-        commentsHistoryListing.last.commentsListing?[index].replies ??= [];
-        commentsHistoryListing.last.commentsListing?[index].replies!
-            .add(GlobalCommentModel.fromJson(generalResponse!.data));
-      }
+      addNewReplyToListing(profileId, commentModel.postId!, generalResponse!);
       commentEffectOnTimelines(commentModel.postId!);
       isLoading = false;
       resetLocalCommentModel();
@@ -592,6 +623,21 @@ class CommentsController extends GetxController {
         } else {
           mediaPreviewController.postDetailsListing[index].commentsCount =
               (mediaPreviewController.postDetailsListing[index].commentsCount ?? 0) + 1;
+        }
+      }
+      mediaPreviewController.update();
+    }
+    if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      if (mediaPreviewController.globalTimelineModel?.id == postId) {
+        log("in second if");
+        if (isDeleted == true &&
+            (mediaPreviewController.globalTimelineModel?.commentsCount ?? 0) > 0) {
+          mediaPreviewController.globalTimelineModel?.commentsCount =
+              (mediaPreviewController.globalTimelineModel?.commentsCount ?? 0) - 1;
+        } else {
+          mediaPreviewController.globalTimelineModel?.commentsCount =
+              (mediaPreviewController.globalTimelineModel?.commentsCount ?? 0) + 1;
         }
       }
       mediaPreviewController.update();
