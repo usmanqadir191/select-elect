@@ -548,13 +548,29 @@ class StatesController extends GetxController {
       isLoadingMoreData.value = false;
       log("exception in get states listing => ${e.toString()}");
     }
-    statisticsData.last.followers ??= [];
-    statisticsData.last.endorsements ??= [];
-    statisticsData.last.endorsedListing ??= [];
-    statisticsData.last.followings ??= [];
-    statisticsData.last.likers ??= [];
-    statisticsData.last.likings ??= [];
-    statisticsData.last.volunteeredListing ??= [];
+    resetStatisticsListingToEmpty(action ?? StatesEnums.Followers.name);
+  }
+
+  ///reset to empties if we got no data
+  ///
+  resetStatisticsListingToEmpty(String action) {
+    if (action == StatesEnums.Followers.name) {
+      statisticsData.last.followers ??= [];
+    } else if (action == StatesEnums.Followings.name) {
+      statisticsData.last.followings ??= [];
+    } else if (action == StatesEnums.Likers.name) {
+      statisticsData.last.likers ??= [];
+    } else if (action == StatesEnums.Likings.name) {
+      statisticsData.last.likings ??= [];
+    } else if (action == StatesEnums.Endorsements.name) {
+      statisticsData.last.endorsements ??= [];
+    } else if (action == StatesEnums.Endorsed.name) {
+      statisticsData.last.endorsedListing ??= [];
+    } else if (action == StatesEnums.Volunteers.name) {
+      statisticsData.last.volunteersListing ??= [];
+    } else {
+      statisticsData.last.volunteeredListing ??= [];
+    }
     update();
   }
 
