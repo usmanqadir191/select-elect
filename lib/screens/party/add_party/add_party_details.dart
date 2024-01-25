@@ -46,7 +46,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     Text(
-                      AppTexts.partyDetails,
+                      AppTexts.details,
                       style: AppTextStyle.headingsH5,
                     ),
                   ],
@@ -55,7 +55,7 @@ class AddPartyDetailScreen extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonTextFieldNewWithLabel(
-                    outerLabelText: AppTexts.partyName,
+                    outerLabelText: AppTexts.name,
                     isRequired: true,
                     hintText: "Name",
                     initialText: partyController.localAddParty.value.partyDetails.partyName,
@@ -77,11 +77,11 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///party level dropdown
                 CommonDropdownFormField(
-                  label: AppTexts.partyLevel,
+                  label: AppTexts.level,
                   value: partyController.localAddParty.value.partyDetails.partyLevel,
                   isRequired: false,
                   hintText: Text(
-                    AppTexts.partyLevel,
+                    AppTexts.level,
                     style: AppTextStyle.bodyNormalRegular
                         .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
@@ -114,11 +114,11 @@ class AddPartyDetailScreen extends StatelessWidget {
 
                 ///party affiliation dropdown
                 CommonDropdownFormField(
-                    label: AppTexts.addPartyAffiliation,
+                    label: AppTexts.affiliation,
                     value: partyController.localAddParty.value.partyDetails.affiliation,
                     isRequired: false,
                     hintText: Text(
-                      AppTexts.partyAffiliation,
+                      AppTexts.affiliation,
                       style: AppTextStyle.bodyNormalRegular
                           .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),

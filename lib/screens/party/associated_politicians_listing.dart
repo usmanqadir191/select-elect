@@ -92,13 +92,17 @@ class AssociatedPoliticiansListing extends StatelessWidget {
                                         partyController.associatedPoliticians?[index].displayName ??
                                             ""),
                                     about: partyController.associatedPoliticians?[index].about,
-                                    followOnTap: () {
-                                      followUnFollowDataController.followUnFollowOnTap(
-                                          partyController.associatedPoliticians![index].user!,
-                                          FollowablePlaces.discoverSeeAll,
-                                          pageType: PageTypeEnums.Politician,
-                                          isGeneralSearch: false);
-                                    },
+                                    followOnTap: partyController
+                                                .associatedPoliticians![index].createdBy !=
+                                            Get.find<UserController>().userModel.value.id
+                                        ? () {
+                                            followUnFollowDataController.followUnFollowOnTap(
+                                                partyController.associatedPoliticians![index].user!,
+                                                FollowablePlaces.discoverSeeAll,
+                                                pageType: PageTypeEnums.Politician,
+                                                isGeneralSearch: false);
+                                          }
+                                        : null,
                                     onTap: () {
                                       Get.put(PoliticianController(
                                           isPrivateView: partyController

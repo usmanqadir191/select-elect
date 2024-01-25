@@ -1296,11 +1296,13 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///get timeline listing
   ///
   getPartyOrgTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
-    GeneralResponseModel? generalResponseModel = await CommonApiController()
-        .getTimelineRequestForAllTypeOfPages(id,
-            updatePage: updatePage,
-            pageNumber: updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
-            isPublic: isPrivate == true ? 0 : 1,);
+    GeneralResponseModel? generalResponseModel =
+        await CommonApiController().getTimelineRequestForAllTypeOfPages(
+      id,
+      updatePage: updatePage,
+      pageNumber: updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
+      isPublic: isPrivate == true ? 0 : 1,
+    );
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
         if (updatePage) {
@@ -1564,6 +1566,16 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
 
     if (partyDetailModel?.page?.about != null) {
       detailList.add([AppTexts.about, partyDetail!.page!.about!]);
+    }
+    if (partyDetailModel?.page?.partyAffiliationId != null &&
+        partyDetailModel?.page?.partyAffiliationId != 0) {
+      detailList.add([
+        AppTexts.affiliation,
+        Get.find<AppConfigController>()
+                .getAffiliationObjectFromId(partyDetailModel?.page?.partyAffiliationId)
+                ?.name ??
+            ""
+      ]);
     }
     if (partyDetailModel?.level != null) {
       detailList.add([

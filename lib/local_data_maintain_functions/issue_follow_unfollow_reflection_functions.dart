@@ -3,8 +3,8 @@ import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/user_follow_unfollow_functions.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class IssuesFollowUnfollowReflectionFunctions {
   static followUnfollowEffectOnIssues(

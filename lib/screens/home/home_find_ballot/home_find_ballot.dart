@@ -74,6 +74,19 @@ class HomeFindBallot extends StatelessWidget {
                   svg: AppAssets.search,
                   showBorder: false,
                 ),
+                CommonIconButton(
+                  onTap: () {
+                    Get.find<HomeController>().compareList.clear();
+                    if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
+                      Get.find<HomeController>().getPoliticiansToCompare(
+                          Get.find<HomeController>().localCompareFilters,
+                          updatePage: false);
+                    }
+                    Get.toNamed(routeProfileCompare);
+                  },
+                  svg: AppAssets.compare,
+                  showBorder: false,
+                ),
                 Stack(
                   alignment: Alignment.center,
                   children: [
@@ -85,7 +98,13 @@ class HomeFindBallot extends StatelessWidget {
                       svg: AppAssets.bellDarker,
                       showBorder: false,
                     ),
-                    if ((notificationCon.notifications?.where((element) => element.status == NotificationStatuses.unread.name).toList().length ?? 0) > 0)
+                    if ((notificationCon.notifications
+                                ?.where(
+                                    (element) => element.status == NotificationStatuses.unread.name)
+                                .toList()
+                                .length ??
+                            0) >
+                        0)
                       Positioned(
                         right: 8.w,
                         top: 20.h,

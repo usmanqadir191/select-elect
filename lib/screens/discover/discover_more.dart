@@ -422,7 +422,7 @@ class DiscoverMore extends StatelessWidget {
                                                       imageUrl:
                                                           "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
                                                       errorImage: splitFullNameToFirstAndLastName(
-                                                          '${discoverSearchController.suggestedVendorsListing?[index].page?.displayName ?? ""}'),
+                                                          discoverSearchController.suggestedVendorsListing?[index].page?.displayName ?? ""),
                                                       about: discoverSearchController
                                                               .suggestedVendorsListing?[index]
                                                               .page

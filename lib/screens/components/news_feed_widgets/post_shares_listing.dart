@@ -6,11 +6,11 @@ import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/profile_details_routing.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/users_listing_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
-import 'package:select_elect/statisticsReflectionFunctions/profile_details_routing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
 ///post sharers listing widget

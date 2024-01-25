@@ -1125,7 +1125,7 @@ class Util {
                         height: 12.h,
                       ),
                       if (userController.allPagesList.isEmpty)
-                        const NoDataFound(title: AppTexts.noPagesFound)
+                        const NoDataFound(title: "", subTitle: AppTexts.noPagesFound)
                       else
                         SizedBox(
                           height: 70.h *

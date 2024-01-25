@@ -14,6 +14,9 @@ import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
+import 'package:select_elect/local_data_maintain_functions/events_going_ungoing_reflection.dart';
+import 'package:select_elect/local_data_maintain_functions/events_local_data_maintain_functions/delete_event_maintain_functions.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_category_model.dart';
@@ -27,8 +30,6 @@ import 'package:select_elect/model/local/history_models/events_data.dart';
 import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/event_repository.dart';
-import 'package:select_elect/statisticsReflectionFunctions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
-import 'package:select_elect/statisticsReflectionFunctions/events_going_ungoing_reflection.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -126,6 +127,7 @@ class EventController extends GetxController {
         return [
           [AppTexts.share, AppAssets.share1],
           [AppTexts.copyLink, AppAssets.copy],
+          [AppTexts.deleteEvent, AppAssets.deleteRedSvg],
         ];
       } else {
         return [
@@ -156,13 +158,7 @@ class EventController extends GetxController {
         getFollowersListingRequest(userId!, updatePage: false, type: PageTypeEnums.Event.name);
         Get.toNamed(routeInviteFollowers);
       } else {
-        Uri? profileUrl = await generateDynamicLinkForPageProfile(
-            eventsDetails.last.eventDetails?.id ?? 0,
-            PageTypeEnums.Event,
-            eventsDetails.last.eventDetails?.eventHost?.id !=
-                    Get.find<UserController>().userModel.value.id
-                ? false
-                : true);
+        Uri? profileUrl = await generateDynamicLink();
         await shareIndent(eventsDetails.last.eventDetails?.title, "${profileUrl?.toString()}");
       }
     }
@@ -171,22 +167,10 @@ class EventController extends GetxController {
               Get.find<UserController>().userModel.value.id &&
           !isExpired(
               eventsDetails.last.eventDetails!.endDate, eventsDetails.last.eventDetails!.endTime)) {
-        Uri? profileUrl = await generateDynamicLinkForPageProfile(
-            eventsDetails.last.eventDetails?.id ?? 0,
-            PageTypeEnums.Event,
-            eventsDetails.last.eventDetails?.eventHost?.id !=
-                    Get.find<UserController>().userModel.value.id
-                ? false
-                : true);
+        Uri? profileUrl = await generateDynamicLink();
         await shareIndent(eventsDetails.last.eventDetails?.title, "${profileUrl?.toString()}");
       } else {
-        Uri? profileUrl = await generateDynamicLinkForPageProfile(
-            eventsDetails.last.eventDetails?.id ?? 0,
-            PageTypeEnums.Event,
-            eventsDetails.last.eventDetails?.eventHost?.id !=
-                    Get.find<UserController>().userModel.value.id
-                ? false
-                : true);
+        Uri? profileUrl = await generateDynamicLink();
         FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
           Util.showToast("Copied");
         });
@@ -195,33 +179,61 @@ class EventController extends GetxController {
     if (value == 2 &&
         eventsDetails.last.eventDetails!.eventHost?.id !=
             Get.find<UserController>().userModel.value.id) {
-      Get.back();
-      Get.find<CommonApiController>().localReportModel = LocalReportModel();
-      Get.find<CommonApiController>().localReportModel?.reportableId =
-          eventsDetails.last.eventDetails!.page!.user!.id!;
-      Get.find<CommonApiController>().localReportModel?.reportableType = ReportTypeEnums.Event.name;
-      Get.find<CommonApiController>().localReportModel?.reportedToDetails =
-          eventsDetails.last.eventDetails!.title;
-      Get.find<CommonApiController>().update();
-      Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
+      reportEventOnTap();
     } else if (value == 2 &&
         eventsDetails.last.eventDetails!.eventHost?.id ==
             Get.find<UserController>().userModel.value.id) {
-      Uri? profileUrl = await generateDynamicLinkForPageProfile(
-          eventsDetails.last.eventDetails?.id ?? 0,
-          PageTypeEnums.Event,
-          eventsDetails.last.eventDetails?.page?.user?.id !=
-                  Get.find<UserController>().userModel.value.id
-              ? false
-              : true);
-      FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
-        Util.showToast("Copied");
-      });
+      if (isExpired(
+          eventsDetails.last.eventDetails!.endDate, eventsDetails.last.eventDetails!.endTime)) {
+        Util.deletePoliticianPage(AppTexts.deleteEvent, AppTexts.areYouSureYouWantToDeleteEvent,
+            () {
+          Get.back();
+          deleteEventRequest(eventsDetails.last.eventId);
+        });
+      } else {
+        Uri? profileUrl = await generateDynamicLink();
+        FlutterClipboard.copy("${profileUrl?.toString()}").then((value) {
+          Util.showToast("Copied");
+        });
+      }
     }
     if (value == 3) {
       Get.find<EventController>()
           .updateEventDataAssignmentFunction(eventsDetails.last.eventDetails!);
     }
+    if (value == 4) {
+      Util.deletePoliticianPage(AppTexts.deleteEvent, AppTexts.areYouSureYouWantToDeleteEvent, () {
+        Get.back();
+        deleteEventRequest(eventsDetails.last.eventId);
+      });
+    }
+  }
+
+  ///report event on tap
+  ///
+  reportEventOnTap() {
+    Get.back();
+    Get.find<CommonApiController>().localReportModel = LocalReportModel();
+    Get.find<CommonApiController>().localReportModel?.reportableId =
+        eventsDetails.last.eventDetails!.page!.user!.id!;
+    Get.find<CommonApiController>().localReportModel?.reportableType = ReportTypeEnums.Event.name;
+    Get.find<CommonApiController>().localReportModel?.reportedToDetails =
+        eventsDetails.last.eventDetails!.title;
+    Get.find<CommonApiController>().update();
+    Get.toNamed(routeReport, arguments: {"reportFrom": AppTexts.event});
+  }
+
+  ///generate dynamic link for event to share or copy
+  ///
+  generateDynamicLink() async {
+    Uri? profileUrl = await generateDynamicLinkForPageProfile(
+        eventsDetails.last.eventDetails?.id ?? 0,
+        PageTypeEnums.Event,
+        eventsDetails.last.eventDetails?.eventHost?.id !=
+                Get.find<UserController>().userModel.value.id
+            ? false
+            : true);
+    return profileUrl;
   }
 
   ///add event on tap
@@ -784,8 +796,7 @@ class EventController extends GetxController {
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel!.status!.message!);
         Util.dismiss();
-
-        ///TODO of parsing delete event
+        DeleteEventMaintainFunctions.deleteEventMaintainFunctions(eventId);
         Get.back();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -918,7 +929,6 @@ class EventController extends GetxController {
 
   ///upload event's cover pick
   ///
-
   Future<GeneralResponseModel?> uploadProfileAndBannerImagesRequest(LocalAddEvent localAddEvent,
       {String type = "Event", bool? fromProfile = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
@@ -954,7 +964,8 @@ class EventController extends GetxController {
     eventEndDate.clear();
     startTime.clear();
     endTime.clear();
-    localAddEvent.value = LocalAddEvent();
+    localAddEvent.value = LocalAddEvent(id: null, isUpdate: false);
+    localAddEvent.value.isUpdate = false;
     addressSearchController.clear();
     update();
   }

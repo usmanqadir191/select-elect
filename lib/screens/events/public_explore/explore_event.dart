@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/discover_controller.dart';
+import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -39,6 +40,7 @@ class ExploreEvents extends StatelessWidget {
         ),
         CommonIconButton(
           onTap: () {
+            Get.find<EventController>().clearAddNewLocalData();
             Get.toNamed(routeAddNewEvent);
           },
           svg: AppAssets.add,

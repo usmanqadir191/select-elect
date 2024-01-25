@@ -1376,6 +1376,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           update();
           if (vendorOrBusinessDetail?.page?.createdBy !=
               Get.find<UserController>().userModel.value.id) {
+            globalTopProductList.value = [];
             globalProductList?.removeWhere((element) {
               if (element.isTopProduct == 1) {
                 globalTopProductList.add(element);
@@ -1393,7 +1394,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
               Get.find<UserController>().userModel.value.id) {
             globalProductList?.removeWhere((element) {
               if (element.isTopProduct == 1) {
-                globalTopProductList.add(element);
+                globalTopProductList.addIf(!(globalTopProductList.contains(element)), element);
                 return true;
               }
               return false;

@@ -33,7 +33,7 @@ class OrderDetailShimmers extends StatelessWidget {
               width: 340.w,
             ),
             WidgetSpacer(height: 12.h),
-            CommonDivider(),
+            const CommonDivider(),
             WidgetSpacer(height: 12.h),
             Container(
               decoration:
@@ -49,7 +49,7 @@ class OrderDetailShimmers extends StatelessWidget {
               width: 340.w,
             ),
             WidgetSpacer(height: 12.h),
-            CommonDivider(),
+            const CommonDivider(),
             WidgetSpacer(height: 12.h),
             Container(
               decoration:
@@ -65,7 +65,7 @@ class OrderDetailShimmers extends StatelessWidget {
               width: 340.w,
             ),
             WidgetSpacer(height: 12.h),
-            CommonDivider(),
+            const CommonDivider(),
             WidgetSpacer(height: 12.h),
             Container(
               decoration:
@@ -81,7 +81,7 @@ class OrderDetailShimmers extends StatelessWidget {
               width: 340.w,
             ),
             WidgetSpacer(height: 12.h),
-            CommonDivider(),
+            const CommonDivider(),
             WidgetSpacer(height: 12.h),
             Container(
               decoration:

@@ -248,6 +248,7 @@ class AddProfessionalExperienceForm extends StatelessWidget {
                                       false);
                             } else {}
                           },
+                          height: 40.h,
                           isActive:
                               politicianController.checkProfessionalExperienceFormButtonState(),
                           title: (politicianController.localProfessionalExperience.value.isUpdate ??

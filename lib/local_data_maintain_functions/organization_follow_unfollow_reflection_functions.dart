@@ -1,59 +1,58 @@
 import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/user_follow_unfollow_functions.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
-class PartyFollowUnfollowReflectionFunctions {
+class OrganizationFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action
   ///
-  static followUnfollowEffectOnParties(
+  static followUnfollowEffectOnOrganizations(
       FollowablePlaces followablePlace, UserGlobal user, UserGlobal response,
       {bool? isUnfollow = false}) {
-    partyFollowUnfollowEffectOnGeneralSearch(user, response);
-    partyFollowUnfollowEffectFromDiscoverSeeAll(user, response);
-    partyFollowUnfollowEffectOnDiscover(user, response);
+    organizationFollowUnfollowEffectOnGeneralSearch(user, response);
+    organizationUnfollowEffectFromDiscoverSeeAll(user, response);
+    organizationUnfollowEffectOnDiscover(user, response);
     followUnfollowEffectOnNewsFeed(user, response);
+    unfollowEffectOnOrganizationProfileDetails(user, response);
     UserFollowUnfollowReflectionFunctions
         .followUnFollowEffectOnUserFollowingsList(user, response,
             isUnfollow: isUnfollow);
     UserFollowUnfollowReflectionFunctions
         .followUnFollowEffectOnUserFollowingsCount(user, response,
             isUnfollow: isUnfollow);
-    unfollowEffectOnFollowedParties(user, response);
-    followUnfollowEffectOnPartyProfileDetails(user, response);
+    followUnfollowEffectOnFollowedOrganizations(user, response);
   }
 
-  ///functions to reflect party's unfollow action
+  ///functions to reflect organization's unfollow action
   ///
 
-  ///party unfollow effect from general search
+  ///organizations unfollow effect from general search
   ///
-  static partyFollowUnfollowEffectOnGeneralSearch(
+  static organizationFollowUnfollowEffectOnGeneralSearch(
       UserGlobal user, UserGlobal response) {
-    log("unfollow general search");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
-    discoverSearchController.discoverSearchModel?.suggestedParties
+    discoverSearchController.discoverSearchModel?.suggestedOrganizations
         ?.every((element) {
-      log("un follow in general search every");
       if (element.page?.user?.id == user.id) {
         element.page?.user?.isFollowed = response.isFollowed;
         element.page?.user?.followersCount = response.followersCount;
       }
-      discoverSearchController.update();
       return true;
     });
+    discoverSearchController.update();
   }
 
-  ///unfollow effect on party details
+  ///unfollow effect on organization details
   ///
-  static followUnfollowEffectOnPartyProfileDetails(
+  static unfollowEffectOnOrganizationProfileDetails(
       UserGlobal user, UserGlobal response) {
-    log("unfollow profile details");
+    log("un follow on organization profile details");
     if (Get.isRegistered<PartyController>()) {
       PartyController partyController = Get.find<PartyController>();
       partyController.partyDetail?.page?.user?.isFollowed = response.isFollowed;
@@ -63,34 +62,15 @@ class PartyFollowUnfollowReflectionFunctions {
     }
   }
 
-  ///unfollow effect on discover main, and discover search screen
-  ///
-  static partyFollowUnfollowEffectOnDiscover(
-      UserGlobal user, UserGlobal response) {
-    log("unfollow on discover");
-    DiscoverSearchController discoverSearchController =
-        Get.find<DiscoverSearchController>();
-    if (discoverSearchController.discoverMainModel != null &&
-        discoverSearchController.discoverMainModel?.suggestedParties != null) {
-      discoverSearchController.discoverMainModel?.suggestedParties
-          ?.every((element) {
-        if (element.page?.user?.id == response.id) {
-          element.page?.user?.isFollowed = response.isFollowed;
-          element.page?.user?.followersCount = response.followersCount;
-        }
-        return true;
-      });
-    }
-    discoverSearchController.update();
-  }
-
   ///check for unfollow effect on followed parties if user
   ///unfollow an party which exits in followed parties
-  static unfollowEffectOnFollowedParties(UserGlobal user, UserGlobal response) {
-    log("unfollow on followed parties");
-    if (Get.isRegistered<PartyController>()) {
+  static followUnfollowEffectOnFollowedOrganizations(
+      UserGlobal user, UserGlobal response) {
+    if (Get.isRegistered<PartyController>() &&
+        (Get.find<PartyController>().followingOrganizations?.isNotEmpty ??
+            false)) {
       PartyController partyController = Get.find<PartyController>();
-      partyController.followingParties?.every((element) {
+      partyController.followingOrganizations?.every((element) {
         if (element.id == response.id) {
           element.isFollowed = response.isFollowed;
           element.followersCount = response.followersCount;
@@ -101,29 +81,54 @@ class PartyFollowUnfollowReflectionFunctions {
     }
   }
 
-  ///party unfollow effect discover see all parties
+  ///unfollow effect on discover main, and discover search screen
   ///
-  static partyFollowUnfollowEffectFromDiscoverSeeAll(
+  static organizationUnfollowEffectOnDiscover(
       UserGlobal user, UserGlobal response) {
-    log("unfollow on discover see all");
     DiscoverSearchController discoverSearchController =
         Get.find<DiscoverSearchController>();
-    if (discoverSearchController.suggestedPartiesListing != null) {
-      discoverSearchController.suggestedPartiesListing!.every((element) {
+    if (discoverSearchController.discoverMainModel != null &&
+        discoverSearchController.discoverMainModel?.suggestedOrganizations !=
+            null) {
+      if (discoverSearchController
+              .discoverMainModel?.suggestedOrganizations?.isNotEmpty ??
+          false) {
+        discoverSearchController.discoverMainModel?.suggestedOrganizations
+            ?.every((element) {
+          if (element.page?.user?.id == response.id) {
+            element.page?.user?.isFollowed = response.isFollowed;
+            element.page?.user?.followersCount = response.followersCount;
+          }
+          return true;
+        });
+      }
+    }
+    discoverSearchController.update();
+  }
+
+  ///organization unfollow effect discover see all parties
+  ///
+  static organizationUnfollowEffectFromDiscoverSeeAll(
+      UserGlobal user, UserGlobal response) {
+    DiscoverSearchController discoverSearchController =
+        Get.find<DiscoverSearchController>();
+    if (discoverSearchController.suggestedOrganizationsListing != null &&
+        (discoverSearchController.suggestedOrganizationsListing?.isNotEmpty ??
+            false)) {
+      discoverSearchController.suggestedOrganizationsListing?.every((element) {
         if (element.page?.user?.id == response.id) {
           element.page?.user?.isFollowed = response.isFollowed;
           element.page?.user?.followersCount = response.followersCount;
         }
         return true;
       });
+      discoverSearchController.update();
     }
-    discoverSearchController.update();
   }
 
   ///check for unfollow effect in news feed if user
-  ///unfollow a party which exits in user's newsfeed
+  ///unfollow an organization which exits in user's newsfeed
   static followUnfollowEffectOnNewsFeed(UserGlobal user, UserGlobal response) {
-    log("unfollow on news feed");
     HomeController homeController = Get.find<HomeController>();
     homeController.newsFeedListing?.every((element) {
       if (element.user?.id == user.id) {

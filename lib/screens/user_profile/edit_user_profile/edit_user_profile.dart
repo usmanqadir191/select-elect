@@ -68,7 +68,7 @@ class EditUserProfile extends StatelessWidget {
                           color: AppColors.generalPlaceHolder,
                           child: const Center(child: CircularProgressIndicator.adaptive())),
                       errorWidget: (context, url, error) => Image.asset(
-                        AppAssets.coverImage,
+                        AppAssets.userDefaultCover,
                         height: 160.h,
                         width: double.infinity,
                         fit: BoxFit.cover,

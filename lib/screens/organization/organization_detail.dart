@@ -178,7 +178,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                  label: AppTexts.organizationIdeology,
+                  label: AppTexts.ideology,
                   isRequired: false,
                   hintText: Text(
                     AppTexts.ideology,
@@ -216,7 +216,7 @@ class OrganizationDetailPage extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                  label: AppTexts.typeOfOrganization,
+                  label: AppTexts.type,
                   isRequired: false,
                   hintText: Text(
                     AppTexts.organization,

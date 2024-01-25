@@ -492,6 +492,8 @@ class ApiHelper {
     "page": "1",
     "perPage": "10",
     "action": "Followers",
+    "sortField": "created_at",
+    "sortOrder": "Desc",
   };
 
   Map<String, String> newsFeedParams = {"page": "1", "perPage": "15"};

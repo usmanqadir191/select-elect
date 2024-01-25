@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/user_follow_unfollow_functions.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class BusinessFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action

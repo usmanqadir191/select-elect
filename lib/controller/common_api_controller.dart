@@ -18,6 +18,7 @@ import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/states_models/global_volunteer_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
@@ -28,7 +29,6 @@ import 'package:select_elect/model/local/position_on_issue_local.dart';
 import 'package:select_elect/model/local/volunteer_model.dart';
 import 'package:select_elect/repositories/common_repository.dart';
 import 'package:select_elect/repositories/user_repository.dart';
-import 'package:select_elect/statisticsReflectionFunctions/add_update_remove_profile_banner_images_locally/add_update_remove_event_banner_image.dart';
 import 'package:select_elect/utils/util.dart';
 
 class CommonApiController extends GetxController implements GetxService {

@@ -355,6 +355,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                                         false);
                               }
                             },
+                            height: 40.h,
                             isActive:
                                 politicianController.checkAddPoliticalExperienceFormButtonState(),
                             title: (politicianController.localPoliticalExperience.value.isUpdate ??

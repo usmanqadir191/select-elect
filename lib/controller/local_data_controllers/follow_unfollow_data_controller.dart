@@ -13,15 +13,15 @@ import 'package:select_elect/controller/states_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/business_follow_unfollow_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/issue_follow_unfollow_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/organization_follow_unfollow_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/party_follow_unfollow_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/politician_follow_unfollow_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/user_follow_unfollow_functions.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/statisticsReflectionFunctions/business_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/issue_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/organization_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/party_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/politician_follow_unfollow_reflection_functions.dart';
-import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class FollowUnFollowDataController extends GetxController implements GetxService {
   followUnFollowOnTap(UserGlobal user, FollowablePlaces followablePlace,

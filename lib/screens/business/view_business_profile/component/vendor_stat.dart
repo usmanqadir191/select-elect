@@ -105,12 +105,10 @@ class VendorStats extends StatelessWidget {
                       child: MainButton(
                           title: isFollowed! ? AppTexts.unfollow : AppTexts.follow,
                           isActive: true,
+                          height: 42.h,
                           titleStyle:
                               AppTextStyle.bodySmallBold.copyWith(color: AppColors.background),
                           onTap: followOnTap),
-                    ),
-                    WidgetSpacer(
-                      width: 8.w,
                     ),
                     WidgetSpacer(
                       width: 8.w,

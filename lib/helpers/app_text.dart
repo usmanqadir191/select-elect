@@ -243,6 +243,7 @@ class AppTexts {
   static const String electionYear = "Election Year";
   static const String wasPersonElected = "Was this person elected?";
   static const String partyAffiliation = "Party Affiliation";
+  static const String affiliation = "Affiliation";
   static const String typeOfElections = "Type of Elections";
   static const String startYear = "Start Year";
   static const String endYear = "End Year";
@@ -882,4 +883,5 @@ class AppTexts {
   static const youAreNotFollowingYet =
       "You are not following any page yet, Complete your profile to reach more people";
   static const areYouSureYouWantToDelete = "Are you sure you want to delete this meeting";
+  static const areYouSureYouWantToDeleteEvent = "Are you sure you want to delete this event";
 }

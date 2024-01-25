@@ -84,6 +84,7 @@ class AppAssets {
   static const userImage = "${assetsImage}user.jpg";
   static const postImage1 = "${assetsImage}post_image1.jpg";
   static const eventCoverImage = "${assetsImage}event_cover.png";
+  static const userDefaultCover = "${assetsImage}user_default.png";
 
   ///news feed icons
   static const like = "${assetsIcon}like.svg";

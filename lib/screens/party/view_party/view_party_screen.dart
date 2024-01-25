@@ -277,8 +277,6 @@ class ViewPartyScreen extends StatelessWidget {
                                     },
                                   )
                                 : OrganizationStats(
-                                    partyName: Get.find<AppConfigController>().getPartyNameFromId(
-                                        partyController.partyDetail?.page?.partyAffiliationId ?? 0),
                                     politicianName: partyController.partyDetail?.name ?? "",
                                     followers:
                                         "${partyController.partyDetail?.page?.user?.followersCount}",

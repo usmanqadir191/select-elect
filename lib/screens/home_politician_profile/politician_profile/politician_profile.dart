@@ -215,10 +215,7 @@ class PoliticianProfile extends StatelessWidget {
                   ),
                   SliverToBoxAdapter(
                     child: PoliticianStats(
-                      isPolitician: politicianController
-                          .politicianDetailList.last.politicianDetailModel.page?.pageableType
-                          ?.toLowerCase()
-                          .contains("politician"),
+                      isPolitician: true,
                       isPrivateView: !politicianController.politicianDetailList[index].isPublicView,
                       partyName: (politicianController.politicianDetailList.last
                                       .politicianDetailModel.politicalExperiences?.isNotEmpty ??

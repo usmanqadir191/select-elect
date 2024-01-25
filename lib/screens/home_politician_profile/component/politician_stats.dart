@@ -72,7 +72,7 @@ class PoliticianStats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
-              if (partyName != null && partyName != "")
+              if (partyName != null && partyName != "" && isPolitician!)
                 Text(
                   partyName!.toUpperCase(),
                   style:
@@ -122,7 +122,6 @@ class PoliticianStats extends StatelessWidget {
             ],
           ),
         ),
-
         if (announceCandidacyModel != null)
           CommonInfoNote(
             imagePath: AppAssets.info,
@@ -232,7 +231,6 @@ class PoliticianStats extends StatelessWidget {
             ],
           ),
         ),
-
         if (!isPrivateView!)
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
@@ -275,7 +273,6 @@ class PoliticianStats extends StatelessWidget {
               ],
             ),
           ),
-
         if (!isPrivateView!)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.w),
@@ -288,21 +285,6 @@ class PoliticianStats extends StatelessWidget {
                 titleStyle: AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
                 onTap: becomeVolunteerOnTap),
           ),
-        // else
-        //   Padding(
-        //     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        //     child: MainButtonWithIcon(
-        //       onTap: editProfileOnTap,
-        //       title: AppTexts.editProfile,
-        //       iconPath: AppAssets.editSvg,
-        //       isOutlined: true,
-        //       isActive: true,
-        //       isBefore: true,
-        //       iconHeight: 15.94.h,
-        //       iconWidth: 15.94.w,
-        //       mainAxisAlignment: MainAxisAlignment.center,
-        //     ),
-        //   ),
         if ((isPrivateView ?? false) && isPolitician == true && isOfficial == false)
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),

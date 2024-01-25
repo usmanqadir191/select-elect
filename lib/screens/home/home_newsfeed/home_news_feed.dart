@@ -78,6 +78,19 @@ class HomeNewsFeed extends StatelessWidget {
                   svg: AppAssets.search,
                   showBorder: false,
                 ),
+                CommonIconButton(
+                  onTap: () {
+                    Get.find<HomeController>().compareList.clear();
+                    if (Get.find<HomeController>().comparePoliticiansListing?.isEmpty ?? true) {
+                      Get.find<HomeController>().getPoliticiansToCompare(
+                          Get.find<HomeController>().localCompareFilters,
+                          updatePage: false);
+                    }
+                    Get.toNamed(routeProfileCompare);
+                  },
+                  svg: AppAssets.compare,
+                  showBorder: false,
+                ),
                 Stack(
                   alignment: Alignment.center,
                   children: [

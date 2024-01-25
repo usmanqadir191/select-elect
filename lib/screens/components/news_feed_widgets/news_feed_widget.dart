@@ -1,11 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
-import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
@@ -14,16 +11,14 @@ import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/local_data_maintain_functions/profile_details_routing.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
-import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
 import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
@@ -33,7 +28,6 @@ import 'package:select_elect/screens/components/news_feed_widgets/post_media_wid
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/user_avatar/user_avatar.dart';
 import 'package:select_elect/screens/home/polls/sampl_poll.dart';
-import 'package:select_elect/statisticsReflectionFunctions/profile_details_routing.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -53,7 +47,7 @@ class NewsFeedWidget extends StatelessWidget {
   final Color? postBgColor;
   final bool? showCreatedBy;
   final Function()? parentPostOnTap;
-  final bool? isShare ;
+  final bool? isShare;
 
   const NewsFeedWidget({
     super.key,
@@ -88,7 +82,9 @@ class NewsFeedWidget extends StatelessWidget {
         decoration: BoxDecoration(
             color: postBgColor ?? AppColors.background,
             borderRadius: BorderRadius.circular(8.r),
-            border: showPostStates == false && isShare == false? Border.all(color: AppColors.generalTertiary) : null),
+            border: showPostStates == false && isShare == false
+                ? Border.all(color: AppColors.generalTertiary)
+                : null),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 12.h),
           child: Column(
@@ -429,42 +425,6 @@ class NewsFeedWidget extends StatelessWidget {
         },
         captionReadMoreOnTap: () {
           globalTimelineModel.parentPost!.isExpanded = true;
-          Get.find<HomeController>().update();
-        },
-        onVote: (PollOption pollOption) async {
-          int id = Get.find<HomeController>()
-              .findVotedAnswerId(globalTimelineModel.parentPost!.pollModel!.poleAnswers!);
-          GeneralResponseModel? response = await Get.find<CommonApiController>().voteOnPoll(
-              Get.find<UserController>().userModel.value.id!,
-              globalTimelineModel.parentPost!.pollModel!.id!,
-              int.parse(pollOption.id.toString()));
-          if (id == 0) {
-            if (response?.status?.success == true) {
-              log("iin if");
-              PoleAnswers poleAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
-                  .where((element) => element.id.toString() == pollOption.id)
-                  .toList()
-                  .first;
-              poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-              poleAnswer.isVoted = 1;
-              globalTimelineModel.parentPost!.votesCount =
-                  globalTimelineModel.parentPost!.votesCount! + 1;
-            }
-          } else {
-            log("in else");
-            PoleAnswers votedAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
-                .where((element) => element.id == id)
-                .toList()
-                .first;
-            votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-            votedAnswer.isVoted = 0;
-            PoleAnswers poleAnswer = globalTimelineModel.parentPost!.pollModel!.poleAnswers!
-                .where((element) => element.id.toString() == pollOption.id)
-                .toList()
-                .first;
-            poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-            poleAnswer.isVoted = 1;
-          }
           Get.find<HomeController>().update();
         },
         showPostStates: false,

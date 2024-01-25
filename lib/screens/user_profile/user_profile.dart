@@ -227,10 +227,16 @@ class UserProfile extends StatelessWidget {
                           child: TabBarView(
                             children: [
                               UserDetailTab(index: index),
-                              UserTimeLine(
-                                isPrivateView:
-                                    !(profileViewCon.userProfileDetailsList[index].isPublicView),
-                                profileIndex: index,
+                              RefreshIndicator(
+                                onRefresh: () async {
+                                  await profileViewCon.getTimelineListingRequest(index,
+                                      profileViewCon.userProfileDetailsList[index].userGlobal!.id!);
+                                },
+                                child: UserTimeLine(
+                                  isPrivateView:
+                                      !(profileViewCon.userProfileDetailsList[index].isPublicView),
+                                  profileIndex: index,
+                                ),
                               ),
                               UserMedia(
                                 profileIndex: index,

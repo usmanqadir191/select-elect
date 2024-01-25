@@ -22,126 +22,125 @@ class ProductCategorySearch extends StatelessWidget {
     return GetBuilder<VendorController>(builder: (vendorController) {
       return Form(
         key: formKey,
-        child: Column(
-          children: [
-            GestureDetector(
-              onTap: () {
-                Get.back();
-              },
-              child: Container(
-                margin: EdgeInsets.symmetric(vertical: 8.h),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(AppAssets.cross),
-                    WidgetSpacer(
-                      width: 20.w,
-                    ),
-                    Text(
-                      AppTexts.category,
-                      style: AppTextStyle.headingH6,
-                    )
-                  ],
+        child: SafeArea(
+          child: Column(
+            children: [
+              WidgetSpacer(
+                height: 12.h,
+              ),
+              GestureDetector(
+                onTap: () {
+                  Get.back();
+                },
+                child: Container(
+                  margin: EdgeInsets.symmetric(vertical: 8.h),
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(AppAssets.cross),
+                      WidgetSpacer(
+                        width: 20.w,
+                      ),
+                      Text(
+                        AppTexts.category,
+                        style: AppTextStyle.headingH6,
+                      )
+                    ],
+                  ),
                 ),
               ),
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
-              label: AppTexts.category,
-              hintText: Text(
-                "e.g. Clothing",
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              validator: (value) {
-                return null;
-              },
-              isRequired: false,
-              items: vendorController.globalCategoryList
-                  .map(
-                      (GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
-                            value: item,
-                            child: Text(
-                              item.title!,
-                              style: AppTextStyle.bodyNormalRegular,
-                            ),
-                          ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                for (int i = 0; i < vendorController.globalCategoryList.length; i++) {
-                  if (vendorController.globalCategoryList[i].title ==
-                      value.title.toString()) {
-                    vendorController.subCategoryList =
-                        vendorController.globalCategoryList[i].subCategories ?? [];
-                    vendorController.update();
+              CommonDropdownFormField(
+                dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                label: AppTexts.category,
+                hintText: Text(
+                  "e.g. Clothing",
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                ),
+                validator: (value) {
+                  return null;
+                },
+                isRequired: false,
+                items: vendorController.globalCategoryList
+                    .map((GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
+                          value: item,
+                          child: Text(
+                            item.title!,
+                            style: AppTextStyle.bodyNormalRegular,
+                          ),
+                        ))
+                    .toList(),
+                onChanged: (dynamic value) {
+                  for (int i = 0; i < vendorController.globalCategoryList.length; i++) {
+                    if (vendorController.globalCategoryList[i].title == value.title.toString()) {
+                      vendorController.subCategoryList =
+                          vendorController.globalCategoryList[i].subCategories ?? [];
+                      vendorController.update();
+                    }
                   }
-                }
-                vendorController.localProductSearch.value.categoryId = value.id;
-                vendorController.localProductSearch.value.categoryName =
-                    value.title.toString();
-                vendorController.update();
-                return null;
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
-              label: AppTexts.subCategory,
-              hintText: Text(
-                AppTexts.egTShirt,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              validator: (value) {
-                return null;
-              },
-              isRequired: false,
-              items: vendorController.subCategoryList
-                  .map(
-                      (GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
-                            value: item,
-                            child: Text(
-                              item.title!,
-                              style: AppTextStyle.bodyNormalRegular,
-                            ),
-                          ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                vendorController.localProductSearch.value.subCategoryId = value.id;
-                vendorController.localProductSearch.value.subCategoryName =
-                    value.title.toString();
-                vendorController.update();
-                return null;
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            SizedBox(
-              width: double.infinity,
-              child: MainButton(
-                title: AppTexts.apply,
-                isActive: vendorController.localProductSearch.value.categoryName !=
-                            null ||
-                        vendorController.localProductSearch.value.subCategoryName != null
-                    ? true
-                    : false,
-                textColor: vendorController.localProductSearch.value.categoryName !=
-                            null ||
-                        vendorController.localProductSearch.value.subCategoryName != null
-                    ? AppColors.white
-                    : AppColors.generalOnDisabled,
-                onTap: () {
-                  if (formKey.currentState!.validate()) {
-                    formKey.currentState!.save();
-                    vendorController.searchFromProducts();
-                    Get.back();
-                  }
+                  vendorController.localProductSearch.value.categoryId = value.id;
+                  vendorController.localProductSearch.value.categoryName = value.title.toString();
+                  vendorController.update();
+                  return null;
                 },
               ),
-            ),
-          ],
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              CommonDropdownFormField(
+                dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                label: AppTexts.subCategory,
+                hintText: Text(
+                  AppTexts.egTShirt,
+                  style: AppTextStyle.bodyNormalRegular
+                      .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                ),
+                validator: (value) {
+                  return null;
+                },
+                isRequired: false,
+                items: vendorController.subCategoryList
+                    .map((GlobalCategoryModel item) => DropdownMenuItem<GlobalCategoryModel>(
+                          value: item,
+                          child: Text(
+                            item.title!,
+                            style: AppTextStyle.bodyNormalRegular,
+                          ),
+                        ))
+                    .toList(),
+                onChanged: (dynamic value) {
+                  vendorController.localProductSearch.value.subCategoryId = value.id;
+                  vendorController.localProductSearch.value.subCategoryName =
+                      value.title.toString();
+                  vendorController.update();
+                  return null;
+                },
+              ),
+              WidgetSpacer(
+                height: 16.h,
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: MainButton(
+                  title: AppTexts.apply,
+                  isActive: vendorController.localProductSearch.value.categoryName != null ||
+                          vendorController.localProductSearch.value.subCategoryName != null
+                      ? true
+                      : false,
+                  textColor: vendorController.localProductSearch.value.categoryName != null ||
+                          vendorController.localProductSearch.value.subCategoryName != null
+                      ? AppColors.white
+                      : AppColors.generalOnDisabled,
+                  onTap: () {
+                    if (formKey.currentState!.validate()) {
+                      formKey.currentState!.save();
+                      vendorController.searchFromProducts();
+                      Get.back();
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
       );
     });

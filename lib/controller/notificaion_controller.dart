@@ -415,7 +415,7 @@ class NotificationController extends GetxController implements GetxService {
       Get.find<PartyController>()
           .getOrganizationDetailRequest(id, isPrivate: false, getOtherDetails: false);
     }
-    Future.delayed(Duration(milliseconds: 500), () {
+    Future.delayed(const Duration(milliseconds: 500), () {
       Get.toNamed(routeAddNewMemberInvitation)!.then((value) {
         Get.delete<PartyController>();
       });

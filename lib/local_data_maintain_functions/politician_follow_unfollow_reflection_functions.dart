@@ -6,11 +6,11 @@ import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/helpers/enums.dart';
+import 'package:select_elect/local_data_maintain_functions/user_follow_unfollow_functions.dart';
 import 'package:select_elect/model/global/discover/discover_politician.dart';
 import 'package:select_elect/model/global/global_politician_model.dart';
 import 'package:select_elect/model/global/page.dart';
 import 'package:select_elect/model/global/user_global.dart';
-import 'package:select_elect/statisticsReflectionFunctions/user_follow_unfollow_functions.dart';
 
 class PoliticianFollowUnfollowReflectionFunctions {
   ///main function to reflect the impact of follow or unfollow action

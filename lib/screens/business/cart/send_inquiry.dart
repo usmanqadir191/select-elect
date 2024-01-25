@@ -131,7 +131,7 @@ class SendInquiry extends StatelessWidget {
                           Get.find<UserController>().userModel.value.phoneNumber;
                     } else {
                       cartController.localCreateOrder.value.phoneNumber =
-                          value.completeNumber ?? "";
+                          value.completeNumber;
                     }
                   },
                   onSaved: (value) {

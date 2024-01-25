@@ -35,17 +35,14 @@ class UserProfileImage extends StatelessWidget {
           height: 160.h,
           margin: EdgeInsets.only(bottom: 42.h),
           child: CachedNetworkImage(
-            imageUrl: coverImage.contains("http")
-                ? (coverImage)
-                : addBaseUrlToImagePath(coverImage),
+            imageUrl:
+                coverImage.contains("http") ? (coverImage) : addBaseUrlToImagePath(coverImage),
             fit: BoxFit.cover,
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                Container(
-                    color: AppColors.generalPlaceHolder,
-                    child: const Center(
-                        child: CircularProgressIndicator.adaptive())),
+            progressIndicatorBuilder: (context, url, downloadProgress) => Container(
+                color: AppColors.generalPlaceHolder,
+                child: const Center(child: CircularProgressIndicator.adaptive())),
             errorWidget: (context, url, error) => Image.asset(
-              AppAssets.coverImage,
+              AppAssets.userDefaultCover,
               height: 160.h,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -68,17 +65,13 @@ class UserProfileImage extends StatelessWidget {
                     shape: BoxShape.circle),
                 child: ClipOval(
                   child: CachedNetworkImage(
-                    imageUrl: profile.contains("http")
-                        ? profile
-                        : addBaseUrlToImagePath(profile),
+                    imageUrl: profile.contains("http") ? profile : addBaseUrlToImagePath(profile),
                     height: 100.h,
                     width: 100.h,
                     fit: BoxFit.cover,
-                    progressIndicatorBuilder:
-                        (context, url, downloadProgress) => Container(
-                            color: AppColors.generalPlaceHolder,
-                            child: const Center(
-                                child: CircularProgressIndicator.adaptive())),
+                    progressIndicatorBuilder: (context, url, downloadProgress) => Container(
+                        color: AppColors.generalPlaceHolder,
+                        child: const Center(child: CircularProgressIndicator.adaptive())),
                     errorWidget: (context, url, error) => ClipRRect(
                       borderRadius: BorderRadius.circular(2),
                       child: Container(
@@ -86,8 +79,7 @@ class UserProfileImage extends StatelessWidget {
                         height: 90.w,
                         alignment: Alignment.center,
                         decoration: const BoxDecoration(
-                            color: AppColors.secondary100,
-                            shape: BoxShape.circle),
+                            color: AppColors.secondary100, shape: BoxShape.circle),
                         child: Text(
                           errorImage?.toString() ?? "",
                           textAlign: TextAlign.center,
@@ -115,8 +107,7 @@ class UserProfileImage extends StatelessWidget {
                       isCenterAligned: true,
                       fillColor: AppColors.primary,
                       iconColor: AppColors.white,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                     ))
             ],
           ),

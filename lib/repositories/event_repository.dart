@@ -98,7 +98,7 @@ class EventRepository extends ApiHelper {
   Future<GeneralResponseModel?> deleteEventRepo(String eventId) async {
     try {
       dynamic resultData = await super.delete("remove event",
-          Uri.parse("${super.getApiUrls()[deleteEvent]!}/$eventId"), super.getAuthHeader());
+          Uri.parse("${super.getApiUrls()[deleteEvent]!}$eventId"), super.getAuthHeader());
       return GeneralResponseModel.fromJson(resultData);
     } catch (e) {
       log("delete event repo exception => ${e.toString()}");

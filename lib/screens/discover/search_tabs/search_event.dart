@@ -22,7 +22,6 @@ class SearchEvent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<DiscoverSearchController>(builder: (discoverSearchController) {
-      log("--->${discoverSearchController.discoverSearchModel?.suggestedEvent?[0].page?.toJson()}");
       return Padding(
         padding: EdgeInsets.only(bottom: 46.h, left: 16.w, right: 16.w),
         child: discoverSearchController.discoverSearchModel?.suggestedEvent == null

@@ -122,13 +122,14 @@ class CommonEventWidget extends StatelessWidget {
                       style: AppTextStyle.bodyNormalBold,
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: 8.h),
-                    child: Text(
-                      pageTitle,
-                      style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                  if (pageTitle.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(bottom: 8.h),
+                      child: Text(
+                        pageTitle,
+                        style: AppTextStyle.captionBold.copyWith(color: AppColors.primary),
+                      ),
                     ),
-                  ),
                   Row(
                     children: [
                       SvgPicture.asset(
@@ -230,6 +231,8 @@ class CommonEventWidget extends StatelessWidget {
                             isBefore: true,
                             iconHeight: 15.94.h,
                             iconWidth: 15.94.w,
+                            textColor:
+                                isExpired(endDate, endTime) ? AppColors.generalOnDisabled : null,
                             padding: EdgeInsets.symmetric(vertical: 8.h),
                             mainAxisAlignment: MainAxisAlignment.center,
                           ),

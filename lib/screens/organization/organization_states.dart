@@ -59,14 +59,6 @@ class OrganizationStats extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
-              if (partyName != null && partyName != "")
-                Text(
-                  partyName!.toUpperCase(),
-                  style:
-                      AppTextStyle.captionBold.copyWith(color: AppColors.primary, fontSize: 12.sp),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
               Text(
                 politicianName,
                 style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),

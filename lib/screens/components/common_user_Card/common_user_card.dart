@@ -115,15 +115,14 @@ class CommonUserCard extends StatelessWidget {
                 ],
               ),
             ),
-            Expanded(
-              flex: 3,
-              child: Column(
-                children: [
-                  if (followOnTap != null)
+            if (followOnTap != null)
+              Expanded(
+                flex: 3,
+                child: Column(
+                  children: [
                     WidgetSpacer(
                       height: partyName == null ? 18.h : 16.h,
                     ),
-                  if (followOnTap != null)
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: MainButton(
@@ -136,9 +135,9 @@ class CommonUserCard extends StatelessWidget {
                         onTap: followOnTap,
                       ),
                     ),
-                ],
+                  ],
+                ),
               ),
-            ),
             WidgetSpacer(
               height: 8.h,
             ),

@@ -287,7 +287,6 @@ class ViewPartyDetailTab extends StatelessWidget {
                                 ),
                               ))
                           : ListView.builder(
-                              controller: partyController.associatedPoliticiansScrollController,
                               itemCount: partyController.associatedPoliticians?.length ?? 0,
                               shrinkWrap: false,
                               physics: const ClampingScrollPhysics(),
@@ -302,12 +301,10 @@ class ViewPartyDetailTab extends StatelessWidget {
                                                 Get.find<UserController>().userModel.value.id
                                             ? false.obs
                                             : true.obs));
-
                                     Get.find<PoliticianController>().goToMyPoliticianDetailScreen(
                                         partyController.associatedPoliticians?[index].createdBy !=
                                             Get.find<UserController>().userModel.value.id,
-                                        partyController.associatedPoliticians?[index].pageableId ??
-                                            0);
+                                        partyController.associatedPoliticians![index].pageableId!);
                                   },
                                   isPolitician: true,
                                   partyName: partyController.partyDetail?.page?.displayName,
@@ -325,12 +322,16 @@ class ViewPartyDetailTab extends StatelessWidget {
                                   imageUrl:
                                       partyController.associatedPoliticians?[index].profileImage ??
                                           "",
-                                  followOnTap: () {
-                                    followUnFollowDataController.followUnFollowOnTap(
-                                        partyController.associatedPoliticians![index].user!,
-                                        FollowablePlaces.associatedPoliticians,
-                                        pageType: PageTypeEnums.Politician);
-                                  },
+                                  followOnTap: partyController
+                                              .associatedPoliticians![index].createdBy !=
+                                          Get.find<UserController>().userModel.value.id
+                                      ? () {
+                                          followUnFollowDataController.followUnFollowOnTap(
+                                              partyController.associatedPoliticians![index].user!,
+                                              FollowablePlaces.associatedPoliticians,
+                                              pageType: PageTypeEnums.Politician);
+                                        }
+                                      : null,
                                 );
                               },
                             ),
