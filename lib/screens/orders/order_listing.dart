@@ -110,7 +110,7 @@ class OrderListing extends StatelessWidget {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              "${functionToFormatTheDate(orderController.globalOrderList?[index].createdBy ?? "", [
+                                              "${functionToFormatTheDate(orderController.globalOrderList?[index].createdAt.toString() ?? "", [
                                                     "M",
                                                     " ",
                                                     "dd",

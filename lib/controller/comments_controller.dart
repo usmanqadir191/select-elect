@@ -48,7 +48,7 @@ class CommentsController extends GetxController {
     }
   }
 
-  goToCommentsScreen(GlobalTimelineModel globalTimelineModel) {
+  goToCommentsScreen(GlobalTimelineModel globalTimelineModel, {bool? fromSinglePost = false}) {
     CommentsHistoryModel commentsHistoryModel = CommentsHistoryModel(
         globalTimelineModel: globalTimelineModel,
         commentLocaleModel: CommentModel(
@@ -63,18 +63,22 @@ class CommentsController extends GetxController {
         commentsScrollerController: ScrollController());
     commentsHistoryListing.add(commentsHistoryModel);
     addListenerToCommentsScrolling(globalTimelineModel.id!);
-    getCommentsListingRequest(globalTimelineModel.id!);
-    Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
-      Future.delayed(const Duration(seconds: 1), () {
-        commentsHistoryListing.last.commentsScrollerController.dispose();
-        commentsHistoryListing.last.commentTextController.clear();
-        commentsHistoryListing.last.commentTextController.dispose();
-        commentsHistoryListing.removeLast();
-        if (commentsHistoryListing.isEmpty) {
-          Get.delete<CommentsController>();
-        }
+    // getCommentsListingRequest(globalTimelineModel.id!);
+    if (fromSinglePost == false) {
+      getCommentsListingRequest(globalTimelineModel.id!);
+      Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
+        Future.delayed(const Duration(seconds: 1), () {
+          commentsHistoryListing.last.commentsScrollerController.dispose();
+          commentsHistoryListing.last.commentTextController.clear();
+          commentsHistoryListing.last.commentTextController.dispose();
+          commentsHistoryListing.removeLast();
+          if (commentsHistoryListing.isEmpty) {
+            Get.delete<CommentsController>();
+          }
+        });
       });
-    });
+    } else {}
+
     update();
   }
 
