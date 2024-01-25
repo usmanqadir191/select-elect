@@ -150,7 +150,9 @@ class EventController extends GetxController {
   eventMenuItemSelectionOnTap(int value) async {
     if (value == 0) {
       if (eventsDetails.last.eventDetails!.eventHost?.id ==
-          Get.find<UserController>().userModel.value.id) {
+              Get.find<UserController>().userModel.value.id &&
+          !isExpired(
+              eventsDetails.last.eventDetails!.endDate, eventsDetails.last.eventDetails!.endTime)) {
         getFollowersListingRequest(userId!, updatePage: false, type: PageTypeEnums.Event.name);
         Get.toNamed(routeInviteFollowers);
       } else {
@@ -166,7 +168,9 @@ class EventController extends GetxController {
     }
     if (value == 1) {
       if (eventsDetails.last.eventDetails!.eventHost?.id ==
-          Get.find<UserController>().userModel.value.id) {
+              Get.find<UserController>().userModel.value.id &&
+          !isExpired(
+              eventsDetails.last.eventDetails!.endDate, eventsDetails.last.eventDetails!.endTime)) {
         Uri? profileUrl = await generateDynamicLinkForPageProfile(
             eventsDetails.last.eventDetails?.id ?? 0,
             PageTypeEnums.Event,

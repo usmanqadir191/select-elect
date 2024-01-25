@@ -260,6 +260,7 @@ class DetailScreenTab extends StatelessWidget {
                     if (meetingController.meetingDetails?.description != null)
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Divider(
                             height: 24.h,
