@@ -295,7 +295,6 @@ class ViewPartyDetailTab extends StatelessWidget {
                               padding: EdgeInsets.only(right: 16.w),
                               itemBuilder: (context, index) {
                                 return CommonUserCard(
-                                  followOnTap: () {},
                                   onTap: () {
                                     Get.put(PoliticianController(
                                         isPrivateView: partyController
