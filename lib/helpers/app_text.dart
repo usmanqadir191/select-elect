@@ -881,4 +881,5 @@ class AppTexts {
       "You don't have any followers yet, Complete your profile to reach more people";
   static const youAreNotFollowingYet =
       "You are not following any page yet, Complete your profile to reach more people";
+  static const areYouSureYouWantToDelete = "Are you sure you want to delete this meeting";
 }

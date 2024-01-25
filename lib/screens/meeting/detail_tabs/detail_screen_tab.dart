@@ -244,6 +244,7 @@ class DetailScreenTab extends StatelessWidget {
                                   ),
                                   MainButton(
                                     title: AppTexts.sendMeetingMinut,
+                                    width: Get.width,
                                     isActive: true,
                                     onTap: () {
                                       Get.toNamed(routeSendMinutesOfMeeting);

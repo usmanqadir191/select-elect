@@ -124,6 +124,7 @@ class VolunteerInfo extends StatelessWidget {
                                           child: MainButton(
                                               title: AppTexts.approve,
                                               isActive: true,
+                                              width: Get.width,
                                               titleStyle: AppTextStyle.bodySmallBold
                                                   .copyWith(color: AppColors.background),
                                               onTap: () {
@@ -152,6 +153,7 @@ class VolunteerInfo extends StatelessWidget {
                                     title: AppTexts.removeVolunteer,
                                     isActive: true,
                                     isOutlined: true,
+                                    width: Get.width,
                                     titleStyle: AppTextStyle.bodySmallBold
                                         .copyWith(color: AppColors.generalPrimary),
                                     onTap: () {
@@ -170,6 +172,7 @@ class VolunteerInfo extends StatelessWidget {
                                 : MainButton(
                                     title: AppTexts.activate,
                                     isActive: true,
+                                    width: Get.width,
                                     isOutlined: false,
                                     titleStyle:
                                         AppTextStyle.bodySmallBold.copyWith(color: AppColors.white),
@@ -195,6 +198,7 @@ class VolunteerInfo extends StatelessWidget {
                                 ? MainButton(
                                     title: AppTexts.alreadyVolunteering,
                                     isActive: true,
+                                    width: Get.width,
                                     isOutlined: true,
                                     titleStyle: AppTextStyle.bodySmallBold
                                         .copyWith(color: AppColors.generalPrimary),
@@ -205,6 +209,7 @@ class VolunteerInfo extends StatelessWidget {
                                     ? MainButton(
                                         title: AppTexts.decline,
                                         isActive: true,
+                                        width: Get.width,
                                         isOutlined: true,
                                         titleStyle: AppTextStyle.bodySmallBold
                                             .copyWith(color: AppColors.generalPrimary),

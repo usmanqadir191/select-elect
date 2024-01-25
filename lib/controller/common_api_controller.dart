@@ -618,7 +618,7 @@ class CommonApiController extends GetxController implements GetxService {
           false,
           Get.find<StatesController>().selectedVolunteer?.globalVolunteerModel?.status
         ]);
-
+        Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

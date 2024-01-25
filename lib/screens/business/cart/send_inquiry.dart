@@ -16,7 +16,9 @@ import 'package:select_elect/utils/util.dart';
 
 class SendInquiry extends StatelessWidget {
   SendInquiry({super.key});
+
   final GlobalKey<FormState> formkey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
@@ -170,9 +172,9 @@ class SendInquiry extends StatelessWidget {
                 MainButton(
                   title: AppTexts.submit,
                   isActive: true,
+                  width: Get.width,
                   onTap: () {
                     closeKeyBoard(context);
-
                     if (formkey.currentState!.validate()) {
                       formkey.currentState!.save();
                       if (cartController.localCreateOrder.value.phoneNumber!.isNotEmpty) {
@@ -181,8 +183,6 @@ class SendInquiry extends StatelessWidget {
                         Util.showErrorSnackBar(AppTexts.phoneNumberIsRequired);
                       }
                     }
-
-                    ///TODO of Continue
                   },
                 ),
               ],

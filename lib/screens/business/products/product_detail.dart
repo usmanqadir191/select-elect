@@ -164,6 +164,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                 child: MainButton(
                                   title: AppTexts.editProduct,
                                   isActive: true,
+                                  width: Get.width,
                                   onTap: () {
                                     vendorController.dataAssignmentToUpdateProduct(
                                         vendorController.productDetail!);
@@ -180,6 +181,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                       child: MainButton(
                                         title: AppTexts.addToCart,
                                         isIconLeft: true,
+                                        width: Get.width,
                                         icon: AppAssets.add,
                                         isActive: true,
                                         onTap: () {

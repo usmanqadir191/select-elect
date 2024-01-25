@@ -136,6 +136,7 @@ class MemberInvitationFromNotification extends StatelessWidget {
                           ? AppTexts.viewParty
                           : AppTexts.viewOrganization,
                       isActive: true,
+                      width: Get.width,
                       color: AppColors.secondary500,
                       onTap: () {
                         if (partyController.isParty.isTrue) {
