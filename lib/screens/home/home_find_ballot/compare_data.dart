@@ -198,9 +198,9 @@ class CompareData extends StatelessWidget {
                                   //         color: AppColors.generalTertiary,
                                   //         width: 1))
                                   ),
-                              child: homeController
+                              child: ((homeController
                                           .findYourBallotListing?[index].candidates?.isEmpty ??
-                                      true
+                                      true))
                                   ? Padding(
                                       padding:
                                           EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
@@ -224,7 +224,9 @@ class CompareData extends StatelessWidget {
                                       padding:
                                           EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                                       physics: const NeverScrollableScrollPhysics(),
-                                      itemBuilder: (context, dindex) {
+                                      itemBuilder: (context, dIndex) {
+                                        // if (homeController.filtersOnCandidatesOfBallotResults(
+                                        //     index, dIndex)) {
                                         return Stack(
                                           children: [
                                             GestureDetector(
@@ -233,7 +235,7 @@ class CompareData extends StatelessWidget {
                                                   Get.put(PoliticianController(
                                                       isPrivateView: (homeController
                                                                   .findYourBallotListing![index]
-                                                                  .candidates![dindex]
+                                                                  .candidates![dIndex]
                                                                   .politicianDetail!
                                                                   .page!
                                                                   .createdBy !=
@@ -243,12 +245,11 @@ class CompareData extends StatelessWidget {
                                                                   .id)
                                                           ? false.obs
                                                           : true.obs));
-
                                                   Get.find<PoliticianController>()
                                                       .goToMyPoliticianDetailScreen(
                                                     (homeController
                                                                 .findYourBallotListing![index]
-                                                                .candidates![dindex]
+                                                                .candidates![dIndex]
                                                                 .politicianDetail!
                                                                 .page!
                                                                 .createdBy !=
@@ -259,7 +260,7 @@ class CompareData extends StatelessWidget {
                                                         ? true
                                                         : false,
                                                     homeController.findYourBallotListing![index]
-                                                        .candidates![dindex].politicianDetail!.id!,
+                                                        .candidates![dIndex].politicianDetail!.id!,
                                                   );
 
                                                   Get.find<PoliticianController>()
@@ -267,7 +268,7 @@ class CompareData extends StatelessWidget {
                                                           .value =
                                                       homeController
                                                           .findYourBallotListing![index]
-                                                          .candidates![dindex]
+                                                          .candidates![dIndex]
                                                           .politicianDetail!
                                                           .id!;
                                                   Get.find<PoliticianController>()
@@ -275,7 +276,7 @@ class CompareData extends StatelessWidget {
                                                           .value =
                                                       homeController
                                                           .findYourBallotListing![index]
-                                                          .candidates![dindex]
+                                                          .candidates![dIndex]
                                                           .politicianDetail!
                                                           .page!
                                                           .id!;
@@ -320,13 +321,13 @@ class CompareData extends StatelessWidget {
                                                 } else {
                                                   homeController.updateCompareList(homeController
                                                       .findYourBallotListing![index]
-                                                      .candidates![dindex]);
+                                                      .candidates![dIndex]);
                                                 }
                                               },
                                               child: CommonCandidateImage(
                                                 image: homeController
                                                         .findYourBallotListing?[index]
-                                                        .candidates?[dindex]
+                                                        .candidates?[dIndex]
                                                         .politicianDetail
                                                         ?.page
                                                         ?.profileImage ??
@@ -334,18 +335,18 @@ class CompareData extends StatelessWidget {
                                                 errorImage: splitFullNameToFirstAndLastName(
                                                     homeController
                                                             .findYourBallotListing?[index]
-                                                            .candidates?[dindex]
+                                                            .candidates?[dIndex]
                                                             .politicianDetail
                                                             ?.page
                                                             ?.displayName ??
                                                         ""),
                                                 name: homeController
                                                     .findYourBallotListing?[index]
-                                                    .candidates?[dindex]
+                                                    .candidates?[dIndex]
                                                     .politicianDetail
                                                     ?.page
                                                     ?.displayName,
-                                                index: dindex,
+                                                index: dIndex,
                                               ),
                                             ),
                                             if (homeController.showCompare.isTrue)
@@ -357,18 +358,21 @@ class CompareData extends StatelessWidget {
                                                       homeController.updateCompareList(
                                                           homeController
                                                               .findYourBallotListing![index]
-                                                              .candidates![dindex]);
+                                                              .candidates![dIndex]);
                                                     },
                                                     child: SvgPicture.asset(homeController
                                                             .compareList
                                                             .contains(homeController
                                                                 .findYourBallotListing![index]
-                                                                .candidates![dindex])
+                                                                .candidates![dIndex])
                                                         ? AppAssets.checkedRadio
                                                         : AppAssets.unchecked),
                                                   ))
                                           ],
                                         );
+                                        // } else {
+                                        //   return const SizedBox();
+                                        // }
                                       },
                                     ),
                             ),

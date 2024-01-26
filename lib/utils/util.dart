@@ -3212,30 +3212,31 @@ class Util {
         topLeft: Radius.circular(16.r),
         topRight: Radius.circular(16.r),
       )),
-      StatefulBuilder(builder: (context, StateSetter setState) {
-        return SizedBox(
-          // height: 730.h,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 16.w,
+      SafeArea(
+        child: StatefulBuilder(builder: (context, StateSetter setState) {
+          return SizedBox(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16.w,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  WidgetSpacer(
+                    height: 20.h,
+                  ),
+                  Container(
+                    child: form,
+                  ),
+                  WidgetSpacer(
+                    height: Platform.isIOS ? 32.h : 15.h,
+                  )
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                WidgetSpacer(
-                  height: 20.h,
-                ),
-                Container(
-                  child: form,
-                ),
-                WidgetSpacer(
-                  height: Platform.isIOS ? 32.h : 15.h,
-                )
-              ],
-            ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 

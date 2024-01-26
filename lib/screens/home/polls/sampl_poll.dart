@@ -90,6 +90,7 @@ class _PollChildWidgetState extends State<PollChildWidget> {
                       setState(() {});
                     }
                   },
+                  onLongPress: () {},
                   child: Container(
                     margin: const EdgeInsets.only(
                       bottom: 8,
@@ -148,47 +149,57 @@ class _PollChildWidgetState extends State<PollChildWidget> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                if (isExpired(widget.globalTimelineModel!.expirationDate!,
-                                        widget.globalTimelineModel!.expirationTime!) ==
-                                    false)
-                                  CustomRadioButton(
-                                    isActive: widget.globalTimelineModel!.pollModel!.poleAnswers!
-                                            .where((element) => element.isVoted == 1)
-                                            .isNotEmpty &&
-                                        widget.globalTimelineModel!.pollModel!.poleAnswers!
-                                                .where((element) => element.isVoted == 1)
-                                                .first
-                                                .id
-                                                .toString() ==
-                                            pollOption.id,
-                                    isWhite: true,
+                            Expanded(
+                              flex: 9,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  if (isExpired(widget.globalTimelineModel!.expirationDate!,
+                                          widget.globalTimelineModel!.expirationTime!) ==
+                                      false)
+                                    CustomRadioButton(
+                                      isActive: widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                              .where((element) => element.isVoted == 1)
+                                              .isNotEmpty &&
+                                          widget.globalTimelineModel!.pollModel!.poleAnswers!
+                                                  .where((element) => element.isVoted == 1)
+                                                  .first
+                                                  .id
+                                                  .toString() ==
+                                              pollOption.id,
+                                      isWhite: true,
+                                    ),
+                                  if (isExpired(widget.globalTimelineModel!.expirationDate!,
+                                          widget.globalTimelineModel!.expirationTime!) ==
+                                      false)
+                                    WidgetSpacer(
+                                      width: 12.w,
+                                    ),
+                                  Expanded(
+                                    flex: 8,
+                                    child: Padding(
+                                      padding: EdgeInsets.only(bottom: 3.h),
+                                      child: pollOption.title!,
+                                    ),
                                   ),
-                                if (isExpired(widget.globalTimelineModel!.expirationDate!,
-                                        widget.globalTimelineModel!.expirationTime!) ==
-                                    false)
-                                  WidgetSpacer(
-                                    width: 12.w,
-                                  ),
-                                Padding(
-                                  padding: EdgeInsets.only(bottom: 3.h),
-                                  child: pollOption.title!,
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                             if (widget.globalTimelineModel!.pollModel!.poleAnswers!
                                     .where((element) => element.isVoted == 1)
                                     .isNotEmpty ||
                                 isExpired(widget.globalTimelineModel!.expirationDate!,
                                     widget.globalTimelineModel!.expirationTime!))
-                              Text(
-                                pollOption.votes == 0
-                                    ? "0%"
-                                    : '${(pollOption.votes / (widget.globalTimelineModel?.votesCount ?? 0) * 100).toStringAsFixed(0)}%',
-                                style: AppTextStyle.bodyNormalRegular,
+                              Expanded(
+                                flex: 2,
+                                child: Text(
+                                  pollOption.votes == 0
+                                      ? "0%"
+                                      : '${(pollOption.votes / (widget.globalTimelineModel?.votesCount ?? 0) * 100).toStringAsFixed(0)}%',
+                                  style: AppTextStyle.bodyNormalRegular,
+                                  textAlign: TextAlign.end,
+                                ),
                               ),
                           ],
                         ),

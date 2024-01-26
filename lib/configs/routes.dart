@@ -365,7 +365,7 @@ class Routes {
         })),
     GetPage(
       name: routeHomeBallotResult,
-      page: () => const TKDismiss(HomeBallotResult()),
+      page: () => TKDismiss(HomeBallotResult()),
     ),
     GetPage(
         name: routeHomePoliticianProfile,

@@ -84,7 +84,7 @@ class OrderDetails extends StatelessWidget {
                       CommonOrderDetailTile(
                           heading: AppTexts.name,
                           text:
-                              "${orderController.orderDetail?.customer?.firstName ?? ""} ${orderController.orderDetail?.user?.lastName ?? ""}"),
+                              "${orderController.orderDetail?.customer?.firstName ?? ""} ${orderController.orderDetail?.customer?.lastName ?? ""}"),
                     if (fromBusinessDrawer)
                       orderController.orderDetail?.customer?.email != null &&
                               orderController.orderDetail!.customer!.email!.isNotEmpty

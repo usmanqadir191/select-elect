@@ -22,128 +22,134 @@ class BusinessLocationSearch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      return Form(
-        key: formKey,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            GestureDetector(
-              onTap: () {
-                Get.back();
-              },
-              child: Container(
-                margin: EdgeInsets.symmetric(vertical: 8.h),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(AppAssets.cross),
-                    WidgetSpacer(
-                      width: 20.w,
-                    ),
-                    Text(
-                      AppTexts.location,
-                      style: AppTextStyle.headingH6,
-                    )
-                  ],
-                ),
-              ),
-            ),
-            WidgetSpacer(
-              height: 12.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
-              label: AppTexts.state,
-              hintText: Text(
-                AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              validator: (value) {
-                return null;
-              },
-              isRequired: false,
-              items: Get.find<AppConfigController>()
-                  .states
-                  .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
-                        value: item,
-                        child: Text(
-                          item.state!,
-                          style: AppTextStyle.bodyNormalRegular,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
-                  if (Get.find<AppConfigController>().states[i].state == value.state.toString()) {
-                    vendorController.cityList =
-                        Get.find<AppConfigController>().states[i].stateCities ?? [];
-                    vendorController.update();
-                  }
-                }
-                vendorController.businessSearchModel.value.stateId = value.id;
-                vendorController.businessSearchModel.value.stateName = value.state.toString();
-                vendorController.update();
-                return null;
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            CommonDropdownFormField(
-              dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
-              label: AppTexts.city,
-              hintText: Text(
-                AppTexts.egArizona,
-                style: AppTextStyle.bodyNormalRegular
-                    .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
-              ),
-              validator: (value) {
-                return null;
-              },
-              isRequired: false,
-              items: vendorController.cityList
-                  .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
-                        value: i,
-                        child: Text(
-                          i.name!,
-                          style: AppTextStyle.bodyNormalRegular,
-                        ),
-                      ))
-                  .toList(),
-              onChanged: (dynamic value) {
-                vendorController.businessSearchModel.value.cityId = value.id;
-                vendorController.businessSearchModel.value.cityName = value.name.toString();
-                vendorController.update();
-                return null;
-              },
-            ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
-            SizedBox(
-              width: double.infinity,
-              child: MainButton(
-                title: AppTexts.apply,
-                isActive: vendorController.businessSearchModel.value.stateId != null ||
-                        vendorController.businessSearchModel.value.cityId != null
-                    ? true
-                    : false,
-                textColor: vendorController.businessSearchModel.value.stateId != null ||
-                        vendorController.businessSearchModel.value.cityId != null
-                    ? AppColors.white
-                    : AppColors.generalOnDisabled,
-                onTap: () {
-                  if (formKey.currentState!.validate()) {
-                    formKey.currentState!.save();
-                    vendorController.myBusinessSearch = null;
-                    vendorController.update();
-                    vendorController.getBusinessSearchListingRequest();
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: 40.h),
+        child: SafeArea(
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                GestureDetector(
+                  onTap: () {
                     Get.back();
-                  }
-                },
-              ),
+                  },
+                  child: Container(
+                    margin: EdgeInsets.symmetric(vertical: 8.h),
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(AppAssets.cross),
+                        WidgetSpacer(
+                          width: 20.w,
+                        ),
+                        Text(
+                          AppTexts.location,
+                          style: AppTextStyle.headingH6,
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+                WidgetSpacer(
+                  height: 12.h,
+                ),
+                CommonDropdownFormField(
+                  dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                  label: AppTexts.state,
+                  hintText: Text(
+                    AppTexts.egArizona,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  validator: (value) {
+                    return null;
+                  },
+                  isRequired: false,
+                  items: Get.find<AppConfigController>()
+                      .states
+                      .map((GlobalStateModel item) => DropdownMenuItem<GlobalStateModel>(
+                            value: item,
+                            child: Text(
+                              item.state!,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
+                    for (int i = 0; i < Get.find<AppConfigController>().states.length; i++) {
+                      if (Get.find<AppConfigController>().states[i].state ==
+                          value.state.toString()) {
+                        vendorController.cityList =
+                            Get.find<AppConfigController>().states[i].stateCities ?? [];
+                        vendorController.update();
+                      }
+                    }
+                    vendorController.businessSearchModel.value.stateId = value.id;
+                    vendorController.businessSearchModel.value.stateName = value.state.toString();
+                    vendorController.update();
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                CommonDropdownFormField(
+                  dropdownIcon: SvgPicture.asset(AppAssets.caretDown),
+                  label: AppTexts.city,
+                  hintText: Text(
+                    AppTexts.egArizona,
+                    style: AppTextStyle.bodyNormalRegular
+                        .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
+                  ),
+                  validator: (value) {
+                    return null;
+                  },
+                  isRequired: false,
+                  items: vendorController.cityList
+                      .map((GlobalCityModel i) => DropdownMenuItem<GlobalCityModel>(
+                            value: i,
+                            child: Text(
+                              i.name!,
+                              style: AppTextStyle.bodyNormalRegular,
+                            ),
+                          ))
+                      .toList(),
+                  onChanged: (dynamic value) {
+                    vendorController.businessSearchModel.value.cityId = value.id;
+                    vendorController.businessSearchModel.value.cityName = value.name.toString();
+                    vendorController.update();
+                    return null;
+                  },
+                ),
+                WidgetSpacer(
+                  height: 16.h,
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: MainButton(
+                    title: AppTexts.apply,
+                    isActive: vendorController.businessSearchModel.value.stateId != null ||
+                            vendorController.businessSearchModel.value.cityId != null
+                        ? true
+                        : false,
+                    textColor: vendorController.businessSearchModel.value.stateId != null ||
+                            vendorController.businessSearchModel.value.cityId != null
+                        ? AppColors.white
+                        : AppColors.generalOnDisabled,
+                    onTap: () {
+                      if (formKey.currentState!.validate()) {
+                        formKey.currentState!.save();
+                        vendorController.myBusinessSearch = null;
+                        vendorController.update();
+                        vendorController.getBusinessSearchListingRequest();
+                        Get.back();
+                      }
+                    },
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       );
     });

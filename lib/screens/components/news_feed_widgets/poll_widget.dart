@@ -18,13 +18,12 @@ class PollWidget extends StatelessWidget {
           (option) {
             var a = PollOption(
               id: option.id.toString(),
-              title: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  option.answer!,
-                  style: AppTextStyle.bodyNormalRegular,
-                  textAlign: TextAlign.end,
-                ),
+              title: Text(
+                option.answer!,
+                style: AppTextStyle.bodyNormalRegular.copyWith(overflow: TextOverflow.ellipsis),
+                maxLines: 2,
+                textAlign: TextAlign.start,
+                overflow: TextOverflow.ellipsis,
               ),
               votes: option.votesCount ?? 0,
             );

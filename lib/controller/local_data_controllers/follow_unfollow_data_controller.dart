@@ -398,6 +398,9 @@ class FollowUnFollowDataController extends GetxController implements GetxService
           Get.find<DiscoverSearchController>().goToVendorDetailsScreen(
               following.page!.pageableId!, following.page!.id!,
               isPrivate: false);
+        } else if (following.page?.pageableType == PageTypeEnums.Issue.name) {
+          Get.put(IssuesController());
+          Get.find<IssuesController>().goToIssueDetailScreen(following.page!.pageableId!);
         }
       } else {
         Get.put(ProfileViewController());

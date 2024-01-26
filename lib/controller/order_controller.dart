@@ -26,15 +26,13 @@ class OrderController extends GetxController {
   @override
   void onInit() {
     if (isPrivate.isTrue) {
-      addListenerToMyOrderScrolling(Get.isRegistered<VendorController>()
-          ? Get.find<VendorController>().vendorOrBusinessDetail!.page!.user!.id.toString()
-          : Get.find<UserController>().userModel.value.id.toString());
-      if (Get.isRegistered<VendorController>()) {
-        getOrderListingBusiness(
-            userId: Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString());
-      } else {
-        getOrderListing(userId: Get.find<UserController>().userModel.value.id.toString());
-      }
+      addListenerToMyOrderScrolling(
+          Get.find<VendorController>().vendorOrBusinessDetail!.page!.user!.id.toString());
+      getOrderListingBusiness(
+          userId: Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString());
+    } else {
+      getOrderListing(userId: Get.find<UserController>().userModel.value.id.toString());
+      addListenerToMyOrderScrolling(Get.find<UserController>().userModel.value.id.toString());
     }
 
     super.onInit();

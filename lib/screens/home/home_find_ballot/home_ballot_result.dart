@@ -13,8 +13,12 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/home_find_ballot/compare_data.dart';
 import 'package:select_elect/utils/util.dart';
 
+import '../../home_politician_profile/component/politician_compare_drawer.dart';
+
 class HomeBallotResult extends StatelessWidget {
-  const HomeBallotResult({super.key});
+  HomeBallotResult({super.key});
+
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,14 @@ class HomeBallotResult extends StatelessWidget {
           // length: 3,
           // child:
           Scaffold(
+        key: _scaffoldKey,
         backgroundColor: AppColors.background,
+        endDrawer: Drawer(
+            backgroundColor: Colors.white,
+            width: 318.w,
+            child: const PoliticianCompareDrawer(
+              fromBallot: true,
+            )),
         appBar: customAppBar(
           showBackButton: true,
           onLeadingTap: () {
@@ -44,7 +55,9 @@ class HomeBallotResult extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    _scaffoldKey.currentState?.openEndDrawer();
+                  },
                   child: Container(
                       margin: EdgeInsets.only(right: 8.w),
                       child: SvgPicture.asset(

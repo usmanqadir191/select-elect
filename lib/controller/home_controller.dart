@@ -251,6 +251,54 @@ class HomeController extends GetxController
     }
   }
 
+  ///apply filters on each candidate of ballot results
+  ///
+  filtersOnCandidatesOfBallotResults(int positionIndex, int candidateIndex) {
+    bool? showCandidate = true;
+    if (localCompareFilters.partyId != null ||
+        localCompareFilters.positionId != null ||
+        localCompareFilters.stateId != null) {
+      if (localCompareFilters.stateId != null) {
+        if (findYourBallotListing![positionIndex].candidates![candidateIndex].stateId ==
+            localCompareFilters.stateId) {
+          showCandidate = true;
+        } else {
+          showCandidate = false;
+        }
+      } else {
+        showCandidate = true;
+      }
+      if (localCompareFilters.positionId != null) {
+        if (findYourBallotListing![positionIndex].candidates![candidateIndex].positionId ==
+            localCompareFilters.positionId) {
+          showCandidate = true;
+        } else {
+          showCandidate = false;
+        }
+      } else {
+        if (showCandidate != false) {
+          showCandidate = true;
+        }
+      }
+      if (localCompareFilters.partyId != null) {
+        if (findYourBallotListing![positionIndex].candidates![candidateIndex].partyAffiliationId ==
+            localCompareFilters.partyId) {
+          showCandidate = true;
+        } else {
+          showCandidate = false;
+        }
+      } else {
+        if (showCandidate != false) {
+          showCandidate = true;
+        }
+      }
+    } else {
+      showCandidate = true;
+      return showCandidate;
+    }
+    return showCandidate;
+  }
+
   ///share as setter function
   ///
   shareAsDataSetter(page.Page page) {
@@ -652,10 +700,23 @@ class HomeController extends GetxController
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     GeneralExpandableText(
-                      max: 0.5,
+                      max: (compareResult.first.page?.issues?[i].description?.description?.length ??
+                                  0) >
+                              70
+                          ? 0.3
+                          : 1,
                       text: compareResult.first.page?.issues?[i].description?.description ?? "",
                       collapseTextName: " ${AppTexts.readLess}",
                       expandTextName: " ${AppTexts.readMore}",
+                      isExpanded: compareResult.first.page?.issues?[i].description?.readMore,
+                      onTap: () {
+                        compareResult.first.page?.issues?[i].description?.readMore = true;
+                        update();
+                      },
+                      lessOnTap: () {
+                        compareResult.first.page?.issues?[i].description?.readMore = false;
+                        update();
+                      },
                     ),
                   ],
                 ),
@@ -667,7 +728,11 @@ class HomeController extends GetxController
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     GeneralExpandableText(
-                      max: 0.5,
+                      max: (compareResult.last.page?.issues?[i].description?.description?.length ??
+                                  0) >
+                              70
+                          ? 0.3
+                          : 1,
                       isExpanded: compareResult.last.page?.issues?[i].description?.readMore,
                       text: compareResult.last.page?.issues?[i].description?.description ?? "",
                       collapseTextName: " ${AppTexts.readLess}",

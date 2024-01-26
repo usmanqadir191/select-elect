@@ -521,8 +521,8 @@ class AppTexts {
   static const noInformationAvailable = "No Information Available";
   static const website = "Website";
   static const socialMedia = "Social Media";
-  static const readMore = "read more";
-  static const readLess = "read less";
+  static const readMore = "see more";
+  static const readLess = "see less";
   static const processing = "Processing";
   static const loading = "Loading";
   static const save = "Save";
@@ -885,4 +885,6 @@ class AppTexts {
   static const areYouSureYouWantToDelete = "Are you sure you want to delete this meeting";
   static const areYouSureYouWantToDeleteEvent = "Are you sure you want to delete this event";
   static const uploadYourCoverPhoto = "Upload Cover Photo";
+  static const noResultsFound =
+      "Details not found. The resource you are looking for may have been deleted.";
 }

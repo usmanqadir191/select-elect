@@ -52,20 +52,8 @@ class OrderListing extends StatelessWidget {
                             orderController.globalOrderList = null;
                             orderController.update();
                             Future.delayed(const Duration(seconds: 1), () {
-                              orderController.getOrderListing(
-                                  updatePage: false,
-                                  userId: Get.find<UserController>().userModel.value.id.toString());
-                            });
-                          },
-                        )),
-                      )
-                    : Expanded(
-                        child: RefreshIndicator(
-                          color: AppColors.primary,
-                          onRefresh: () async {
-                            Future.delayed(const Duration(seconds: 1), () {
                               if (fromBusinessDrawer) {
-                                orderController.getOrderListing(
+                                orderController.getOrderListingBusiness(
                                     updatePage: false,
                                     userId: Get.find<VendorController>()
                                         .vendorOrBusinessDetail!
@@ -80,7 +68,27 @@ class OrderListing extends StatelessWidget {
                                         Get.find<UserController>().userModel.value.id.toString());
                               }
                             });
-
+                          },
+                        )),
+                      )
+                    : Expanded(
+                        child: RefreshIndicator(
+                          color: AppColors.primary,
+                          onRefresh: () async {
+                            if (fromBusinessDrawer) {
+                              await orderController.getOrderListingBusiness(
+                                  updatePage: false,
+                                  userId: Get.find<VendorController>()
+                                      .vendorOrBusinessDetail!
+                                      .page!
+                                      .user!
+                                      .id
+                                      .toString());
+                            } else {
+                              await orderController.getOrderListing(
+                                  updatePage: false,
+                                  userId: Get.find<UserController>().userModel.value.id.toString());
+                            }
                             return;
                           },
                           child: Padding(

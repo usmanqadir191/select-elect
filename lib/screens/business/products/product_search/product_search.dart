@@ -21,6 +21,7 @@ import 'package:select_elect/utils/util.dart';
 
 class ProductsSearch extends StatelessWidget {
   const ProductsSearch({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
@@ -103,7 +104,7 @@ class ProductsSearch extends StatelessWidget {
                         JobFilter(
                             text: AppTexts.category,
                             onTap: () {
-                              Util.jobLocationFilter(ProductCategorySearch());
+                              Util.jobLocationFilter(SafeArea(child: ProductCategorySearch()));
                             }),
                       WidgetSpacer(
                         width: 8.w,
@@ -166,7 +167,7 @@ class ProductsSearch extends StatelessWidget {
                                         : false,
                                     isAddToCart: cartController.checkIfProductExistInCart(
                                         vendorController.globalSearchProductList![index].id
-                                                .toString()),
+                                            .toString()),
                                     name: vendorController
                                             .globalSearchProductList?[index].productTitle ??
                                         "",

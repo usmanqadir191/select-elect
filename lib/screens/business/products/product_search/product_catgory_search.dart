@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -26,7 +28,7 @@ class ProductCategorySearch extends StatelessWidget {
           child: Column(
             children: [
               WidgetSpacer(
-                height: 12.h,
+                height: 40.h,
               ),
               GestureDetector(
                 onTap: () {
@@ -70,6 +72,7 @@ class ProductCategorySearch extends StatelessWidget {
                         ))
                     .toList(),
                 onChanged: (dynamic value) {
+                  log("category id => ${value?.id}");
                   for (int i = 0; i < vendorController.globalCategoryList.length; i++) {
                     if (vendorController.globalCategoryList[i].title == value.title.toString()) {
                       vendorController.subCategoryList =
@@ -108,6 +111,7 @@ class ProductCategorySearch extends StatelessWidget {
                         ))
                     .toList(),
                 onChanged: (dynamic value) {
+                  log("Subcategory id => ${value?.id}");
                   vendorController.localProductSearch.value.subCategoryId = value.id;
                   vendorController.localProductSearch.value.subCategoryName =
                       value.title.toString();

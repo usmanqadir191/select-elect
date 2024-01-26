@@ -10,6 +10,7 @@ import 'package:path/path.dart' as p;
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/user_controller.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/local/local_compare_filters_model.dart';
 import 'package:select_elect/utils/util.dart';
@@ -1068,7 +1069,15 @@ class ApiHelper {
           return jsonDecode(response.body);
         } else if (jsonDecode(response.body)['message'] != null) {
           return {
-            "status": {"success": false, "message": jsonDecode(response.body)['message']}
+            "status": {
+              "success": false,
+              "message": jsonDecode(response.body)['message']
+                      .toString()
+                      .toLowerCase()
+                      .contains("no query results")
+                  ? AppTexts.noResultsFound
+                  : jsonDecode(response.body)['message']
+            }
           };
         } else {
           return null;
