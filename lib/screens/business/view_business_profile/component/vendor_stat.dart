@@ -42,8 +42,9 @@ class VendorStats extends StatelessWidget {
             children: [
               Text(
                 vendorName,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
-                maxLines: 1,
+                style: AppTextStyle.headingsH5,
+                maxLines: 2,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
               ),
               if (position != null && position != "")

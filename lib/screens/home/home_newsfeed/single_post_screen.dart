@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/comments_controller.dart';
@@ -36,169 +37,179 @@ class SinglePostScreen extends StatelessWidget {
     return GetBuilder<CommentsController>(builder: (commentsController) {
       return GetBuilder<HomeController>(builder: (homeController) {
         return GetBuilder<MediaPreviewController>(builder: (mediaPreviewController) {
-          return Scaffold(
-            resizeToAvoidBottomInset: true,
-            backgroundColor: AppColors.background,
-            appBar: customAppBar(
-              actions: [
-                CommonIconButton(
-                  onTap: () {
-                    Util.feedPostActionButtonSheet(
-                      context,
-                      mediaPreviewController.globalTimelineModel!,
-                      TimelineTypeEnums.Newsfeed,
-                      fromProfile: true,
-                      isPoll: mediaPreviewController.globalTimelineModel?.pollModel != null
-                          ? true
-                          : false,
-                    );
-                  },
-                  svg: AppAssets.menu,
-                  showBorder: false,
-                  splashRadius: 0.1,
-                ),
-                WidgetSpacer(
-                  width: 8.w,
-                ),
-              ],
-            ),
-            body: SizedBox(
-              height: Get.height,
-              child: SingleChildScrollView(
-                controller:
-                    commentsController.commentsHistoryListing[profileId].commentsScrollerController,
-                child: Column(
-                  children: [
-                    NewsFeedWidget(
-                      index: 0,
-                      fromProfile: false,
-                      showCreatedBy: true,
-                      fromPostDetailScreen: true,
-                      timelineTypeEnum: TimelineTypeEnums.Newsfeed,
-                      globalTimelineModel: mediaPreviewController.globalTimelineModel,
-                      title: returnNameForPost(mediaPreviewController.globalTimelineModel?.user),
-                      isLiked: mediaPreviewController.globalTimelineModel?.isLiked,
-                      captionReadLessOnTap: () {
-                        homeController
-                            .readLessPostCaption(mediaPreviewController.globalTimelineModel);
-                      },
-                      captionReadMoreOnTap: () {
-                        homeController
-                            .readMorePostCaption(mediaPreviewController.globalTimelineModel);
-                      },
-                      likeOnTap: () {
-                        if (mediaPreviewController.globalTimelineModel!.isLiked == true) {
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.light.copyWith(
+                systemNavigationBarColor: commentsController
+                            .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
+                        1
+                    ? AppColors.background
+                    : AppColors.generalDisabled,
+                statusBarBrightness: Brightness.dark),
+            child: Scaffold(
+              resizeToAvoidBottomInset: true,
+              backgroundColor: AppColors.background,
+              appBar: customAppBar(
+                actions: [
+                  CommonIconButton(
+                    onTap: () {
+                      Util.feedPostActionButtonSheet(
+                        context,
+                        mediaPreviewController.globalTimelineModel!,
+                        TimelineTypeEnums.Newsfeed,
+                        fromProfile: true,
+                        isPoll: mediaPreviewController.globalTimelineModel?.pollModel != null
+                            ? true
+                            : false,
+                      );
+                    },
+                    svg: AppAssets.menu,
+                    showBorder: false,
+                    splashRadius: 0.1,
+                  ),
+                  WidgetSpacer(
+                    width: 8.w,
+                  ),
+                ],
+              ),
+              body: SizedBox(
+                height: Get.height,
+                child: SingleChildScrollView(
+                  controller: commentsController
+                      .commentsHistoryListing[profileId].commentsScrollerController,
+                  child: Column(
+                    children: [
+                      NewsFeedWidget(
+                        index: 0,
+                        fromProfile: false,
+                        showCreatedBy: true,
+                        fromPostDetailScreen: true,
+                        timelineTypeEnum: TimelineTypeEnums.Newsfeed,
+                        globalTimelineModel: mediaPreviewController.globalTimelineModel,
+                        title: returnNameForPost(mediaPreviewController.globalTimelineModel?.user),
+                        isLiked: mediaPreviewController.globalTimelineModel?.isLiked,
+                        captionReadLessOnTap: () {
                           homeController
-                              .unlikeAPost(mediaPreviewController.globalTimelineModel!.id!);
-                        } else {
-                          homeController.likeAPost(mediaPreviewController.globalTimelineModel!.id!);
-                        }
-                      },
-                      followOnTap: () async {
-                        GeneralResponseModel? response =
-                            await Get.find<FollowUnFollowDataController>().followUnFollowOnTap(
-                                mediaPreviewController.globalTimelineModel!.user!,
-                                FollowablePlaces.newsFeedListing,
-                                pageType: PageTypeEnums.Post);
-                        if (response?.status?.success == true) {
-                          mediaPreviewController.globalTimelineModel!.user?.isFollowed = true;
-                          homeController.update();
-                        }
-                      },
-                      onVote: (PollOption pollOption) async {
-                        // int id = Get.find<HomeController>().findVotedAnswerId(
-                        //     homeController
-                        //         .newsFeedListing![index].pollModel!.poleAnswers!);
-                        // GeneralResponseModel? response =
-                        // await Get.find<CommonApiController>().voteOnPoll(
-                        //     Get.find<UserController>().userModel.value.id!,
-                        //     homeController
-                        //         .newsFeedListing![index].pollModel!.id!,
-                        //     int.parse(pollOption.id.toString()));
-                        // if (id == 0) {
-                        //   if (response?.status?.success == true) {
-                        //     PoleAnswers poleAnswer = homeController
-                        //         .newsFeedListing![index].pollModel!.poleAnswers!
-                        //         .where((element) =>
-                        //     element.id.toString() == pollOption.id)
-                        //         .toList()
-                        //         .first;
-                        //     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                        //     poleAnswer.isVoted = 1;
-                        //     homeController.newsFeedListing![index].votesCount =
-                        //         homeController.newsFeedListing![index].votesCount! +
-                        //             1;
-                        //   }
-                        // } else {
-                        //   PoleAnswers votedAnswer = homeController
-                        //       .newsFeedListing![index].pollModel!.poleAnswers!
-                        //       .where((element) => element.id == id)
-                        //       .toList()
-                        //       .first;
-                        //   votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-                        //   votedAnswer.isVoted = 0;
-                        //   PoleAnswers poleAnswer = homeController
-                        //       .newsFeedListing![index].pollModel!.poleAnswers!
-                        //       .where((element) =>
-                        //   element.id.toString() == pollOption.id)
-                        //       .toList()
-                        //       .first;
-                        //   poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                        //   poleAnswer.isVoted = 1;
-                        // }
-                        // homeController.update();
-                      },
-                    ),
-                    const CommonDivider(),
-                    if (commentsController.commentsHistoryListing[profileId].commentsListing ==
-                        null)
-                      const ListViewShimmer(
-                        totalItems: 8,
-                      )
-                    else if (commentsController
-                            .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
-                        false)
+                              .readLessPostCaption(mediaPreviewController.globalTimelineModel);
+                        },
+                        captionReadMoreOnTap: () {
+                          homeController
+                              .readMorePostCaption(mediaPreviewController.globalTimelineModel);
+                        },
+                        likeOnTap: () {
+                          if (mediaPreviewController.globalTimelineModel!.isLiked == true) {
+                            homeController
+                                .unlikeAPost(mediaPreviewController.globalTimelineModel!.id!);
+                          } else {
+                            homeController
+                                .likeAPost(mediaPreviewController.globalTimelineModel!.id!);
+                          }
+                        },
+                        followOnTap: () async {
+                          GeneralResponseModel? response =
+                              await Get.find<FollowUnFollowDataController>().followUnFollowOnTap(
+                                  mediaPreviewController.globalTimelineModel!.user!,
+                                  FollowablePlaces.newsFeedListing,
+                                  pageType: PageTypeEnums.Post);
+                          if (response?.status?.success == true) {
+                            mediaPreviewController.globalTimelineModel!.user?.isFollowed = true;
+                            homeController.update();
+                          }
+                        },
+                        onVote: (PollOption pollOption) async {
+                          // int id = Get.find<HomeController>().findVotedAnswerId(
+                          //     homeController
+                          //         .newsFeedListing![index].pollModel!.poleAnswers!);
+                          // GeneralResponseModel? response =
+                          // await Get.find<CommonApiController>().voteOnPoll(
+                          //     Get.find<UserController>().userModel.value.id!,
+                          //     homeController
+                          //         .newsFeedListing![index].pollModel!.id!,
+                          //     int.parse(pollOption.id.toString()));
+                          // if (id == 0) {
+                          //   if (response?.status?.success == true) {
+                          //     PoleAnswers poleAnswer = homeController
+                          //         .newsFeedListing![index].pollModel!.poleAnswers!
+                          //         .where((element) =>
+                          //     element.id.toString() == pollOption.id)
+                          //         .toList()
+                          //         .first;
+                          //     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                          //     poleAnswer.isVoted = 1;
+                          //     homeController.newsFeedListing![index].votesCount =
+                          //         homeController.newsFeedListing![index].votesCount! +
+                          //             1;
+                          //   }
+                          // } else {
+                          //   PoleAnswers votedAnswer = homeController
+                          //       .newsFeedListing![index].pollModel!.poleAnswers!
+                          //       .where((element) => element.id == id)
+                          //       .toList()
+                          //       .first;
+                          //   votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                          //   votedAnswer.isVoted = 0;
+                          //   PoleAnswers poleAnswer = homeController
+                          //       .newsFeedListing![index].pollModel!.poleAnswers!
+                          //       .where((element) =>
+                          //   element.id.toString() == pollOption.id)
+                          //       .toList()
+                          //       .first;
+                          //   poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                          //   poleAnswer.isVoted = 1;
+                          // }
+                          // homeController.update();
+                        },
+                      ),
+                      const CommonDivider(),
+                      if (commentsController.commentsHistoryListing[profileId].commentsListing ==
+                          null)
+                        const ListViewShimmer(
+                          totalItems: 8,
+                        )
+                      else if (commentsController
+                              .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
+                          false)
 
-                      ///no politician
-                      ///found widget
-                      Align(
-                          alignment: Alignment.center,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const NoDataFound(
-                              title: AppTexts.noCommentsFound,
-                              subTitle: AppTexts.addCommentToThePost,
-                            ),
-                          ))
-                    else
-                      ListView.builder(
-                          itemCount: commentsController
-                                  .commentsHistoryListing[profileId].commentsListing?.length ??
-                              0,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                          itemBuilder: (context, index) {
-                            return CommentWidget(
-                              index: index,
-                              comments: commentsController
-                                  .commentsHistoryListing[profileId].commentsListing,
-                              hasChild: (commentsController.commentsHistoryListing[profileId]
-                                          .commentsListing?[index].replies?.isNotEmpty ??
-                                      false)
-                                  ? true
-                                  : false,
-                              comment: commentsController
-                                  .commentsHistoryListing[profileId].commentsListing?[index],
-                            );
-                          })
-                  ],
+                        ///no politician
+                        ///found widget
+                        Align(
+                            alignment: Alignment.center,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              child: const NoDataFound(
+                                title: AppTexts.noCommentsFound,
+                                subTitle: AppTexts.addCommentToThePost,
+                              ),
+                            ))
+                      else
+                        ListView.builder(
+                            itemCount: commentsController
+                                    .commentsHistoryListing[profileId].commentsListing?.length ??
+                                0,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                            itemBuilder: (context, index) {
+                              return CommentWidget(
+                                index: index,
+                                comments: commentsController
+                                    .commentsHistoryListing[profileId].commentsListing,
+                                hasChild: (commentsController.commentsHistoryListing[profileId]
+                                            .commentsListing?[index].replies?.isNotEmpty ??
+                                        false)
+                                    ? true
+                                    : false,
+                                comment: commentsController
+                                    .commentsHistoryListing[profileId].commentsListing?[index],
+                              );
+                            })
+                    ],
+                  ),
                 ),
               ),
-            ),
-            bottomNavigationBar: WriteComment(
-              profileId: profileId,
-              commentsController: commentsController,
+              bottomNavigationBar: WriteComment(
+                profileId: profileId,
+                commentsController: commentsController,
+              ),
             ),
           );
         });

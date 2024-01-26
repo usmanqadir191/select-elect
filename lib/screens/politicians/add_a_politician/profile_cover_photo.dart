@@ -63,11 +63,8 @@ class ProfileAndCoverPhoto extends StatelessWidget {
                             width: double.infinity,
                             fit: BoxFit.cover,
                           )
-                        : Image.asset(
-                            AppAssets.coverImage,
-                            height: 170.h,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
+                        : Container(
+                            color: AppColors.generalBG1,
                           ),
                   ),
                   Positioned(

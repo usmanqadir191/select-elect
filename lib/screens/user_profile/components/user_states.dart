@@ -10,7 +10,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class UserStates extends StatelessWidget {
   final int index;
-  final String politicianName;
+  final String name;
   final String? position;
   final String following, followers, endorsed, volunteered;
   final Function() followingOnTap, endorsedOnTap, volunteeredOnTap, editProfileOnTap;
@@ -20,7 +20,7 @@ class UserStates extends StatelessWidget {
 
   const UserStates({
     super.key,
-    required this.politicianName,
+    required this.name,
     this.position,
     required this.following,
     required this.followers,
@@ -54,13 +54,14 @@ class UserStates extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                if (politicianName != "")
+                if (name != "")
                   Text(
-                    politicianName,
+                    name,
                     style: AppTextStyle.headingH6.copyWith(
                       fontSize: 20.sp,
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                   ),
               ],

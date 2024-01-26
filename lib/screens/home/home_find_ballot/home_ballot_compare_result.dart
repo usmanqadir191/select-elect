@@ -500,8 +500,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                     .compareResult.first.page!.facebookLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(horizontal: 2.0),
+                                                padding: const EdgeInsets.only(right: 5.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,
@@ -606,8 +605,7 @@ class HomeBallotCompareResult extends StatelessWidget {
                                                     .compareResult.last.page!.facebookLink!);
                                               },
                                               child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(horizontal: 2.0),
+                                                padding: const EdgeInsets.only(right: 5.0),
                                                 child: CircleBorderedBox(
                                                     child: SvgPicture.asset(
                                                   AppAssets.facebookSvg,

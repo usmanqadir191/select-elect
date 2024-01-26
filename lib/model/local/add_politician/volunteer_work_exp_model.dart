@@ -13,6 +13,7 @@ class VolunteerWorkExpModel {
   String? roleDescription;
   int? createdBy;
   int? updatedBy;
+  bool? isExpanded;
 
   VolunteerWorkExpModel(
       {this.id,
@@ -26,7 +27,8 @@ class VolunteerWorkExpModel {
       this.organization,
       this.roleDescription,
       this.createdBy,
-      this.updatedBy});
+      this.updatedBy,
+      this.isExpanded = false});
 
   VolunteerWorkExpModel.fromJson(dynamic json) {
     id = json['id'];

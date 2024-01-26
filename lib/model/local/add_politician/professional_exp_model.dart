@@ -13,6 +13,7 @@ class ProfessionalExperienceModel {
   String? roleDescription;
   int? createdBy;
   int? updatedBy;
+  bool? isExpanded;
 
   ProfessionalExperienceModel(
       {this.id,
@@ -26,7 +27,8 @@ class ProfessionalExperienceModel {
       this.company,
       this.roleDescription,
       this.createdBy,
-      this.updatedBy});
+      this.updatedBy,
+      this.isExpanded = false});
 
   ProfessionalExperienceModel.fromJson(dynamic json) {
     id = json['id'];
@@ -39,6 +41,7 @@ class ProfessionalExperienceModel {
     roleDescription = json['role_description'];
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
+    isExpanded = false;
   }
 
   Map<String, dynamic> toJson() {
@@ -52,6 +55,7 @@ class ProfessionalExperienceModel {
     map['company_name'] = company;
     map['role_description'] = roleDescription;
     map['created_by'] = createdBy;
+    map['updated_by'] = updatedBy;
     map['updated_by'] = updatedBy;
     return map;
   }

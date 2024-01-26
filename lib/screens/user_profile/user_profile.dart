@@ -154,7 +154,7 @@ class UserProfile extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: UserStates(
                       index: index,
-                      politicianName:
+                      name:
                           "${profileViewCon.userProfileDetailsList[index].userGlobal?.firstName ?? ""} ${profileViewCon.userProfileDetailsList[index].userGlobal?.lastName ?? ""}",
                       following: profileViewCon
                               .userProfileDetailsList[index].userGlobal?.followingsCount

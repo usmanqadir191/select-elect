@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
+import 'package:select_elect/controller/media_preview_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -32,6 +33,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
       postUpdateEffectOnIssueTimeline(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
     }
     postUpdateEffectOnNewsFeedPosts(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
+    postUpdateEffectOnSinglePostDetails(post, newPrivacyLevel, GlobalTimelineModel.fromJson(data));
   }
 
   ///privacy updation effect on newsfeed's posts
@@ -46,6 +48,19 @@ class PostSynchronizationController extends GetxController implements GetxServic
       if (newsFeedIndex != null && newsFeedIndex != -1) {
         homeController.newsFeedListing?.removeAt(newsFeedIndex);
         homeController.newsFeedListing?.insert(newsFeedIndex, updatedPost);
+      }
+    }
+  }
+
+  ///privacy update effect on newsfeed's posts
+  ///
+  postUpdateEffectOnSinglePostDetails(
+      CreatePostModel post, newPrivacyLevel, GlobalTimelineModel updatedPost) {
+    if (Get.isRegistered<MediaPreviewController>()) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      if (mediaPreviewController.globalTimelineModel != null &&
+          mediaPreviewController.globalTimelineModel?.id == post.id) {
+        mediaPreviewController.globalTimelineModel = updatedPost;
       }
     }
   }
@@ -206,9 +221,10 @@ class PostSynchronizationController extends GetxController implements GetxServic
       postCommentsOnOffEffectOnIssuesTimeline(postId, commentStatus);
     }
     postCommentsOnOffEffectOnNewsFeedPosts(postId, commentStatus);
+    postCommentsOnOffEffectOnSinglePostDetails(postId, commentStatus);
   }
 
-  ///privacy updation effect on newsfeed's posts
+  ///privacy update effect on newsfeed's posts
   ///
   postCommentsOnOffEffectOnNewsFeedPosts(int postId, int commentStatus) {
     if (Get.isRegistered<HomeController>()) {
@@ -221,7 +237,21 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
-  ///comments on/off updation effect on politician's timeline
+  ///privacy update effect on single post details
+  ///
+  postCommentsOnOffEffectOnSinglePostDetails(int postId, int commentStatus) {
+    if (Get.isRegistered<MediaPreviewController>()) {
+      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+      if (mediaPreviewController.globalTimelineModel != null &&
+          mediaPreviewController.globalTimelineModel?.id == postId) {
+        mediaPreviewController.globalTimelineModel?.commentStatus = commentStatus;
+        mediaPreviewController.update();
+        return true;
+      }
+    }
+  }
+
+  ///comments on/off update effect on politician's timeline
   ///
   postCommentsOnOffEffectOnPoliticianTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<PoliticianController>()) {
@@ -243,7 +273,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
-  ///comments on/off updation effect on Party's or organization's timeline
+  ///comments on/off update effect on Party's or organization's timeline
   ///
   postCommentsOnOffEffectOnPartyOrgaTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<PartyController>()) {
@@ -261,7 +291,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
-  ///comments on/off updation effect on Business's timeline
+  ///comments on/off update effect on Business's timeline
   ///
   postCommentsOnOffEffectOnBusinessTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<VendorController>()) {
@@ -279,7 +309,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
-  ///comments on/off updation effect on event's timeline
+  ///comments on/off update effect on event's timeline
   ///
   postCommentsOnOffEffectOnEventTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<EventController>()) {
@@ -294,7 +324,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
-  ///comments on/off updation effect on user's timeline
+  ///comments on/off update effect on user's timeline
   ///
   postCommentsOnOffEffectOnUserTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<ProfileViewController>()) {
@@ -310,6 +340,7 @@ class PostSynchronizationController extends GetxController implements GetxServic
     }
   }
 
+  ///comments turn on/off effect on issue's timeline
   postCommentsOnOffEffectOnIssuesTimeline(int postId, int commentStatus) {
     if (Get.isRegistered<IssuesController>()) {
       IssuesController issuesController = Get.find<IssuesController>();

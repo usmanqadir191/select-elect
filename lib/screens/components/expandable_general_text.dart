@@ -62,8 +62,9 @@ class GeneralExpandableText extends StatelessWidget {
         : RichText(
             textAlign: TextAlign.start,
             text: TextSpan(
-                text:
-                    "${text!.substring(0, int.parse("${(text?.length ?? 0) > 150 ? (150).toInt() : (text?.length ?? 0)}"))}  ",
+                text: max != null
+                    ? text?.substring(0, ((text?.length ?? 1) * max!).toInt())
+                    : "${text!.substring(0, int.parse("${(text?.length ?? 0) > 150 ? (150).toInt() : (text?.length ?? 0)}"))}  ",
                 style: mainTextStyle ??
                     AppTextStyle.bodySmallRegular.copyWith(
                       color: expandableTextColor ?? AppColors.generalPrimary,
@@ -71,7 +72,17 @@ class GeneralExpandableText extends StatelessWidget {
                       height: lineHeight,
                     ),
                 children: [
-                  if ((text?.length ?? 0) > 150)
+                  if (max != null && max != 1)
+                    TextSpan(
+                      recognizer: TapGestureRecognizer()..onTap = onTap,
+                      text: expandTextName ?? "See more",
+                      style: seeTextStyle ??
+                          AppTextStyle.bodySmallBold.copyWith(
+                            color: actionTextColor ?? AppColors.secondary500,
+                            fontSize: 14.sp,
+                          ),
+                    )
+                  else if ((text?.length ?? 0) > 150)
                     TextSpan(
                       recognizer: TapGestureRecognizer()..onTap = onTap,
                       text: expandTextName ?? "See more",

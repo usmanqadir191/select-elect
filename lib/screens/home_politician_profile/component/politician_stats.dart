@@ -83,7 +83,8 @@ class PoliticianStats extends StatelessWidget {
               Text(
                 politicianName,
                 style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
-                maxLines: 1,
+                maxLines: 2,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
               ),
               if (position != null && position != "")

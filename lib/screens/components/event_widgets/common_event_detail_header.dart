@@ -61,9 +61,12 @@ class CommonEventDetailHeader extends StatelessWidget {
         WidgetSpacer(
           height: 16.h,
         ),
-        Text(
-          eventTitle,
-          style: AppTextStyle.headingsH5,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Text(
+            eventTitle,
+            style: AppTextStyle.headingsH5,
+          ),
         ),
         if (isPrivate == false)
           WidgetSpacer(

@@ -264,17 +264,39 @@ class EventController extends GetxController {
       }
     } else {
       closeKeyBoard(context);
-      GeneralResponseModel? response =
-          await uploadProfileAndBannerImagesRequest(localAddEvent.value);
-      if (response?.status?.success == true) {
-        if (localAddEvent.value.isUpdate == false) {
+      uploadUpdateEventCOverPhoto();
+    }
+  }
+
+  ///add update event's cover photo
+  ///
+  /// Function to add/update event's cover photo
+  uploadUpdateEventCOverPhoto() async {
+    if (localAddEvent.value.isUpdate == false) {
+      if (localAddEvent.value.coverPhoto != null) {
+        GeneralResponseModel? response =
+            await uploadProfileAndBannerImagesRequest(localAddEvent.value);
+        if (response?.status?.success == true) {
           currentStep.value = 1;
           Get.toNamed(routeEventAddedSuccess);
-        } else {
+        }
+      } else {
+        currentStep.value = 1;
+        Get.toNamed(routeEventAddedSuccess);
+      }
+    } else {
+      if (localAddEvent.value.coverPhoto != null) {
+        GeneralResponseModel? response =
+            await uploadProfileAndBannerImagesRequest(localAddEvent.value);
+        if (response?.status?.success == true) {
           currentStep.value = 1;
           clearAddNewLocalData();
           Get.back();
         }
+      } else {
+        currentStep.value = 1;
+        clearAddNewLocalData();
+        Get.back();
       }
     }
   }

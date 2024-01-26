@@ -884,4 +884,5 @@ class AppTexts {
       "You are not following any page yet, Complete your profile to reach more people";
   static const areYouSureYouWantToDelete = "Are you sure you want to delete this meeting";
   static const areYouSureYouWantToDeleteEvent = "Are you sure you want to delete this event";
+  static const uploadYourCoverPhoto = "Upload Cover Photo";
 }

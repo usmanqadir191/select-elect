@@ -13,11 +13,7 @@ class SocialMediaAccordion extends StatelessWidget {
   final String? youtubeLink;
 
   const SocialMediaAccordion(
-      {super.key,
-      this.facebookLink,
-      this.linkedInLink,
-      this.twitterLink,
-      this.youtubeLink});
+      {super.key, this.facebookLink, this.linkedInLink, this.twitterLink, this.youtubeLink});
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +27,14 @@ class SocialMediaAccordion extends StatelessWidget {
             child: CircleBorderedBox(
                 child: Center(
               child: Padding(
-                padding: EdgeInsets.all(3.h),
-                child: SvgPicture.asset(
-                  AppAssets.facebookSvg,
-                  height: 25.w,
-                  width: 25.w,
+                padding: EdgeInsets.only(right: 5.w),
+                child: Padding(
+                  padding: EdgeInsets.all(3.h),
+                  child: SvgPicture.asset(
+                    AppAssets.facebookSvg,
+                    height: 25.w,
+                    width: 25.w,
+                  ),
                 ),
               ),
             )),

@@ -71,11 +71,8 @@ class EventCoverPhoto extends StatelessWidget {
                                   return widget;
                                 },
                               )
-                            : Image.asset(
-                                AppAssets.eventCoverImage,
-                                height: 170.h,
-                                width: double.infinity,
-                                fit: BoxFit.cover,
+                            : Container(
+                                color: AppColors.generalBG1,
                               ),
                   ),
                   Positioned(

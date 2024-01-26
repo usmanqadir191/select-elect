@@ -40,7 +40,7 @@ class OrderDetails extends StatelessWidget {
                     CommonOrderDetailTile(
                         heading: AppTexts.placedOn,
                         text:
-                            "${functionToFormatTheDate(orderController.orderDetail!.createdAt.toString() ?? "", [
+                            "${functionToFormatTheDate(orderController.orderDetail!.createdAt.toString(), [
                               "M",
                               " ",
                               "dd",

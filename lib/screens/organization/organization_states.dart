@@ -61,9 +61,10 @@ class OrganizationStats extends StatelessWidget {
             children: [
               Text(
                 politicianName,
-                style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp),
-                maxLines: 1,
+                style: AppTextStyle.headingsH5,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
               ),
               if (position != null)
                 Text(

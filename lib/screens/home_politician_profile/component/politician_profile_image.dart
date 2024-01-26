@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
+import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/cache_network/common_cache_network_letter.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -19,7 +20,7 @@ class PoliticianProfileImage extends StatelessWidget {
     required this.coverImage,
     required this.profile,
     this.errorImage,
-    this.isPublicView,
+    this.isPublicView = true,
     this.profilePicOnTap,
     this.coverPicOnTap,
   });
@@ -35,16 +36,21 @@ class PoliticianProfileImage extends StatelessWidget {
           child: CachedNetworkImage(
             imageUrl: addBaseUrlToImagePath(coverImage),
             fit: BoxFit.cover,
-            progressIndicatorBuilder: (context, url, downloadProgress) =>
-                Container(
-                    color: AppColors.generalPlaceHolder,
-                    child: const Center(
-                        child: CircularProgressIndicator.adaptive())),
-            errorWidget: (context, url, error) => Image.asset(
-              AppAssets.coverImage,
-              height: 160.h,
-              width: double.infinity,
-              fit: BoxFit.cover,
+            progressIndicatorBuilder: (context, url, downloadProgress) => Container(
+                color: AppColors.generalPlaceHolder,
+                child: const Center(child: CircularProgressIndicator.adaptive())),
+            errorWidget: (context, url, error) => GestureDetector(
+              onTap: coverPicOnTap,
+              child: Container(
+                color: AppColors.generalBG1,
+                child: isPublicView!
+                    ? null
+                    : Center(
+                        child: Padding(
+                        padding: EdgeInsets.only(bottom: 50.h),
+                        child: const Text(AppTexts.uploadYourCoverPhoto),
+                      )),
+              ),
             ),
           ),
         ),
@@ -85,8 +91,7 @@ class PoliticianProfileImage extends StatelessWidget {
                         isCenterAligned: true,
                         fillColor: AppColors.primary,
                         iconColor: AppColors.white,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 8.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                       ))
               ],
             ),

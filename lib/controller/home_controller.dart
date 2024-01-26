@@ -13,11 +13,10 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
-import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
-import 'package:select_elect/controller/media_preview_controller.dart';
+
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -28,7 +27,8 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/helpers/enums.dart';
-import 'package:select_elect/local_data_maintain_functions/share_post_reflection_functions/share_post_reflection_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/share_like_post_reflection_functions/post_like_unlike_maintain_functions.dart';
+import 'package:select_elect/local_data_maintain_functions/share_like_post_reflection_functions/share_post_reflection_functions.dart';
 import 'package:select_elect/model/global/find_your_ballot/candidate.dart';
 import 'package:select_elect/model/global/find_your_ballot/find_your_ballot.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
@@ -512,7 +512,7 @@ class HomeController extends GetxController
         newsFeedListing?[index].isLiked = true;
       }
       update();
-      likePostReflectionForAllTypeOfTimelines(postId);
+      PostLikeUnlikeMaintainFunctions().likePostReflectionForAllTypeOfTimelines(postId);
       return generalResponse;
     }
     return null;
@@ -530,242 +530,10 @@ class HomeController extends GetxController
         newsFeedListing?[index].isLiked = false;
       }
       update();
-      unlikePostReflectionForAllTypeOfTimelines(postId);
+      PostLikeUnlikeMaintainFunctions().unlikePostReflectionForAllTypeOfTimelines(postId);
       return generalResponse;
     }
     return null;
-  }
-
-  ///like post reflection for all type of timelines
-  ///
-  likePostReflectionForAllTypeOfTimelines(int postId) {
-    likePostEffectForPoliticianTimeline(postId);
-    likePostEffectForPartyOrgaTimeline(postId);
-    likePostEffectForBusinessTimeline(postId);
-    likePostEffectForUserTimeline(postId);
-    likePostEffectForSearch(postId);
-    likePostEffectOnPostDetails(postId);
-  }
-
-  ///unlike post reflection for all type of timelines
-  ///
-  unlikePostReflectionForAllTypeOfTimelines(int postId) {
-    unlikePostEffectForPoliticianTimeline(postId);
-    unlikePostEffectForPartyOrgaTimeline(postId);
-    unlikePostEffectForBusinessTimeline(postId);
-    unlikePostEffectForUserTimeline(postId);
-    unlikePostEffectForSearch(postId);
-    unlikePostEffectOnPostDetails(postId);
-  }
-
-  ///like post effect for party and organization timeline
-  ///
-  likePostEffectForPartyOrgaTimeline(int postId) {
-    if (Get.isRegistered<PartyController>()) {
-      PartyController partyController = Get.find<PartyController>();
-      int? index = partyController.timelineListing?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        partyController.timelineListing?[index].likesCount =
-            (partyController.timelineListing?[index].likesCount ?? 0) + 1;
-        partyController.timelineListing?[index].isLiked = true;
-      }
-      partyController.update();
-    }
-  }
-
-  ///like post effect for business timeline
-  ///
-  likePostEffectForBusinessTimeline(int postId) {
-    if (Get.isRegistered<VendorController>()) {
-      VendorController businessController = Get.find<VendorController>();
-      try {
-        int? index =
-            businessController.timelinePosts?.indexWhere((element) => element.id == postId);
-        if (index != null && index != -1) {
-          businessController.timelinePosts?[index].likesCount =
-              (businessController.timelinePosts?[index].likesCount ?? 0) + 1;
-          businessController.timelinePosts?[index].isLiked = true;
-        }
-      } catch (e) {
-        log("exception in liking a business post${e.toString()}");
-      }
-      businessController.update();
-    }
-  }
-
-  ///un like post effect for party and organization timeline
-  ///
-  unlikePostEffectForPartyOrgaTimeline(int postId) {
-    if (Get.isRegistered<PartyController>()) {
-      PartyController partyController = Get.find<PartyController>();
-      int? index = partyController.timelineListing?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        partyController.timelineListing?[index].likesCount =
-            (partyController.timelineListing?[index].likesCount ?? 0) - 1;
-        partyController.timelineListing?[index].isLiked = false;
-      }
-      partyController.update();
-    }
-  }
-
-  ///un like post effect for business timeline
-  ///
-  unlikePostEffectForBusinessTimeline(int postId) {
-    if (Get.isRegistered<VendorController>()) {
-      try {
-        VendorController businessController = Get.find<VendorController>();
-        int? index =
-            businessController.timelinePosts?.indexWhere((element) => element.id == postId);
-        if (index != null && index != -1) {
-          businessController.timelinePosts?[index].likesCount =
-              (businessController.timelinePosts?[index].likesCount ?? 0) - 1;
-          businessController.timelinePosts?[index].isLiked = false;
-        }
-        businessController.update();
-      } catch (e) {
-        log("exception in unliking a business post${e.toString()}");
-      }
-    }
-  }
-
-  ///like post effect for party and organization timeline
-  ///
-  likePostEffectForUserTimeline(int postId) {
-    if (Get.isRegistered<ProfileViewController>() &&
-        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController = Get.find<ProfileViewController>();
-      int? index = profileViewController.userProfileDetailsList.last.timelineListing
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount =
-            (profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount ??
-                    0) +
-                1;
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].isLiked = true;
-      }
-      profileViewController.update();
-    }
-  }
-
-  ///like post effect on post details screen
-  ///
-  likePostEffectOnPostDetails(int postId) {
-    if (Get.isRegistered<MediaPreviewController>() &&
-        Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
-      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
-      int? index =
-          mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
-      if (index != -1) {
-        mediaPreviewController.postDetailsListing[index].likesCount =
-            (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) + 1;
-        mediaPreviewController.postDetailsListing[index].isLiked = true;
-      }
-      mediaPreviewController.update();
-    }
-  }
-
-  ///like post effect on post details screen
-  ///
-  unlikePostEffectOnPostDetails(int postId) {
-    if (Get.isRegistered<MediaPreviewController>() &&
-        Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
-      MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
-      int? index =
-          mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
-      if (index != -1) {
-        mediaPreviewController.postDetailsListing[index].likesCount =
-            (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) - 1;
-        mediaPreviewController.postDetailsListing[index].isLiked = false;
-      }
-      mediaPreviewController.update();
-    }
-  }
-
-  ///like post effect for post search
-  ///
-  likePostEffectForSearch(int postId) {
-    if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
-      int? index = discoverController.discoverSearchModel?.searchedPosts
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
-            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ?? 0) + 1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = true;
-      }
-      discoverController.update();
-    }
-  }
-
-  ///like post effect for post search
-  ///
-  unlikePostEffectForSearch(int postId) {
-    if (Get.isRegistered<DiscoverSearchController>()) {
-      DiscoverSearchController discoverController = Get.find<DiscoverSearchController>();
-      int? index = discoverController.discoverSearchModel?.searchedPosts
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        discoverController.discoverSearchModel?.searchedPosts?[index].likesCount =
-            (discoverController.discoverSearchModel?.searchedPosts?[index].likesCount ?? 0) - 1;
-        discoverController.discoverSearchModel?.searchedPosts?[index].isLiked = false;
-      }
-      discoverController.update();
-    }
-  }
-
-  ///un like post effect for user's timeline
-  ///
-  unlikePostEffectForUserTimeline(int postId) {
-    if (Get.isRegistered<ProfileViewController>() &&
-        Get.find<ProfileViewController>().userProfileDetailsList.isNotEmpty) {
-      ProfileViewController profileViewController = Get.find<ProfileViewController>();
-      int? index = profileViewController.userProfileDetailsList.last.timelineListing
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount =
-            (profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount ??
-                    0) -
-                1;
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].isLiked = false;
-      }
-      profileViewController.update();
-    }
-  }
-
-  ///like post effect for politician's tmeline
-  ///
-  likePostEffectForPoliticianTimeline(int postId) {
-    if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController = Get.find<PoliticianController>();
-      int? index = politicianController.politicianDetailList.last.timelineListing
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        politicianController.politicianDetailList.last.timelineListing?[index].likesCount =
-            (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
-                    0) +
-                1;
-        politicianController.politicianDetailList.last.timelineListing?[index].isLiked = true;
-      }
-      politicianController.update();
-    }
-  }
-
-  ///un like post effect for politicians timeline
-  ///
-  unlikePostEffectForPoliticianTimeline(int postId) {
-    if (Get.isRegistered<PoliticianController>()) {
-      PoliticianController politicianController = Get.find<PoliticianController>();
-      int? index = politicianController.politicianDetailList.last.timelineListing
-          ?.indexWhere((element) => element.id == postId);
-      if (index != null && index != -1) {
-        politicianController.politicianDetailList.last.timelineListing?[index].likesCount =
-            (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
-                    0) -
-                1;
-        politicianController.politicianDetailList.last.timelineListing?[index].isLiked = false;
-      }
-      politicianController.update();
-    }
   }
 
   ///add comment  on tap
@@ -945,10 +713,24 @@ class HomeController extends GetxController
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(
-                        max: 0.5,
-                        text: compareResult.first.professionalExperiences?[i].roleDescription ?? "",
+                        max: (compareResult.first.professionalExperiences?[i].roleDescription
+                                        ?.length ??
+                                    0) >
+                                70
+                            ? 0.3
+                            : 1,
+                        isExpanded: compareResult.first.professionalExperiences?[i].isExpanded,
+                        text: compareResult.first.professionalExperiences?[i].roleDescription,
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
+                        onTap: () {
+                          compareResult.first.professionalExperiences?[i].isExpanded = true;
+                          update();
+                        },
+                        lessOnTap: () {
+                          compareResult.first.professionalExperiences?[i].isExpanded = false;
+                          update();
+                        },
                       ),
                     ],
                   ),
@@ -980,10 +762,24 @@ class HomeController extends GetxController
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(
-                        max: 0.5,
-                        text: compareResult.last.professionalExperiences?[i].roleDescription ?? "",
+                        max: (compareResult
+                                        .last.professionalExperiences?[i].roleDescription?.length ??
+                                    0) >
+                                70
+                            ? 0.3
+                            : 1,
+                        isExpanded: compareResult.last.professionalExperiences?[i].isExpanded,
+                        text: compareResult.last.professionalExperiences?[i].roleDescription,
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
+                        onTap: () {
+                          compareResult.last.professionalExperiences?[i].isExpanded = true;
+                          update();
+                        },
+                        lessOnTap: () {
+                          compareResult.last.professionalExperiences?[i].isExpanded = false;
+                          update();
+                        },
                       ),
                     ],
                   ),
@@ -1035,8 +831,20 @@ class HomeController extends GetxController
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(
-                        max: 0.5,
+                        max: (compareResult.first.volunteerWorks?[i].roleDescription?.length ?? 0) >
+                                70
+                            ? 0.3
+                            : 1,
+                        isExpanded: compareResult.first.volunteerWorks?[i].isExpanded,
                         text: compareResult.first.volunteerWorks?[i].roleDescription ?? "",
+                        onTap: () {
+                          compareResult.first.volunteerWorks?[i].isExpanded = true;
+                          update();
+                        },
+                        lessOnTap: () {
+                          compareResult.first.volunteerWorks?[i].isExpanded = false;
+                          update();
+                        },
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
                       ),
@@ -1070,10 +878,22 @@ class HomeController extends GetxController
                         style: AppTextStyle.bodySmallBold,
                       ),
                       GeneralExpandableText(
-                        max: 0.5,
-                        text: compareResult.last.volunteerWorks?[i].roleDescription ?? "",
+                        max: (compareResult.last.volunteerWorks?[i].roleDescription?.length ?? 0) >
+                                70
+                            ? 0.3
+                            : 1,
+                        isExpanded: compareResult.last.volunteerWorks?[i].isExpanded,
+                        text: compareResult.last.volunteerWorks?[i].roleDescription,
                         collapseTextName: " ${AppTexts.readLess}",
                         expandTextName: " ${AppTexts.readMore}",
+                        onTap: () {
+                          compareResult.last.volunteerWorks?[i].isExpanded = true;
+                          update();
+                        },
+                        lessOnTap: () {
+                          compareResult.last.volunteerWorks?[i].isExpanded = false;
+                          update();
+                        },
                       ),
                     ],
                   ),

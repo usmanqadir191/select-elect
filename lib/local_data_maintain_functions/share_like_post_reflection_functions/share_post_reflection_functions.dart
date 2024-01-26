@@ -19,6 +19,7 @@ class SharePostReflectionFunction {
     sharePostEffectForUserTimeline(postId);
     sharePostEffectForSearch(postId);
     sharePostEffectOnPostDetails(postId);
+    sharePostEffectOnSinglePostDetails(postId);
   }
 
   ///share post effect for newsfeed
@@ -116,6 +117,20 @@ class SharePostReflectionFunction {
             (mediaPreviewController.postDetailsListing[index].sharesCount ?? 0) + 1;
       }
       mediaPreviewController.update();
+    }
+  }
+
+  ///share post effect on single post details screen which opens from notification
+  ///
+  sharePostEffectOnSinglePostDetails(int postId) {
+    if (Get.isRegistered<MediaPreviewController>() &&
+        Get.find<MediaPreviewController>().globalTimelineModel != null) {
+      if (Get.find<MediaPreviewController>().globalTimelineModel?.id == postId) {
+        MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
+        mediaPreviewController.globalTimelineModel?.sharesCount =
+            (mediaPreviewController.globalTimelineModel?.sharesCount ?? 0) + 1;
+        mediaPreviewController.update();
+      }
     }
   }
 

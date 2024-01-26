@@ -3,24 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/comments_controller.dart';
-import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/controller/user_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
-import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/model/global/general_response_model.dart';
-import 'package:select_elect/model/global/timeline_models/global_comment_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
-import 'package:select_elect/screens/components/buttons/icon_button.dart';
-import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/comment_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
-import 'package:select_elect/screens/components/spacers/spacer.dart';
-import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/screens/home/home_newsfeed/write_comment.dart';
-import 'package:select_elect/utils/extra_function.dart';
 
 class CommentsScreen extends StatelessWidget {
   final int profileId;

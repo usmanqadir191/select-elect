@@ -67,11 +67,12 @@ class EditUserProfile extends StatelessWidget {
                       progressIndicatorBuilder: (context, url, downloadProgress) => Container(
                           color: AppColors.generalPlaceHolder,
                           child: const Center(child: CircularProgressIndicator.adaptive())),
-                      errorWidget: (context, url, error) => Image.asset(
-                        AppAssets.userDefaultCover,
-                        height: 160.h,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
+                      errorWidget: (context, url, error) => GestureDetector(
+                        onTap: Get.find<UserController>().pickCoverPicture,
+                        child: Container(
+                          color: AppColors.generalBG1,
+                          child: const Center(child: Text(AppTexts.uploadYourCoverPhoto)),
+                        ),
                       ),
                     ),
                   ),
