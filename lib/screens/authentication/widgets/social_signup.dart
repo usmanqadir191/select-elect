@@ -46,6 +46,9 @@ class SocialSignUpWidget extends StatelessWidget {
                   UserAvatar(
                     radius: 20.r,
                     imagePath: authenticationController.userLocaleModel.value.imagePath,
+                    errorText: getFirstLetterOfNames(
+                        authenticationController.userLocaleModel.value.firstName ?? "",
+                        authenticationController.userLocaleModel.value.lastName ?? ""),
                   ),
                   WidgetSpacer(
                     width: 16.w,
@@ -228,8 +231,8 @@ class SocialSignUpWidget extends StatelessWidget {
                   if (emailFormKey.currentState!.validate()) {
                     emailFormKey.currentState!.save();
                     if (authenticationController.userLocaleModel.value.signUpBy == "apple") {
-                      Get.find<AuthApiController>().signupWithApple(
-                          authenticationController.userLocaleModel.value);
+                      Get.find<AuthApiController>()
+                          .signupWithApple(authenticationController.userLocaleModel.value);
                     } else {
                       Get.find<AuthApiController>()
                           .signUpWithGoogle(authenticationController.userLocaleModel.value);

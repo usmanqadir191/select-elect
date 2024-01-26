@@ -207,6 +207,7 @@ class CommonEventWidget extends StatelessWidget {
                             width: Get.width,
                             padding: EdgeInsets.symmetric(vertical: 8.h),
                             onTap: onGoingTap,
+                            height: 40.h,
                             title: isExpired(endDate, endTime) ? AppTexts.expired : AppTexts.going,
                             isActive: isExpired(endDate, endTime) ? false : true,
                           ),
