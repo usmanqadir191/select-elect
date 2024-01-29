@@ -414,7 +414,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   returnItemCountForPostMedia() {
     if ((localCreateProduct.value.productMedia?.length ?? 0) +
             (localCreateProduct.value.previousMedia?.length ?? 0) <
-        4) {
+        5) {
       return ((localCreateProduct.value.productMedia?.length ?? 0) +
           (localCreateProduct.value.previousMedia?.length ?? 0) +
           1);

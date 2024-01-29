@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
@@ -115,7 +117,7 @@ class CartController extends GetxController implements GetxService {
   /// cart- Continue Button - Assign Value to local Order Model
   assignValuesToLocalOrderModel() {
     if (myCartList.isNotEmpty) {
-      localCreateOrder.value.orderItem ??= [];
+      localCreateOrder.value.orderItem = [];
       for (var element in myCartList) {
         localCreateOrder.value.orderItem?.add({
           "price": int.parse(element.product.price),
@@ -141,6 +143,7 @@ class CartController extends GetxController implements GetxService {
   /// create Order Api
   Future<GeneralResponseModel?> createNewOrderApi() async {
     Util.showLoading(AppTexts.pleaseWait);
+
     GeneralResponseModel? generalResponseModel = await VendorRepository().createOrderRepo(
         localCreateOrder.value,
         Get.find<VendorController>().vendorOrBusinessDetail?.page?.user?.id.toString() ?? "");

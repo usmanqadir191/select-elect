@@ -331,7 +331,7 @@ class CreateNewProduct extends StatelessWidget {
                                   (vendorController
                                           .localCreateProduct.value.previousMedia?.length ??
                                       0)) <
-                              4) {
+                              5) {
                         return AddMediaPlaceholder(
                           onPressed: () async {
                             Util.editProfilePicture(
