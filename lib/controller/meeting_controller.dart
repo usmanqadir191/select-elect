@@ -126,7 +126,7 @@ class MeetingController extends GetxController {
   returnItemCountForMeetingMedia() {
     if ((localCreateMeetingModel.value.meetingMedia?.length ?? 0) +
             (localCreateMeetingModel.value.previousMedia?.length ?? 0) <
-        4) {
+        5) {
       return ((localCreateMeetingModel.value.meetingMedia?.length ?? 0) +
           (localCreateMeetingModel.value.previousMedia?.length ?? 0) +
           1);
