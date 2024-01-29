@@ -502,6 +502,8 @@ class HomeController extends GetxController
   ///
   dataAssignmentToUpdatePost(GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     createPostModel.value.id = post.id;
+    createPostModel.value.deletedMedia = null;
+    createPostModel.value.previousMedia = null;
     createPostModel.value.previousMedia = List<Medias>.from(post.postMedia!
         .map((e) => e.toJson())
         .toList()

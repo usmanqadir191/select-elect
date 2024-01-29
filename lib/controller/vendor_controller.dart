@@ -801,6 +801,8 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
   }
 
   dataAssignmentToUpdateProduct(GlobalProductModel product) {
+    localCreateProduct.value.deletedMedia = null;
+    localCreateProduct.value.previousMedia = null;
     if (product.subCategory != null && product.subCategory!.isNotEmpty) {
       localCreateProduct.value.categoryId = product.subCategory![0].parentCategory != null
           ? product.subCategory![0].parentCategory?.id.toString()

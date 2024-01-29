@@ -450,6 +450,16 @@ comparisonProfileRoutingFromDynamicLink(Map queryParams) async {
   }
 }
 
+///function to decide is to show loading on gettingMoreData
+///
+showLoadingOnGettingMoreData(bool updatePage) {
+  if (updatePage) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 ///politician's profile routing from dynamic link
 ///
 politicianProfileRoutingFromDynamicLink(Map queryParams) async {
@@ -508,8 +518,8 @@ eventRoutingFromDynamicLinks(Map queryParams) {
   try {
     Get.put(EventController());
     EventController eventController = Get.find<EventController>();
-    // eventController.goToEventDetail(int.parse(queryParams['id']), ///TODO of event details routing
-    //     isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
+    eventController.goToEventDetail(int.parse(queryParams['pageId']), int.parse(queryParams['id']),
+        isPublic: queryParams["isPrivateView"] == "True" ? 0 : 1);
   } catch (e) {
     log("Exception in profile routing => ${e.toString()}");
   }

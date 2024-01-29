@@ -353,6 +353,8 @@ class MeetingController extends GetxController {
 
   dataAssignmentToUpdateMeeting(GlobalMeetingModel meetingModel) {
     localCreateMeetingModel.value.id = meetingModel.id;
+    localCreateMeetingModel.value.deletedMedia = null;
+    localCreateMeetingModel.value.previousMedia = null;
     localCreateMeetingModel.value.previousMedia = List<Medias>.from(meetingModel.attachments!
         .map((e) => e.toJson())
         .toList()

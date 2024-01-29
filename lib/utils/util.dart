@@ -90,6 +90,34 @@ class Util {
     );
   }
 
+  ///function to show loading more data state
+  ///
+  Widget loadingStateForListing() {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 12.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const SizedBox(
+            height: 30,
+            width: 30,
+            child: Center(
+              child: CircularProgressIndicator(),
+            ),
+          ),
+          WidgetSpacer(
+            width: 16.w,
+          ),
+          Text(
+            AppTexts.loading,
+            style: AppTextStyle.captionRegular,
+          )
+        ],
+      ),
+    );
+  }
+
   ///image picker from camera and gallery
   ///
   static Future<List<XFile>?> pickImage({ImageSource? source, bool? getMultiImages}) async {

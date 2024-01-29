@@ -59,7 +59,7 @@ class GlobalTimelineModel {
         postMedia?.add(Medias.fromJson(v));
       });
     } else {
-      json['post_media'] = null;
+      postMedia = [];
     }
     user = json['user'] != null ? UserGlobal.fromJson(json['user']) : null;
     createdBy = json['created_by'] != null ? UserGlobal.fromJson(json['created_by']) : null;

@@ -13,11 +13,13 @@ import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/history_models/user_profile_data.dart';
 import 'package:select_elect/repositories/user_repository.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class ProfileViewController extends GetxController with GetSingleTickerProviderStateMixin {
   late TabController timelineInfoTabController;
   List<UserProfileDetailModel> userProfileDetailsList = [];
+  bool isLoadingData = false;
 
   @override
   Future<void> onInit() async {
@@ -192,9 +194,11 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
   ///
   getTimelineListingRequest(int index, int id,
       {bool? updatePage = false, isPrivate = false}) async {
+    isLoadingData = showLoadingOnGettingMoreData(updatePage!);
+    update();
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository().getMyTimeLineListing(id,
-          page: updatePage!
+          page: updatePage
               ? (userProfileDetailsList[index].timelinePagination!.currentPage! + 1)
               : null,
           isPublic: isPrivate == true ? 0 : 1);
@@ -219,6 +223,7 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
       Util.dismiss();
       log("Exception in timeline listing request => ${e.toString()}");
     }
+    isLoadingData = false;
     Util.dismiss();
     userProfileDetailsList[index].timelineListing ??= [];
     update();
@@ -228,6 +233,7 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
   ///
   getUserMediaRequest(int index, int id, {bool? updatePage = false, isPrivate = false}) async {
     try {
+      isLoadingData = showLoadingOnGettingMoreData(updatePage!);
       GeneralResponseModel? generalResponseModel = await UserRepository().getUserMediaRepo(
         id,
         page: updatePage! ? (userProfileDetailsList[index].mediaPagination!.currentPage! + 1) : 1,
@@ -254,6 +260,7 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
       log("Exception in getting user media request"
           " => ${e.toString()}");
     }
+    isLoadingData = false;
     Util.dismiss();
     userProfileDetailsList[index].mediaListing ??= [];
     update();

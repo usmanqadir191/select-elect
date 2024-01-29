@@ -53,6 +53,8 @@ class GlobalProductModel {
       json['medias'].forEach((v) {
         medias?.add(Medias.fromJson(v));
       });
+    } else {
+      medias = [];
     }
     if (json['sub_categories'] != null) {
       subCategory = <GlobalCategoryModel>[];

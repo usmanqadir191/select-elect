@@ -82,15 +82,14 @@ class GlobalMeetingModel {
       json['post_media'].forEach((v) {
         attachments?.add(Medias.fromJson(v));
       });
+    } else {
+      attachments = [];
     }
-    meetingVenue = json['meeting_venue'] != null
-        ? EventVenue.fromJson(json['meeting_venue'])
-        : null;
+    meetingVenue =
+        json['meeting_venue'] != null ? EventVenue.fromJson(json['meeting_venue']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    meetingHost = json['meeting_host'] != null
-        ? UserGlobal.fromJson(json['meeting_host'])
-        : null;
+    meetingHost = json['meeting_host'] != null ? UserGlobal.fromJson(json['meeting_host']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -199,9 +198,8 @@ class MeetingMembers {
     isFollowed = json['is_followed'];
     isEndorsed = json['is_endorsed'];
     pageId = json['page_id'];
-    meetingsPivot = json['meetings_pivot'] != null
-        ? new MeetingsPivot.fromJson(json['meetings_pivot'])
-        : null;
+    meetingsPivot =
+        json['meetings_pivot'] != null ? new MeetingsPivot.fromJson(json['meetings_pivot']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }

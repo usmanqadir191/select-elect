@@ -232,7 +232,8 @@ class EventController extends GetxController {
         eventsDetails.last.eventDetails?.eventHost?.id !=
                 Get.find<UserController>().userModel.value.id
             ? false
-            : true);
+            : true,
+        pageId: eventsDetails.last.eventDetails?.userId);
     return profileUrl;
   }
 
