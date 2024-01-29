@@ -502,6 +502,7 @@ class HomeController extends GetxController
   dataAssignmentToUpdatePost(GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     createPostModel.value.id = post.id;
     createPostModel.value.previousMedia = post.postMedia;
+
     if (post.issueId != null) {
       createPostModel.value.globalIssueModel =
           Get.find<IssuesController>().getIssueObjectFromIssueId(post.issueId!);

@@ -49,12 +49,10 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                         children: [
                           Text(
                             Get.find<AppConfigController>().getPartyNameFromId(
-                                    politicalExperienceModel!
-                                        .partyAffiliationId!) ??
+                                    politicalExperienceModel!.partyAffiliationId!) ??
                                 "",
-                            style: AppTextStyle.captionBold.copyWith(
-                                color: AppColors.generalSecondary,
-                                fontSize: 12.sp),
+                            style: AppTextStyle.captionBold
+                                .copyWith(color: AppColors.generalSecondary, fontSize: 12.sp),
                           ),
                           WidgetSpacer(
                             height: 4.h,
@@ -66,16 +64,15 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                               ?.toString()
                               .capitalizeFirst ??
                           "",
-                      style: AppTextStyle.bodyNormalBold
-                          .copyWith(fontSize: 16.sp, height: 1.5),
+                      style: AppTextStyle.bodyNormalBold.copyWith(fontSize: 16.sp, height: 1.5),
                     ),
                     WidgetSpacer(
                       height: 2.h,
                     ),
                     Text(
                       "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getElectionNameFromId(politicalExperienceModel!.electionTypeId!)} ${politicalExperienceModel?.startYear}",
-                      style: AppTextStyle.captionRegular.copyWith(
-                          fontSize: 12.sp, color: AppColors.generalSecondary),
+                      style: AppTextStyle.captionRegular
+                          .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),
                   ],
                 ),

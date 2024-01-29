@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -168,6 +170,7 @@ class PoliticianDetails extends StatelessWidget {
                           0,
                       shrinkWrap: true,
                       physics: const ClampingScrollPhysics(),
+                      padding: Platform.isIOS ? EdgeInsets.symmetric(vertical: 0.h) : null,
                       itemBuilder: (context, index) {
                         return CommonExpandable(
                           isBgRequired: false,
@@ -270,6 +273,7 @@ class PoliticianDetails extends StatelessWidget {
                         0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
+                    padding: Platform.isIOS ? EdgeInsets.symmetric(vertical: 0.h) : null,
                     itemBuilder: (context, index) {
                       return PoliticalExperienceAccordion(
                         politicalExperienceModel: politicianController.politicianDetailList.last
@@ -325,6 +329,7 @@ class PoliticianDetails extends StatelessWidget {
                         0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
+                    padding: Platform.isIOS ? EdgeInsets.symmetric(vertical: 0.h) : null,
                     itemBuilder: (context, index) {
                       return ProfessionalExperienceAccordion(
                         professionalExperience: politicianController.politicianDetailList.last
@@ -359,6 +364,7 @@ class PoliticianDetails extends StatelessWidget {
                             .volunteerWorks?.length ??
                         0,
                     shrinkWrap: true,
+                    padding: Platform.isIOS ? EdgeInsets.symmetric(vertical: 0.h) : null,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return VolunteerExperienceAccordion(
@@ -396,6 +402,7 @@ class PoliticianDetails extends StatelessWidget {
                         0,
                     shrinkWrap: true,
                     physics: const ClampingScrollPhysics(),
+                    padding: Platform.isIOS ? EdgeInsets.symmetric(vertical: 0.h) : null,
                     itemBuilder: (context, index) {
                       return EducationAchievement(
                         educationModel: politicianController

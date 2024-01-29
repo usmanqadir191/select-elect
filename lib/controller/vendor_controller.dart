@@ -1359,7 +1359,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
       GeneralResponseModel? generalResponseModel = await VendorRepository().getProductListingRepo(
           queryParams: ApiHelper.getProductQueryParam(
         businessId: businessId,
-        perPage: 5,
+        perPage: 10,
         page: updatePage ? productPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         isPublic:
@@ -1567,7 +1567,7 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
         GeneralResponseModel? generalResponseModel = await VendorRepository().getProductListingRepo(
             queryParams: ApiHelper.getProductQueryParam(
           businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "",
-          perPage: 5,
+          perPage: 10,
           page: productSearchPagination.currentPage,
           sortOrder: "Desc",
           sortField: "created_at",
