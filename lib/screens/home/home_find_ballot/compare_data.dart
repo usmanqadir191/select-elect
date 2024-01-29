@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,6 +12,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/utils/extra_function.dart';
 
@@ -383,6 +386,9 @@ class CompareData extends StatelessWidget {
                 );
               },
             ),
+          ),
+          WidgetSpacer(
+            height: Platform.isIOS ? 48.h : 24.h,
           )
         ],
       );

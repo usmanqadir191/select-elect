@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,7 @@ class VendorViewDetailTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
+      log("sahahs->${vendorController.vendorOrBusinessDetail?.stateId}");
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: ListView(
@@ -71,47 +74,49 @@ class VendorViewDetailTab extends StatelessWidget {
             WidgetSpacer(
               height: 12.h,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.state,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(fontSize: 14.w, color: AppColors.generalSecondary),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(top: 2.h),
-                  child: Text(
-                    "${Get.find<AppConfigController>().getStateNameFromId(vendorController.vendorOrBusinessDetail?.stateId ?? 0)}",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 16.sp,
+            if (vendorController.vendorOrBusinessDetail?.stateId != null)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.state,
+                    style: AppTextStyle.bodySmallRegular
+                        .copyWith(fontSize: 14.w, color: AppColors.generalSecondary),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 2.h),
+                    child: Text(
+                      "${Get.find<AppConfigController>().getStateNameFromId(vendorController.vendorOrBusinessDetail?.stateId ?? 0)}",
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 16.sp,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
             WidgetSpacer(
               height: 12.h,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  AppTexts.city,
-                  style: AppTextStyle.bodySmallRegular
-                      .copyWith(fontSize: 14.w, color: AppColors.generalSecondary),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(top: 2.h),
-                  child: Text(
-                    "${Get.find<AppConfigController>().getCityNameFromStateId(vendorController.vendorOrBusinessDetail?.stateId ?? 0, vendorController.vendorOrBusinessDetail?.cityId ?? 0)}",
-                    style: AppTextStyle.bodyNormalRegular.copyWith(
-                      fontSize: 16.sp,
+            if (vendorController.vendorOrBusinessDetail?.stateId != null)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppTexts.city,
+                    style: AppTextStyle.bodySmallRegular
+                        .copyWith(fontSize: 14.w, color: AppColors.generalSecondary),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 2.h),
+                    child: Text(
+                      "${Get.find<AppConfigController>().getCityNameFromStateId(vendorController.vendorOrBusinessDetail?.stateId ?? 0, vendorController.vendorOrBusinessDetail?.cityId ?? 0) ?? ""}",
+                      style: AppTextStyle.bodyNormalRegular.copyWith(
+                        fontSize: 16.sp,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
             WidgetSpacer(
               height: 12.h,
             ),

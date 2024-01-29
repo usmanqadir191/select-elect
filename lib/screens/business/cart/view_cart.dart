@@ -22,7 +22,6 @@ class ViewCart extends StatelessWidget {
         backgroundColor: AppColors.background,
         bottomNavigationBar: cartController.myCartList.isNotEmpty
             ? Container(
-                height: 90.h,
                 padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                 decoration: BoxDecoration(color: AppColors.white, boxShadow: [
                   BoxShadow(
@@ -32,37 +31,45 @@ class ViewCart extends StatelessWidget {
                     offset: const Offset(0, -8),
                   )
                 ]),
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            AppTexts.total,
-                            style: AppTextStyle.captionRegular,
-                          ),
-                          Text(
-                            "\$${cartController.calculateTotalPrice() ?? 0.0}",
-                            style: AppTextStyle.headingsH5
-                                .copyWith(color: AppColors.secondary500),
-                          ),
-                        ],
-                      ),
-                      MainButton(
-                        title: AppTexts.continueText,
-                        isActive: true,
-                        onTap: () {
-                          cartController.assignValuesToLocalOrderModel();
-                          Get.toNamed(routeSendInquiry);
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppTexts.total,
+                                  style: AppTextStyle.captionRegular,
+                                ),
+                                Text(
+                                  "\$${cartController.calculateTotalPrice() ?? 0.0}",
+                                  style: AppTextStyle.headingsH5
+                                      .copyWith(color: AppColors.secondary500),
+                                ),
+                              ],
+                            ),
+                            MainButton(
+                              title: AppTexts.continueText,
+                              isActive: true,
+                              onTap: () {
+                                cartController.assignValuesToLocalOrderModel();
+                                Get.toNamed(routeSendInquiry);
 
-                          ///TODO of Continue
-                        },
+                                ///TODO of Continue
+                              },
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               )
             : const SizedBox(),
@@ -77,12 +84,10 @@ class ViewCart extends StatelessWidget {
                       cartController.clearCart();
                     },
                     child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          vertical: 16.h, horizontal: 12.w),
+                      padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
                       child: Text(
                         AppTexts.clearAll,
-                        style: AppTextStyle.bodySmallBold
-                            .copyWith(color: AppColors.secondary500),
+                        style: AppTextStyle.bodySmallBold.copyWith(color: AppColors.secondary500),
                       ),
                     ),
                   ),
@@ -110,14 +115,13 @@ class ViewCart extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return CommonCartProduct(
-                        imageUrl: cartController.myCartList[index].product
-                                .productModel.medias?[0].mediaPath ??
+                        imageUrl: cartController
+                                .myCartList[index].product.productModel.medias?[0].mediaPath ??
                             "",
-                        productHeading: cartController.myCartList[index].product
-                                .productModel.productTitle ??
-                            "",
-                        price:
-                            "${cartController.myCartList[index].product.productModel.price}",
+                        productHeading:
+                            cartController.myCartList[index].product.productModel.productTitle ??
+                                "",
+                        price: "${cartController.myCartList[index].product.productModel.price}",
                         count: cartController.giveProductQuantityFromCart(
                             cartController.myCartList[index].product.id),
                         deleteOnTap: () {
@@ -126,12 +130,11 @@ class ViewCart extends StatelessWidget {
                         },
                         minusOnTap: () {
                           cartController.productDecrement(
-                              cartController.myCartList[index].product.id,
-                              true);
+                              cartController.myCartList[index].product.id, true);
                         },
                         plusOnTap: () {
-                          cartController.productIncrement(
-                              cartController.myCartList[index].product.id);
+                          cartController
+                              .productIncrement(cartController.myCartList[index].product.id);
                         });
                   },
                 )

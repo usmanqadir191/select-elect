@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/home_controller.dart';
-import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -23,11 +21,7 @@ class HomeBallotResult extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<HomeController>(builder: (homeController) {
-      return
-          // DefaultTabController(
-          // length: 3,
-          // child:
-          Scaffold(
+      return Scaffold(
         key: _scaffoldKey,
         backgroundColor: AppColors.background,
         endDrawer: Drawer(
@@ -54,17 +48,18 @@ class HomeBallotResult extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                GestureDetector(
-                  onTap: () {
-                    _scaffoldKey.currentState?.openEndDrawer();
-                  },
-                  child: Container(
-                      margin: EdgeInsets.only(right: 8.w),
-                      child: SvgPicture.asset(
-                        AppAssets.compareFilter,
-                        height: 40.h,
-                      )),
-                ),
+                ///Todo :- Filter Drawer( Home- Ballot- result)
+                // GestureDetector(
+                //   onTap: () {
+                //     _scaffoldKey.currentState?.openEndDrawer();
+                //   },
+                //   child: Container(
+                //       margin: EdgeInsets.only(right: 8.w),
+                //       child: SvgPicture.asset(
+                //         AppAssets.compareFilter,
+                //         height: 40.h,
+                //       )),
+                // ),
                 if (homeController.compareList.isEmpty)
                   SizedBox(
                     height: 35.h,

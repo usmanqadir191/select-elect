@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,6 +38,7 @@ class ProductDetailsScreen extends StatelessWidget {
           bottomNavigationBar: fromProfile == false
               ? Container(
                   height: 90.h,
+                  margin: EdgeInsets.only(bottom: Platform.isIOS ? 18.h : 0.h),
                   padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
                   decoration: BoxDecoration(color: AppColors.white, boxShadow: [
                     BoxShadow(

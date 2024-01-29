@@ -186,7 +186,7 @@ Future<void> handleNotificationClick(
       Get.find<NotificationController>()
           .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed") &&
-        message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
+        message.data['entity_name'] == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
       Get.find<NotificationController>()
           .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
     } else if (message.data['body'].toString().contains("followed") &&
@@ -218,6 +218,20 @@ Future<void> handleNotificationClick(
 
     ///Comment like Navigation ----->
     if (message.data['title'].toString().contains("Comment Like")) {
+      Get.find<NotificationController>()
+          .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
+    }
+
+    ///reply added comment----
+    if (message.data['body'].toString().contains("added reply on") &&
+        message.data['model_name'] == "Comment") {
+      Get.find<NotificationController>()
+          .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+    }
+
+    ///reply added comment
+    if (message.data['title'].toString().contains("added reply on") &&
+        message.data['model_name'] == "Comment") {
       Get.find<NotificationController>()
           .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
     }
@@ -268,11 +282,10 @@ Future<void> handleNotificationClick(
           .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
     }
 
-    ///post like - routing---->
-    if (message.data['body'].toString().contains("Liked your Post") &&
-        message.data['model_name'] == "Post") {
+    ///endorsement----->
+    if (message.data['title'].toString().contains("New Endorsement")) {
       Get.find<NotificationController>()
-          .goToPostLikeScreen(int.parse(message.data['model_id'].toString()));
+          .routeToOtherUserProfile(int.parse(message.data['entity_id'].toString()));
     }
   } catch (e) {
     log('OnTap Bg notification ${e.toString()}');
@@ -296,7 +309,7 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
         Get.find<NotificationController>()
             .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed") &&
-          message.data['entity_name'] == PageTypeEnums.Political_Party.name) {
+          message.data['entity_name'] == PageTypeEnums.Political_Party.name.replaceAll("_", " ")) {
         Get.find<NotificationController>()
             .routeToOtherUserProfile(int.parse(message.data['model_id'].toString()));
       } else if (message.data['body'].toString().contains("followed") &&
@@ -329,6 +342,13 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
       if (message.data['title'].toString().contains("Comment Like")) {
         Get.find<NotificationController>()
             .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
+      }
+
+      ///reply added comment
+      if (message.data['body'].toString().contains("added reply on") &&
+          message.data['model_name'] == "Comment") {
+        Get.find<NotificationController>()
+            .goToCommentScreen(int.parse(message.data['model_id'].toString()));
       }
 
       ///Volunteer Navigation --------->
@@ -384,6 +404,12 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
         Get.find<NotificationController>()
             .goToPostLikeScreen(int.parse(message.data['model_id'].toString()));
       }
+
+      ///endorsement----->
+      if (message.data['title'].toString().contains("New Endorsement")) {
+        Get.find<NotificationController>()
+            .routeToOtherUserProfile(int.parse(message.data['entity_id'].toString()));
+      }
     }
   } catch (e) {
     log('onTap Fg Notification ${e.toString()}');
@@ -401,7 +427,6 @@ void onFgNotification(BuildContext context) {
       log("-->Notification data--> ${message.data.toString()}");
       log("-->Notification --> ${message.notification?.title}");
       log("-->Notification --> ${message.notification?.body}");
-      log("-->Notification messgae.no--> ${message.notification.toString()}");
       if (message.notification != null) {
         title = message.notification!.title;
         body = message.notification!.body;

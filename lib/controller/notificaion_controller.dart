@@ -324,6 +324,11 @@ class NotificationController extends GetxController implements GetxService {
       if (myNotificationModel!.entityName == "Meeting") {
         goToMeetingDetailScreen(myNotificationModel!.entityId!);
       }
+
+      ///endorsement
+      if (myNotificationModel!.description == "New Endorsement") {
+        routeToOtherUserProfile(myNotificationModel!.entityId!);
+      }
     }
   }
 

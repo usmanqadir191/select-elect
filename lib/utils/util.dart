@@ -2329,7 +2329,8 @@ class Util {
                                 notificationController.selectedSortFilter.value.isNotEmpty
                                     ? notificationController.selectedSortFilter.value
                                     : "",
-                            radioButtonValue: userController.politicianList?[index].name ?? "",
+                            radioButtonValue:
+                                userController.politicianList?[index].displayName ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
                               notificationController.localNotificationFilter.value.entityId =
@@ -2340,7 +2341,7 @@ class Util {
                               notificationController.getNotificationsListingRequest(
                                   updatePage: false);
                               notificationController.updateSelectSortFilter(
-                                  userController.politicianList?[index].name ?? "");
+                                  userController.politicianList?[index].displayName ?? "");
                               Get.back();
                             },
                           ),
@@ -2361,7 +2362,7 @@ class Util {
                                 notificationController.selectedSortFilter.value.isNotEmpty
                                     ? notificationController.selectedSortFilter.value
                                     : "",
-                            radioButtonValue: userController.partyList?[index].name ?? "",
+                            radioButtonValue: userController.partyList?[index].displayName ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
                               notificationController.localNotificationFilter.value.entityId =
@@ -2372,7 +2373,7 @@ class Util {
                               notificationController.getNotificationsListingRequest(
                                   updatePage: false);
                               notificationController.updateSelectSortFilter(
-                                  userController.partyList?[index].name ?? "");
+                                  userController.partyList?[index].displayName ?? "");
                               Get.back();
                             },
                           ),
@@ -2393,7 +2394,8 @@ class Util {
                                 notificationController.selectedSortFilter.value.isNotEmpty
                                     ? notificationController.selectedSortFilter.value
                                     : "",
-                            radioButtonValue: userController.organizationList?[index].name ?? "",
+                            radioButtonValue:
+                                userController.organizationList?[index].displayName ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
                               notificationController.localNotificationFilter.value.entityId =
@@ -2405,7 +2407,7 @@ class Util {
                               notificationController.getNotificationsListingRequest(
                                   updatePage: false);
                               notificationController.updateSelectSortFilter(
-                                  userController.organizationList?[index].name ?? "");
+                                  userController.organizationList?[index].displayName ?? "");
                               Get.back();
                             },
                           ),
@@ -2426,7 +2428,7 @@ class Util {
                                 notificationController.selectedSortFilter.value.isNotEmpty
                                     ? notificationController.selectedSortFilter.value
                                     : "",
-                            radioButtonValue: userController.businessList?[index].name ?? "",
+                            radioButtonValue: userController.businessList?[index].displayName ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
                               notificationController.localNotificationFilter.value.entityId =
@@ -2437,7 +2439,7 @@ class Util {
                               notificationController.getNotificationsListingRequest(
                                   updatePage: false);
                               notificationController.updateSelectSortFilter(
-                                  userController.businessList?[index].name ?? "");
+                                  userController.businessList?[index].displayName ?? "");
                               Get.back();
                             },
                           ),
@@ -2458,7 +2460,7 @@ class Util {
                                 notificationController.selectedSortFilter.value.isNotEmpty
                                     ? notificationController.selectedSortFilter.value
                                     : "",
-                            radioButtonValue: userController.eventList?[index].name ?? "",
+                            radioButtonValue: userController.eventList?[index].displayName ?? "",
                             onPressed: () {
                               notificationController.notifications = null;
                               notificationController.localNotificationFilter.value.entityId =
@@ -2469,7 +2471,7 @@ class Util {
                               notificationController.getNotificationsListingRequest(
                                   updatePage: false);
                               notificationController.updateSelectSortFilter(
-                                  userController.eventList?[index].name ?? "");
+                                  userController.eventList?[index].displayName ?? "");
 
                               Get.back();
                             },

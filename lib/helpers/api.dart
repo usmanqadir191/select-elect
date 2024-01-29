@@ -606,7 +606,7 @@ class ApiHelper {
   static const Map<String, String> jobQueryParams = {
     "sortField": "created_at",
     "sortOrder": "Desc",
-    "perPage": "5",
+    "perPage": "10",
     "page": "1",
   };
 
@@ -778,7 +778,7 @@ class ApiHelper {
 
   ///Business - OrderListing Query Param
   static getOrderListingQueryParam({
-    int? perPage = 5,
+    int? perPage = 10,
     int? page = 1,
     String? sortOrder,
     String? sortField,
