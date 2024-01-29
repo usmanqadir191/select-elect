@@ -885,6 +885,13 @@ class AppTexts {
   static const areYouSureYouWantToDelete = "Are you sure you want to delete this meeting";
   static const areYouSureYouWantToDeleteEvent = "Are you sure you want to delete this event";
   static const uploadYourCoverPhoto = "Upload Cover Photo";
+  static const view = "View";
+  static const memberRequestAccepted = "Member request accepted";
+  static const memberRequestRejected = "Member request rejected";
+  static const youAreInvitedToBecomeForAFollowingParty =
+      "You are invited to become a member for the following party";
+  static const youAreInvitedToBecomeForAFollowingOrg =
+      "You are invited to become a member for the following organization";
   static const noResultsFound =
       "Details not found. The resource you are looking for may have been deleted.";
 }

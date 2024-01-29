@@ -238,12 +238,17 @@ class MemberController extends GetxController {
           Util.showErrorSnackBar(AppTexts.youHaveAcceptedTheInvitation);
           if (Get.find<PartyController>().isParty.isTrue) {
             Get.find<PartyController>().isPublic.value = true;
+            Get.find<PartyController>().partyDetail?.page?.pendingMember = false;
+            Get.find<PartyController>().update();
             Get.toNamed(routeViewPartyScreen, arguments: false);
             Get.find<PartyController>().updateIsParty(true);
           } else {
             Get.find<PartyController>().isPublic.value = true;
             Get.toNamed(routeViewPartyScreen, arguments: false);
+            Get.find<PartyController>().partyDetail?.page?.pendingMember = false;
+            Get.find<PartyController>().update();
             Get.find<PartyController>().updateIsParty(false);
+            Get.find<PartyController>().update();
           }
         } else {
           Get.back();
