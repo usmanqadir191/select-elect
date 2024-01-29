@@ -6,7 +6,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 
 class CommonIconButton extends StatelessWidget {
   final String svg;
-  final Function() onTap;
+  final Function()? onTap;
   final bool? showBorder;
   final double? splashRadius;
   final Color? fillColor;
@@ -20,7 +20,7 @@ class CommonIconButton extends StatelessWidget {
   const CommonIconButton(
       {super.key,
       required this.svg,
-      required this.onTap,
+      this.onTap,
       this.showBorder = true,
       this.splashRadius,
       this.iconColor,
@@ -36,13 +36,10 @@ class CommonIconButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-          padding: padding ??
-              EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
+          padding: padding ?? EdgeInsets.only(top: 12.h, bottom: 11.h, left: 10.w, right: 10.w),
           decoration: BoxDecoration(
               color: fillColor,
-              border: showBorder!
-                  ? Border.all(color: AppColors.generalTertiary)
-                  : null,
+              border: showBorder! ? Border.all(color: AppColors.generalTertiary) : null,
               shape: boxShape ?? BoxShape.rectangle,
               borderRadius: boxShape == BoxShape.circle
                   ? null

@@ -19,6 +19,7 @@ import 'package:select_elect/model/global/global_product_model.dart';
 import 'package:select_elect/model/global/global_vendor_model.dart';
 import 'package:select_elect/model/global/page.dart' as page;
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
+import 'package:select_elect/model/global/timeline_models/post_media.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/add_party/party_contact_info_model.dart';
 import 'package:select_elect/model/local/add_politician/verification_model.dart';
@@ -819,7 +820,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     localCreateProduct.value.description = product.description;
     localCreateProduct.value.productName = product.productTitle;
     localCreateProduct.value.price = product.price?.toString();
-    localCreateProduct.value.previousMedia = product.medias;
+    localCreateProduct.value.previousMedia = List<Medias>.from(
+            (product.medias?.map((e) => e.toJson()).toList() ?? []).map((e) => Medias.fromJson(e)))
+        .toList();
     localCreateProduct.value.isTopProduct = product.isTopProduct?.toString();
     localCreateProduct.value.id = product.id;
     update();

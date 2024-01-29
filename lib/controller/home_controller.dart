@@ -234,7 +234,8 @@ class HomeController extends GetxController
   ///
   createUpdatePostButtonOnTap() {
     if (createPostModel.value.id != null) {
-      if ((createPostModel.value.postMedia?.isNotEmpty ?? false) ||
+      if (((createPostModel.value.postMedia?.isNotEmpty ?? false) ||
+              (createPostModel.value.previousMedia?.isNotEmpty ?? false)) ||
           (createPostModel.value.postText?.isNotEmpty ?? false)) {
         updatePostFunction(createPostModel.value,
             createPostModel.value.timelineTypeEnum ?? TimelineTypeEnums.UserTimeline, null);
@@ -501,7 +502,11 @@ class HomeController extends GetxController
   ///
   dataAssignmentToUpdatePost(GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
     createPostModel.value.id = post.id;
-    createPostModel.value.previousMedia = post.postMedia;
+    createPostModel.value.previousMedia = List<Medias>.from(post.postMedia!
+        .map((e) => e.toJson())
+        .toList()
+        .map((media) => Medias.fromJson(media))
+        .toList());
     if (post.issueId != null) {
       createPostModel.value.globalIssueModel =
           Get.find<IssuesController>().getIssueObjectFromIssueId(post.issueId!);
@@ -520,7 +525,7 @@ class HomeController extends GetxController
     Get.toNamed(routeCreatePost);
   }
 
-  ///function to return item count for post mdeia
+  ///function to return item count for post media
   ///
   returnItemCountForPostMedia() {
     if ((createPostModel.value.postMedia?.length ?? 0) +

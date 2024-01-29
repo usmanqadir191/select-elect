@@ -88,12 +88,12 @@ class SinglePostScreen extends StatelessWidget {
                         title: returnNameForPost(mediaPreviewController.globalTimelineModel?.user),
                         isLiked: mediaPreviewController.globalTimelineModel?.isLiked,
                         captionReadLessOnTap: () {
-                          homeController
-                              .readLessPostCaption(mediaPreviewController.globalTimelineModel);
+                          mediaPreviewController.globalTimelineModel?.isExpanded = false;
+                          mediaPreviewController.update();
                         },
                         captionReadMoreOnTap: () {
-                          homeController
-                              .readMorePostCaption(mediaPreviewController.globalTimelineModel);
+                          mediaPreviewController.globalTimelineModel?.isExpanded = true;
+                          mediaPreviewController.update();
                         },
                         likeOnTap: () {
                           if (mediaPreviewController.globalTimelineModel!.isLiked == true) {

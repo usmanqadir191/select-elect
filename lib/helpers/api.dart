@@ -1327,6 +1327,7 @@ class ApiHelper {
       Map<String, String>? fieldsData) async {
     bool internetAvailable = await internetAvailabilityCheck(false);
     if (internetAvailable) {
+      log("request url => $uri");
       try {
         http.MultipartRequest request = http.MultipartRequest("POST", uri);
         for (int i = 0; i < files.length; i++) {

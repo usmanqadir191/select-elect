@@ -236,17 +236,26 @@ class MeetingController extends GetxController {
 
   ///meeting details pop up menu button
   ///
-  meetingPopUpMenuButton() {
-    return const [
-      [
-        AppTexts.editMeeting,
-        AppAssets.editPencilWhite,
-      ],
-      [
-        AppTexts.deleteMeeting,
-        AppAssets.delete,
-      ],
-    ];
+  meetingPopUpMenuButton(GlobalMeetingModel meetingDetails) {
+    if (isExpired(meetingDetails.date, meetingDetails.endTime)) {
+      return const [
+        [
+          AppTexts.deleteMeeting,
+          AppAssets.delete,
+        ],
+      ];
+    } else {
+      return const [
+        [
+          AppTexts.editMeeting,
+          AppAssets.editPencilWhite,
+        ],
+        [
+          AppTexts.deleteMeeting,
+          AppAssets.delete,
+        ],
+      ];
+    }
   }
 
   ///Check validation of create meeting

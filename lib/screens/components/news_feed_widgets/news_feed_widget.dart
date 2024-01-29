@@ -341,9 +341,7 @@ class NewsFeedWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       IconButtonWithCount(
-                        iconWidth: 25.w,
-                        iconHeight: 22.h,
-                        iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.like,
+                        iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.postLike,
                         countWithUnit: globalTimelineModel?.likesCount?.toString() ?? "0",
                         color: AppColors.generalSecondary,
                         textOnTap: () {
@@ -359,15 +357,13 @@ class NewsFeedWidget extends StatelessWidget {
                       if (globalTimelineModel?.pollModel == null)
                         GestureDetector(
                           onTap: () {
-                            Future.delayed(const Duration(milliseconds: 500), () {
+                            Future.delayed(const Duration(milliseconds: 200), () {
                               Get.put(CommentsController());
                               Get.find<CommentsController>()
                                   .goToCommentsScreen(globalTimelineModel!);
                             });
                           },
                           child: IconButtonWithCount(
-                            iconWidth: 22.w,
-                            iconHeight: 20.h,
                             iconPath: AppAssets.comment,
                             countWithUnit: globalTimelineModel?.commentsCount?.toString() ?? "0",
                             color: AppColors.generalSecondary,
@@ -394,9 +390,7 @@ class NewsFeedWidget extends StatelessWidget {
                           Get.find<PostStatisticsController>()
                               .postSharesCountOnTap(globalTimelineModel!);
                         },
-                        iconWidth: 40.w,
-                        iconHeight: 38.h,
-                        iconPath: AppAssets.share,
+                        iconPath: AppAssets.postShare,
                         countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
                         color: AppColors.generalSecondary,
                       ),

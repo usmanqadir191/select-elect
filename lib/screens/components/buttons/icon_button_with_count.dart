@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
-import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
+import 'package:select_elect/screens/components/buttons/icon_button.dart';
 
 class IconButtonWithCount extends StatelessWidget {
   final String? countWithUnit;
@@ -38,12 +38,8 @@ class IconButtonWithCount extends StatelessWidget {
           padding: EdgeInsets.zero,
           splashColor: Colors.transparent,
           splashRadius: 15.w,
-          icon: SvgDisplayComponent(
-            iconPath: iconPath,
-            height: iconHeight ?? 20.h,
-            width: iconWidth ?? 20.h,
-            color: color,
-          ),
+          icon: CommonIconButton(
+              iconSize: iconHeight ?? 20.h, svg: iconPath, showBorder: false, onTap: iconOnTap),
         ),
         if (countWithUnit != null)
           InkWell(

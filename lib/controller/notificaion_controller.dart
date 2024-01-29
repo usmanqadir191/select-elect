@@ -442,7 +442,12 @@ class NotificationController extends GetxController implements GetxService {
     Get.put(MeetingController(false.obs));
     Get.find<MeetingController>().getMeetingDetails(meetingId);
     Get.toNamed(routeMeetingDetail)!.then((value) {
-      Get.delete<MeetingController>();
+      if (Get.currentRoute == routeMeetingDetail ||
+          Get.currentRoute == routeMeetingScreen ||
+          Get.currentRoute == routeGeneralMeeting) {
+      } else {
+        Get.delete<MeetingController>();
+      }
     });
   }
 

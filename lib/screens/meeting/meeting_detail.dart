@@ -37,11 +37,22 @@ class MeetingDetailScreen extends StatelessWidget {
                     //   padding: EdgeInsets.symmetric(horizontal: 0.w),
                     // ),
                     CommonPopUpMenuButton(
-                      items: meetingController.meetingPopUpMenuButton(),
+                      items: meetingController
+                          .meetingPopUpMenuButton(meetingController.meetingDetails!),
                       onSelected: (value) async {
                         if (value == 0 && meetingController.meetingDetails?.meetingId != null) {
-                          meetingController
-                              .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
+                          if (isExpired(meetingController.meetingDetails?.date,
+                              meetingController.meetingDetails?.endTime)) {
+                            Util.deletePoliticianPage(
+                                AppTexts.deleteMeeting, AppTexts.areYouSureYouWantToDelete, () {
+                              Get.back();
+                              meetingController
+                                  .deleteMeetingRequest(meetingController.meetingDetails!.id!);
+                            });
+                          } else {
+                            meetingController
+                                .dataAssignmentToUpdateMeeting(meetingController.meetingDetails!);
+                          }
                         } else if (value == 1 &&
                             meetingController.meetingDetails?.meetingId != null) {
                           Util.deletePoliticianPage(

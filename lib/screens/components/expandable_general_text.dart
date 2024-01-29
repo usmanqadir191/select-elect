@@ -75,7 +75,7 @@ class GeneralExpandableText extends StatelessWidget {
                   if (max != null && max != 1)
                     TextSpan(
                       recognizer: TapGestureRecognizer()..onTap = onTap,
-                      text: expandTextName ?? "See more",
+                      text: expandTextName ?? " See more",
                       style: seeTextStyle ??
                           AppTextStyle.bodySmallBold.copyWith(
                             color: actionTextColor ?? AppColors.secondary500,

@@ -101,6 +101,8 @@ class AppAssets {
   static const send = "${assetsIcon}send.svg";
   static const delete = "${assetsIcon}delete.svg";
   static const add = "${assetsIcon}add.svg";
+  static const postLike = "${assetsIcon}post_like.svg";
+  static const postShare = "${assetsIcon}post_share.svg";
   static const noInternetSvg = "${assetsIcon}no_internet.svg";
 
   ///profile
