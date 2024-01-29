@@ -129,6 +129,10 @@ class HomeController extends GetxController
   ///Share a post
   RxBool isSharedPostOpen = false.obs;
 
+  ///variable to show loading on listing while getting more data on scrolling
+  ///
+  bool isLoadingMoreData = false;
+
   @override
   Future<void> onInit() async {
     tabController = TabController(length: 4, vsync: this);
@@ -1442,14 +1446,15 @@ class HomeController extends GetxController
     try {
       if (updatePage == true &&
           comparePoliticiansPagination.currentPage! < comparePoliticiansPagination.lastPage!) {
-        comparePoliticiansPagination.currentPage = comparePoliticiansPagination.currentPage! + 1;
+        isLoadingMoreData = showLoadingOnGettingMoreData(updatePage);
+        update();
       } else {
         comparePoliticiansPagination = GlobalPaginationModel();
       }
       GeneralResponseModel? generalResponseModel = await PoliticianRepository().getPoliticiansRepo(
           queryParams: ApiHelper.getQueryParamsWithCustomPage(
-        comparePoliticiansPagination.currentPage!,
-        perPage: 10,
+        updatePage ? comparePoliticiansPagination.currentPage! + 1 : 1,
+        perPage: 16,
         politicianFilters: filters,
       ));
       if (generalResponseModel?.status?.success == true) {
@@ -1474,6 +1479,7 @@ class HomeController extends GetxController
     } catch (e) {
       log("exception in get compare politicians listing=> ${e.toString()}");
     }
+    isLoadingMoreData = false;
     comparePoliticiansListing ??= [];
     update();
   }

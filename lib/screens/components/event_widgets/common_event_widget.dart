@@ -65,6 +65,7 @@ class CommonEventWidget extends StatelessWidget {
         margin: margin ?? EdgeInsets.only(right: 10.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             ClipRRect(
               borderRadius: const BorderRadius.only(
@@ -96,13 +97,11 @@ class CommonEventWidget extends StatelessWidget {
                 ),
               ),
             ),
-            WidgetSpacer(
-              height: 16.h,
-            ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   if (tag != null)
                     Container(

@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class PartyListing extends StatelessWidget {
   const PartyListing({super.key});
@@ -75,6 +76,7 @@ class PartyListing extends StatelessWidget {
                             );
                           }),
             ),
+            if (partyController.isLoadingData) Util().loadingStateForListing(context),
           ],
         ),
       );

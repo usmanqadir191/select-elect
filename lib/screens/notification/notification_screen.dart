@@ -257,6 +257,8 @@ class NotificationScreen extends StatelessWidget {
                   ),
                 ),
               ),
+            if(notificationCon.isLoadingData)
+              Util().loadingStateForListing(context)
           ],
         ),
       );

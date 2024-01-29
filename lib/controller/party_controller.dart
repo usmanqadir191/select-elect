@@ -67,6 +67,10 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   RxInt currentPageId = 0.obs;
   Rx<int> currentStateId = 0.obs;
 
+  ///variable to show is loading more data via pagination
+  ///
+  bool isLoadingData = false;
+
   ///form keys
   ///
   GlobalKey<FormState> partyDetailsFormKey = GlobalKey();
@@ -106,6 +110,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     addListenerToPartiesScrolling();
     addListenerToFollowingPartiesScrolling();
     addListenerToOrganizationsScrolling();
+    addListenerToFollowingOrganizationsScrolling();
     addListenerToAssociatedPoliticiansScrolling();
     addListenerToTimelineScrolling();
 
@@ -1161,11 +1166,13 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///get parties listing added by me
   ///
   getMyPartiesListingRequest({bool? updatePage = false}) async {
-    if (updatePage == true) {
-      myPartiesPaginationModel.currentPage = myPartiesPaginationModel.currentPage! + 1;
+    if (updatePage!) {
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
     }
     GeneralResponseModel? generalResponseModel = await PartyRepository().getMyPartiesRepo(
-        queryParams: ApiHelper.getQueryParamsWithCustomPage(myPartiesPaginationModel.currentPage!));
+        queryParams: ApiHelper.getQueryParamsWithCustomPage(
+            updatePage ? myPartiesPaginationModel.currentPage! + 1 : 1));
     if (generalResponseModel?.status?.success == true) {
       if (myPartiesPaginationModel.currentPage == 1) {
         myParties = List<GlobalVendorModel>.from(
@@ -1182,6 +1189,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     } else {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
+    isLoadingData = false;
     myParties ??= [];
     update();
   }
@@ -1252,9 +1260,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///get following parties listing
   ///
   getFollowingPartiesListing(int id, {String? type, bool? updatePage = false}) async {
-    int currentPage = 1;
     if (updatePage!) {
-      currentPage = followingPartiesPagination.currentPage! + 1;
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -1263,15 +1271,15 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
               type: PageTypeEnums.User.name,
               actionType: PageTypeEnums.Political_Party.name.replaceAll("_", " "),
               id: id,
-              page: currentPage,
+              page: updatePage ? followingPartiesPagination.currentPage! + 1 : 1,
               perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followingParties ??= [];
-          followingParties?.addAll(List<UserGlobal>.from(generalResponseModel?.data)
-              .map((e) => UserGlobal.fromJson(e))
-              .toList());
+          followingParties?.addAll(
+              List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+                  .toList());
         } else {
           followingParties =
               List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
@@ -1288,7 +1296,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     } catch (e) {
       log("exception in get following parties listing request => ${e.toString()}");
     }
+    isLoadingData = false;
     followingParties ??= [];
+    update();
   }
 
   ///get Party/organization timeline listing
@@ -1296,11 +1306,15 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///get timeline listing
   ///
   getPartyOrgTimelineListing(int id, {bool? updatePage = false, isPrivate = false}) async {
+    if (updatePage!) {
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
+    }
     GeneralResponseModel? generalResponseModel =
         await CommonApiController().getTimelineRequestForAllTypeOfPages(
       id,
       updatePage: updatePage,
-      pageNumber: updatePage! ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
+      pageNumber: updatePage ? ((timelinePagination.currentPage ?? 0) + 1) : 1,
       isPublic: isPrivate == true ? 0 : 1,
     );
     if (generalResponseModel != null) {
@@ -1330,19 +1344,24 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
         }
         timelinePagination = generalResponseModel.globalPaginationModel ?? GlobalPaginationModel();
       }
+      isLoadingData = false;
       timelineListing ??= [];
       myTimelineListing ??= [];
       update();
     }
   }
 
-  ///get associated politicians lsiting
+  ///get associated politicians listing
   ///
 
   getAssociatedPoliticiansListingRequest(int partyId, {bool? updatePage = false}) async {
+    if (updatePage!) {
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
+    }
     GeneralResponseModel? generalResponseModel = await PartyRepository().getAssociatePolitician(
         queryParams: ApiHelper.getQueryParamsWithCustomPage(
-            updatePage! ? associatedPoliticiansPag.currentPage! + 1 : 1,
+            updatePage ? associatedPoliticiansPag.currentPage! + 1 : 1,
             partyAffiliationId: partyId.toString()));
     if (generalResponseModel?.status?.success == true) {
       if (!updatePage) {
@@ -1362,6 +1381,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     } else {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
+    isLoadingData = false;
     associatedPoliticians ??= [];
     update();
   }
@@ -1501,12 +1521,13 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///
   getMyOrganizationsListingRequest({bool updatePage = false}) async {
     if (updatePage == true) {
-      myOrganizationPaginationModel.currentPage = myOrganizationPaginationModel.currentPage! + 1;
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
     }
     GeneralResponseModel? generalResponseModel = await OrganizationRepository()
         .getMyOrganizationsRepo(
-            queryParams:
-                ApiHelper.getQueryParamsWithCustomPage(myOrganizationPaginationModel.currentPage!));
+            queryParams: ApiHelper.getQueryParamsWithCustomPage(
+                updatePage ? myOrganizationPaginationModel.currentPage! + 1 : 1));
     if (generalResponseModel?.status?.success == true) {
       if (myOrganizationPaginationModel.currentPage == 1) {
         myOrganizations = List<GlobalVendorModel>.from(
@@ -1524,6 +1545,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     } else {
       Util.showToast(AppTexts.errorTryAGainLater);
     }
+    isLoadingData = false;
+    myOrganizations ??= [];
+    update();
   }
 
   ///get organization detail request
@@ -1777,9 +1801,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
   ///get following organizations listing
   ///
   getFollowingOrganizationsListing(int id, {String? type, bool? updatePage = false}) async {
-    int currentPage = 1;
     if (updatePage!) {
-      currentPage = followingOrganizationsPagination.currentPage! + 1;
+      isLoadingData = showLoadingOnGettingMoreData(updatePage);
+      update();
     }
     try {
       GeneralResponseModel? generalResponseModel = await CommonRepository()
@@ -1788,15 +1812,15 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
               type: PageTypeEnums.User.name,
               actionType: PageTypeEnums.Organization.name,
               id: id,
-              page: currentPage,
+              page: updatePage ? followingOrganizationsPagination.currentPage! + 1 : 1,
               perPage: 15));
       update();
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           followingOrganizations ??= [];
-          followingOrganizations?.addAll(List<UserGlobal>.from(generalResponseModel?.data)
-              .map((e) => UserGlobal.fromJson(e))
-              .toList());
+          followingOrganizations?.addAll(
+              List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
+                  .toList());
         } else {
           followingOrganizations =
               List<UserGlobal>.from(generalResponseModel?.data.map((e) => UserGlobal.fromJson(e)))
@@ -1813,7 +1837,9 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     } catch (e) {
       log("exception in get following organizations => ${e.toString()}");
     }
+    isLoadingData = false;
     followingOrganizations ??= [];
+    update();
   }
 
   ///upload/update manifesto request

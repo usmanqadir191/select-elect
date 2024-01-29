@@ -658,7 +658,7 @@ class CommonApiController extends GetxController implements GetxService {
           isPublic: isPublic,
           issueId: issueId,
           sortingIndex: sortingIndex,
-          perPage: 5);
+          perPage: 10);
       if (generalResponseModel?.status?.success == true) {
         return generalResponseModel;
       } else if (generalResponseModel?.status?.success == false &&

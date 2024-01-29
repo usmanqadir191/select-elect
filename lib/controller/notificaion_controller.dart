@@ -1,6 +1,5 @@
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -41,6 +40,7 @@ class NotificationController extends GetxController implements GetxService {
   List<GlobalNotificationModel>? notifications;
   GlobalNotificationModel? myNotificationModel;
   Rx<LocalNotificationFilter> localNotificationFilter = LocalNotificationFilter().obs;
+  bool isLoadingData = false;
 
   @override
   onInit() {
@@ -89,7 +89,8 @@ class NotificationController extends GetxController implements GetxService {
   }) async {
     try {
       if (updatePage == true) {
-        notificationsPagination.currentPage = notificationsPagination.currentPage! + 1;
+        isLoadingData = showLoadingOnGettingMoreData(updatePage);
+        update();
       }
       GeneralResponseModel? generalResponseModel =
           await NotificationsRepository().getNotificationsListingRepo(
@@ -123,6 +124,7 @@ class NotificationController extends GetxController implements GetxService {
     } catch (e) {
       log("exception in get notifications listing => ${e.toString()}");
     }
+    isLoadingData = false;
     notifications ??= [];
     update();
   }

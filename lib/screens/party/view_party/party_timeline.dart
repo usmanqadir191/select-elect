@@ -150,6 +150,7 @@ class PartyTimeLine extends StatelessWidget {
                           );
                         }),
                   ),
+                  if (partyController.isLoadingData) Util().loadingStateForListing(context),
                 ],
               ),
             if (isPrivateView!)

@@ -96,7 +96,7 @@ class UserProfileStateEndorsed extends StatelessWidget {
                                           .endorsedTo?[0].pivot?.endorsementComment ??
                                       "",
                                   date: statesController
-                                      .statisticsData.last.endorsedList?[index].updatedAt,
+                                      .statisticsData.last.endorsedList?[index].createdAt,
                                   onTap: () {
                                     if (statesController.statisticsData.last.endorsedList?[index]
                                             .page?.pageableType ==

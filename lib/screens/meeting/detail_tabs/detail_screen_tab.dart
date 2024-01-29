@@ -34,9 +34,19 @@ class DetailScreenTab extends StatelessWidget {
               const MeetingDetailShimmer()
             else if (meetingController.meetingDetails != null &&
                 meetingController.meetingDetails?.id == null)
-              const NoDataFound(
-                  title: AppTexts.meetingDetailsNotFound,
-                  subTitle: AppTexts.meetingDetailsNotFoundDescription)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: Get.height * 0.7,
+                    child: const Center(
+                      child: NoDataFound(
+                          title: AppTexts.meetingDetailsNotFound,
+                          subTitle: AppTexts.meetingDetailsNotFoundDescription),
+                    ),
+                  ),
+                ],
+              )
             else
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.sp),

@@ -20,6 +20,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class DiscoverEventMore extends StatelessWidget {
   const DiscoverEventMore({super.key});
@@ -127,7 +128,8 @@ class DiscoverEventMore extends StatelessWidget {
                             );
                           },
                         ),
-                      )
+                      ),
+            if (discoverSearchController.isLoadingMoreData) Util().loadingStateForListing(context),
           ],
         ),
       );

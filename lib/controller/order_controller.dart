@@ -11,6 +11,7 @@ import 'package:select_elect/model/global/general_response_model.dart';
 import 'package:select_elect/model/global/global_order_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/repositories/vendor_repository.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class OrderController extends GetxController {
@@ -22,6 +23,10 @@ class OrderController extends GetxController {
   List<GlobalOrderModel>? globalOrderList;
   GlobalOrderModel? orderDetail;
   RxBool isPrivate = false.obs;
+
+  ///variable to show loading state if loading more data via pagination
+  ///
+  bool isLoadingMoreData = false;
 
   @override
   void onInit() {
@@ -66,6 +71,10 @@ class OrderController extends GetxController {
     bool updatePage = false,
     String? userId,
   }) async {
+    if (updatePage) {
+      isLoadingMoreData = showLoadingOnGettingMoreData(updatePage);
+      update();
+    }
     try {
       GeneralResponseModel? generalResponseModel = await VendorRepository().getOrderListingRepo(
           queryParams: ApiHelper.getOrderListingQueryParam(
@@ -100,6 +109,7 @@ class OrderController extends GetxController {
       log("exception in get order list => ${e.toString()}");
     }
     globalOrderList ??= [];
+    isLoadingMoreData = false;
     update();
   }
 

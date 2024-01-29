@@ -20,6 +20,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class DiscoverMore extends StatelessWidget {
   final PageTypeEnums? type;
@@ -422,7 +423,11 @@ class DiscoverMore extends StatelessWidget {
                                                       imageUrl:
                                                           "${discoverSearchController.suggestedVendorsListing?[index].page?.profileImage}",
                                                       errorImage: splitFullNameToFirstAndLastName(
-                                                          discoverSearchController.suggestedVendorsListing?[index].page?.displayName ?? ""),
+                                                          discoverSearchController
+                                                                  .suggestedVendorsListing?[index]
+                                                                  .page
+                                                                  ?.displayName ??
+                                                              ""),
                                                       about: discoverSearchController
                                                               .suggestedVendorsListing?[index]
                                                               .page
@@ -647,7 +652,8 @@ class DiscoverMore extends StatelessWidget {
                                                 ),
                                               ),
                                             ),
-                                          )
+                                          ),
+            if (discoverSearchController.isLoadingMoreData) Util().loadingStateForListing(context)
           ],
         ),
       );

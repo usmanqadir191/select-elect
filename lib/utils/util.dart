@@ -92,28 +92,31 @@ class Util {
 
   ///function to show loading more data state
   ///
-  Widget loadingStateForListing() {
+  Widget loadingStateForListing(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 12.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const SizedBox(
-            height: 30,
-            width: 30,
-            child: Center(
-              child: CircularProgressIndicator(),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 12.h),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const SizedBox(
+              height: 30,
+              width: 30,
+              child: Center(
+                child: CircularProgressIndicator(),
+              ),
             ),
-          ),
-          WidgetSpacer(
-            width: 16.w,
-          ),
-          Text(
-            AppTexts.loading,
-            style: AppTextStyle.captionRegular,
-          )
-        ],
+            WidgetSpacer(
+              width: 16.w,
+            ),
+            Text(
+              AppTexts.loading,
+              style: AppTextStyle.captionRegular,
+            )
+          ],
+        ),
       ),
     );
   }

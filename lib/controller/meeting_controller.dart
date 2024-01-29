@@ -596,7 +596,7 @@ class MeetingController extends GetxController {
     } catch (e) {
       log("exception in get meeting detail => ${e.toString()}");
     }
-    meetingDetails ??= GlobalMeetingModel();
+    meetingDetails ??= GlobalMeetingModel(meetingMembers: []);
     update();
   }
 

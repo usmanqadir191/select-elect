@@ -20,6 +20,7 @@ import 'package:select_elect/screens/components/text_field/common_textfield_with
 import 'package:select_elect/screens/home/component/common_candidate_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_compare_drawer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class HomePoliticianProfileCompare extends StatelessWidget {
   HomePoliticianProfileCompare({super.key});
@@ -181,6 +182,7 @@ class HomePoliticianProfileCompare extends StatelessWidget {
                         );
                       }),
                 ),
+              if (homeController.isLoadingMoreData) Util().loadingStateForListing(context),
             ],
           ),
         ),

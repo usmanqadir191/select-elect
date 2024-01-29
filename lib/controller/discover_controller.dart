@@ -18,6 +18,7 @@ import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/repositories/discover_repository.dart';
+import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
 class DiscoverSearchController extends GetxController
@@ -52,6 +53,11 @@ class DiscoverSearchController extends GetxController
   List<String> searchQueries = [];
   List<DiscoverEventModel>? suggestedEventsListing;
   List<DiscoverPartyModel>? suggestedIssuesListing;
+
+  ///variable to show loading while getting more data via pagination
+  ///
+
+  bool isLoadingMoreData = false;
 
   ///pagination models
   ///
@@ -443,6 +449,8 @@ class DiscoverSearchController extends GetxController
   getSuggestedSeeAllListing({bool updatePage = false, String? pageType = "Politician"}) async {
     GeneralResponseModel? generalResponseModel;
     if (updatePage == true) {
+      isLoadingMoreData = showLoadingOnGettingMoreData(updatePage);
+      update();
       if (pageType == PageTypeEnums.Politician.name) {
         generalResponseModel = await DiscoverRepository().getDiscoverData(
             ApiHelper.getDiscoverQueryParams(
@@ -594,6 +602,7 @@ class DiscoverSearchController extends GetxController
     } else if (pageType == PageTypeEnums.Issue.name) {
       suggestedIssuesListing ??= [];
     }
+    isLoadingMoreData = false;
     update();
   }
 }

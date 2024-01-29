@@ -164,7 +164,7 @@ class UserTimeLine extends StatelessWidget {
                       );
                     }),
               ),
-            if (profileViewController.isLoadingData) Util().loadingStateForListing()
+            if (profileViewController.isLoadingData) Util().loadingStateForListing(context)
           ],
         ),
       );

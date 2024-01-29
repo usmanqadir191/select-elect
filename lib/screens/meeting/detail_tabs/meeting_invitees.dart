@@ -33,12 +33,15 @@ class MeetingDetailInvitees extends StatelessWidget {
                     totalItems: 4,
                   )
                 else if (meetingController.meetingDetails?.meetingMembers?.isEmpty ?? true)
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 30.h),
-                      child: const NoDataFound(
-                          title: AppTexts.noMemberFoundTitle,
-                          subTitle: AppTexts.noMemberFoundDescription),
+                  SizedBox(
+                    height: Get.height * 0.7,
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 30.h),
+                        child: const NoDataFound(
+                            title: AppTexts.noMemberFoundTitle,
+                            subTitle: AppTexts.noMemberFoundDescription),
+                      ),
                     ),
                   )
                 else

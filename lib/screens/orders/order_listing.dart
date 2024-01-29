@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class OrderListing extends StatelessWidget {
   final bool fromBusinessDrawer;
@@ -275,6 +276,7 @@ class OrderListing extends StatelessWidget {
                           ),
                         ),
                       ),
+            if (orderController.isLoadingMoreData) Util().loadingStateForListing(context),
           ],
         ),
       );

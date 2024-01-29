@@ -68,6 +68,8 @@ class GlobalMeetingModel {
           meetingMembers!.add(MeetingMembers.fromJson(v));
         }
       });
+    } else {
+      meetingMembers = [];
     }
     if (json['meeting_members'] != null) {
       volunteers = <MeetingMembers>[];

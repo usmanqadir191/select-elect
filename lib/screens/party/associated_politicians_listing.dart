@@ -15,6 +15,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class AssociatedPoliticiansListing extends StatelessWidget {
   const AssociatedPoliticiansListing({super.key});
@@ -131,7 +132,8 @@ class AssociatedPoliticiansListing extends StatelessWidget {
                             ),
                           ),
                         ),
-                      )
+                      ),
+            if (partyController.isLoadingData) Util().loadingStateForListing(context),
           ],
         ),
       );

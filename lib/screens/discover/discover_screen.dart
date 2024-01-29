@@ -829,7 +829,7 @@ class DiscoverScreen extends StatelessWidget {
                                 height: 12.h,
                               ),
                               SizedBox(
-                                height: 414.h,
+                                height: 410.h,
                                 width: Get.width,
                                 child: ListView.builder(
                                   itemCount: discoverSearchController

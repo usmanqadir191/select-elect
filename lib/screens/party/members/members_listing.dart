@@ -83,7 +83,7 @@ class MembersListing extends StatelessWidget {
                               );
                             },
                           ),
-              )
+              ),
             ],
           ),
         ),
