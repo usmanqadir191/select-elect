@@ -85,49 +85,59 @@ class MemberInvitationFromNotification extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: MainButton(
-                            title: AppTexts.decline,
-                            isActive: true,
-                            isOutlined: true,
-                            textColor: AppColors.generalPrimary,
-                            onTap: () {
-                              Get.put(MemberController(isPrivate: false.obs));
-                              Get.find<MemberController>().memberStatusUpdateRequest(
-                                  partyController.partyDetail?.page?.id.toString() ?? "",
-                                  Get.find<NotificationController>()
-                                          .myNotificationModel
-                                          ?.modelId
-                                          .toString() ??
-                                      "",
-                                  "rejected");
-                            },
+                    if (partyController.partyDetail?.page?.pendingMember == true)
+                      Row(
+                        children: [
+                          Expanded(
+                            child: MainButton(
+                              title: AppTexts.decline,
+                              isActive: true,
+                              isOutlined: true,
+                              textColor: AppColors.generalPrimary,
+                              onTap: () {
+                                Get.put(MemberController(isPrivate: false.obs));
+                                Get.find<MemberController>().memberStatusUpdateRequest(
+                                    partyController.partyDetail?.page?.id.toString() ?? "",
+                                    Get.find<NotificationController>()
+                                            .myNotificationModel
+                                            ?.modelId
+                                            .toString() ??
+                                        "",
+                                    "rejected");
+                              },
+                            ),
                           ),
-                        ),
-                        WidgetSpacer(
-                          width: 8.w,
-                        ),
-                        Expanded(
-                          child: MainButton(
-                            title: AppTexts.accept,
-                            isActive: true,
-                            onTap: () {
-                              Get.put(MemberController(isPrivate: false.obs));
-                              Get.find<MemberController>().memberStatusUpdateRequest(
-                                  partyController.partyDetail?.page?.id.toString() ?? "",
-                                  Get.find<NotificationController>()
-                                          .myNotificationModel
-                                          ?.modelId
-                                          .toString() ??
-                                      "",
-                                  "accepted");
-                            },
+                          WidgetSpacer(
+                            width: 8.w,
                           ),
-                        ),
-                      ],
-                    ),
+                          Expanded(
+                            child: MainButton(
+                              title: AppTexts.accept,
+                              isActive: true,
+                              onTap: () {
+                                Get.put(MemberController(isPrivate: false.obs));
+                                Get.find<MemberController>().memberStatusUpdateRequest(
+                                    partyController.partyDetail?.page?.id.toString() ?? "",
+                                    Get.find<NotificationController>()
+                                            .myNotificationModel
+                                            ?.modelId
+                                            .toString() ??
+                                        "",
+                                    "accepted");
+                              },
+                            ),
+                          ),
+                        ],
+                      )
+                    else
+                      MainButton(
+                          title: AppTexts.removeVolunteer,
+                          isActive: true,
+                          isOutlined: true,
+                          width: Get.width,
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalPrimary),
+                          onTap: () {}),
                     WidgetSpacer(
                       height: 8.h,
                     ),
