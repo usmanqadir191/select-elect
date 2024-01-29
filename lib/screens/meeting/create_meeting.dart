@@ -355,7 +355,7 @@ class CreateMeeting extends StatelessWidget {
                                     (meetingController
                                             .localCreateMeetingModel.value.previousMedia?.length ??
                                         0)) <
-                                4) {
+                                5) {
                           return AddMediaPlaceholder(
                             onPressed: () async {
                               Util.editProfilePicture(AppTexts.pickImage, () async {
