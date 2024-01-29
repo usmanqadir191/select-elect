@@ -496,6 +496,7 @@ class MeetingController extends GetxController {
       Util.showToast(generalResponseModel!.status!.message!);
       globalMeetingList ??= [];
       createUpdateMeetingEffect(generalResponseModel);
+      selectAll.value = false;
       globalMeetingList?.last.meetingHost = Get.find<UserController>().userModel.value;
       update();
     } else if (generalResponseModel?.status?.success == false &&
@@ -513,7 +514,6 @@ class MeetingController extends GetxController {
     bool updatePage = false,
     String? userId,
   }) async {
-    log("user id => $userId}");
     try {
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
