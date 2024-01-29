@@ -236,7 +236,7 @@ class ProfileViewController extends GetxController with GetSingleTickerProviderS
       isLoadingData = showLoadingOnGettingMoreData(updatePage!);
       GeneralResponseModel? generalResponseModel = await UserRepository().getUserMediaRepo(
         id,
-        page: updatePage! ? (userProfileDetailsList[index].mediaPagination!.currentPage! + 1) : 1,
+        page: updatePage ? (userProfileDetailsList[index].mediaPagination!.currentPage! + 1) : 1,
       );
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {

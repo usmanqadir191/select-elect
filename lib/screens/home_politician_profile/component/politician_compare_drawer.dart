@@ -13,8 +13,6 @@ import 'package:select_elect/screens/components/buttons/main_button.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 
-import '../../../utils/extra_function.dart';
-
 class PoliticianCompareDrawer extends StatelessWidget {
   final bool? fromBallot;
 
