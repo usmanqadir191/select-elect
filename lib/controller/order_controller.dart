@@ -70,7 +70,7 @@ class OrderController extends GetxController {
       GeneralResponseModel? generalResponseModel = await VendorRepository().getOrderListingRepo(
           queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
-        perPage: 5,
+        perPage: 10,
         page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         sortOrder: "Desc",
@@ -112,7 +112,7 @@ class OrderController extends GetxController {
           await VendorRepository().getOrderListingBusinessRepo(
               queryParams: ApiHelper.getOrderListingQueryParam(
         userId: userId,
-        perPage: 5,
+        perPage: 10,
         page: updatePage ? myOrderPagination.currentPage! + 1 : 1,
         sortField: "created_at",
         sortOrder: "Desc",

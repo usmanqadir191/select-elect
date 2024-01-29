@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,6 +8,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
+import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class TermsConditions extends StatelessWidget {
   const TermsConditions({super.key});
@@ -36,6 +39,9 @@ class TermsConditions extends StatelessWidget {
                   ///  '*': Style(margin: Margins.zero),
                 },
               ),
+              WidgetSpacer(
+                height: Platform.isIOS ? 48.h : 24.h,
+              )
             ],
           ),
         ),

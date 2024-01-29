@@ -53,7 +53,7 @@ class CommonEventButton extends StatelessWidget {
       child: InkWell(
         onTap: isActive == true ? onTap : null,
         child: Container(
-          height: 44.h,
+          height: height ?? 44.h,
           padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: color,
