@@ -25,6 +25,7 @@ import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/profile_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/warning_message/member_request_warning.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_profile_image.dart';
 import 'package:select_elect/screens/home_politician_profile/component/politician_stats.dart';
 import 'package:select_elect/screens/organization/organization_states.dart';
@@ -167,6 +168,16 @@ class ViewPartyScreen extends StatelessWidget {
                           //       ),
                           //     ),
                           //   ),
+
+                          if (partyController.partyDetail!.page!.pendingMember == true)
+                            SliverToBoxAdapter(
+                              child: MemberRequestWarning(
+                                isParty: partyController.isParty.value,
+                                onTap: () {
+                                  Get.toNamed(routeAddNewMemberInvitation);
+                                },
+                              ),
+                            ),
                           SliverToBoxAdapter(
                             child: PoliticianProfileImage(
                                 coverImage: partyController.partyDetail?.page?.bannerImage,
