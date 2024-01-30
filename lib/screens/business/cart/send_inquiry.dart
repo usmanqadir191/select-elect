@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -131,7 +133,7 @@ class SendInquiry extends StatelessWidget {
                           Get.find<UserController>().userModel.value.phoneNumber;
                     } else {
                       cartController.localCreateOrder.value.phoneNumber =
-                          value.completeNumber;
+                          "${value.countryCode}-${value.number}";
                     }
                   },
                   onSaved: (value) {
@@ -139,7 +141,8 @@ class SendInquiry extends StatelessWidget {
                       cartController.localCreateOrder.value.phoneNumber =
                           Get.find<UserController>().userModel.value.phoneNumber;
                     } else {
-                      cartController.localCreateOrder.value.phoneNumber = value?.number ?? "";
+                      cartController.localCreateOrder.value.phoneNumber =
+                          "${value?.countryCode}-${value?.number}";
                     }
                   },
                 ),
@@ -177,6 +180,7 @@ class SendInquiry extends StatelessWidget {
                     closeKeyBoard(context);
                     if (formkey.currentState!.validate()) {
                       formkey.currentState!.save();
+
                       if (cartController.localCreateOrder.value.phoneNumber!.isNotEmpty) {
                         cartController.createNewOrderApi();
                       } else {
