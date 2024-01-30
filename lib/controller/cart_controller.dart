@@ -93,7 +93,7 @@ class CartController extends GetxController implements GetxService {
     for (var item in myCartList) {
       totalPrice += item.totalPrice;
     }
-    return totalPrice;
+    return totalPrice.toPrecision(2);
   }
 
   ///delete Product from Cart
@@ -118,14 +118,14 @@ class CartController extends GetxController implements GetxService {
       localCreateOrder.value.orderItem = [];
       for (var element in myCartList) {
         localCreateOrder.value.orderItem?.add({
-          "price": int.parse(element.product.price),
+          "price": double.parse(element.product.price),
           "product_id": int.parse(element.product.id),
           "quantity": element.quantity,
         });
       }
 
       localCreateOrder.value.totalItems = myCartList.length.toString();
-      localCreateOrder.value.amount = calculateTotalPrice()?.round().toString();
+      localCreateOrder.value.amount = calculateTotalPrice();
       update();
     }
   }

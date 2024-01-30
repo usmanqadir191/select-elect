@@ -1,6 +1,6 @@
 class LocalCreateOrderModel {
   String? note;
-  String? amount;
+  double? amount;
   String? totalItems;
   List<Map>? orderItem;
   String? phoneNumber;
@@ -18,7 +18,7 @@ class LocalCreateOrderModel {
 class OrderItems {
   int? productId;
   int? quantity;
-  int? price;
+  double? price;
 
   OrderItems({this.productId, this.quantity, this.price});
 }

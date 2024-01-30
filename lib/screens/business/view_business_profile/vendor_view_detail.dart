@@ -21,7 +21,6 @@ class VendorViewDetailTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<VendorController>(builder: (vendorController) {
-      log("sahahs->${vendorController.vendorOrBusinessDetail?.stateId}");
       return Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: ListView(

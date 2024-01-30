@@ -268,7 +268,7 @@ class VendorRepository extends ApiHelper {
         "create vendor", super.getApiUrls()[createOrder]!, super.getAuthHeader(), <String, dynamic>{
       "note": localOrder.note ?? "",
       "user_id": userId,
-      "total_amount": int.parse(localOrder.amount ?? "0"),
+      "total_amount": localOrder.amount ?? "0",
       "total_items": int.parse(localOrder.totalItems?.toString() ?? "0"),
       "order_items": localOrder.orderItem,
       "phone_number": localOrder.phoneNumber,
