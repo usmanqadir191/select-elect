@@ -49,7 +49,6 @@ import 'package:select_elect/screens/components/common_radio_tile/common_radio_t
 import 'package:select_elect/screens/components/divider/common_divider.dart';
 import 'package:select_elect/screens/components/drop_down/common_dropdown.dart';
 import 'package:select_elect/screens/components/icon_image_component/image_component.dart';
-import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/job_components/job_type_data.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/create_post_privacy_widget.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
