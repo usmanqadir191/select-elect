@@ -244,7 +244,9 @@ class HomeController extends GetxController
         updatePostFunction(createPostModel.value,
             createPostModel.value.timelineTypeEnum ?? TimelineTypeEnums.UserTimeline, null);
       } else {
-        Util.showToast("Post caption and media both cannot be empty");
+        Util.showToast(createPostModel.value.parentPost == null
+            ? "Post caption and media both cannot be empty"
+            : "Description is required");
       }
     } else {
       if ((createPostModel.value.postText?.isEmpty ?? true) &&

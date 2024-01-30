@@ -57,6 +57,7 @@ class SharePostScreen extends StatelessWidget {
                       height: 35.h,
                       child: MainButton(
                         onTap: () {
+                          homeController.isSharedPostOpen.value = false;
                           homeController.sharePostRequest(homeController.createPostModel.value);
                         },
                         textColor: AppColors.white,
@@ -109,78 +110,89 @@ class SharePostScreen extends StatelessWidget {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Row(
-                                    children: [
-                                      UserAvatar(
-                                        radius: 20.r,
-                                        showCreatedBy:
-                                            homeController.createPostModel.value.showCreatedBy,
-                                        imagePath: returnImageForTimelinePosts(
-                                            post,
-                                            homeController
-                                                .createPostModel.value.parentPostTimeline!),
-                                        errorText: splitFullNameToFirstAndLastName(
-                                            "${post.user!.firstName!} ${post.user?.lastName ?? ""}"),
-                                        userErrorText: post.user?.pageId != null
-                                            ? splitFullNameToFirstAndLastName(getTitleOfPoster(
-                                                    post,
-                                                    homeController.createPostModel.value
-                                                        .parentPostTimeline!) ??
-                                                "")
-                                            : null,
-                                        userImagePath: post.user?.pageId != null
-                                            ? getImageForPoster(
-                                                post,
-                                                homeController
-                                                    .createPostModel.value.parentPostTimeline!)
-                                            : null,
-                                      ),
-                                      WidgetSpacer(
-                                        width: 12.w,
-                                      ),
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            returnNameForPost(post.user),
-                                            style: AppTextStyle.bodySmallBold,
-                                          ),
-                                          Row(
-                                            children: [
-                                              if (post.user?.pageId != null &&
+                                  Flexible(
+                                    flex: 8,
+                                    child: Row(
+                                      children: [
+                                        UserAvatar(
+                                          radius: 20.r,
+                                          showCreatedBy:
+                                              homeController.createPostModel.value.showCreatedBy,
+                                          imagePath: returnImageForTimelinePosts(
+                                              post,
+                                              homeController
+                                                  .createPostModel.value.parentPostTimeline!),
+                                          errorText: splitFullNameToFirstAndLastName(
+                                              "${post.user!.firstName!} ${post.user?.lastName ?? ""}"),
+                                          userErrorText: post.user?.pageId != null
+                                              ? splitFullNameToFirstAndLastName(getTitleOfPoster(
+                                                      post,
+                                                      homeController.createPostModel.value
+                                                          .parentPostTimeline!) ??
+                                                  "")
+                                              : null,
+                                          userImagePath: post.user?.pageId != null
+                                              ? getImageForPoster(
+                                                  post,
                                                   homeController
-                                                      .createPostModel.value.showCreatedBy!)
-                                                Text(
-                                                  "${getTitleOfPoster(post, homeController.createPostModel.value.parentPostTimeline!)!} • ",
-                                                  style: AppTextStyle.captionRegular,
-                                                ),
+                                                      .createPostModel.value.parentPostTimeline!)
+                                              : null,
+                                        ),
+                                        WidgetSpacer(
+                                          width: 12.w,
+                                        ),
+                                        Flexible(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
                                               Text(
-                                                postTimeFormat(post.updatedAt ??
-                                                    DateTime.now().toUtc().toString()),
-                                                style: AppTextStyle.captionRegular,
+                                                returnNameForPost(post.user),
+                                                style: AppTextStyle.bodySmallBold,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
                                               ),
-                                              Text(" • ", style: AppTextStyle.captionRegular),
-                                              SvgPicture.asset(
-                                                post.status == PostPrivacyEnum.private.name
-                                                    ? AppAssets.lock
-                                                    : post.status == PostPrivacyEnum.followers.name
-                                                        ? AppAssets.personSvg
-                                                        : AppAssets.global,
-                                                height: 12.h,
-                                                width: 12.h,
-                                                fit: BoxFit.contain,
-                                                color: AppColors.generalSecondary,
-                                              )
+                                              Row(
+                                                children: [
+                                                  if (post.user?.pageId != null &&
+                                                      homeController
+                                                          .createPostModel.value.showCreatedBy!)
+                                                    Text(
+                                                      "${getTitleOfPoster(post, homeController.createPostModel.value.parentPostTimeline!)!} • ",
+                                                      style: AppTextStyle.captionRegular,
+                                                    ),
+                                                  Text(
+                                                    postTimeFormat(post.updatedAt ??
+                                                        DateTime.now().toUtc().toString()),
+                                                    style: AppTextStyle.captionRegular,
+                                                  ),
+                                                  Text(" • ", style: AppTextStyle.captionRegular),
+                                                  SvgPicture.asset(
+                                                    post.status == PostPrivacyEnum.private.name
+                                                        ? AppAssets.lock
+                                                        : post.status ==
+                                                                PostPrivacyEnum.followers.name
+                                                            ? AppAssets.personSvg
+                                                            : AppAssets.global,
+                                                    height: 12.h,
+                                                    width: 12.h,
+                                                    fit: BoxFit.contain,
+                                                    color: AppColors.generalSecondary,
+                                                  )
+                                                ],
+                                              ),
                                             ],
                                           ),
-                                        ],
-                                      ),
-                                    ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                  SvgPicture.asset(
-                                    AppAssets.angleDown,
-                                    height: 16.h,
-                                    width: 16.h,
+                                  Flexible(
+                                    flex: 2,
+                                    child: SvgPicture.asset(
+                                      AppAssets.angleDown,
+                                      height: 16.h,
+                                      width: 16.h,
+                                    ),
                                   )
                                 ],
                               ),

@@ -307,6 +307,8 @@ class ProductsListing extends StatelessWidget {
                               child: CommonIconButton(
                                 onTap: () {
                                   businessController.localCreateProduct.value = LocalAddProduct();
+                                  businessController.categoryController.clear();
+                                  businessController.subCategoryController.clear();
                                   Get.toNamed(routeCreateProduct, arguments: false);
                                   businessController.getAllCategoryApi();
                                 },

@@ -66,6 +66,8 @@ class CreatePoll extends StatelessWidget {
                     isRequired: true,
                     hintText: AppTexts.writeHere,
                     initialText: homeController.createPostModel.value.pollQuestion,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    maxLength: 150,
                     contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                     onSaved: (value) {
                       homeController.createPostModel.value.pollQuestion = value;
@@ -152,8 +154,9 @@ class CreatePoll extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return Container(
-                      margin: EdgeInsets.only(bottom: 8.h),
+                      margin: EdgeInsets.only(bottom: 4.h),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: CommonTextFieldNewWithLabel(
@@ -161,6 +164,8 @@ class CreatePoll extends StatelessWidget {
                                 controller: homeController.pollList[index].textEditingController,
                                 isRequired: false,
                                 showLabel: false,
+                                autoValidateMode: AutovalidateMode.onUserInteraction,
+                                maxLength: 30,
                                 hintText: homeController.pollList[index].hintText,
                                 contentPadding:
                                     EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),

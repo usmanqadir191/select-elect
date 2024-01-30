@@ -144,6 +144,7 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
           initialValue: widget.initialText,
           controller: widget.controller,
           maxLength: widget.maxLength,
+          maxLengthEnforcement: MaxLengthEnforcement.none,
           style: widget.textStyle ?? AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
           obscureText: (widget.obscure ?? false) ? hidePassword : false,
           onChanged: widget.onChanged,
