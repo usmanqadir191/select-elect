@@ -86,31 +86,31 @@ class OrderDetails extends StatelessWidget {
                           text:
                               "${orderController.orderDetail?.customer?.firstName ?? ""} ${orderController.orderDetail?.customer?.lastName ?? ""}"),
                     if (fromBusinessDrawer)
-                      orderController.orderDetail?.customer?.email != null &&
-                              orderController.orderDetail!.customer!.email!.isNotEmpty
+                      orderController.orderDetail?.inquiry?.email != null &&
+                              orderController.orderDetail!.inquiry!.email!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.email,
-                              text: "${orderController.orderDetail?.customer?.email}",
+                              text: "${orderController.orderDetail?.inquiry?.email}",
                               showArrow: true,
                               showDivider:
-                                  orderController.orderDetail?.customer?.phoneNumber != null,
+                                  orderController.orderDetail?.inquiry?.phoneNumber != null,
                               onTap: () async {
                                 await sendEmail(
-                                    "${orderController.orderDetail?.customer?.email}", "", "");
+                                    "${orderController.orderDetail?.inquiry?.email}", "", "");
                               },
                             )
                           : const SizedBox(),
                     if (fromBusinessDrawer)
-                      orderController.orderDetail?.customer?.phoneNumber != null &&
-                              orderController.orderDetail!.customer!.phoneNumber!.isNotEmpty
+                      orderController.orderDetail?.inquiry?.phoneNumber != null &&
+                              orderController.orderDetail!.inquiry!.phoneNumber!.isNotEmpty
                           ? CommonOrderDetailTile(
                               heading: AppTexts.phoneNo,
-                              text: "${orderController.orderDetail?.customer?.phoneNumber}",
+                              text: "${orderController.orderDetail?.inquiry?.phoneNumber}",
                               showArrow: true,
                               showDivider: false,
                               onTap: () async {
                                 await launchCaller(
-                                    "${orderController.orderDetail?.customer?.phoneNumber}");
+                                    "${orderController.orderDetail?.inquiry?.phoneNumber}");
                               },
                             )
                           : const SizedBox(),
