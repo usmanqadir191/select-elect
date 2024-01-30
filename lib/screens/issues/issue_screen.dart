@@ -110,8 +110,6 @@ class IssueScreen extends StatelessWidget {
                                 errorImage: splitFullNameToFirstAndLastName(
                                     issueController.issuesListing![index].title!),
                                 isImage: true,
-                                errorImage: splitFullNameToFirstAndLastName(
-                                    issueController.issuesListing?[index].title ?? ""),
                                 onPressed: () {
                                   Get.find<IssuesController>().goToIssueDetailScreen(
                                       issueController.issuesListing![index].id!.toInt());
