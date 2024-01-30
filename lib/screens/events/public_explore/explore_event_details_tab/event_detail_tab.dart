@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -201,7 +203,7 @@ class EventDetailTab extends StatelessWidget {
             ),
           ),
           WidgetSpacer(
-            height: 30.h,
+            height: Platform.isIOS ? 52.h : 28.h,
           ),
         ],
       );
