@@ -15,8 +15,9 @@ class CommentsScreen extends StatelessWidget {
   final int profileId;
   final bool? showAppBar;
 
-  const CommentsScreen({Key? key, required this.profileId, this.showAppBar = true})
+  CommentsScreen({Key? key, required this.profileId, this.showAppBar = true})
       : super(key: key);
+  final GlobalKey<FormState> commentKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +25,8 @@ class CommentsScreen extends StatelessWidget {
       return AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light.copyWith(
             systemNavigationBarColor: commentsController
-                        .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
-                    1
+                .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
+                1
                 ? AppColors.background
                 : AppColors.generalDisabled,
             statusBarBrightness: Brightness.dark),
@@ -33,22 +34,22 @@ class CommentsScreen extends StatelessWidget {
             backgroundColor: AppColors.background,
             appBar: showAppBar!
                 ? customAppBar(
-                    showBackButton: true,
-                    title: AppTexts.comments,
-                    centerTitle: false,
-                    // actions: [
-                    //   Padding(
-                    //     padding: EdgeInsets.symmetric(horizontal: 8.w),
-                    //     child: CommonIconButton(
-                    //       svg: AppAssets.menu,
-                    //       onTap: () {},
-                    //       showBorder: false,
-                    //       iconSize: 20.h,
-                    //       splashRadius: 10,
-                    //     ),
-                    //   ),
-                    // ]
-                  )
+              showBackButton: true,
+              title: AppTexts.comments,
+              centerTitle: false,
+              // actions: [
+              //   Padding(
+              //     padding: EdgeInsets.symmetric(horizontal: 8.w),
+              //     child: CommonIconButton(
+              //       svg: AppAssets.menu,
+              //       onTap: () {},
+              //       showBorder: false,
+              //       iconSize: 20.h,
+              //       splashRadius: 10,
+              //     ),
+              //   ),
+              // ]
+            )
                 : null,
             body: SafeArea(
               child: Column(
@@ -60,54 +61,56 @@ class CommentsScreen extends StatelessWidget {
                         totalItems: 8,
                       ),
                     )
-                  else if (commentsController
-                          .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
-                      false)
+                  else
+                    if (commentsController
+                        .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
+                        false)
 
                     ///no politician
                     ///found widget
-                    Expanded(
-                      child: Align(
-                          alignment: Alignment.center,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: const NoDataFound(
-                              title: AppTexts.noCommentsFound,
-                              subTitle: AppTexts.addCommentToThePost,
-                            ),
-                          )),
-                    )
-                  else
-                    Expanded(
-                        child: ListView.builder(
-                            controller: commentsController
-                                .commentsHistoryListing[profileId].commentsScrollerController,
-                            itemCount: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing?.length ??
-                                0,
-                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                            itemBuilder: (context, index) {
-                              return CommentWidget(
-                                index: index,
-                                comments: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing,
-                                hasChild: (commentsController.commentsHistoryListing[profileId]
-                                            .commentsListing?[index].replies?.isNotEmpty ??
-                                        false)
-                                    ? true
-                                    : false,
-                                comment: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing?[index],
-                              );
-                            }))
+                      Expanded(
+                        child: Align(
+                            alignment: Alignment.center,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              child: const NoDataFound(
+                                title: AppTexts.noCommentsFound,
+                                subTitle: AppTexts.addCommentToThePost,
+                              ),
+                            )),
+                      )
+                    else
+                      Expanded(
+                          child: ListView.builder(
+                              controller: commentsController
+                                  .commentsHistoryListing[profileId].commentsScrollerController,
+                              itemCount: commentsController
+                                  .commentsHistoryListing[profileId].commentsListing?.length ??
+                                  0,
+                              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                              itemBuilder: (context, index) {
+                                return CommentWidget(
+                                  index: index,
+                                  comments: commentsController
+                                      .commentsHistoryListing[profileId].commentsListing,
+                                  hasChild: (commentsController.commentsHistoryListing[profileId]
+                                      .commentsListing?[index].replies?.isNotEmpty ??
+                                      false)
+                                      ? true
+                                      : false,
+                                  comment: commentsController
+                                      .commentsHistoryListing[profileId].commentsListing?[index],
+                                );
+                              }))
                 ],
               ),
             ),
             bottomNavigationBar: showAppBar!
                 ? WriteComment(
-                    profileId: profileId,
-                    commentsController: commentsController,
-                  )
+              profileId: profileId,
+              commentsController: commentsController,
+              commentKey:commentKey,
+            )
                 : null),
       );
     });

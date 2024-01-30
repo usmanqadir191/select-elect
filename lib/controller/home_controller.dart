@@ -366,16 +366,6 @@ class HomeController extends GetxController
     update();
   }
 
-  ///on page view change function
-  ///
-  onPageViewChange(int page, GlobalTimelineModel? globalTimelineModel) {
-    int? index = newsFeedListing!.indexWhere((element) => element.id == globalTimelineModel?.id);
-    if (index != -1) {
-      newsFeedListing?[index].currentVisibleMedia = page + 1;
-    }
-    update();
-  }
-
   ///adding scrolling listener to news feed listing
   ///listing scroll controller
   ///
@@ -505,9 +495,8 @@ class HomeController extends GetxController
   /// Map data to update the post
   ///
   dataAssignmentToUpdatePost(GlobalTimelineModel post, TimelineTypeEnums timelineTypeEnum) {
+    createPostModel.value = CreatePostModel();
     createPostModel.value.id = post.id;
-    createPostModel.value.deletedMedia = null;
-    createPostModel.value.previousMedia = null;
     createPostModel.value.previousMedia = List<Medias>.from(post.postMedia!
         .map((e) => e.toJson())
         .toList()
@@ -526,6 +515,7 @@ class HomeController extends GetxController
 
     createPostModel.value.postText = post.description;
     createPostModel.value.typeId = post.userId;
+    createPostModel.value.parentPost = post.parentPost;
     createPostModel.value.timelineTypeEnum = timelineTypeEnum;
     update();
     Get.toNamed(routeCreatePost);

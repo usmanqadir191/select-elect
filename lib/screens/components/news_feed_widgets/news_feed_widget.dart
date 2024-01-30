@@ -3,15 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
-import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
-import 'package:select_elect/controller/party_controller.dart';
-import 'package:select_elect/controller/politician_controller.dart';
+import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/post_statistics_controller.dart';
-import 'package:select_elect/controller/profile_view_controller.dart';
-import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -38,6 +34,7 @@ class NewsFeedWidget extends StatelessWidget {
   final Function()? captionReadLessOnTap;
   final Function()? captionReadMoreOnTap;
   final Function()? likeOnTap, followOnTap;
+  final Function(int page)? onPageChanged;
   final GlobalTimelineModel? globalTimelineModel;
   final PageTypeEnums? pageTypeEnums;
   final TimelineTypeEnums timelineTypeEnum;
@@ -73,6 +70,7 @@ class NewsFeedWidget extends StatelessWidget {
     this.showCreatedBy = false,
     this.parentPostOnTap,
     this.isShare = false,
+    this.onPageChanged,
   });
 
   @override
@@ -257,7 +255,7 @@ class NewsFeedWidget extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: PollWidget(
                         globalTimelineModel: globalTimelineModel!,
-                        onVote: onVote ?? (v) {},
+                        onVote: onVote,
                       ),
                     )
                   else
@@ -287,45 +285,18 @@ class NewsFeedWidget extends StatelessWidget {
                               child: PostMediaWidget(
                                 postMedia: globalTimelineModel!.postMedia!,
                                 globalTimelineModel: globalTimelineModel,
-                                mediaOnTap: () {
-                                  if (showPostStates!) {
-                                    Get.put(MediaPreviewController());
-                                    Get.find<MediaPreviewController>().updateGlobalTimelineModel(
-                                        globalTimelineModel!.id!, timelineTypeEnum);
-                                    Get.find<MediaPreviewController>().update();
-                                  }
-                                },
-                                onPageChanged: (int page) {
-                                  if (pageTypeEnums == null) {
-                                    Get.find<HomeController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-                                  } else if (pageTypeEnums == PageTypeEnums.Politician) {
-                                    Get.find<PoliticianController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-                                  } else if (pageTypeEnums == PageTypeEnums.Political_Party ||
-                                      pageTypeEnums == PageTypeEnums.Organization) {
-                                    Get.find<PartyController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-
-                                    ///TODO of party and organization timeline media page view
-                                  } else if (pageTypeEnums == PageTypeEnums.Event) {
-                                    Get.find<EventController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-
-                                    ///TODO of vendor timeline media page view
-                                  } else if (pageTypeEnums == PageTypeEnums.Business) {
-                                    Get.find<VendorController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-
-                                    ///TODO of vendor timeline media page view
-                                  } else if (pageTypeEnums == PageTypeEnums.Issue) {
-                                    Get.find<IssuesController>()
-                                        .onPageViewChange(page, globalTimelineModel);
-                                  } else {
-                                    Get.find<ProfileViewController>()
-                                        .onPageViewChange(page, globalTimelineModel, index);
-                                  }
-                                },
+                                mediaOnTap: parentPostOnTap != null
+                                    ? null
+                                    : () {
+                                        if (showPostStates!) {
+                                          Get.put(MediaPreviewController());
+                                          Get.find<MediaPreviewController>()
+                                              .updateGlobalTimelineModel(
+                                                  globalTimelineModel!.id!, timelineTypeEnum);
+                                          Get.find<MediaPreviewController>().update();
+                                        }
+                                      },
+                                onPageChanged: onPageChanged,
                               ),
                             ),
                         ],
@@ -415,14 +386,15 @@ class NewsFeedWidget extends StatelessWidget {
         globalTimelineModel: globalTimelineModel.parentPost!,
         title: returnNameForPost(globalTimelineModel.parentPost!.user),
         isLiked: globalTimelineModel.parentPost!.isLiked,
-        captionReadLessOnTap: () {
-          globalTimelineModel.parentPost!.isExpanded = false;
+        parentPostOnTap: () {
+          Get.find<NotificationController>().goToPostLikeScreen(globalTimelineModel.parentPost!.id!,
+              timelineTypeEnums: timelineTypeEnum);
+        },
+        onPageChanged: (int page) {
+          globalTimelineModel.parentPost!.currentVisibleMedia = page + 1;
           Get.find<HomeController>().update();
         },
-        captionReadMoreOnTap: () {
-          globalTimelineModel.parentPost!.isExpanded = true;
-          Get.find<HomeController>().update();
-        },
+        onVote: null,
         showPostStates: false,
       ),
     );

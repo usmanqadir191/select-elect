@@ -101,7 +101,7 @@ class SharePostScreen extends StatelessWidget {
                         children: [
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
-                            child: GestureDetector(
+                            child: InkWell(
                               onTap: () {
                                 homeController.isSharedPostOpen.toggle();
                                 homeController.update();

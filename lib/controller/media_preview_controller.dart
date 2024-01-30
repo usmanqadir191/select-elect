@@ -96,10 +96,10 @@ class MediaPreviewController extends GetxController
   }
 
   /// go to single post screen from notification only
-  updateGlobalTimelineModelForNotification(int id, TimelineTypeEnums timelineTypeEnums) async {
-    await getPostDetailsRequest(id);
-    postDetailsListing.last.timelineTypeEnums = timelineTypeEnums;
-
+  updateGlobalTimelineModelForNotification(int id, TimelineTypeEnums timelineTypeEnums,
+      {bool fromSinglePostRoute = false}) async {
+    await getPostDetailsRequest(id, fromSinglePost: fromSinglePostRoute);
+    globalTimelineModel?.timelineTypeEnums = timelineTypeEnums;
     if (globalTimelineModel != null) {
       Get.find<CommentsController>().goToCommentsScreen(globalTimelineModel!, fromSinglePost: true);
       Get.find<CommentsController>().getCommentsListingRequest(id);
@@ -107,10 +107,7 @@ class MediaPreviewController extends GetxController
               arguments: Get.find<CommentsController>().commentsHistoryListing.length - 1)
           ?.then((value) {
         Future.delayed(const Duration(seconds: 1), () {
-          if (postDetailsListing.isNotEmpty) {
-            postDetailsListing.removeLast();
-            update();
-          } else {
+          if (postDetailsListing.isEmpty) {
             Get.delete<MediaPreviewController>();
           }
         });
@@ -206,14 +203,17 @@ class MediaPreviewController extends GetxController
 
   ///get post detail request
   ///
-  getPostDetailsRequest(int postId) async {
+  getPostDetailsRequest(int postId, {bool? fromSinglePost = false}) async {
     Util.showLoading(AppTexts.pleaseWait);
     try {
       GeneralResponseModel? generalResponseModel =
           await HomeRepository().getPostDetailsRepo(postId);
       if (generalResponseModel?.status?.success == true) {
-        globalTimelineModel = GlobalTimelineModel.fromJson(generalResponseModel?.data);
-        postDetailsListing.add(GlobalTimelineModel.fromJson(generalResponseModel?.data));
+        if (fromSinglePost!) {
+          globalTimelineModel = GlobalTimelineModel.fromJson(generalResponseModel?.data);
+        } else {
+          postDetailsListing.add(GlobalTimelineModel.fromJson(generalResponseModel?.data));
+        }
         Util.dismiss();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

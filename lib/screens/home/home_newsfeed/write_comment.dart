@@ -18,8 +18,13 @@ import 'package:select_elect/utils/extra_function.dart';
 class WriteComment extends StatelessWidget {
   final int profileId;
   final CommentsController commentsController;
+  final GlobalKey<FormState> commentKey;
 
-  const WriteComment({super.key, required this.commentsController, required this.profileId});
+  const WriteComment(
+      {super.key,
+      required this.commentsController,
+      required this.profileId,
+      required this.commentKey});
 
   @override
   Widget build(BuildContext context) {
@@ -56,168 +61,183 @@ class WriteComment extends StatelessWidget {
                         .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
                     0
                 ? const Text(AppTexts.commentsTurnedOff)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (commentsController.commentsHistoryListing[profileId].commentLocaleModel
-                              .value.replyingTo !=
-                          null)
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              AppTexts.replyingTo,
-                              style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
-                            ),
-                            Text(
-                              " ${commentsController.commentsHistoryListing[profileId].commentLocaleModel.value.replyingTo ?? ""}",
-                              style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                            ),
-                            Container(
-                              height: 2,
-                              width: 2,
-                              margin: EdgeInsets.symmetric(horizontal: 4.w),
-                              decoration: const BoxDecoration(
-                                  shape: BoxShape.circle, color: AppColors.generalSecondary),
-                            ),
-                            TextButtonWidget(
-                              onTap: () {
-                                commentsController.commentsHistoryListing[profileId]
-                                    .commentLocaleModel.value.isLongPress = false;
-                                commentsController.commentsHistoryListing[profileId]
-                                    .commentLocaleModel.value.isReply = false;
-                                commentsController.commentsHistoryListing[profileId]
-                                    .commentLocaleModel.value.id = null;
-                                commentsController.commentsHistoryListing[profileId]
-                                    .commentLocaleModel.value.replyingTo = null;
-                                commentsController.update();
-                              },
-                              label: AppTexts.cancel,
-                              textStyle: AppTextStyle.bodySmallBold
-                                  .copyWith(fontSize: 12.sp, color: AppColors.statesError500),
-                            )
-                          ],
-                        ),
-                      if (commentsController.commentsHistoryListing[profileId].commentLocaleModel
-                              .value.replyingTo !=
-                          null)
-                        WidgetSpacer(
-                          height: 8.h,
-                        ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Expanded(
-                            child: CommonTextFieldNewWithLabel(
-                              controller: commentsController
-                                  .commentsHistoryListing[profileId].commentTextController,
-                              outerLabelText: "",
-                              onSaved: (v) {},
-                              validator: (v) {
-                                return null;
-                              },
-                              maxLines: 4,
-                              minLines: 1,
-                              autoFocused: commentsController.commentsHistoryListing[profileId]
-                                          .commentLocaleModel.value.isReply ==
-                                      true
-                                  ? true
-                                  : false,
-                              hintText:
-                                  "${AppTexts.commentAs} ${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName}",
-                              contentPadding:
-                                  EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
-                              showLabel: false,
-                              // suffixSvg: AppAssets.switchAccount,
-                              //  suffixOnTap: () {
-                              //  //  Util.chooseProfileToCommentFrom();
-                              //  },
-                              onChanged: (value) {
-                                commentsController.commentsHistoryListing[profileId]
-                                    .commentLocaleModel.value.text = value;
-                                commentsController.update();
-                              },
-                            ),
+                : Form(
+                    key: commentKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (commentsController.commentsHistoryListing[profileId].commentLocaleModel
+                                .value.replyingTo !=
+                            null)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                AppTexts.replyingTo,
+                                style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                              ),
+                              Text(
+                                " ${commentsController.commentsHistoryListing[profileId].commentLocaleModel.value.replyingTo ?? ""}",
+                                style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
+                              ),
+                              Container(
+                                height: 2,
+                                width: 2,
+                                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                                decoration: const BoxDecoration(
+                                    shape: BoxShape.circle, color: AppColors.generalSecondary),
+                              ),
+                              TextButtonWidget(
+                                onTap: () {
+                                  commentsController.commentsHistoryListing[profileId]
+                                      .commentLocaleModel.value.isLongPress = false;
+                                  commentsController.commentsHistoryListing[profileId]
+                                      .commentLocaleModel.value.isReply = false;
+                                  commentsController.commentsHistoryListing[profileId]
+                                      .commentLocaleModel.value.id = null;
+                                  commentsController.commentsHistoryListing[profileId]
+                                      .commentLocaleModel.value.replyingTo = null;
+                                  commentsController.update();
+                                },
+                                label: AppTexts.cancel,
+                                textStyle: AppTextStyle.bodySmallBold
+                                    .copyWith(fontSize: 12.sp, color: AppColors.statesError500),
+                              )
+                            ],
                           ),
+                        if (commentsController.commentsHistoryListing[profileId].commentLocaleModel
+                                .value.replyingTo !=
+                            null)
                           WidgetSpacer(
-                            width: 8.w,
+                            height: 8.h,
                           ),
-                          CommonIconButton(
-                            svg: AppAssets.send,
-                            onTap: commentsController.isLoading == false
-                                ? () async {
-                                    closeKeyBoard(context);
-                                    commentsController
-                                        .commentsHistoryListing[profileId]
-                                        .commentLocaleModel
-                                        .value
-                                        .userId = Get.find<UserController>().userModel.value.id!;
-                                    if (commentsController.commentsHistoryListing[profileId]
-                                            .commentLocaleModel.value.id ==
-                                        null) {
-                                      if (commentsController.commentsHistoryListing[profileId]
-                                                  .commentLocaleModel.value.parentId !=
-                                              null &&
-                                          commentsController.commentsHistoryListing[profileId]
-                                                  .commentLocaleModel.value.parentId !=
-                                              0) {
-                                        await commentsController.addAReplyToAComment(profileId,
-                                            commentsController.commentsHistoryListing[profileId]
-                                                .commentLocaleModel.value);
-                                      } else {
-                                        commentsController.isLoading = true;
-                                        commentsController.update();
-                                        GeneralResponseModel? generaLResponse =
-                                            await Get.find<HomeController>().addCommentOnTap(
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: CommonTextFieldNewWithLabel(
+                                controller: commentsController
+                                    .commentsHistoryListing[profileId].commentTextController,
+                                outerLabelText: "",
+                                maxLines: 4,
+                                minLines: 1,
+                                autoFocused: commentsController.commentsHistoryListing[profileId]
+                                            .commentLocaleModel.value.isReply ==
+                                        true
+                                    ? true
+                                    : false,
+                                hintText:
+                                    "${AppTexts.commentAs} ${Get.find<UserController>().userModel.value.firstName} ${Get.find<UserController>().userModel.value.lastName}",
+                                contentPadding:
+                                    EdgeInsets.symmetric(vertical: 8.5.h, horizontal: 16.w),
+                                showLabel: false,
+                                // suffixSvg: AppAssets.switchAccount,
+                                //  suffixOnTap: () {
+                                //  //  Util.chooseProfileToCommentFrom();
+                                //  },
+                                autoValidateMode: AutovalidateMode.onUserInteraction,
+                                onSaved: (v) {},
+                                validator: (v) {
+                                  if (v?.trim().isEmpty ?? true) {
+                                    return AppTexts.emptyField;
+                                  } else if ((v?.trim().length ?? 0) > 400) {
+                                    return AppTexts.textTooLong;
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                onChanged: (value) {
+                                  commentsController.commentsHistoryListing[profileId]
+                                      .commentLocaleModel.value.text = value;
+                                  commentsController.update();
+                                },
+                              ),
+                            ),
+                            WidgetSpacer(
+                              width: 8.w,
+                            ),
+                            CommonIconButton(
+                              svg: AppAssets.send,
+                              onTap: commentsController.isLoading == false
+                                  ? () async {
+                                      if (commentKey.currentState!.validate()) {
+                                        closeKeyBoard(context);
+                                        commentsController.commentsHistoryListing[profileId]
+                                                .commentLocaleModel.value.userId =
+                                            Get.find<UserController>().userModel.value.id!;
+                                        if (commentsController.commentsHistoryListing[profileId]
+                                                .commentLocaleModel.value.id ==
+                                            null) {
+                                          if (commentsController.commentsHistoryListing[profileId]
+                                                      .commentLocaleModel.value.parentId !=
+                                                  null &&
+                                              commentsController.commentsHistoryListing[profileId]
+                                                      .commentLocaleModel.value.parentId !=
+                                                  0) {
+                                            await commentsController.addAReplyToAComment(
+                                                profileId,
                                                 commentsController.commentsHistoryListing[profileId]
                                                     .commentLocaleModel.value);
-                                        commentsController.isLoading = false;
-                                        commentsController.update();
-                                        if (generaLResponse != null) {
-                                          commentsController.addNewCommentToListing(
-                                              profileId,
+                                          } else {
+                                            commentsController.isLoading = true;
+                                            commentsController.update();
+                                            GeneralResponseModel? generaLResponse =
+                                                await Get.find<HomeController>().addCommentOnTap(
+                                                    commentsController
+                                                        .commentsHistoryListing[profileId]
+                                                        .commentLocaleModel
+                                                        .value);
+                                            commentsController.isLoading = false;
+                                            commentsController.update();
+                                            if (generaLResponse != null) {
+                                              commentsController.addNewCommentToListing(
+                                                  profileId,
+                                                  commentsController
+                                                      .commentsHistoryListing[profileId]
+                                                      .globalTimelineModel!
+                                                      .id!,
+                                                  generaLResponse);
+                                              // commentsController.commentsHistoryListing[profileId]
+                                              //     .commentTextController
+                                              //     .clear();
+                                              // commentsController.commentsHistoryListing[profileId]
+                                              //     .commentsListing ??= [];
+                                              // commentsController
+                                              //     .commentsHistoryListing[profileId].commentsListing
+                                              //     ?.add(GlobalCommentModel.fromJson(
+                                              //         generaLResponse.data));
+                                              // commentsController.update();
+                                            }
+                                          }
+                                        } else {
+                                          await commentsController.updateCommentRequest(
                                               commentsController.commentsHistoryListing[profileId]
-                                                  .globalTimelineModel!.id!,
-                                              generaLResponse);
-                                          // commentsController.commentsHistoryListing[profileId]
-                                          //     .commentTextController
-                                          //     .clear();
-                                          // commentsController.commentsHistoryListing[profileId]
-                                          //     .commentsListing ??= [];
-                                          // commentsController
-                                          //     .commentsHistoryListing[profileId].commentsListing
-                                          //     ?.add(GlobalCommentModel.fromJson(
-                                          //         generaLResponse.data));
-                                          // commentsController.update();
+                                                  .commentLocaleModel.value);
                                         }
                                       }
-                                    } else {
-                                      await commentsController.updateCommentRequest(
-                                          commentsController.commentsHistoryListing[profileId]
-                                              .commentLocaleModel.value);
                                     }
-                                  }
-                                : () {},
-                            showBorder: false,
-                            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
-                            fillColor: (commentsController.commentsHistoryListing[profileId]
-                                            .commentLocaleModel.value.text?.isNotEmpty ??
-                                        false) &&
-                                    commentsController.isLoading == false
-                                ? AppColors.primary
-                                : AppColors.generalDisabled,
-                            iconColor: (commentsController.commentsHistoryListing[profileId]
-                                            .commentLocaleModel.value.text?.isNotEmpty ??
-                                        false) &&
-                                    commentsController.isLoading == false
-                                ? AppColors.white
-                                : AppColors.generalOnDisabled,
-                            iconSize: 20.sp,
-                          )
-                        ],
-                      )
-                    ],
+                                  : () {},
+                              showBorder: false,
+                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
+                              fillColor: (commentsController.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.text?.isNotEmpty ??
+                                          false) &&
+                                      commentsController.isLoading == false
+                                  ? AppColors.primary
+                                  : AppColors.generalDisabled,
+                              iconColor: (commentsController.commentsHistoryListing[profileId]
+                                              .commentLocaleModel.value.text?.isNotEmpty ??
+                                          false) &&
+                                      commentsController.isLoading == false
+                                  ? AppColors.white
+                                  : AppColors.generalOnDisabled,
+                              iconSize: 20.sp,
+                            )
+                          ],
+                        )
+                      ],
+                    ),
                   ),
           ),
         ],

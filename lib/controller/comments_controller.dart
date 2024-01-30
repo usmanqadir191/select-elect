@@ -28,6 +28,7 @@ class CommentsController extends GetxController {
   List<CommentsHistoryModel> commentsHistoryListing = [];
   List<GlobalCommentModel> formattedComments = [];
   bool? isLoading = false;
+  final GlobalKey<FormState> commentForKey = GlobalKey();
 
   CommentsController();
 

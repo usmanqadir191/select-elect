@@ -156,17 +156,21 @@ class PostLikeUnlikeMaintainFunctions {
   ///like post effect on post details screen
   ///
   unlikePostEffectOnPostDetails(int postId) {
+    log("in post details");
     if (Get.isRegistered<MediaPreviewController>() &&
         Get.find<MediaPreviewController>().postDetailsListing.isNotEmpty) {
+      log("in if");
       MediaPreviewController mediaPreviewController = Get.find<MediaPreviewController>();
       int? index =
           mediaPreviewController.postDetailsListing.indexWhere((element) => element.id == postId);
       if (index != -1) {
+        log("in inner if => $index");
         mediaPreviewController.postDetailsListing[index].likesCount =
             (mediaPreviewController.postDetailsListing[index].likesCount ?? 0) - 1;
         mediaPreviewController.postDetailsListing[index].isLiked = false;
+        mediaPreviewController.update();
+        mediaPreviewController.update();
       }
-      mediaPreviewController.update();
     }
   }
 

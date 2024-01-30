@@ -104,6 +104,9 @@ class AppAssets {
   static const postLike = "${assetsIcon}post_like.svg";
   static const postShare = "${assetsIcon}post_share.svg";
   static const noInternetSvg = "${assetsIcon}no_internet.svg";
+  static const postLikeWhiteFilled = "${assetsIcon}Like_filled_white.svg";
+  static const postLikeWhiteOutlined = "${assetsIcon}Like_white_outlined.svg";
+  static const commentWhite = "${assetsIcon}comment_white.svg";
 
   ///profile
   static const campaignSvg = "${assetsIcon}campaign_filled.svg";

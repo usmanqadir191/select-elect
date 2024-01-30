@@ -62,6 +62,7 @@ class AppTexts {
   static const String newsfeed = "Newsfeed";
   static const String campaign = "Campaigns";
   static const String emptyField = "This field cannot be empty";
+  static const String textTooLong = "Text is too long, max length is 400 characters";
   static const String invalidEmail = "This email is invalid";
   static const String emailContainWhiteSpaces = "Email should not contain white space";
   static const String passwordLength = "Password must be at least 8 characters";

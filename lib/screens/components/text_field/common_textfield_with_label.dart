@@ -63,7 +63,8 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
       this.lineHeight,
       this.helperText,
       this.helperStyle,
-      this.textInputAction})
+      this.textInputAction,
+      this.maxLength})
       : super(key: key);
   final String? labelText, helperText;
   final String outerLabelText;
@@ -75,6 +76,7 @@ class CommonTextFieldNewWithLabel extends StatefulWidget {
   final int? maxLines;
   final int? minLines;
   final bool? showLabel;
+  final int? maxLength;
   final TextDirection? hintDirection;
   final TextStyle? textStyle, hintStyle, helperStyle;
   final List<TextInputFormatter>? inputFormatters;
@@ -141,7 +143,7 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
           minLines: widget.obscure ?? false ? 1 : widget.minLines ?? 1,
           initialValue: widget.initialText,
           controller: widget.controller,
-          // textDirection: TextDirection.rtl,
+          maxLength: widget.maxLength,
           style: widget.textStyle ?? AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
           obscureText: (widget.obscure ?? false) ? hidePassword : false,
           onChanged: widget.onChanged,
@@ -151,7 +153,6 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
           inputFormatters: widget.inputFormatters,
           autofocus: widget.autoFocused ?? false,
           focusNode: widget.focusNode,
-
           textCapitalization: widget.capitalization ?? TextCapitalization.sentences,
           keyboardType: widget.inputType,
           decoration: InputDecoration(

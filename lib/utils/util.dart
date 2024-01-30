@@ -1619,8 +1619,8 @@ class Util {
       dense: true,
       contentPadding: EdgeInsets.zero,
       horizontalTitleGap: 12.w,
-      leading: SvgDisplayComponent(
-        iconPath: iconPath,
+      leading: SvgPicture.asset(
+        iconPath,
         height: 24.h,
         width: 24.w,
         color: AppColors.generalPrimary,

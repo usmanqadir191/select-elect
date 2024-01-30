@@ -65,7 +65,6 @@ class PostCaptionWidget extends StatelessWidget {
                 Expanded(
                   child: GeneralExpandableText(
                     onTap: readMoreOnTap,
-                    max: (description?.length ?? 0) > 150 ? 0.4 : 1,
                     lessOnTap: readLessOnTap,
                     isExpanded: isExpanded,
                     text: description ?? "",

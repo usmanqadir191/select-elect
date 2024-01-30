@@ -459,11 +459,12 @@ class NotificationController extends GetxController implements GetxService {
   }
 
   ///Post like
-  goToPostLikeScreen(int postId) {
+  goToPostLikeScreen(int postId, {TimelineTypeEnums? timelineTypeEnums}) {
     Get.put(MediaPreviewController());
     Get.put(CommentsController());
-    Get.find<MediaPreviewController>()
-        .updateGlobalTimelineModelForNotification(postId, TimelineTypeEnums.Newsfeed);
+    Get.find<MediaPreviewController>().updateGlobalTimelineModelForNotification(
+        postId, timelineTypeEnums ?? TimelineTypeEnums.Newsfeed,
+        fromSinglePostRoute: true);
     Get.find<MediaPreviewController>().update();
   }
 

@@ -5,7 +5,7 @@ import "package:select_elect/screens/home/polls/sampl_poll.dart";
 
 class PollWidget extends StatelessWidget {
   final GlobalTimelineModel globalTimelineModel;
-  final Function(PollOption) onVote;
+  final Function(PollOption)? onVote;
 
   const PollWidget({super.key, required this.globalTimelineModel, required this.onVote});
 

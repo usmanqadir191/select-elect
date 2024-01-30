@@ -291,148 +291,158 @@ class CreatePostScreen extends StatelessWidget {
                                       return;
                                     },
                                   ),
-                                  WidgetSpacer(
-                                    height: 16.h,
-                                  ),
                                 ],
                               ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(
-                                AppTexts.media,
-                                style: AppTextStyle.bodySmallMedium.copyWith(
-                                  fontSize: 14.sp,
+
+                          if (homeController.createPostModel.value.parentPost == null)
+                            Column(
+                              children: [
+                                WidgetSpacer(
+                                  height: 16.h,
                                 ),
-                              ),
-                            ],
-                          ),
-                          WidgetSpacer(
-                            height: 8.h,
-                          ),
-                          if ((homeController.createPostModel.value.postMedia?.isEmpty ?? true) &&
-                              (homeController.createPostModel.value.previousMedia?.isEmpty ?? true))
-                            AddMediaPlaceholder(
-                              onPressed: () async {
-                                Util.editProfilePicture(AppTexts.pickImage, () async {
-                                  List<XFile>? images =
-                                      await Util.pickImage(source: ImageSource.camera);
-                                  Get.back();
-                                  homeController.addedSelectedImagesToPostModel(images ?? []);
-                                }, () async {
-                                  List<XFile>? images =
-                                      await Util.pickImage(source: ImageSource.gallery);
-                                  Get.back();
-                                  homeController.addedSelectedImagesToPostModel(images ?? []);
-                                }, closeText: AppTexts.remove);
-                              },
-                              height: 160.h,
-                              width: double.infinity,
-                              title: AppTexts.mediaGuidelineText,
-                            )
-                          else
-                            GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    mainAxisExtent: 140.h,
-                                    crossAxisSpacing: 8.h,
-                                    mainAxisSpacing: 8.h),
-                                itemBuilder: (BuildContext context, int index) {
-                                  if ((index ==
-                                          (homeController.createPostModel.value.postMedia?.length ??
-                                                  0) +
-                                              (homeController.createPostModel.value.previousMedia
-                                                      ?.length ??
-                                                  0)) &&
-                                      ((homeController.createPostModel.value.postMedia?.length ??
-                                                  0) +
-                                              (homeController.createPostModel.value.previousMedia
-                                                      ?.length ??
-                                                  0)) <
-                                          4) {
-                                    return AddMediaPlaceholder(
-                                      onPressed: () async {
-                                        Util.editProfilePicture(AppTexts.pickImage, () async {
-                                          List<XFile>? images =
-                                              await Util.pickImage(source: ImageSource.camera);
-                                          Get.back();
-                                          homeController
-                                              .addedSelectedImagesToPostModel(images ?? []);
-                                        }, () async {
-                                          List<XFile>? images =
-                                              await Util.pickImage(source: ImageSource.gallery);
-                                          Get.back();
-                                          homeController
-                                              .addedSelectedImagesToPostModel(images ?? []);
-                                        }, closeText: AppTexts.remove);
-                                        //
-                                        //
-                                        // List<XFile>? images = await Util.pickImage();
-                                        // homeController
-                                        //     .addedSelectedImagesToPostModel(images ?? []);
-                                      },
-                                      height: 160.h,
-                                      width: 358.w,
-                                      isAddMore: true,
-                                      title: AppTexts.mediaGuidelineText,
-                                    );
-                                  } else {
-                                    return ImageSelectedWidget(
-                                      networkImagePath: homeController
-                                              .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                                  index)
-                                          ? homeController.createPostModel.value
-                                              .previousMedia![index].mediaPath!
-                                          : null,
-                                      image: homeController
-                                              .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
-                                                  index)
-                                          ? null
-                                          : homeController
-                                              .createPostModel
-                                              .value
-                                              .postMedia![index -
-                                                  (homeController.createPostModel.value
-                                                          .previousMedia?.length ??
-                                                      0)]
-                                              .mediaFile!,
-                                      previewOnTap: () {
-                                        mediaPreviewCon.updateFile(
-                                            homeController.createPostModel.value.postMedia![index]);
-                                        mediaPreviewCon.update();
-                                        Get.toNamed(routeImagePreview);
-                                      },
-                                      onTap: () async {
-                                        if ((homeController
-                                                    .createPostModel.value.previousMedia?.length ??
-                                                0) >
-                                            index) {
-                                          homeController.createPostModel.value.deletedMedia ??= [];
-                                          homeController.createPostModel.value.deletedMedia?.add(
-                                              homeController
-                                                  .createPostModel.value.previousMedia![index].id!);
-                                          homeController.update();
-                                          homeController.createPostModel.value.previousMedia!
-                                              .removeAt(index);
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      AppTexts.media,
+                                      style: AppTextStyle.bodySmallMedium.copyWith(
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                WidgetSpacer(
+                                  height: 8.h,
+                                ),
+                                if ((homeController.createPostModel.value.postMedia?.isEmpty ??
+                                        true) &&
+                                    (homeController.createPostModel.value.previousMedia?.isEmpty ??
+                                        true))
+                                  AddMediaPlaceholder(
+                                    onPressed: () async {
+                                      Util.editProfilePicture(AppTexts.pickImage, () async {
+                                        List<XFile>? images =
+                                            await Util.pickImage(source: ImageSource.camera);
+                                        Get.back();
+                                        homeController.addedSelectedImagesToPostModel(images ?? []);
+                                      }, () async {
+                                        List<XFile>? images =
+                                            await Util.pickImage(source: ImageSource.gallery);
+                                        Get.back();
+                                        homeController.addedSelectedImagesToPostModel(images ?? []);
+                                      }, closeText: AppTexts.remove);
+                                    },
+                                    height: 160.h,
+                                    width: double.infinity,
+                                    title: AppTexts.mediaGuidelineText,
+                                  )
+                                else
+                                  GridView.builder(
+                                      shrinkWrap: true,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: 2,
+                                          mainAxisExtent: 140.h,
+                                          crossAxisSpacing: 8.h,
+                                          mainAxisSpacing: 8.h),
+                                      itemBuilder: (BuildContext context, int index) {
+                                        if ((index ==
+                                                (homeController.createPostModel.value.postMedia
+                                                            ?.length ??
+                                                        0) +
+                                                    (homeController.createPostModel.value
+                                                            .previousMedia?.length ??
+                                                        0)) &&
+                                            ((homeController.createPostModel.value.postMedia
+                                                            ?.length ??
+                                                        0) +
+                                                    (homeController.createPostModel.value
+                                                            .previousMedia?.length ??
+                                                        0)) <
+                                                4) {
+                                          return AddMediaPlaceholder(
+                                            onPressed: () async {
+                                              Util.editProfilePicture(AppTexts.pickImage, () async {
+                                                List<XFile>? images = await Util.pickImage(
+                                                    source: ImageSource.camera);
+                                                Get.back();
+                                                homeController
+                                                    .addedSelectedImagesToPostModel(images ?? []);
+                                              }, () async {
+                                                List<XFile>? images = await Util.pickImage(
+                                                    source: ImageSource.gallery);
+                                                Get.back();
+                                                homeController
+                                                    .addedSelectedImagesToPostModel(images ?? []);
+                                              }, closeText: AppTexts.remove);
+                                              //
+                                              //
+                                              // List<XFile>? images = await Util.pickImage();
+                                              // homeController
+                                              //     .addedSelectedImagesToPostModel(images ?? []);
+                                            },
+                                            height: 160.h,
+                                            width: 358.w,
+                                            isAddMore: true,
+                                            title: AppTexts.mediaGuidelineText,
+                                          );
                                         } else {
-                                          homeController.createPostModel.value.postMedia!.remove(
-                                              homeController.createPostModel.value.postMedia![
-                                                  index -
-                                                      (homeController.createPostModel.value
-                                                              .previousMedia?.length ??
-                                                          0)]);
-                                          homeController.update();
+                                          return ImageSelectedWidget(
+                                            networkImagePath: homeController
+                                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                                        index)
+                                                ? homeController.createPostModel.value
+                                                    .previousMedia![index].mediaPath!
+                                                : null,
+                                            image: homeController
+                                                    .functionToDisplayMediaFromPreviousListOrCurrentMediaList(
+                                                        index)
+                                                ? null
+                                                : homeController
+                                                    .createPostModel
+                                                    .value
+                                                    .postMedia![index -
+                                                        (homeController.createPostModel.value
+                                                                .previousMedia?.length ??
+                                                            0)]
+                                                    .mediaFile!,
+                                            previewOnTap: () {
+                                              mediaPreviewCon.updateFile(homeController
+                                                  .createPostModel.value.postMedia![index]);
+                                              mediaPreviewCon.update();
+                                              Get.toNamed(routeImagePreview);
+                                            },
+                                            onTap: () async {
+                                              if ((homeController.createPostModel.value
+                                                          .previousMedia?.length ??
+                                                      0) >
+                                                  index) {
+                                                homeController
+                                                    .createPostModel.value.deletedMedia ??= [];
+                                                homeController.createPostModel.value.deletedMedia
+                                                    ?.add(homeController.createPostModel.value
+                                                        .previousMedia![index].id!);
+                                                homeController.update();
+                                                homeController.createPostModel.value.previousMedia!
+                                                    .removeAt(index);
+                                              } else {
+                                                homeController.createPostModel.value.postMedia!
+                                                    .remove(homeController
+                                                            .createPostModel.value.postMedia![
+                                                        index -
+                                                            (homeController.createPostModel.value
+                                                                    .previousMedia?.length ??
+                                                                0)]);
+                                                homeController.update();
+                                              }
+                                            },
+                                          );
                                         }
                                       },
-                                    );
-                                  }
-                                },
-                                itemCount: homeController.returnItemCountForPostMedia()),
+                                      itemCount: homeController.returnItemCountForPostMedia()),
+                              ],
+                            ),
+
                           if (homeController.createPostModel.value.globalIssueModel == null)
                             Column(
                               children: [

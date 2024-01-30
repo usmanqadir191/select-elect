@@ -81,16 +81,17 @@ class _PollChildWidgetState extends State<PollChildWidget> {
                 color: Colors.transparent,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(7.r),
-                  onTap: () {
-                    if (isExpired(widget.globalTimelineModel!.expirationDate!,
-                            widget.globalTimelineModel!.expirationTime!) ==
-                        false) {
-                      widget.onVote!(pollOption);
-                    } else {
-                      setState(() {});
-                    }
-                  },
-                  onLongPress: () {},
+                  onTap: widget.onVote != null
+                      ? () {
+                          if (isExpired(widget.globalTimelineModel!.expirationDate!,
+                                  widget.globalTimelineModel!.expirationTime!) ==
+                              false) {
+                            widget.onVote!(pollOption);
+                          } else {
+                            setState(() {});
+                          }
+                        }
+                      : null,
                   child: Container(
                     margin: const EdgeInsets.only(
                       bottom: 8,

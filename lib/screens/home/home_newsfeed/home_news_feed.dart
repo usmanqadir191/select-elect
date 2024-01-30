@@ -287,6 +287,11 @@ class HomeNewsFeed extends StatelessWidget {
                                           homeController.update();
                                         }
                                       },
+                                      onPageChanged: (int page) {
+                                        homeController.newsFeedListing?[index].currentVisibleMedia =
+                                            page + 1;
+                                        homeController.update();
+                                      },
                                       onVote: (PollOption pollOption) async {
                                         int id = Get.find<HomeController>().findVotedAnswerId(
                                             homeController

@@ -132,7 +132,6 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                   lessOnTap: () {
                                     mediaPreviewCon.updatePostCaptionReadMore();
                                   },
-                                  max: 0.205,
                                   expandableTextColor: AppColors.white,
                                   actionTextColor: AppColors.white,
                                   isExpanded: mediaPreviewCon.isReadMoreCaption.value,
@@ -162,15 +161,9 @@ class ImagePostPreviewScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               IconButtonWithCount(
-                                iconWidth: 22.w,
-                                iconHeight: 19.04.h,
-                                iconPadding:
-                                    EdgeInsets.only(left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                                textPadding:
-                                    EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
                                 iconPath: mediaPreviewCon.postDetailsListing.last.isLiked == true
-                                    ? AppAssets.likedSvg
-                                    : AppAssets.like,
+                                    ? AppAssets.postLikeWhiteFilled
+                                    : AppAssets.postLikeWhiteOutlined,
                                 countWithUnit: mediaPreviewCon.postDetailsListing.last.likesCount
                                         ?.toString() ??
                                     "0",
@@ -199,13 +192,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                       .goToCommentsScreen(mediaPreviewCon.postDetailsListing.last);
                                 },
                                 child: IconButtonWithCount(
-                                  iconWidth: 20.w,
-                                  iconHeight: 17.04.h,
-                                  iconPadding:
-                                      EdgeInsets.only(left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                                  textPadding: EdgeInsets.only(
-                                      left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                                  iconPath: AppAssets.comment,
+                                  iconPath: AppAssets.commentWhite,
                                   countWithUnit: mediaPreviewCon
                                           .postDetailsListing.last.commentsCount
                                           ?.toString() ??
@@ -237,13 +224,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                                     Util.showToast(AppTexts.onlyPublicPostShare);
                                   }
                                 },
-                                iconWidth: 30.w,
-                                iconHeight: 30.h,
-                                iconPadding:
-                                    EdgeInsets.only(left: 8.w, top: 7.h, right: 8.w, bottom: 5.h),
-                                textPadding:
-                                    EdgeInsets.only(left: 7.w, top: 7.h, right: 18.w, bottom: 5.h),
-                                iconPath: AppAssets.share,
+                                iconPath: AppAssets.shareWhiteSvg,
                                 countWithUnit: mediaPreviewCon.postDetailsListing.last.sharesCount
                                         ?.toString() ??
                                     "0",

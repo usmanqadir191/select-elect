@@ -48,8 +48,7 @@ class MeetingRepository extends ApiHelper {
             .addAll({"media[$i][media_type]": localMeetingModel.meetingMedia![i].mediaType!.name});
         files.add(localMeetingModel.meetingMedia![i].mediaFile!);
       }
-
-      for (int i = 0; i < (localMeetingModel.invitationList?.length ?? 0); i++) {
+      for (int i = 0; i < (localMeetingModel.invitationList?.toSet().toList().length ?? 0); i++) {
         fields.addAll({"meeting_members[$i]": localMeetingModel.invitationList![i]});
       }
 

@@ -54,7 +54,7 @@ class CommonEventButton extends StatelessWidget {
         onTap: isActive == true ? onTap : null,
         child: Container(
           height: height ?? 44.h,
-          padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+          padding: padding ?? EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.circular(borderRadius ?? kBorderRadius8),

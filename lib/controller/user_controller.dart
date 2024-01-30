@@ -590,7 +590,7 @@ class UserController extends GetxController
     }
     try {
       GeneralResponseModel? generalResponseModel = await UserRepository().logoutFromServerRepo(
-          androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.name);
+          androidDeviceInfo != null ? androidDeviceInfo.id : iosDeviceInfo!.identifierForVendor!);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast("Logged out successfully");
         Util.dismiss();

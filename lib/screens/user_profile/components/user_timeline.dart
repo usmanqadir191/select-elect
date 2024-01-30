@@ -104,6 +104,11 @@ class UserTimeLine extends StatelessWidget {
                                     .timelineListing![index]
                                     .id!);
                           },
+                          onPageChanged: (int page) {
+                            profileViewController.userProfileDetailsList[profileIndex]
+                                .timelineListing![index].currentVisibleMedia = page + 1;
+                            profileViewController.update();
+                          },
                           onVote: (PollOption pollOption) async {
                             GeneralResponseModel? response = await Get.find<CommonApiController>()
                                 .voteOnPoll(

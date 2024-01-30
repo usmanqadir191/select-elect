@@ -3,14 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/controller/comments_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/local_data_Controllers/follow_unfollow_data_controller.dart';
 import 'package:select_elect/controller/media_preview_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/enums.dart';
 import 'package:select_elect/model/global/general_response_model.dart';
+import 'package:select_elect/model/global/timeline_models/poll_answer_model.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/divider/common_divider.dart';
@@ -27,10 +30,12 @@ import 'package:select_elect/utils/util.dart';
 class SinglePostScreen extends StatelessWidget {
   final int profileId;
 
-  const SinglePostScreen({
+  SinglePostScreen({
     super.key,
     required this.profileId,
   });
+
+  final GlobalKey<FormState> commentKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +109,11 @@ class SinglePostScreen extends StatelessWidget {
                                 .likeAPost(mediaPreviewController.globalTimelineModel!.id!);
                           }
                         },
+                        onPageChanged: (int page) {
+                          mediaPreviewController.globalTimelineModel?.currentVisibleMedia =
+                              page + 1;
+                          mediaPreviewController.update();
+                        },
                         followOnTap: () async {
                           GeneralResponseModel? response =
                               await Get.find<FollowUnFollowDataController>().followUnFollowOnTap(
@@ -116,100 +126,111 @@ class SinglePostScreen extends StatelessWidget {
                           }
                         },
                         onVote: (PollOption pollOption) async {
-                          // int id = Get.find<HomeController>().findVotedAnswerId(
-                          //     homeController
-                          //         .newsFeedListing![index].pollModel!.poleAnswers!);
-                          // GeneralResponseModel? response =
-                          // await Get.find<CommonApiController>().voteOnPoll(
-                          //     Get.find<UserController>().userModel.value.id!,
-                          //     homeController
-                          //         .newsFeedListing![index].pollModel!.id!,
-                          //     int.parse(pollOption.id.toString()));
-                          // if (id == 0) {
-                          //   if (response?.status?.success == true) {
-                          //     PoleAnswers poleAnswer = homeController
-                          //         .newsFeedListing![index].pollModel!.poleAnswers!
-                          //         .where((element) =>
-                          //     element.id.toString() == pollOption.id)
-                          //         .toList()
-                          //         .first;
-                          //     poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                          //     poleAnswer.isVoted = 1;
-                          //     homeController.newsFeedListing![index].votesCount =
-                          //         homeController.newsFeedListing![index].votesCount! +
-                          //             1;
-                          //   }
-                          // } else {
-                          //   PoleAnswers votedAnswer = homeController
-                          //       .newsFeedListing![index].pollModel!.poleAnswers!
-                          //       .where((element) => element.id == id)
-                          //       .toList()
-                          //       .first;
-                          //   votedAnswer.votesCount = votedAnswer.votesCount! - 1;
-                          //   votedAnswer.isVoted = 0;
-                          //   PoleAnswers poleAnswer = homeController
-                          //       .newsFeedListing![index].pollModel!.poleAnswers!
-                          //       .where((element) =>
-                          //   element.id.toString() == pollOption.id)
-                          //       .toList()
-                          //       .first;
-                          //   poleAnswer.votesCount = poleAnswer.votesCount! + 1;
-                          //   poleAnswer.isVoted = 1;
-                          // }
-                          // homeController.update();
+                          int id = Get.find<HomeController>().findVotedAnswerId(
+                              mediaPreviewController.globalTimelineModel!.pollModel!.poleAnswers!);
+                          GeneralResponseModel? response = await Get.find<CommonApiController>()
+                              .voteOnPoll(
+                                  Get.find<UserController>().userModel.value.id!,
+                                  mediaPreviewController.globalTimelineModel!.pollModel!.id!,
+                                  int.parse(pollOption.id.toString()));
+                          if (id == 0) {
+                            if (response?.status?.success == true) {
+                              PoleAnswers poleAnswer = mediaPreviewController
+                                  .globalTimelineModel!.pollModel!.poleAnswers!
+                                  .where((element) => element.id.toString() == pollOption.id)
+                                  .toList()
+                                  .first;
+                              poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                              poleAnswer.isVoted = 1;
+                              mediaPreviewController.globalTimelineModel!.votesCount =
+                                  mediaPreviewController.globalTimelineModel!.votesCount! + 1;
+                            }
+                          } else {
+                            PoleAnswers votedAnswer = mediaPreviewController
+                                .globalTimelineModel!.pollModel!.poleAnswers!
+                                .where((element) => element.id == id)
+                                .toList()
+                                .first;
+                            votedAnswer.votesCount = votedAnswer.votesCount! - 1;
+                            votedAnswer.isVoted = 0;
+                            PoleAnswers poleAnswer = mediaPreviewController
+                                .globalTimelineModel!.pollModel!.poleAnswers!
+                                .where((element) => element.id.toString() == pollOption.id)
+                                .toList()
+                                .first;
+                            poleAnswer.votesCount = poleAnswer.votesCount! + 1;
+                            poleAnswer.isVoted = 1;
+                          }
+                          homeController.update();
                         },
                       ),
                       const CommonDivider(),
-                      if (commentsController.commentsHistoryListing[profileId].commentsListing ==
-                          null)
-                        const ListViewShimmer(
-                          totalItems: 8,
-                        )
-                      else if (commentsController
-                              .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
-                          false)
+                      if (mediaPreviewController.globalTimelineModel?.pollModel == null)
+                        Column(
+                          children: [
+                            if ((mediaPreviewController.globalTimelineModel?.pollModel == null) &&
+                                commentsController
+                                        .commentsHistoryListing[profileId].commentsListing ==
+                                    null)
+                              const ListViewShimmer(
+                                totalItems: 8,
+                              )
+                            else if (commentsController
+                                    .commentsHistoryListing[profileId].commentsListing?.isEmpty ??
+                                false)
 
-                        ///no politician
-                        ///found widget
-                        Align(
-                            alignment: Alignment.center,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
-                              child: const NoDataFound(
-                                title: AppTexts.noCommentsFound,
-                                subTitle: AppTexts.addCommentToThePost,
-                              ),
-                            ))
-                      else
-                        ListView.builder(
-                            itemCount: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing?.length ??
-                                0,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                            itemBuilder: (context, index) {
-                              return CommentWidget(
-                                index: index,
-                                comments: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing,
-                                hasChild: (commentsController.commentsHistoryListing[profileId]
-                                            .commentsListing?[index].replies?.isNotEmpty ??
-                                        false)
-                                    ? true
-                                    : false,
-                                comment: commentsController
-                                    .commentsHistoryListing[profileId].commentsListing?[index],
-                              );
-                            })
+                              ///no politician
+                              ///found widget
+                              SizedBox(
+                                height: Get.height * 0.4,
+                                child: Align(
+                                    alignment: Alignment.center,
+                                    child: Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                      child: const NoDataFound(
+                                        title: AppTexts.noCommentsFound,
+                                        subTitle: AppTexts.addCommentToThePost,
+                                      ),
+                                    )),
+                              )
+                            else
+                              ListView.builder(
+                                  itemCount: commentsController.commentsHistoryListing[profileId]
+                                          .commentsListing?.length ??
+                                      0,
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                                  itemBuilder: (context, index) {
+                                    return CommentWidget(
+                                      index: index,
+                                      comments: commentsController
+                                          .commentsHistoryListing[profileId].commentsListing,
+                                      hasChild: (commentsController
+                                                  .commentsHistoryListing[profileId]
+                                                  .commentsListing?[index]
+                                                  .replies
+                                                  ?.isNotEmpty ??
+                                              false)
+                                          ? true
+                                          : false,
+                                      comment: commentsController.commentsHistoryListing[profileId]
+                                          .commentsListing?[index],
+                                    );
+                                  })
+                          ],
+                        )
                     ],
                   ),
                 ),
               ),
-              bottomNavigationBar: WriteComment(
-                profileId: profileId,
-                commentsController: commentsController,
-              ),
+              bottomNavigationBar: mediaPreviewController.globalTimelineModel?.pollModel == null
+                  ? WriteComment(
+                      profileId: profileId,
+                      commentsController: commentsController,
+                      commentKey: commentKey,
+                    )
+                  : null,
             ),
           );
         });

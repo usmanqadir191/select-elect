@@ -181,6 +181,15 @@ isExpired(String? date, String? time) {
   }
 }
 
+
+
+///format int counter to different units on the basis of value
+///
+formatTheCounter(int count){
+
+}
+
+
 ///generate dynamic link for reset password
 ///
 Future<Uri?> generateDynamicLink(String email) async {
