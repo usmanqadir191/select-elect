@@ -37,7 +37,7 @@ class CommentWidget extends StatelessWidget {
             lineColor: hasChild == true ? AppColors.generalTertiary : Colors.transparent,
             lineWidth: 1),
         avatarRoot: (context, data) => PreferredSize(
-              preferredSize: isChild! ? Size(30.w, 30.h) : Size(40.w, 40.h),
+              preferredSize: Size(40.w, 40.h),
               child: GestureDetector(
                 onTap: () {
                   Get.put(ProfileViewController());
@@ -48,32 +48,27 @@ class CommentWidget extends StatelessWidget {
                               : false);
                 },
                 child: UserAvatar(
-                  radius: isChild! ? 17.h : 20.h,
+                  radius: 20.h,
                   imagePath: data?[index!].user?.profileImage,
                   errorText: splitFullNameToFirstAndLastName(
                       "${data?[index!].user?.firstName ?? ""} ${data?[index!].user?.lastName ?? "@"}"),
                 ),
               ),
             ),
-        avatarChild: (context, data) =>
-            PreferredSize(preferredSize: Size(0, 32.h), child: const SizedBox()
-                // UserAvatar(
-                //   radius: 20.h,
-                //   imagePath: data.user?.profileImage,
-                //   errorText: splitFullNameToFirstAndLastName(
-                //       (data.user?.firstName ?? "@") +
-                //           " " +
-                //           (data.user?.lastName ?? "")),
-                // ),
-                ),
+        avatarChild: (context, data) => PreferredSize(
+              preferredSize: Size(30.h, 30.h),
+              child: UserAvatar(
+                radius: 17.h,
+                imagePath: data.user?.profileImage,
+                errorText: splitFullNameToFirstAndLastName(
+                    (data.user?.firstName ?? "@") + " " + (data.user?.lastName ?? "")),
+              ),
+            ),
         contentChild: (context, data) {
-          return CommentWidget(
-            comment: data,
-            comments: [data],
-            index: 0,
-            isChild: true,
-            hasChild: data.replies != null && (data.replies.isNotEmpty ?? false) ? true : false,
-          );
+          return CommentContent(
+              commentModel: data,
+              isChild: true,
+              id: DateTime.now().microsecondsSinceEpoch.toString());
         },
         contentRoot: (context, data) {
           return CommentContent(
@@ -190,61 +185,56 @@ class CommentContent extends StatelessWidget {
               ),
             ),
           ),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  IconButtonWithCount(
-                    iconPath: commentModel!.isLiked == 1 ? AppAssets.likedSvg : AppAssets.postLike,
-                    countWithUnit: commentModel?.likesCount?.toString() ?? "0",
-                    iconOnTap: () {
-                      commentModel!.isLiked == 1
-                          ? commentsCon.unlikeAComment(commentModel!.id!, commentModel?.parentId)
-                          : commentsCon.likeAComment(commentModel!.id!, commentModel?.parentId);
-                    },
-                    textOnTap: () {
-                      Get.put(PostStatisticsController());
-                      Get.find<PostStatisticsController>().commentLikesCountOnTap(commentModel!);
-                    },
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      WidgetSpacer(
-                        width: 20.w,
+          if (commentModel?.status != 0)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButtonWithCount(
+                  iconPath: commentModel!.isLiked == 1 ? AppAssets.likedSvg : AppAssets.postLike,
+                  countWithUnit: commentModel?.likesCount?.toString() ?? "0",
+                  color: AppColors.generalSecondary,
+                  iconOnTap: () {
+                    commentModel!.isLiked == 1
+                        ? commentsCon.unlikeAComment(commentModel!.id!, commentModel?.parentId)
+                        : commentsCon.likeAComment(commentModel!.id!, commentModel?.parentId);
+                  },
+                  textOnTap: () {
+                    Get.put(PostStatisticsController());
+                    Get.find<PostStatisticsController>().commentLikesCountOnTap(commentModel!);
+                  },
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    WidgetSpacer(
+                      width: 20.w,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value
+                            .isLongPress = false;
+                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isReply =
+                            true;
+                        commentsCon.commentsHistoryListing.last.commentLocaleModel.value.parentId =
+                            isChild! ? commentModel!.parentId : commentModel!.id!;
+                        commentsCon
+                                .commentsHistoryListing.last.commentLocaleModel.value.replyingTo =
+                            "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
+                        commentsCon.update();
+                      },
+                      child: const IconButtonWithCount(
+                        iconPath: AppAssets.comment,
+                        countWithUnit: AppTexts.reply,
+                        color: AppColors.generalSecondary,
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          commentsCon.commentsHistoryListing.last.commentLocaleModel.value
-                              .isLongPress = false;
-                          commentsCon.commentsHistoryListing.last.commentLocaleModel.value.isReply =
-                              true;
-                          commentsCon.commentsHistoryListing.last.commentLocaleModel.value
-                              .parentId = isChild! ? commentModel!.parentId : commentModel!.id!;
-                          commentsCon
-                                  .commentsHistoryListing.last.commentLocaleModel.value.replyingTo =
-                              "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
-                          commentsCon.update();
-                        },
-                        child: IconButtonWithCount(
-                          iconWidth: 20.w,
-                          iconHeight: 17.04.h,
-                          iconPath: AppAssets.comment,
-                          countWithUnit: AppTexts.reply,
-                          color: AppColors.generalSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          )
+                    ),
+                  ],
+                ),
+              ],
+            )
         ],
       );
     });

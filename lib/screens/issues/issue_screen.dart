@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/listview_shimmer.dart';
 
 import 'package:select_elect/screens/politicians/components/politicians_listing_item.dart';
+import 'package:select_elect/utils/extra_function.dart';
 
 class IssueScreen extends StatelessWidget {
   const IssueScreen({super.key});
@@ -106,6 +107,8 @@ class IssueScreen extends StatelessWidget {
                               return PoliticiansListingItem(
                                 imagePath: issueController.issuesListing?[index].page?.profileImage,
                                 title: issueController.issuesListing?[index].title,
+                                errorImage: splitFullNameToFirstAndLastName(
+                                    issueController.issuesListing![index].title!),
                                 isImage: true,
                                 onPressed: () {
                                   Get.find<IssuesController>().goToIssueDetailScreen(

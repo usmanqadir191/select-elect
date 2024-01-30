@@ -99,8 +99,7 @@ class NewsFeedWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            flex: 9,
+                          Flexible(
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -136,7 +135,7 @@ class NewsFeedWidget extends StatelessWidget {
                                 WidgetSpacer(
                                   width: 8.w,
                                 ),
-                                Expanded(
+                                Flexible(
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,8 +144,8 @@ class NewsFeedWidget extends StatelessWidget {
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         mainAxisAlignment: MainAxisAlignment.start,
                                         children: [
-                                          Expanded(
-                                            flex: 7,
+                                          Flexible(
+                                            flex: 6,
                                             child: GestureDetector(
                                               onTap: fromProfile == false
                                                   ? () {
@@ -165,8 +164,8 @@ class NewsFeedWidget extends StatelessWidget {
                                           ),
                                           if (fromProfile != true &&
                                               isShowFollowOnTimeLineCopy(globalTimelineModel!))
-                                            Expanded(
-                                              flex: 3,
+                                            Flexible(
+                                              flex: 4,
                                               child: Row(
                                                 children: [
                                                   WidgetSpacer(

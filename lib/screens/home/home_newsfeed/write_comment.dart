@@ -70,40 +70,47 @@ class WriteComment extends StatelessWidget {
                                 .value.replyingTo !=
                             null)
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(
-                                AppTexts.replyingTo,
-                                style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      AppTexts.replyingTo,
+                                      style:
+                                          AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                                    ),
+                                    Flexible(
+                                      child: Text(
+                                        " ${commentsController.commentsHistoryListing[profileId].commentLocaleModel.value.replyingTo ?? ""}  •",
+                                        style: AppTextStyle.bodySmallBold.copyWith(
+                                          fontSize: 14.sp,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    TextButtonWidget(
+                                      onTap: () {
+                                        commentsController.commentsHistoryListing[profileId]
+                                            .commentLocaleModel.value.isLongPress = false;
+                                        commentsController.commentsHistoryListing[profileId]
+                                            .commentLocaleModel.value.isReply = false;
+                                        commentsController.commentsHistoryListing[profileId]
+                                            .commentLocaleModel.value.id = null;
+                                        commentsController.commentsHistoryListing[profileId]
+                                            .commentLocaleModel.value.replyingTo = null;
+                                        commentsController.update();
+                                      },
+                                      label: AppTexts.cancel,
+                                      textStyle: AppTextStyle.bodySmallBold.copyWith(
+                                          fontSize: 12.sp, color: AppColors.statesError500),
+                                    )
+                                  ],
+                                ),
                               ),
-                              Text(
-                                " ${commentsController.commentsHistoryListing[profileId].commentLocaleModel.value.replyingTo ?? ""}",
-                                style: AppTextStyle.bodySmallBold.copyWith(fontSize: 14.sp),
-                              ),
-                              Container(
-                                height: 2,
-                                width: 2,
-                                margin: EdgeInsets.symmetric(horizontal: 4.w),
-                                decoration: const BoxDecoration(
-                                    shape: BoxShape.circle, color: AppColors.generalSecondary),
-                              ),
-                              TextButtonWidget(
-                                onTap: () {
-                                  commentsController.commentsHistoryListing[profileId]
-                                      .commentLocaleModel.value.isLongPress = false;
-                                  commentsController.commentsHistoryListing[profileId]
-                                      .commentLocaleModel.value.isReply = false;
-                                  commentsController.commentsHistoryListing[profileId]
-                                      .commentLocaleModel.value.id = null;
-                                  commentsController.commentsHistoryListing[profileId]
-                                      .commentLocaleModel.value.replyingTo = null;
-                                  commentsController.update();
-                                },
-                                label: AppTexts.cancel,
-                                textStyle: AppTextStyle.bodySmallBold
-                                    .copyWith(fontSize: 12.sp, color: AppColors.statesError500),
-                              )
                             ],
                           ),
                         if (commentsController.commentsHistoryListing[profileId].commentLocaleModel
@@ -113,7 +120,7 @@ class WriteComment extends StatelessWidget {
                             height: 8.h,
                           ),
                         Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
                               child: CommonTextFieldNewWithLabel(
@@ -140,7 +147,7 @@ class WriteComment extends StatelessWidget {
                                 onSaved: (v) {},
                                 validator: (v) {
                                   if (v?.trim().isEmpty ?? true) {
-                                    return AppTexts.emptyField;
+                                    return null;
                                   } else if ((v?.trim().length ?? 0) > 400) {
                                     return AppTexts.textTooLong;
                                   } else {
@@ -198,16 +205,6 @@ class WriteComment extends StatelessWidget {
                                                       .globalTimelineModel!
                                                       .id!,
                                                   generaLResponse);
-                                              // commentsController.commentsHistoryListing[profileId]
-                                              //     .commentTextController
-                                              //     .clear();
-                                              // commentsController.commentsHistoryListing[profileId]
-                                              //     .commentsListing ??= [];
-                                              // commentsController
-                                              //     .commentsHistoryListing[profileId].commentsListing
-                                              //     ?.add(GlobalCommentModel.fromJson(
-                                              //         generaLResponse.data));
-                                              // commentsController.update();
                                             }
                                           }
                                         } else {

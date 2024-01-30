@@ -23,7 +23,7 @@ class TextButtonWidget extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+          padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 4.h),
           child: Text(
             label ?? "",
             style:
