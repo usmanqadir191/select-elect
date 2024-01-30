@@ -6,6 +6,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
@@ -85,7 +86,7 @@ class MemberInvitationFromNotification extends StatelessWidget {
                     WidgetSpacer(
                       height: 16.h,
                     ),
-                    if (partyController.partyDetail?.page?.pendingMember == true)
+                    if (partyController.partyDetail?.page?.memberStatus == "pending")
                       Row(
                         children: [
                           Expanded(
@@ -102,7 +103,7 @@ class MemberInvitationFromNotification extends StatelessWidget {
                                             .myNotificationModel
                                             ?.modelId
                                             .toString() ??
-                                        "",
+                                        Get.find<UserController>().userModel.value.id.toString(),
                                     "rejected");
                               },
                             ),
@@ -122,16 +123,25 @@ class MemberInvitationFromNotification extends StatelessWidget {
                                             .myNotificationModel
                                             ?.modelId
                                             .toString() ??
-                                        "",
+                                        Get.find<UserController>().userModel.value.id.toString(),
                                     "accepted");
                               },
                             ),
                           ),
                         ],
                       )
-                    else
+                    else if (partyController.partyDetail?.page?.memberStatus == "accepted")
                       MainButton(
-                          title: AppTexts.removeVolunteer,
+                          title: AppTexts.memberRequestAccepted,
+                          isActive: true,
+                          isOutlined: true,
+                          width: Get.width,
+                          titleStyle:
+                              AppTextStyle.bodySmallBold.copyWith(color: AppColors.generalPrimary),
+                          onTap: () {})
+                    else if (partyController.partyDetail?.page?.memberStatus == "rejected")
+                      MainButton(
+                          title: AppTexts.memberRequestRejected,
                           isActive: true,
                           isOutlined: true,
                           width: Get.width,
@@ -149,14 +159,18 @@ class MemberInvitationFromNotification extends StatelessWidget {
                       width: Get.width,
                       color: AppColors.secondary500,
                       onTap: () {
-                        if (partyController.isParty.isTrue) {
-                          partyController.isPublic.value = true;
-                          Get.toNamed(routeViewPartyScreen, arguments: false);
-                          Get.find<PartyController>().updateIsParty(true);
+                        if (Get.previousRoute != routeViewPartyScreen) {
+                          if (partyController.isParty.isTrue) {
+                            partyController.isPublic.value = true;
+                            Get.toNamed(routeViewPartyScreen, arguments: false);
+                            Get.find<PartyController>().updateIsParty(true);
+                          } else {
+                            partyController.isPublic.value = true;
+                            Get.toNamed(routeViewPartyScreen, arguments: false);
+                            Get.find<PartyController>().updateIsParty(false);
+                          }
                         } else {
-                          partyController.isPublic.value = true;
-                          Get.toNamed(routeViewPartyScreen, arguments: false);
-                          Get.find<PartyController>().updateIsParty(false);
+                          Get.back();
                         }
                       },
                     ),

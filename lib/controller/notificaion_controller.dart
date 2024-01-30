@@ -257,6 +257,14 @@ class NotificationController extends GetxController implements GetxService {
         }
       }
 
+      ///post like Navigation---->
+      if (myNotificationModel!.title!.contains("Liked your Post")) {
+        ///Todo :- need discuss design
+        goToPostLikeScreen(myNotificationModel!.modelId!);
+      }
+
+      ///post re-share navigation--->
+
       ///User profile Follow navigation--------->>>>>
       if (myNotificationModel?.resourceName == "UserResource") {
         if (myNotificationModel!.title!.contains("followed you")) {
@@ -285,12 +293,6 @@ class NotificationController extends GetxController implements GetxService {
         log('Volunteer request');
         goToVolunteerDetailScreen(myNotificationModel?.entityId.toString() ?? "",
             myNotificationModel?.volunteerId.toString() ?? "");
-      }
-
-      ///post like Navigation---->
-      if (myNotificationModel!.title!.contains("Liked your Post")) {
-        ///Todo :- need discuss design
-        goToPostLikeScreen(myNotificationModel!.modelId!);
       }
 
       ///Like-Page navigation--------->>>>>
@@ -429,7 +431,9 @@ class NotificationController extends GetxController implements GetxService {
     }
     Future.delayed(const Duration(milliseconds: 500), () {
       Get.toNamed(routeAddNewMemberInvitation)!.then((value) {
-        Get.delete<PartyController>();
+        if (Get.previousRoute == routeNotificationScreen) {
+          Get.delete<PartyController>();
+        }
       });
     });
   }

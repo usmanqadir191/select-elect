@@ -1374,7 +1374,8 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
             List<page.Page>.from(generalResponseModel?.data.map((e) => page.Page.fromJson(e)))
                 .toList());
       }
-      associatedPoliticiansPag = generalResponseModel!.globalPaginationModel!;
+      associatedPoliticiansPag =
+          generalResponseModel?.globalPaginationModel ?? GlobalPaginationModel();
     } else if (generalResponseModel?.status?.success == false &&
         generalResponseModel?.status?.message != null) {
       Util.showToast(generalResponseModel!.status!.message!);

@@ -168,8 +168,7 @@ class ViewPartyScreen extends StatelessWidget {
                           //       ),
                           //     ),
                           //   ),
-
-                          if (partyController.partyDetail!.page!.pendingMember == true)
+                          if (partyController.partyDetail!.page!.memberStatus == "pending")
                             SliverToBoxAdapter(
                               child: MemberRequestWarning(
                                 isParty: partyController.isParty.value,
