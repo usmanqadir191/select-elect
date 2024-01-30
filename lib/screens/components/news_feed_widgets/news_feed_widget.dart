@@ -97,133 +97,151 @@ class NewsFeedWidget extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 16.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              GestureDetector(
-                                onTap: fromProfile == false
-                                    ? () {
-                                        ProfileDetailsRouting().goToProfileDetailsFromPosts(
-                                            globalTimelineModel!.user!);
-                                      }
-                                    : null,
-                                child: UserAvatar(
-                                  radius: 20.h,
-                                  showCreatedBy: showCreatedBy,
-                                  imagePath: returnImageForTimelinePosts(
-                                      globalTimelineModel!, timelineTypeEnum),
-                                  errorText: splitFullNameToFirstAndLastName(title ?? ""),
-                                  userErrorText: globalTimelineModel?.user?.pageId != null ||
-                                          (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
-                                              timelineTypeEnum != TimelineTypeEnums.Newsfeed)
-                                      ? splitFullNameToFirstAndLastName(getTitleOfPoster(
-                                              globalTimelineModel!, timelineTypeEnum) ??
-                                          "")
+                          Expanded(
+                            flex: 9,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                GestureDetector(
+                                  onTap: fromProfile == false
+                                      ? () {
+                                          ProfileDetailsRouting().goToProfileDetailsFromPosts(
+                                              globalTimelineModel!.user!);
+                                        }
                                       : null,
-                                  userImagePath: globalTimelineModel?.user?.pageId != null ||
-                                          (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
-                                              timelineTypeEnum != TimelineTypeEnums.Newsfeed)
-                                      ? getImageForPoster(globalTimelineModel!, timelineTypeEnum)
-                                      : null,
+                                  child: UserAvatar(
+                                    radius: 20.h,
+                                    showCreatedBy: showCreatedBy,
+                                    imagePath: returnImageForTimelinePosts(
+                                        globalTimelineModel!, timelineTypeEnum),
+                                    errorText: splitFullNameToFirstAndLastName(title ?? ""),
+                                    userErrorText: globalTimelineModel?.user?.pageId != null ||
+                                            (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                                timelineTypeEnum != TimelineTypeEnums.Newsfeed)
+                                        ? splitFullNameToFirstAndLastName(getTitleOfPoster(
+                                                globalTimelineModel!, timelineTypeEnum) ??
+                                            "")
+                                        : null,
+                                    userImagePath: globalTimelineModel?.user?.pageId != null ||
+                                            (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                                timelineTypeEnum != TimelineTypeEnums.Newsfeed)
+                                        ? getImageForPoster(globalTimelineModel!, timelineTypeEnum)
+                                        : null,
+                                  ),
                                 ),
-                              ),
-                              WidgetSpacer(
-                                width: 8.w,
-                              ),
-                              Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.start,
+                                WidgetSpacer(
+                                  width: 8.w,
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      GestureDetector(
-                                        onTap: fromProfile == false
-                                            ? () {
-                                                ProfileDetailsRouting().goToProfileDetailsFromPosts(
-                                                    globalTimelineModel!.user!);
-                                              }
-                                            : null,
-                                        child: Text(title ?? "@user",
-                                            style: AppTextStyle.bodySmallBold),
-                                      ),
-                                      if (fromProfile != true &&
-                                          isShowFollowOnTimeLineCopy(globalTimelineModel!))
-                                        Row(
-                                          children: [
-                                            WidgetSpacer(
-                                              width: 5.w,
+                                      Row(
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        children: [
+                                          Expanded(
+                                            flex: 7,
+                                            child: GestureDetector(
+                                              onTap: fromProfile == false
+                                                  ? () {
+                                                      ProfileDetailsRouting()
+                                                          .goToProfileDetailsFromPosts(
+                                                              globalTimelineModel!.user!);
+                                                    }
+                                                  : null,
+                                              child: Text(
+                                                title ?? "@user",
+                                                style: AppTextStyle.bodySmallBold,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             ),
-                                            Container(
-                                              height: 3,
-                                              width: 3,
-                                              decoration: const BoxDecoration(
-                                                  shape: BoxShape.circle,
+                                          ),
+                                          if (fromProfile != true &&
+                                              isShowFollowOnTimeLineCopy(globalTimelineModel!))
+                                            Expanded(
+                                              flex: 3,
+                                              child: Row(
+                                                children: [
+                                                  WidgetSpacer(
+                                                    width: 5.w,
+                                                  ),
+                                                  Container(
+                                                    height: 3,
+                                                    width: 3,
+                                                    decoration: const BoxDecoration(
+                                                        shape: BoxShape.circle,
+                                                        color: AppColors.generalSecondary),
+                                                  ),
+                                                  WidgetSpacer(
+                                                    width: 5.w,
+                                                  ),
+                                                  Material(
+                                                    color: Colors.transparent,
+                                                    child: InkWell(
+                                                      onTap: followOnTap,
+                                                      child: Text(
+                                                        AppTexts.follow,
+                                                        style: AppTextStyle.bodySmallBold.copyWith(
+                                                            color: AppColors.secondary500,
+                                                            fontSize: 14.sp),
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                          if (globalTimelineModel?.user?.pageId != null &&
+                                                  showCreatedBy! ||
+                                              (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
+                                                  timelineTypeEnum != TimelineTypeEnums.Newsfeed))
+                                            Text(
+                                              "${getTitleOfPoster(globalTimelineModel!, timelineTypeEnum)!} • ",
+                                              style: AppTextStyle.captionRegular.copyWith(
+                                                  fontSize: 12.sp,
                                                   color: AppColors.generalSecondary),
                                             ),
-                                            WidgetSpacer(
-                                              width: 5.w,
-                                            ),
-                                            Material(
-                                              color: Colors.transparent,
-                                              child: InkWell(
-                                                onTap: followOnTap,
-                                                child: Text(
-                                                  AppTexts.follow,
-                                                  style: AppTextStyle.bodySmallBold.copyWith(
-                                                      color: AppColors.secondary500,
-                                                      fontSize: 14.sp),
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                    ],
-                                  ),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      if (globalTimelineModel?.user?.pageId != null &&
-                                              showCreatedBy! ||
-                                          (timelineTypeEnum != TimelineTypeEnums.UserTimeline &&
-                                              timelineTypeEnum != TimelineTypeEnums.Newsfeed))
-                                        Text(
-                                          "${getTitleOfPoster(globalTimelineModel!, timelineTypeEnum)!} • ",
-                                          style: AppTextStyle.captionRegular.copyWith(
-                                              fontSize: 12.sp, color: AppColors.generalSecondary),
-                                        ),
-                                      Text(
-                                        postTimeFormat(globalTimelineModel?.createdAt ??
-                                            DateTime.now().toUtc().toString()),
-                                        style: AppTextStyle.captionRegular.copyWith(
-                                            fontSize: 12.sp, color: AppColors.generalSecondary),
-                                      ),
-                                      Text(" • ",
-                                          style: AppTextStyle.captionRegular.copyWith(
-                                              fontSize: 12.sp, color: AppColors.generalSecondary)),
-                                      SvgDisplayComponent(
-                                        iconPath: globalTimelineModel?.status ==
-                                                PostPrivacyEnum.private.name
-                                            ? AppAssets.lock
-                                            : globalTimelineModel?.status ==
-                                                    PostPrivacyEnum.followers.name
-                                                ? AppAssets.personSvg
-                                                : AppAssets.global,
-                                        height: 12.h,
-                                        width: 12.w,
-                                        color: AppColors.generalSecondary,
+                                          Text(
+                                            postTimeFormat(globalTimelineModel?.createdAt ??
+                                                DateTime.now().toUtc().toString()),
+                                            style: AppTextStyle.captionRegular.copyWith(
+                                                fontSize: 12.sp, color: AppColors.generalSecondary),
+                                          ),
+                                          Text(" • ",
+                                              style: AppTextStyle.captionRegular.copyWith(
+                                                  fontSize: 12.sp,
+                                                  color: AppColors.generalSecondary)),
+                                          SvgDisplayComponent(
+                                            iconPath: globalTimelineModel?.status ==
+                                                    PostPrivacyEnum.private.name
+                                                ? AppAssets.lock
+                                                : globalTimelineModel?.status ==
+                                                        PostPrivacyEnum.followers.name
+                                                    ? AppAssets.personSvg
+                                                    : AppAssets.global,
+                                            height: 12.h,
+                                            width: 12.w,
+                                            color: AppColors.generalSecondary,
+                                          )
+                                        ],
                                       )
                                     ],
-                                  )
-                                ],
-                              ),
-                            ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                           if (showPostStates == true)
                             if (fromPostDetailScreen == false)

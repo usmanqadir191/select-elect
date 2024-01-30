@@ -9,6 +9,7 @@ import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/model/local/add_vendor/local_order/local_cart.dart';
+import 'package:select_elect/model/local/add_vendor/product/local_add_product.dart';
 import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/box_shadow.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
@@ -309,6 +310,7 @@ class ProductsListing extends StatelessWidget {
                               ]),
                               child: CommonIconButton(
                                 onTap: () {
+                                  businessController.localCreateProduct.value = LocalAddProduct();
                                   Get.toNamed(routeCreateProduct, arguments: false);
                                   businessController.getAllCategoryApi();
                                 },
