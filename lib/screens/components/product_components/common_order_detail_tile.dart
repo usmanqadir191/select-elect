@@ -31,8 +31,7 @@ class CommonOrderDetailTile extends StatelessWidget {
             children: [
               Text(
                 heading,
-                style: AppTextStyle.bodySmallRegular
-                    .copyWith(color: AppColors.generalSecondary),
+                style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
               ),
               Text(
                 text,
@@ -51,7 +50,8 @@ class CommonOrderDetailTile extends StatelessWidget {
                   children: [
                     Text(
                       heading,
-                      style: AppTextStyle.bodySmallRegular,
+                      style:
+                          AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                     ),
                     Text(
                       text,

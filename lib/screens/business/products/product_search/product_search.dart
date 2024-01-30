@@ -196,7 +196,12 @@ class ProductsSearch extends StatelessWidget {
                                           false);
                                     },
                                     onTap: () {
-                                      Get.toNamed(routeProductDetail, arguments: false);
+                                      Get.toNamed(routeProductDetail,
+                                          arguments: vendorController
+                                                      .globalSearchProductList?[index].createdBy ==
+                                                  Get.find<UserController>().userModel.value.id
+                                              ? true
+                                              : false);
                                       vendorController.getProductDetailRequest(
                                           vendorController.globalSearchProductList?[index].id ?? 1);
                                     },

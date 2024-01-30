@@ -28,7 +28,7 @@ class LocalMeetingModel {
     this.endTime,
     this.latitude,
     this.longitude,
-    this.type,
+    this.type = "Physical",
     this.venue,
     this.meetingLink,
     this.previousMedia,
