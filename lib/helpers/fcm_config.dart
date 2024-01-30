@@ -229,13 +229,6 @@ Future<void> handleNotificationClick(
           .goToCommentScreen(int.parse(message.data['model_id'].toString()));
     }
 
-    ///reply added comment
-    if (message.data['title'].toString().contains("added reply on") &&
-        message.data['model_name'] == "Comment") {
-      Get.find<NotificationController>()
-          .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
-    }
-
     ///Volunteer Navigation --------->
     if (message.data['body'].toString().contains("sent a volunteer request")) {
       Get.find<NotificationController>().goToVolunteerDetailScreen(
@@ -282,6 +275,13 @@ Future<void> handleNotificationClick(
           .goToMeetingDetailScreen(int.parse(message.data['entity_id'].toString()));
     }
 
+    ///post like - routing---->
+    if (message.data['body'].toString().contains("Liked your Post") &&
+        message.data['model_name'] == "Post") {
+      Get.find<NotificationController>()
+          .goToPostLikeScreen(int.parse(message.data['model_id'].toString()));
+    }
+
     ///endorsement----->
     if (message.data['title'].toString().contains("New Endorsement")) {
       Get.find<NotificationController>()
@@ -296,6 +296,7 @@ Future<void> handleNotificationClick(
 
 Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
   try {
+    log("fgtpped");
     if (message != null) {
       ///like pages--------->
       if (message.data['model_name'] == "Like" && message.data['title'] == "Page Liked") {
