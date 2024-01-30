@@ -69,48 +69,48 @@ class CreateNewProduct extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              WidgetSpacer(
-                height: 16.h,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        AppTexts.setAsATopProduct,
-                        style: AppTextStyle.bodySmallMedium,
-                      ),
-                      WidgetSpacer(
-                        width: 4.w,
-                      ),
-                      SvgPicture.asset(AppAssets.interrogationSvg),
-                    ],
-                  ),
-                  Container(
-                    height: 40.h,
-                    decoration: BoxDecoration(
-                        color: vendorController.localCreateProduct.value.isTopProduct == "1"
-                            ? AppColors.primary
-                            : AppColors.white,
-                        border: Border.all(
-                            color: vendorController.localCreateProduct.value.isTopProduct == "1"
-                                ? AppColors.primary
-                                : AppColors.generalTertiary,
-                            width: 1),
-                        borderRadius: BorderRadius.circular(100.r)),
-                    child: CustomSwitch(
-                        value: vendorController.localCreateProduct.value.isTopProduct == "1"
-                            ? true
-                            : false,
-                        onChanged: (value) {
-                          vendorController.localCreateProduct.value.isTopProduct =
-                              value == true ? "1" : "0";
-                          vendorController.update();
-                        }),
-                  ),
-                ],
-              ),
+              // WidgetSpacer(    --------------------> Commenting the top product for the time being
+              //   height: 16.h,
+              // ),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     Row(
+              //       children: [
+              //         Text(
+              //           AppTexts.setAsATopProduct,
+              //           style: AppTextStyle.bodySmallMedium,
+              //         ),
+              //         WidgetSpacer(
+              //           width: 4.w,
+              //         ),
+              //         SvgPicture.asset(AppAssets.interrogationSvg),
+              //       ],
+              //     ),
+              //     Container(
+              //       height: 40.h,
+              //       decoration: BoxDecoration(
+              //           color: vendorController.localCreateProduct.value.isTopProduct == "1"
+              //               ? AppColors.primary
+              //               : AppColors.white,
+              //           border: Border.all(
+              //               color: vendorController.localCreateProduct.value.isTopProduct == "1"
+              //                   ? AppColors.primary
+              //                   : AppColors.generalTertiary,
+              //               width: 1),
+              //           borderRadius: BorderRadius.circular(100.r)),
+              //       child: CustomSwitch(
+              //           value: vendorController.localCreateProduct.value.isTopProduct == "1"
+              //               ? true
+              //               : false,
+              //           onChanged: (value) {
+              //             vendorController.localCreateProduct.value.isTopProduct =
+              //                 value == true ? "1" : "0";
+              //             vendorController.update();
+              //           }),
+              //     ),
+              //   ],
+              // ),
               WidgetSpacer(
                 height: 16.h,
               ),

@@ -32,8 +32,6 @@ import 'package:select_elect/utils/util.dart';
 class MeetingController extends GetxController {
   MeetingController(this.isPrivate);
 
-  RefreshController userPastMeetingsRefreshController = RefreshController();
-  RefreshController userUpcomingMeetingsRefreshController = RefreshController();
   RefreshController pageMeetingsRefreshController = RefreshController();
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
@@ -55,6 +53,7 @@ class MeetingController extends GetxController {
   TextEditingController searchKeyword = TextEditingController();
   RxBool meetingDetailSeeMore = false.obs;
   RxBool meetingMeetingSeeMore = false.obs;
+  bool isLoadingMoreData = false;
 
   @override
   void onInit() {
@@ -318,7 +317,6 @@ class MeetingController extends GetxController {
           log("add listener to user meetings scrolling");
           await getUserInvitedMeetingsListing(updatePage: true);
         }
-        userPastMeetingsRefreshController.refreshCompleted();
       }
     });
     userUpcomingMeetingsScrollController.addListener(() async {
@@ -328,7 +326,6 @@ class MeetingController extends GetxController {
           log("add listener to user meetings scrolling");
           await getUserInvitedMeetingsListing(updatePage: true);
         }
-        userUpcomingMeetingsRefreshController.refreshCompleted();
       }
     });
   }
@@ -516,6 +513,10 @@ class MeetingController extends GetxController {
     bool updatePage = false,
     String? userId,
   }) async {
+    if (updatePage) {
+      isLoadingMoreData = showLoadingOnGettingMoreData(updatePage);
+      update();
+    }
     try {
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
@@ -538,6 +539,7 @@ class MeetingController extends GetxController {
     } catch (e) {
       log("exception in get meeting list => ${e.toString()}");
     }
+    isLoadingMoreData = false;
     globalMeetingList ??= [];
 
     update();
@@ -550,6 +552,10 @@ class MeetingController extends GetxController {
     bool updatePage = false,
   }) async {
     try {
+      if (updatePage) {
+        isLoadingMoreData = showLoadingOnGettingMoreData(updatePage);
+        update();
+      }
       GeneralResponseModel? generalResponseModel = await MeetingRepository().getMeetingListRepo(
           queryParams: ApiHelper.getMeetingQueryParam(
         page: updatePage ? invitedMeetingsPagination.currentPage! + 1 : 1,
@@ -576,6 +582,7 @@ class MeetingController extends GetxController {
     } catch (e) {
       log("exception in get meeting list => ${e.toString()}");
     }
+    isLoadingMoreData = false;
     userMeetingsList ??= [];
     update();
   }

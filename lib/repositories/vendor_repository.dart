@@ -134,7 +134,9 @@ class VendorRepository extends ApiHelper {
       final fields = <String, String>{
         "user_id": userId,
         "product_title": localAddProduct.productName ?? "",
-        "is_top_product": localAddProduct.isTopProduct ?? "0",
+        "is_top_product": "0",
+
+        ///localAddProduct.isTopProduct ?? "0", ---------------------> commenting the top product for the time being
         "price": jsonEncode(double.parse(localAddProduct.price ?? "0")),
         "description": localAddProduct.description ?? "",
       };

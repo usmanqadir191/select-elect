@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/screens/components/meeting_widget/common_meeting_detail_tile.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class UserMeetingListing extends StatelessWidget {
   final bool isPast;
@@ -46,23 +46,15 @@ class UserMeetingListing extends StatelessWidget {
               )
             else
               Expanded(
-                child: SmartRefresher(
-                  controller: isPast
-                      ? meetingController.userPastMeetingsRefreshController
-                      : meetingController.userUpcomingMeetingsRefreshController,
-                  scrollController: isPast
-                      ? meetingController.userPastMeetingsScrollController
-                      : meetingController.userUpcomingMeetingsScrollController,
-                  enableTwoLevel: true,
-                  enablePullUp: true,
+                flex: 9,
+                child: RefreshIndicator(
                   onRefresh: () async {
                     await meetingController.getUserInvitedMeetingsListing(updatePage: false);
-                    isPast
-                        ? meetingController.userPastMeetingsRefreshController.refreshCompleted()
-                        : meetingController.userUpcomingMeetingsRefreshController
-                            .refreshCompleted();
                   },
                   child: ListView.builder(
+                    controller: isPast
+                        ? meetingController.userPastMeetingsScrollController
+                        : meetingController.userUpcomingMeetingsScrollController,
                     itemCount: meetingController.userMeetingsList?.length,
                     physics: const ClampingScrollPhysics(),
                     itemBuilder: (context, index) {
@@ -89,6 +81,8 @@ class UserMeetingListing extends StatelessWidget {
                   ),
                 ),
               ),
+            if (meetingController.isLoadingMoreData)
+              Expanded(flex: 1, child: Util().loadingStateForListing(context))
           ]));
     });
   }

@@ -54,7 +54,7 @@ class ProductsListing extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        WidgetSpacer(height: 12.h),
+                        WidgetSpacer(height: 16.h),
                         if (fromProfile == true)
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -80,7 +80,6 @@ class ProductsListing extends StatelessWidget {
                                               .vendorOrBusinessDetail?.page?.user?.id
                                               .toString(),
                                         );
-                                        businessController.getTopProductListApi();
                                       }),
                                 WidgetSpacer(width: 8.h),
                                 if (businessController.showProduct.value == "hidden")
@@ -106,15 +105,13 @@ class ProductsListing extends StatelessWidget {
                                               .toString(),
                                           inActiveProduct: "1",
                                         );
-                                        businessController.getTopProductListApi(
-                                          inActiveProduct: "1",
-                                        );
                                       }),
                               ],
                             ),
                           ),
-                        if ((businessController.globalProductList?.isEmpty ?? false))
-                          WidgetSpacer(height: 100.h),
+                        WidgetSpacer(height: 16.h),
+                        // if ((businessController.globalProductList?.isEmpty ?? false))
+                        //   WidgetSpacer(height: 100.h),
                         if ((businessController.globalProductList?.isEmpty ?? true))
                           Center(
                             child: NoDataFound(

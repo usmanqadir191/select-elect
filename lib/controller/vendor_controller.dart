@@ -1033,10 +1033,6 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           getProductListApi(
             businessId: vendorOrBusinessDetail?.page?.user?.id.toString(),
           );
-          if (vendorOrBusinessDetail?.page?.createdBy ==
-              Get.find<UserController>().userModel.value.id) {
-            getTopProductListApi();
-          }
           getBusinessTimelineListing(vendorOrBusinessDetail!.page!.user!.id!, isPrivate: isPrivate);
         }
         update();
@@ -1378,32 +1374,11 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           globalProductList = List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
           update();
-          if (vendorOrBusinessDetail?.page?.createdBy !=
-              Get.find<UserController>().userModel.value.id) {
-            globalTopProductList.value = [];
-            globalProductList?.removeWhere((element) {
-              if (element.isTopProduct == 1) {
-                globalTopProductList.add(element);
-                return true;
-              }
-              return false;
-            });
-          }
         } else {
           globalProductList ??= [];
           globalProductList?.addAll(List<GlobalProductModel>.from(
               generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList());
           update();
-          if (vendorOrBusinessDetail?.page?.createdBy !=
-              Get.find<UserController>().userModel.value.id) {
-            globalProductList?.removeWhere((element) {
-              if (element.isTopProduct == 1) {
-                globalTopProductList.addIf(!(globalTopProductList.contains(element)), element);
-                return true;
-              }
-              return false;
-            });
-          }
         }
         if (generalResponseModel?.globalPaginationModel != null) {
           productPagination = generalResponseModel!.globalPaginationModel!;
@@ -1421,37 +1396,37 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     update();
   }
 
-  /// get Top-products
-  getTopProductListApi({String? inActiveProduct}) async {
-    try {
-      GeneralResponseModel? generalResponseModel = await VendorRepository().getTopProductRepo(
-          queryParams: ApiHelper.getProductQueryParam(
-        businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "0",
-        inActiveProduct: inActiveProduct,
-        topProducts: 1,
-        //perPage: 5,
-        // page: productPagination.currentPage,
-        // sortField: "created_at",
-        // isPublic:
-        //     vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
-        //         ? null
-        //         : 1,
-      ));
-      if (generalResponseModel?.status?.success == true) {
-        globalTopProductList.value = List<GlobalProductModel>.from(
-            generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
-        update();
-      } else if (generalResponseModel?.status?.success == false &&
-          generalResponseModel?.status?.message != null) {
-        Util.showToast(generalResponseModel!.status!.message!);
-      } else {
-        Util.showToast(AppTexts.errorTryAGainLater);
-      }
-    } catch (e) {
-      log("exception in get top- products => ${e.toString()}");
-    }
-    update();
-  }
+  /// get Top-products -------------------> commenting for the time being
+  // getTopProductListApi({String? inActiveProduct}) async {
+  //   try {
+  //     GeneralResponseModel? generalResponseModel = await VendorRepository().getTopProductRepo(
+  //         queryParams: ApiHelper.getProductQueryParam(
+  //       businessId: vendorOrBusinessDetail?.page?.user?.id.toString() ?? "0",
+  //       inActiveProduct: inActiveProduct,
+  //       topProducts: 1,
+  //       //perPage: 5,
+  //       // page: productPagination.currentPage,
+  //       // sortField: "created_at",
+  //       // isPublic:
+  //       //     vendorOrBusinessDetail!.page!.createdBy == Get.find<UserController>().userModel.value.id
+  //       //         ? null
+  //       //         : 1,
+  //     ));
+  //     if (generalResponseModel?.status?.success == true) {
+  //       globalTopProductList.value = List<GlobalProductModel>.from(
+  //           generalResponseModel?.data.map((e) => GlobalProductModel.fromJson(e))).toList();
+  //       update();
+  //     } else if (generalResponseModel?.status?.success == false &&
+  //         generalResponseModel?.status?.message != null) {
+  //       Util.showToast(generalResponseModel!.status!.message!);
+  //     } else {
+  //       Util.showToast(AppTexts.errorTryAGainLater);
+  //     }
+  //   } catch (e) {
+  //     log("exception in get top- products => ${e.toString()}");
+  //   }
+  //   update();
+  // }
 
   ///Get Product detail
   getProductDetailRequest(int id) async {
