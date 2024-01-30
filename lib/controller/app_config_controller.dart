@@ -503,9 +503,7 @@ class AppConfigController extends GetxController implements GetxService {
   Future<dynamic> getAppConfigs() async {
     final appConfigBox = Boxes.getConfig();
     dynamic configData = await appConfigBox.get(AppTexts.appConfig);
-    if (kDebugMode) {
-      print("config data->$configData");
-    }
+
     return configData;
   }
 
