@@ -37,7 +37,7 @@ class Page {
       this.isLiked = false,
       this.isVolunteered = false,
       this.isUnderReview = false,
-      this.pendingMember,
+      this.memberStatus,
       this.createdBy,
       this.createdAt,
       this.updatedBy,
@@ -111,7 +111,7 @@ class Page {
     tags = json['tags'] != null && json['tags'] != []
         ? List<Tag>.from(json['tags'].map((e) => Tag.fromJson(e))).toList()
         : null;
-    pendingMember = json['pendingMember'];
+    memberStatus = json['member_status'];
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
     createdAt = json['created_at'];
@@ -145,7 +145,7 @@ class Page {
   dynamic likingsCount;
   dynamic volunteersCount;
   dynamic volunteeredCount;
-  bool? pendingMember;
+  String? memberStatus;
   bool? isLiked = false, isVolunteered = false, isUnderReview = false;
   List<PositionOnIssueLocal>? issues;
   GlobalVolunteerModel? volunteerModel;
@@ -180,7 +180,7 @@ class Page {
     map['page_type_id'] = pageTypeId;
     map['about'] = about;
     map['status'] = status;
-    map['pendingMember'] = pendingMember;
+    map['member_status'] = memberStatus;
     map['is_official'] = isOfficial;
     map['creation_date'] = creationDate;
     map['pageable_type'] = pageableType;

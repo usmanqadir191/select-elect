@@ -235,27 +235,33 @@ class MemberController extends GetxController {
           await CommonRepository().updateMemberStatusRepo(userId, pageId, status);
       if (generalResponseModel?.status?.success == true) {
         if (status == "accepted") {
+          Get.find<PartyController>().partyDetail?.page?.memberStatus = "accepted";
+          Get.find<PartyController>().update();
           Util.showErrorSnackBar(AppTexts.youHaveAcceptedTheInvitation);
-          if (Get.find<PartyController>().isParty.isTrue) {
-            Get.find<PartyController>().isPublic.value = true;
-            Get.find<PartyController>().partyDetail?.page?.pendingMember = false;
-            Get.find<PartyController>().update();
-            Get.toNamed(routeViewPartyScreen, arguments: false);
-            Get.find<PartyController>().updateIsParty(true);
+          if (Get.previousRoute != routeViewPartyScreen) {
+            log("hereee 1");
+            if (Get.find<PartyController>().isParty.isTrue) {
+              Get.find<PartyController>().isPublic.value = true;
+              Get.toNamed(routeViewPartyScreen, arguments: false);
+              Get.find<PartyController>().updateIsParty(true);
+            } else {
+              Get.find<PartyController>().isPublic.value = true;
+              Get.toNamed(routeViewPartyScreen, arguments: false);
+              Get.find<PartyController>().updateIsParty(false);
+              Get.find<PartyController>().update();
+            }
           } else {
-            Get.find<PartyController>().isPublic.value = true;
-            Get.toNamed(routeViewPartyScreen, arguments: false);
-            Get.find<PartyController>().partyDetail?.page?.pendingMember = false;
-            Get.find<PartyController>().update();
-            Get.find<PartyController>().updateIsParty(false);
-            Get.find<PartyController>().update();
+            log("hereee 2");
+            Navigator.of(Get.context!).pop();
           }
         } else {
+          Get.find<PartyController>().partyDetail?.page?.memberStatus = "rejected";
+          Get.find<PartyController>().update();
           Get.back();
           Util.showErrorSnackBar(AppTexts.youHaveDeclinedTheInvitation);
         }
-        Util.dismiss();
 
+        Util.dismiss();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
