@@ -68,6 +68,8 @@ class UsersListItemWidget extends StatelessWidget {
                       Text(
                         title ?? "",
                         style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       if (subTitle != null && subTitle!.isNotEmpty)
                         Padding(

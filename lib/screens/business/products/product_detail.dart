@@ -325,7 +325,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                     text: "${vendorController.productDetail?.description}"),
                               ),
                             WidgetSpacer(
-                              height: 32.h,
+                              height: 16.h + MediaQuery.of(context).padding.bottom,
                             ),
                           ],
                         ),

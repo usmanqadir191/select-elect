@@ -11,7 +11,6 @@ import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/common_tabbar/coomon_tabbar.dart';
 import 'package:select_elect/screens/meeting/general_meeting/user_meetings_listing.dart';
 import 'package:select_elect/utils/extra_function.dart';
-import 'package:select_elect/utils/util.dart';
 
 class UserMeetingsScreen extends StatelessWidget {
   final bool? isPrivate;
