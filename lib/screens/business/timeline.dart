@@ -91,6 +91,11 @@ class BusinessTimeLine extends StatelessWidget {
                                 title: returnNameForPost(
                                     businessController.timelinePosts?[index].user),
                                 globalTimelineModel: businessController.timelinePosts?[index],
+                                onPageChanged: (int page) {
+                                  businessController.timelinePosts?[index].currentVisibleMedia =
+                                      page + 1;
+                                  businessController.update();
+                                },
                                 captionReadMoreOnTap: () {
                                   businessController.readMorePostCaption(
                                       businessController.timelinePosts?[index]);

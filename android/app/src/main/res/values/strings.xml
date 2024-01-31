@@ -3,8 +3,14 @@
     <string name="default_notification_channel" translatable="false">com.app.selectnelect</string>
 
     <!--    <string name="app_name">SelectnElect</string>-->
-<!--    <string name="title_activity_main">MyApp</string>-->
-<!--    <string name="package_name">com.domain.appname</string>-->
-<!--    <string name="custom_url_scheme">com.domain.appname</string>-->
-<!--    <string name="default_notification_channel_id">com.domain.appname.urgent</string>-->
+    <!--    <string name="title_activity_main">MyApp</string>-->
+    <!--    <string name="package_name">com.domain.appname</string>-->
+    <!--    <string name="custom_url_scheme">com.domain.appname</string>-->
+    <!--    <string name="default_notification_channel_id">com.domain.appname.urgent</string>-->
+    <string name="flutter_downloader_notification_started">Download started</string>
+    <string name="flutter_downloader_notification_in_progress">Download in progress</string>
+    <string name="flutter_downloader_notification_canceled">Download canceled</string>
+    <string name="flutter_downloader_notification_failed">Download failed</string>
+    <string name="flutter_downloader_notification_complete">Download complete</string>
+    <string name="flutter_downloader_notification_paused">Download paused</string>
 </resources>

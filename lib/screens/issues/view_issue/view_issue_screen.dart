@@ -50,6 +50,8 @@ class ViewIssueScreen extends StatelessWidget {
                 svg: AppAssets.search,
                 showBorder: false,
                 onTap: () {
+                  Get.find<DiscoverSearchController>()
+                      .animateSearchTabToRelatedTab(PageTypeEnums.Issue);
                   Get.find<DiscoverSearchController>().isGeneralSearch.value = true;
                   Get.toNamed(routeSearch);
                 }),
@@ -426,6 +428,11 @@ class ViewIssueScreen extends StatelessWidget {
                                   issueController.issueDetailsList.last.issueTimeline![index].user!,
                                   issueController
                                       .issueDetailsList.last.issueTimeline![index].issueId!),
+                              onPageChanged: (int page) {
+                                issueController.issueDetailsList.last.issueTimeline![index]
+                                    .currentVisibleMedia = page + 1;
+                                issueController.update();
+                              },
                               captionReadLessOnTap: () {
                                 issueController
                                     .issueDetailsList.last.issueTimeline![index].isExpanded = false;

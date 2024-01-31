@@ -44,8 +44,8 @@ class SharePostReflectionFunction {
       int? index = politicianController.politicianDetailList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        politicianController.politicianDetailList.last.timelineListing?[index].likesCount =
-            (politicianController.politicianDetailList.last.timelineListing?[index].likesCount ??
+        politicianController.politicianDetailList.last.timelineListing?[index].sharesCount =
+            (politicianController.politicianDetailList.last.timelineListing?[index].sharesCount ??
                     0) +
                 1;
       }
@@ -95,8 +95,9 @@ class SharePostReflectionFunction {
       int? index = profileViewController.userProfileDetailsList.last.timelineListing
           ?.indexWhere((element) => element.id == postId);
       if (index != null && index != -1) {
-        profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount =
-            (profileViewController.userProfileDetailsList.last.timelineListing?[index].likesCount ??
+        profileViewController.userProfileDetailsList.last.timelineListing?[index].sharesCount =
+            (profileViewController
+                        .userProfileDetailsList.last.timelineListing?[index].sharesCount ??
                     0) +
                 1;
       }

@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
@@ -62,6 +63,11 @@ Future<void> init() async {
   // await enableIOSForeground();
   await requestDeviceFcmPermissions();
   await FirebaseMessaging.instance.getInitialMessage();
+  // Flutter downloader initialization
+  await FlutterDownloader.initialize(
+      debug: true, // optional: set to false to disable printing logs to console (default: true)
+      ignoreSsl: true // option: set to false to disable working with http links (default: false)
+      );
 }
 
 Future<void> hiveInIt() async {

@@ -2,7 +2,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/model/global/event_models/global_event_model.dart';
@@ -11,6 +10,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class MyEventTabs extends StatelessWidget {
   final int index;
@@ -39,20 +39,16 @@ class MyEventTabs extends StatelessWidget {
               )
             else
               Expanded(
-                child: SmartRefresher(
-                  controller: eventsController.eventsDataListing[index].eventsRefreshController,
-                  scrollController:
-                      eventsController.eventsDataListing[index].eventsScrollController,
+                flex: 9,
+                child: RefreshIndicator(
                   onRefresh: () async {
                     await eventsController.getEventsListingRequest(
                         eventsController.eventsDataListing.last.userId,
                         isPublic: 0,
                         updatePage: false);
-                    eventsController.eventsDataListing[index].eventsRefreshController
-                        .refreshCompleted();
                   },
-                  enablePullUp: true,
                   child: ListView.builder(
+                    controller: eventsController.eventsDataListing[index].eventsScrollController,
                     itemCount: eventsController.eventsDataListing.last.events?.length ?? 0,
                     physics: const ClampingScrollPhysics(),
                     padding: EdgeInsets.only(bottom: 40.h),
@@ -100,6 +96,8 @@ class MyEventTabs extends StatelessWidget {
                   ),
                 ),
               ),
+            if (eventsController.isLoadingData)
+              Expanded(flex: 2, child: Util().loadingStateForListing(context))
           ],
         ),
       );

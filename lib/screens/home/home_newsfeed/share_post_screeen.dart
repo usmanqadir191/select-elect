@@ -213,6 +213,10 @@ class SharePostScreen extends StatelessWidget {
                               postBgColor: AppColors.primary100,
                               title: "Ab",
                               isLiked: false,
+                              onPageChanged: (int page) {
+                                post.currentVisibleMedia = page + 1;
+                                homeController.update();
+                              },
                               captionReadLessOnTap: () {
                                 homeController.createPostModel.value.parentPost?.isExpanded = false;
                                 homeController.update();
@@ -445,6 +449,9 @@ class SharePostScreen extends StatelessWidget {
                 height: 8.h,
               ),
               const CreatePostPrivacyWidget(),
+              WidgetSpacer(
+                height: 8.h + MediaQuery.of(context).padding.bottom,
+              ),
             ],
           ),
         ),

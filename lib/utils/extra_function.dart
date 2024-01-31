@@ -7,7 +7,9 @@ import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_file_downloader/flutter_file_downloader.dart';
+import 'package:flutter_downloader/flutter_downloader.dart';
+import 'dart:io' show Platform;
+import 'package:path_provider/path_provider.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -37,6 +39,7 @@ import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:path/path.dart' as p;
 
 String? emailValidator(String? value, String? validationError) {
   value = value.toString().trim();
@@ -181,14 +184,9 @@ isExpired(String? date, String? time) {
   }
 }
 
-
-
 ///format int counter to different units on the basis of value
 ///
-formatTheCounter(int count){
-
-}
-
+formatTheCounter(int count) {}
 
 ///generate dynamic link for reset password
 ///
@@ -1072,20 +1070,48 @@ void pickFile() async {
   if (result == null) return;
 }
 
+getDirectoryPath() async {
+  String? downloadDirectory;
+  if (Platform.isAndroid) {
+    final externalStorageFolder = await getExternalStorageDirectory();
+    if (externalStorageFolder != null) {
+      downloadDirectory = p.join(externalStorageFolder.path, "Downloads");
+    }
+    return externalStorageFolder?.path;
+  } else {
+    final downloadFolder = await getLibraryDirectory();
+    if (downloadFolder != null) {
+      downloadDirectory = downloadFolder.path;
+      return downloadDirectory;
+    }
+  }
+  return downloadDirectory;
+}
+
 ///global function to download media from post
 ///
 downloadMediaToDevice(List<dynamic> media) async {
-  FileDownloader.setLogEnabled(true);
-  FileDownloader.setMaximumParallelDownloads(10);
-  Util.showToast("Downloading has been started, for progress see notification bar");
-  await FileDownloader.downloadFiles(
-      urls: media.map((e) => e.toString()).toList(),
-      isParallel: true,
-      onAllDownloaded: () {
-        Util.showToast("Media Downloaded successfully");
-      },
-      downloadDestination: DownloadDestinations.publicDownloads,
-      notificationType: NotificationType.progressOnly);
+// FileDownloader.setLogEnabled(true);
+// FileDownloader.setMaximumParallelDownloads(10);
+// Util.showToast("Downloading has been started, for progress see notification bar");
+// await FileDownloader.downloadFiles(
+//     urls: media.map((e) => e.toString()).toList(),
+//     isParallel: true,
+//     onAllDownloaded: () {
+//       Util.showToast("Media Downloaded successfully");
+//     },
+//     downloadDestination: DownloadDestinations.publicDownloads,
+//     notificationType: NotificationType.progressOnly);
+  for (int i = 0; i < media.map((e) => e.toString()).toList().length; i++) {
+    final taskId = await FlutterDownloader.enqueue(
+      url: media.map((e) => e.toString()).toList().first,
+      headers: {},
+      savedDir: await getDirectoryPath(),
+      showNotification: true,
+      saveInPublicStorage: true,
+      openFileFromNotification: true, // click on notification to open downloaded file (for Android)
+    );
+  }
 }
 
 final calenderThemeData = ThemeData().copyWith(
@@ -1095,7 +1121,7 @@ final calenderThemeData = ThemeData().copyWith(
         onPrimary: AppColors.white,
         onSurface: AppColors.generalPrimary,
         background: AppColors.white,
-        //correct
+//correct
         onBackground: AppColors.white));
 
 ///function to close keyboard when button is tapped
@@ -1162,10 +1188,10 @@ List<Tab> homePoliticianStatsTab = [
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.endorsements),
   ),
-  // const Tab(
-  //   iconMargin: EdgeInsets.zero,
-  //   child: Text(AppTexts.endorsed),
-  // ),
+// const Tab(
+//   iconMargin: EdgeInsets.zero,
+//   child: Text(AppTexts.endorsed),
+// ),
   const Tab(
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.likes),
@@ -1181,10 +1207,10 @@ List<Tab> organizationTab = [
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.follower),
   ),
-  // const Tab(
-  //   iconMargin: EdgeInsets.zero,
-  //   child: Text(AppTexts.endorsed),
-  // ),
+// const Tab(
+//   iconMargin: EdgeInsets.zero,
+//   child: Text(AppTexts.endorsed),
+// ),
   const Tab(
     iconMargin: EdgeInsets.zero,
     child: Text(AppTexts.likes),
@@ -1261,9 +1287,9 @@ const List<Tab> searchTabs = [
   ),
 
   ///Commenting the job search for time being
-  // Tab(
-  //   child: Text(AppTexts.jobs),
-  // ),
+// Tab(
+//   child: Text(AppTexts.jobs),
+// ),
   Tab(
     child: Text(AppTexts.event),
   ),
@@ -1383,16 +1409,16 @@ final List<String> volunteerTypeList = [
 ];
 final List<String> whoIsEndorsing = [
   "Me",
-  // "My Page",
-  // "My Parties",
-  // "My Organizations",
+// "My Page",
+// "My Parties",
+// "My Organizations",
 ];
 final List<String> adminRoles = [
   "Editor",
   "View Only",
-  // "My Page",
-  // "My Parties",
-  // "My Organizations",
+// "My Page",
+// "My Parties",
+// "My Organizations",
 ];
 final List<String> partisanship = [
   "Partisan",

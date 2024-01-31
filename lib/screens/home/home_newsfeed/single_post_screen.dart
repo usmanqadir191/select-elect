@@ -100,6 +100,11 @@ class SinglePostScreen extends StatelessWidget {
                           mediaPreviewController.globalTimelineModel?.isExpanded = true;
                           mediaPreviewController.update();
                         },
+                        onPageChanged: (int page) {
+                          mediaPreviewController.globalTimelineModel?.currentVisibleMedia =
+                              page + 1;
+                          mediaPreviewController.update();
+                        },
                         likeOnTap: () {
                           if (mediaPreviewController.globalTimelineModel!.isLiked == true) {
                             homeController
@@ -108,11 +113,6 @@ class SinglePostScreen extends StatelessWidget {
                             homeController
                                 .likeAPost(mediaPreviewController.globalTimelineModel!.id!);
                           }
-                        },
-                        onPageChanged: (int page) {
-                          mediaPreviewController.globalTimelineModel?.currentVisibleMedia =
-                              page + 1;
-                          mediaPreviewController.update();
                         },
                         followOnTap: () async {
                           GeneralResponseModel? response =

@@ -1,6 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/constants/constants.dart';
 import 'package:select_elect/controller/api_controller/auth_api_controller.dart';
 import 'package:select_elect/controller/auth_controller.dart';
@@ -211,6 +213,8 @@ class SocialSignUpWidget extends StatelessWidget {
                           style: AppTextStyle.bodyNormalRegular.copyWith(fontSize: 16.sp),
                           children: [
                         TextSpan(
+                          recognizer: TapGestureRecognizer()
+                            ..onTap = () => Get.toNamed(routeTermsCondition),
                           text: AppTexts.termsAndConditions,
                           style: AppTextStyle.bodyNormalRegular
                               .copyWith(fontSize: 16.sp, decoration: TextDecoration.underline),

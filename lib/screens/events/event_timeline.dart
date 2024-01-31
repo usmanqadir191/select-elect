@@ -98,6 +98,11 @@ class EventTimeLine extends StatelessWidget {
                                 },
                                 isLiked: eventController
                                     .eventsDetails.last.eventTimeline?[index].isLiked,
+                                onPageChanged: (int page) {
+                                  eventController.eventsDetails.last.eventTimeline?[index]
+                                      .currentVisibleMedia = page + 1;
+                                  eventController.update();
+                                },
                                 captionReadLessOnTap: () {
                                   eventController
                                       .eventsDetails.last.eventTimeline?[index].isExpanded = false;
