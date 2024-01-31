@@ -15,12 +15,7 @@ class EndorsementTile extends StatelessWidget {
   final Function()? onTap;
 
   const EndorsementTile(
-      {super.key,
-      this.title,
-      this.imagePath,
-      this.date,
-      this.comment,
-      this.onTap});
+      {super.key, this.title, this.imagePath, this.date, this.comment, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -44,21 +39,22 @@ class EndorsementTile extends StatelessWidget {
           Expanded(
             child: Container(
               padding: EdgeInsets.symmetric(
-                  horizontal: 8.w,
-                  vertical:
-                      comment != null && comment!.isNotEmpty ? 8.h : 16.h),
+                  horizontal: 8.w, vertical: comment != null && comment!.isNotEmpty ? 8.h : 16.h),
               decoration: BoxDecoration(
-                  color: AppColors.generalBGG,
-                  borderRadius: BorderRadius.circular(kBorderRadius8)),
+                  color: AppColors.generalBGG, borderRadius: BorderRadius.circular(kBorderRadius8)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Text(
-                        title ?? "",
-                        style: AppTextStyle.bodySmallBold.copyWith(
-                          fontSize: 14.sp,
+                      Flexible(
+                        child: Text(
+                          title ?? "",
+                          style: AppTextStyle.bodySmallBold.copyWith(
+                            fontSize: 14.sp,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       WidgetSpacer(

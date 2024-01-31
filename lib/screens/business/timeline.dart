@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -156,7 +158,7 @@ class BusinessTimeLine extends StatelessWidget {
                 ),
               if (fromProfile!)
                 Positioned(
-                    bottom: 20.h,
+                    bottom: Platform.isIOS ? 38.h : 20.h,
                     left: 0,
                     right: 16.w,
                     child: Row(
