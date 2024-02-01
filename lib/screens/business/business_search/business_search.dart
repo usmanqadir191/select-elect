@@ -13,6 +13,7 @@ import 'package:select_elect/screens/components/appbar/common_appbar.dart';
 import 'package:select_elect/screens/components/common_user_Card/common_discover_card.dart';
 import 'package:select_elect/screens/components/job_components/job_filter.dart';
 import 'package:select_elect/screens/components/no_data_exists.dart';
+import 'package:select_elect/screens/components/shimmer/business_search_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/screens/components/text_field/common_textfield_with_label.dart';
 import 'package:select_elect/utils/extra_function.dart';
@@ -114,12 +115,7 @@ class BusinessSearch extends StatelessWidget {
                         text:
                             "${vendorController.businessSearchModel.value.stateName ?? ""} ${vendorController.businessSearchModel.value.stateName != null && vendorController.businessSearchModel.value.stateName!.isNotEmpty && vendorController.businessSearchModel.value.cityName != null && vendorController.businessSearchModel.value.cityName!.isNotEmpty ? "," : ""} ${vendorController.businessSearchModel.value.cityName ?? ""}",
                         onTap: () {
-                          vendorController.businessSearchModel.value.stateId = null;
-                          vendorController.businessSearchModel.value.cityId = null;
-                          vendorController.businessSearchModel.value.cityName = null;
-                          vendorController.businessSearchModel.value.stateName = null;
-
-                          vendorController.cityList = [];
+                          vendorController.clearBusinessSearchLocationFilter();
                           vendorController.getBusinessSearchListingRequest();
                           vendorController.update();
                         })
@@ -145,7 +141,7 @@ class BusinessSearch extends StatelessWidget {
             ),
             if (vendorController.searchBusinessModelValidation() == true)
               vendorController.myBusinessSearch == null
-                  ? const CircularProgressIndicator.adaptive()
+                  ? const Expanded(child: BusinessSearchShimmerListing())
                   : vendorController.myBusinessSearch!.isEmpty
                       ? const Expanded(
                           child: NoDataFound(

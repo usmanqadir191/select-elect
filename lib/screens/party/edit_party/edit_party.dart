@@ -250,10 +250,10 @@ class EditPartyDetail extends StatelessWidget {
                     Util.deletePoliticianPage(
                       partyController.isParty.isTrue
                           ? AppTexts.deletePartyPage
-                          : AppTexts.deletePoliticianPage,
+                          : AppTexts.deleteOrganizationPage,
                       partyController.isParty.isTrue
-                          ? AppTexts.deletePageWarning
-                          : AppTexts.organizationDeleteWaning,
+                          ? "${partyController.partyDetail?.page?.name} ${AppTexts.deletePageWarning}"
+                          : "${partyController.partyDetail?.page?.name} ${AppTexts.organizationDeleteWaning}",
                       () {
                         Get.back();
                         partyController.deletedPageRequest(
