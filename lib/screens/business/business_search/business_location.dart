@@ -84,8 +84,9 @@ class BusinessLocationSearch extends StatelessWidget {
                         vendorController.update();
                       }
                     }
-                    vendorController.businessSearchModel.value.stateId = value.id;
-                    vendorController.businessSearchModel.value.stateName = value.state.toString();
+                    vendorController.businessSearchModel.value.temStateId = value.id;
+                    vendorController.businessSearchModel.value.temStateName =
+                        value.state.toString();
                     vendorController.update();
                     return null;
                   },
@@ -115,8 +116,8 @@ class BusinessLocationSearch extends StatelessWidget {
                           ))
                       .toList(),
                   onChanged: (dynamic value) {
-                    vendorController.businessSearchModel.value.cityId = value.id;
-                    vendorController.businessSearchModel.value.cityName = value.name.toString();
+                    vendorController.businessSearchModel.value.temCityId = value.id;
+                    vendorController.businessSearchModel.value.temCityName = value.name.toString();
                     vendorController.update();
                     return null;
                   },
@@ -128,15 +129,16 @@ class BusinessLocationSearch extends StatelessWidget {
                   width: double.infinity,
                   child: MainButton(
                     title: AppTexts.apply,
-                    isActive: vendorController.businessSearchModel.value.stateId != null ||
-                            vendorController.businessSearchModel.value.cityId != null
+                    isActive: vendorController.businessSearchModel.value.temStateId != null ||
+                            vendorController.businessSearchModel.value.temCityId != null
                         ? true
                         : false,
-                    textColor: vendorController.businessSearchModel.value.stateId != null ||
-                            vendorController.businessSearchModel.value.cityId != null
+                    textColor: vendorController.businessSearchModel.value.temStateId != null ||
+                            vendorController.businessSearchModel.value.temCityId != null
                         ? AppColors.white
                         : AppColors.generalOnDisabled,
                     onTap: () {
+                      vendorController.assignBusinessLocationSearchTempValueToMain();
                       if (formKey.currentState!.validate()) {
                         formKey.currentState!.save();
                         vendorController.myBusinessSearch = null;

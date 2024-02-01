@@ -91,12 +91,7 @@ class ProductsSearch extends StatelessWidget {
                             text:
                                 "${vendorController.localProductSearch.value.categoryName ?? ""} ${vendorController.localProductSearch.value.categoryName != null && vendorController.localProductSearch.value.categoryName!.isNotEmpty && vendorController.localProductSearch.value.subCategoryName != null && vendorController.localProductSearch.value.subCategoryName!.isNotEmpty ? "," : ""} ${vendorController.localProductSearch.value.subCategoryName ?? ""}",
                             onTap: () {
-                              vendorController.localProductSearch.value.categoryName = null;
-                              vendorController.localProductSearch.value.subCategoryName = null;
-                              vendorController.localProductSearch.value.categoryId = null;
-                              vendorController.localProductSearch.value.subCategoryId = null;
-                              vendorController.globalSearchProductList!.clear();
-                              vendorController.update();
+                              vendorController.clearCategory();
                               vendorController.searchFromProducts();
                               vendorController.update();
                             })
@@ -115,10 +110,7 @@ class ProductsSearch extends StatelessWidget {
                             text:
                                 "${"${vendorController.localProductSearch.value.minPrice != null ? "\$" : ""}${vendorController.localProductSearch.value.minPrice ?? ""}"} ${vendorController.localProductSearch.value.minPrice != null && vendorController.localProductSearch.value.minPrice!.isNotEmpty && vendorController.localProductSearch.value.maxPrice != null && vendorController.localProductSearch.value.maxPrice!.isNotEmpty ? "," : ""} ${"${vendorController.localProductSearch.value.maxPrice != null ? "\$" : ""}${vendorController.localProductSearch.value.maxPrice ?? ""}"}",
                             onTap: () {
-                              vendorController.localProductSearch.value.maxPrice = null;
-                              vendorController.localProductSearch.value.minPrice = null;
-                              vendorController.globalSearchProductList!.clear();
-                              vendorController.update();
+                              vendorController.clearPriceFilter();
                               vendorController.searchFromProducts();
                               vendorController.update();
                             })

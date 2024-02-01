@@ -78,7 +78,9 @@ class CommentsController extends GetxController {
           }
         });
       });
-    } else {}
+    } else {
+      log("---------------hereee");
+    }
 
     update();
   }

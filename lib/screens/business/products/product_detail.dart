@@ -21,6 +21,7 @@ import 'package:select_elect/screens/components/news_feed_widgets/post_media_wid
 import 'package:select_elect/screens/components/popup_menu/popup_menu_button.dart';
 import 'package:select_elect/screens/components/shimmer/product_detail_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
+import 'package:select_elect/screens/components/warning_message/member_request_warning.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
 
@@ -143,6 +144,16 @@ class ProductDetailsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
+                      if (vendorController.productDetail?.status == 0)
+                        MemberRequestWarning(
+                          title: AppTexts.thisProductIsSetToHidde,
+                          buttonText: AppTexts.show,
+                          onTap: () {
+                            vendorController.hideShowProductRequest(
+                                vendorController.productDetail?.id.toString() ?? "0",
+                                vendorController.productDetail?.status == 0 ? "1" : "0");
+                          },
+                        ),
                       PostMediaWidget(
                         height: 200.h,
                         borderRadious: 0,
@@ -201,11 +212,6 @@ class ProductDetailsScreen extends StatelessWidget {
                                               double.parse(vendorController.productDetail?.price
                                                       .toString() ??
                                                   ""));
-                                          // ------------------
-                                          // vendorController.isProductAddToCart.toggle();
-                                          // vendorController.update();
-
-                                          ///TODO of edit product
                                         },
                                       ),
                                     )
@@ -325,7 +331,7 @@ class ProductDetailsScreen extends StatelessWidget {
                                     text: "${vendorController.productDetail?.description}"),
                               ),
                             WidgetSpacer(
-                              height: 32.h,
+                              height: 16.h + MediaQuery.of(context).padding.bottom,
                             ),
                           ],
                         ),

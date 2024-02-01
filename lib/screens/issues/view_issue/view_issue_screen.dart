@@ -177,85 +177,86 @@ class ViewIssueScreen extends StatelessWidget {
                         WidgetSpacer(
                           width: 16.w,
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            WidgetSpacer(
-                              height: 10.h,
-                            ),
-                            SizedBox(
-                              width: 260.w,
-                              child: Text(
+                        Flexible(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              WidgetSpacer(
+                                height: 10.h,
+                              ),
+                              Text(
                                 issueController.issueDetailsList.last.issueDetails?.title ?? "",
                                 style: AppTextStyle.headingsH5,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                            ),
-                            WidgetSpacer(
-                              height: 8.h,
-                            ),
-                            Row(
-                              children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    followUnFollowDataController.issueFollowersCountOnTap(
-                                        issueController.issueDetailsList.last.issueDetails!.page!,
-                                        isPrivate: false);
-                                    issueController.updateStatInfoTab(0);
-                                    Get.toNamed(routeViewIssueStats);
-                                  },
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        issueController.issueDetailsList.last.issueDetails?.page
-                                                ?.user?.followersCount
-                                                ?.toString() ??
-                                            "0",
-                                        style: AppTextStyle.bodyNormalBold.copyWith(
-                                            fontSize: 16.sp, color: AppColors.generalPrimary),
-                                      ),
-                                      Text(
-                                        AppTexts.follower,
-                                        style: AppTextStyle.captionRegular.copyWith(
-                                            fontSize: 12.sp, color: AppColors.generalSecondary),
-                                      ),
-                                    ],
+                              WidgetSpacer(
+                                height: 8.h,
+                              ),
+                              Row(
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      followUnFollowDataController.issueFollowersCountOnTap(
+                                          issueController.issueDetailsList.last.issueDetails!.page!,
+                                          isPrivate: false);
+                                      issueController.updateStatInfoTab(0);
+                                      Get.toNamed(routeViewIssueStats);
+                                    },
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          issueController.issueDetailsList.last.issueDetails?.page
+                                                  ?.user?.followersCount
+                                                  ?.toString() ??
+                                              "0",
+                                          style: AppTextStyle.bodyNormalBold.copyWith(
+                                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                                        ),
+                                        Text(
+                                          AppTexts.follower,
+                                          style: AppTextStyle.captionRegular.copyWith(
+                                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                WidgetSpacer(
-                                  width: 16.w,
-                                ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      issueController
-                                              .issueDetailsList.last.issueDetails!.peopleCount
-                                              ?.toString() ??
-                                          "0",
-                                      style: AppTextStyle.bodyNormalBold.copyWith(
-                                          fontSize: 16.sp, color: AppColors.generalPrimary),
+                                  WidgetSpacer(
+                                    width: 16.w,
+                                  ),
+                                  Flexible(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          issueController
+                                                  .issueDetailsList.last.issueDetails!.peopleCount
+                                                  ?.toString() ??
+                                              "0",
+                                          style: AppTextStyle.bodyNormalBold.copyWith(
+                                              fontSize: 16.sp, color: AppColors.generalPrimary),
+                                        ),
+                                        Text(
+                                          AppTexts.peopleAreTalkingAboutThis,
+                                          style: AppTextStyle.captionRegular.copyWith(
+                                              fontSize: 12.sp, color: AppColors.generalSecondary),
+                                        ),
+                                      ],
                                     ),
-                                    Text(
-                                      AppTexts.peopleAreTalkingAboutThis,
-                                      style: AppTextStyle.captionRegular.copyWith(
-                                          fontSize: 12.sp, color: AppColors.generalSecondary),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                            WidgetSpacer(
-                              height: 8.h,
-                            ),
-                            // Text(
-                            //   "Federal",
-                            //   style: AppTextStyle.captionRegular
-                            //       .copyWith(color: AppColors.generalSecondary),
-                            // ),
-                          ],
+                                  ),
+                                ],
+                              ),
+                              WidgetSpacer(
+                                height: 8.h,
+                              ),
+                              // Text(
+                              //   "Federal",
+                              //   style: AppTextStyle.captionRegular
+                              //       .copyWith(color: AppColors.generalSecondary),
+                              // ),
+                            ],
+                          ),
                         )
                       ],
                     ),

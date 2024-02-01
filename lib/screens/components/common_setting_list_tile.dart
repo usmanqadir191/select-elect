@@ -21,8 +21,9 @@ class CommonSettingListTile extends StatelessWidget {
           children: [
             SvgPicture.asset(
               iconUrl,
-              height: 21.h,
-              width: 21.h,
+              height: 22.h,
+              width: 22.h,
+              fit: BoxFit.contain,
             ),
             WidgetSpacer(
               width: 16.w,

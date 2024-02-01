@@ -24,6 +24,7 @@ import 'package:select_elect/model/global/global_notification_model.dart';
 import 'package:select_elect/model/global/global_pagination_model.dart';
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/local/local_notification_filter.dart';
+import 'package:select_elect/repositories/home_repository.dart';
 import 'package:select_elect/repositories/notifications_repository.dart';
 import 'package:select_elect/utils/extra_function.dart';
 import 'package:select_elect/utils/util.dart';
@@ -235,26 +236,12 @@ class NotificationController extends GetxController implements GetxService {
     if (myNotificationModel != null) {
       ///comment on your post navigation--------->>>>>
       if (myNotificationModel?.resourceName == "CommentResource") {
-        Get.put(MediaPreviewController());
-        if (Get.isRegistered<MediaPreviewController>()) {
-          await Get.find<MediaPreviewController>()
-              .getPostDetailsRequest(myNotificationModel!.modelId!);
-          if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
-            routeToCommentScreen(Get.find<MediaPreviewController>().globalTimelineModel);
-          }
-        }
+        routeToCommentScreen(myNotificationModel!.modelId!);
       }
 
       ///comment Like navigation--------->>>>>
       if (myNotificationModel!.title!.contains("liked your comment")) {
-        Get.put(MediaPreviewController());
-        if (Get.isRegistered<MediaPreviewController>()) {
-          await Get.find<MediaPreviewController>()
-              .getPostDetailsRequest(myNotificationModel!.entityId!);
-          if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
-            routeToCommentScreen(Get.find<MediaPreviewController>().globalTimelineModel);
-          }
-        }
+        routeToCommentScreen(myNotificationModel!.entityId!);
       }
 
       ///post like Navigation---->
@@ -337,9 +324,14 @@ class NotificationController extends GetxController implements GetxService {
   }
 
   ///route to comment screen
-  routeToCommentScreen(GlobalTimelineModel? model) {
-    Get.put(CommentsController());
-    Get.find<CommentsController>().goToCommentsScreen(model!);
+  routeToCommentScreen(int id) async {
+    GeneralResponseModel? generalResponseModel = await HomeRepository().getPostDetailsRepo(id);
+    if (generalResponseModel!.status!.success == true && generalResponseModel.data != null) {
+      Get.put(CommentsController());
+      Get.find<CommentsController>().goToCommentsScreen(
+        GlobalTimelineModel.fromJson(generalResponseModel.data),
+      );
+    }
   }
 
   ///Go to User Profile screen
@@ -393,17 +385,6 @@ class NotificationController extends GetxController implements GetxService {
     });
   }
 
-  ///Go to Comment Screen
-  goToCommentScreen(int commentId) async {
-    Get.put(MediaPreviewController());
-    if (Get.isRegistered<MediaPreviewController>()) {
-      await Get.find<MediaPreviewController>().getPostDetailsRequest(commentId);
-      if (Get.find<MediaPreviewController>().globalTimelineModel != null) {
-        routeToCommentScreen(Get.find<MediaPreviewController>().globalTimelineModel);
-      }
-    }
-  }
-
   ///Go to Volunteer Screen
   goToVolunteerDetailScreen(String pageId, String userId) {
     Get.put(CommonApiController());
@@ -429,6 +410,7 @@ class NotificationController extends GetxController implements GetxService {
       Get.find<PartyController>()
           .getOrganizationDetailRequest(id, isPrivate: false, getOtherDetails: false);
     }
+
     Future.delayed(const Duration(milliseconds: 500), () {
       Get.toNamed(routeAddNewMemberInvitation)!.then((value) {
         if (Get.previousRoute == routeNotificationScreen) {

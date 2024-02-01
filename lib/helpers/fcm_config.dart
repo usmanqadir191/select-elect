@@ -208,25 +208,25 @@ Future<void> handleNotificationClick(
         message.data['body'].toString().contains("commented on your post")) {
       log("Go to Comment screen");
       Get.find<NotificationController>()
-          .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+          .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
     } else if (message.data['model_name'] == "Comment" &&
         message.data['body'].toString().contains("commented on")) {
       log("Go to Politician Comment screen");
       Get.find<NotificationController>()
-          .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+          .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
     }
 
     ///Comment like Navigation ----->
     if (message.data['title'].toString().contains("Comment Like")) {
       Get.find<NotificationController>()
-          .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
+          .routeToCommentScreen(int.parse(message.data['entity_id'].toString()));
     }
 
     ///reply added comment----
     if (message.data['body'].toString().contains("added reply on") &&
         message.data['model_name'] == "Comment") {
       Get.find<NotificationController>()
-          .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+          .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
     }
 
     ///Volunteer Navigation --------->
@@ -332,24 +332,24 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
           message.data['body'].toString().contains("commented on your post")) {
         log("Go to Comment screen");
         Get.find<NotificationController>()
-            .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+            .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
       } else if (message.data['model_name'] == "Comment" &&
           message.data['body'].toString().contains("commented on")) {
         Get.find<NotificationController>()
-            .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+            .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
       }
 
       ///Comment like Navigation ----->
       if (message.data['title'].toString().contains("Comment Like")) {
         Get.find<NotificationController>()
-            .goToCommentScreen(int.parse(message.data['entity_id'].toString()));
+            .routeToCommentScreen(int.parse(message.data['entity_id'].toString()));
       }
 
       ///reply added comment
       if (message.data['body'].toString().contains("added reply on") &&
           message.data['model_name'] == "Comment") {
         Get.find<NotificationController>()
-            .goToCommentScreen(int.parse(message.data['model_id'].toString()));
+            .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
       }
 
       ///Volunteer Navigation --------->

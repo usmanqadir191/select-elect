@@ -388,9 +388,9 @@ class AppTexts {
   static const String thisProfileUnderReview = "This profile is under review";
   static const String thisPollHasEnded = "This poll has ended";
   static const String deletePageWarning =
-      "Green Party will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String organizationDeleteWaning =
-      "ABC Organization will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String errorTryAGainLater = "An error occurred, please try again later";
   static const String pleaseWait = "Please wait";
   static const String associatedPolitician = "Associated Politicians";
@@ -897,6 +897,10 @@ class AppTexts {
       "You are invited to become a member for the following organization";
   static const noResultsFound =
       "Details not found. The resource you are looking for may have been deleted.";
+
   static const progress = "Progress:";
   static const preparingToDownload = "Preparing to download";
+
+  static const thisProductIsSetToHidde = "This product is set to hidden";
+
 }

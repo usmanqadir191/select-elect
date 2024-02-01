@@ -714,6 +714,14 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     }
   }
 
+  assignBusinessLocationSearchTempValueToMain() {
+    businessSearchModel.value.stateId = businessSearchModel.value.temStateId;
+    businessSearchModel.value.cityId = businessSearchModel.value.temCityId;
+    businessSearchModel.value.cityName = businessSearchModel.value.temCityName;
+    businessSearchModel.value.stateName = businessSearchModel.value.temStateName;
+    update();
+  }
+
   bool searchBusinessModelValidation() {
     if (businessSearchModel.value.isUnionShop != null ||
         (businessSearchModel.value.searchKeyWord != null &&
@@ -724,6 +732,20 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     } else {
       return false;
     }
+  }
+
+  clearBusinessSearchLocationFilter() {
+    businessSearchModel.value.stateId = null;
+    businessSearchModel.value.cityId = null;
+    businessSearchModel.value.cityName = null;
+    businessSearchModel.value.stateName = null;
+    businessSearchModel.value.temStateId = null;
+    businessSearchModel.value.temCityId = null;
+    businessSearchModel.value.temCityName = null;
+    businessSearchModel.value.temStateName = null;
+
+    cityList = [];
+    update();
   }
 
   bool containsUSACountryCode(String phoneNumber) {
@@ -1513,9 +1535,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           await VendorRepository().productHideShowRepo(productId, status);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel?.status?.message ?? "");
-        // globalProductList?.removeWhere((element) => element.id == id);
+        productDetail?.status = int.parse(status);
         Util.dismiss();
-        Get.back();
+        // Get.back();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {
@@ -1597,6 +1619,20 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     update();
   }
 
+  assignTempCategoryValueToMain() {
+    localProductSearch.value.categoryId = localProductSearch.value.temCategoryId;
+    localProductSearch.value.subCategoryId = localProductSearch.value.temSubCategoryId;
+    localProductSearch.value.categoryName = localProductSearch.value.temCategoryName;
+    localProductSearch.value.subCategoryName = localProductSearch.value.temSubCategoryName;
+    update();
+  }
+
+  assignTempPriceToMain() {
+    localProductSearch.value.maxPrice = localProductSearch.value.temMaxPrice;
+    localProductSearch.value.minPrice = localProductSearch.value.temMinPrice;
+    update();
+  }
+
   bool? checkIfAnyProductSearchSelected() {
     if (localProductSearch.value.productName != null ||
         localProductSearch.value.categoryId != null ||
@@ -1615,6 +1651,28 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
     globalSearchProductList?.clear();
     productSearchPagination = GlobalPaginationModel();
     myProductSearchController = ScrollController();
+    update();
+  }
+
+  clearCategory() {
+    localProductSearch.value.categoryName = null;
+    localProductSearch.value.temCategoryName = null;
+    localProductSearch.value.temSubCategoryName = null;
+    localProductSearch.value.temSubCategoryId = null;
+    localProductSearch.value.temCategoryId = null;
+    localProductSearch.value.subCategoryName = null;
+    localProductSearch.value.categoryId = null;
+    localProductSearch.value.subCategoryId = null;
+    globalSearchProductList = null;
+    update();
+  }
+
+  clearPriceFilter() {
+    localProductSearch.value.maxPrice = null;
+    localProductSearch.value.temMinPrice = null;
+    localProductSearch.value.temMaxPrice = null;
+    localProductSearch.value.minPrice = null;
+    globalSearchProductList = null;
     update();
   }
 }

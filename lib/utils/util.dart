@@ -35,6 +35,7 @@ import 'package:select_elect/model/global/timeline_models/global_comment_model.d
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/model/global/user_global.dart';
 import 'package:select_elect/model/local/comment_model.dart';
+import 'package:select_elect/model/local/create_post_model.dart';
 import 'package:select_elect/model/local/issue_description.dart';
 import 'package:select_elect/model/local/local_report_model.dart';
 import 'package:select_elect/model/local/position_on_issue_local.dart';
@@ -1844,9 +1845,9 @@ class Util {
             Radius.circular(8.r),
           ),
         ),
+        insetPadding: EdgeInsets.symmetric(horizontal: 22.w),
         content: StatefulBuilder(builder: (context, StateSetter setState) {
           return Container(
-            width: 335.w,
             color: AppColors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -3507,6 +3508,8 @@ class Util {
               InkWell(
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
+                  homeController.createPostModel.value = CreatePostModel();
+                  homeController.update();
                   homeController.createPostModel.value.postText = null;
                   homeController.createPostModel.value.postMedia = null;
                   homeController.createPostModel.value.deletedMedia = null;
@@ -3543,12 +3546,15 @@ class Util {
                   onTap: () {
                     Get.back();
                     HomeController homeController = Get.find<HomeController>();
+                    homeController.createPostModel.value = CreatePostModel();
+                    homeController.update();
                     // homeController.createPostModel.value.typeId =
                     //     Get.find<UserController>().userModel.value.id!;
                     homeController.createPostModel.value.typeId = typeId;
                     homeController.createPostModel.value.type = PageTypeEnums.User;
                     homeController.createPostModel.value.pageType = type;
                     homeController.createPostModel.value.isPoll = true;
+
                     homeController.update();
                     Get.toNamed(routeCreatePolls);
                   },
@@ -3646,14 +3652,14 @@ class Util {
                             showLabel: false,
                             contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController.localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.temMinPrice = value;
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController.localProductSearch.value.minPrice = value;
+                              vendorController.localProductSearch.value.temMinPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3669,15 +3675,14 @@ class Util {
                             showLabel: false,
                             contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                             onSaved: (value) {
-                              vendorController.localProductSearch.value.maxPrice = value;
-                              log(vendorController.localProductSearch.value.maxPrice.toString());
+                              vendorController.localProductSearch.value.temMaxPrice = value;
                             },
                             inputType: TextInputType.number,
                             validator: (value) {
                               return simpleValidator(value, null);
                             },
                             onChanged: (value) {
-                              vendorController.localProductSearch.value.maxPrice = value;
+                              vendorController.localProductSearch.value.temMaxPrice = value;
                               vendorController.update();
                             },
                             filled: false),
@@ -3693,6 +3698,8 @@ class Util {
                       title: AppTexts.apply,
                       isActive: true,
                       onTap: () {
+                        vendorController.assignTempPriceToMain();
+                        vendorController.update();
                         if (formKey.currentState!.validate()) {
                           formKey.currentState!.save();
                           vendorController.searchFromProducts();

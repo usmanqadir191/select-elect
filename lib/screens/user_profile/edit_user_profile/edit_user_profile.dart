@@ -144,7 +144,7 @@ class EditUserProfile extends StatelessWidget {
                       .getPartyNameFromId(userController.userModel.value.partyAffiliationId!),
                 ),
               WidgetSpacer(
-                height: 30.h,
+                height: 16.h + MediaQuery.of(context).padding.bottom,
               ),
             ],
           ),
