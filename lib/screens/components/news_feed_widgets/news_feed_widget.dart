@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
@@ -17,7 +18,6 @@ import 'package:select_elect/local_data_maintain_functions/profile_details_routi
 import 'package:select_elect/model/global/timeline_models/global_timeline_model.dart';
 import 'package:select_elect/screens/components/buttons/icon_button.dart';
 import 'package:select_elect/screens/components/buttons/icon_button_with_count.dart';
-import 'package:select_elect/screens/components/icon_image_component/svg_component.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/poll_widget.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_caption_widget.dart';
 import 'package:select_elect/screens/components/news_feed_widgets/post_media_widget.dart';
@@ -222,17 +222,17 @@ class NewsFeedWidget extends StatelessWidget {
                                               style: AppTextStyle.captionRegular.copyWith(
                                                   fontSize: 12.sp,
                                                   color: AppColors.generalSecondary)),
-                                          SvgDisplayComponent(
-                                            iconPath: globalTimelineModel?.status ==
+                                          SvgPicture.asset(
+                                            globalTimelineModel?.status ==
                                                     PostPrivacyEnum.private.name
-                                                ? AppAssets.lock
+                                                ? AppAssets.lockSVG
                                                 : globalTimelineModel?.status ==
                                                         PostPrivacyEnum.followers.name
                                                     ? AppAssets.personSvg
                                                     : AppAssets.global,
+                                            color: AppColors.generalSecondary,
                                             height: 12.h,
                                             width: 12.w,
-                                            color: AppColors.generalSecondary,
                                           )
                                         ],
                                       )
@@ -326,7 +326,7 @@ class NewsFeedWidget extends StatelessWidget {
                   padding: EdgeInsets.only(left: 4.5.w, right: 4.5.w, top: 10.h),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       IconButtonWithCount(
                         iconPath: isLiked! ? AppAssets.likedSvg : AppAssets.postLike,
@@ -338,6 +338,8 @@ class NewsFeedWidget extends StatelessWidget {
                               .postLikesCountOnTap(globalTimelineModel!);
                         },
                         iconOnTap: likeOnTap,
+                        iconHeight: 21.h,
+                        iconWidth: 20.w,
                       ),
                       WidgetSpacer(
                         width: 20.w,
@@ -352,9 +354,11 @@ class NewsFeedWidget extends StatelessWidget {
                             });
                           },
                           child: IconButtonWithCount(
-                            iconPath: AppAssets.comment,
+                            iconPath: AppAssets.commentGS,
                             countWithUnit: globalTimelineModel?.commentsCount?.toString() ?? "0",
                             color: AppColors.generalSecondary,
+                            iconHeight: 20.h,
+                            iconWidth: 20.w,
                           ),
                         )
                       else
@@ -381,6 +385,8 @@ class NewsFeedWidget extends StatelessWidget {
                         iconPath: AppAssets.postShare,
                         countWithUnit: globalTimelineModel?.sharesCount?.toString() ?? "0",
                         color: AppColors.generalSecondary,
+                        iconHeight: 20.h,
+                        iconWidth: 20.w,
                       ),
                     ],
                   ),

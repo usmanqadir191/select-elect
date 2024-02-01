@@ -116,6 +116,11 @@ class PoliticianTimeLine extends StatelessWidget {
                                     : Get.find<HomeController>().likeAPost(politicianController
                                         .politicianDetailList.last.timelineListing![index].id!);
                               },
+                              onPageChanged: (int page) {
+                                politicianController.politicianDetailList.last
+                                    .timelineListing?[index].currentVisibleMedia = page + 1;
+                                politicianController.update();
+                              },
                               onVote: (PollOption pollOption) async {
                                 int id = Get.find<HomeController>().findVotedAnswerId(
                                     politicianController.politicianDetailList.last

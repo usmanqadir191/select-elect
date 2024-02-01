@@ -2,7 +2,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -12,6 +11,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class MyEvents extends StatelessWidget {
   final int index;
@@ -41,6 +41,7 @@ class MyEvents extends StatelessWidget {
               )
             else
               Expanded(
+                flex: 9,
                 child: RefreshIndicator(
                   onRefresh: () async {
                     await eventsController.getEventsListingRequest(
@@ -61,47 +62,44 @@ class MyEvents extends StatelessWidget {
                           int.parse(dateSplit[2]));
                       DateTime time = DateTime(1, 1, 1, int.parse(timeSplit[0]),
                           int.parse(timeSplit[1]), int.parse(timeSplit[2]));
-                      return GestureDetector(
-                        onTap: () {
-                          Get.toNamed(routeExploreEventDetail);
+                      return CommonEventWidget(
+                        eventImageHeight: 180.h,
+                        margin: EdgeInsets.only(bottom: 12.h),
+                        eventImageWidth: double.infinity,
+                        imageUrl: event.page?.bannerImage ?? "",
+                        eventTitle: event.title!,
+                        pageTitle: event.partyDetail?.name ?? "",
+                        location: event.eventVenue?.address ?? "",
+                        dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
+                              dd,
+                              " ",
+                              M
+                            ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
+                        endDate: event.endDate,
+                        endTime: event.endTime,
+                        hostName:
+                            "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
+                        buttonWidth: double.infinity,
+                        hostImageUrl: event.eventHost?.profileImage ?? "",
+                        isPrivate:
+                            event.eventHost?.id == Get.find<UserController>().userModel.value.id,
+                        eventModel: event,
+                        onEventEdit: () {
+                          ///TODO of event edit
                         },
-                        child: CommonEventWidget(
-                          eventImageHeight: 180.h,
-                          margin: EdgeInsets.only(bottom: 12.h),
-                          eventImageWidth: double.infinity,
-                          imageUrl: event.page?.bannerImage ?? "",
-                          eventTitle: event.title!,
-                          pageTitle: event.partyDetail?.name ?? "",
-                          location: event.eventVenue?.address ?? "",
-                          dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
-                                dd,
-                                " ",
-                                M
-                              ])} at ${functionToFormatTheTime(TimeOfDay.fromDateTime(time), context, false)}",
-                          endDate: event.endDate,
-                          endTime: event.endTime,
-                          hostName:
-                              "${event.eventHost?.firstName ?? ""} ${event.eventHost?.lastName ?? ""}",
-                          buttonWidth: double.infinity,
-                          hostImageUrl: event.eventHost?.profileImage ?? "",
-                          isPrivate:
-                              event.eventHost?.id == Get.find<UserController>().userModel.value.id,
-                          eventModel: event,
-                          onEventEdit: () {
-                            ///TODO of event edit
-                          },
-                          onGoingTap: () {
-                            ///TODO of going on tap
-                          },
-                          onTap: () {
-                            eventsController.goToEventDetail(event.userId!,event.id!);
-                          },
-                        ),
+                        onGoingTap: () {
+                          ///TODO of going on tap
+                        },
+                        onTap: () {
+                          eventsController.goToEventDetail(event.userId!, event.id!);
+                        },
                       );
                     },
                   ),
                 ),
               ),
+            if (eventsController.isLoadingData)
+              Expanded(flex: 2, child: Util().loadingStateForListing(context))
           ],
         ),
       );

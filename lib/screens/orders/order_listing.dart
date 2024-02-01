@@ -33,65 +33,65 @@ class OrderListing extends StatelessWidget {
           title: fromBusinessDrawer ? AppTexts.manageOrder : AppTexts.myOrders,
           centerTitle: false,
         ),
-        body: Column(
-          children: [
-            orderController.globalOrderList == null
-                ? Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: const JobListViewShimmer(),
-                    ),
-                  )
-                : orderController.globalOrderList!.isEmpty
-                    ? Expanded(
-                        child: Center(
-                            child: NoDataFound(
-                          title: "No Order Available",
-                          subTitle: "",
-                          showRefreshButton: true,
-                          refreshOnTap: () {
-                            orderController.globalOrderList = null;
-                            orderController.update();
-                            Future.delayed(const Duration(seconds: 1), () {
-                              if (fromBusinessDrawer) {
-                                orderController.getOrderListingBusiness(
-                                    updatePage: false,
-                                    userId: Get.find<VendorController>()
-                                        .vendorOrBusinessDetail!
-                                        .page!
-                                        .user!
-                                        .id
-                                        .toString());
-                              } else {
-                                orderController.getOrderListing(
-                                    updatePage: false,
-                                    userId:
-                                        Get.find<UserController>().userModel.value.id.toString());
-                              }
-                            });
-                          },
-                        )),
-                      )
-                    : Expanded(
-                        child: RefreshIndicator(
-                          color: AppColors.primary,
-                          onRefresh: () async {
-                            if (fromBusinessDrawer) {
-                              await orderController.getOrderListingBusiness(
-                                  updatePage: false,
-                                  userId: Get.find<VendorController>()
-                                      .vendorOrBusinessDetail!
-                                      .page!
-                                      .user!
-                                      .id
-                                      .toString());
-                            } else {
-                              await orderController.getOrderListing(
-                                  updatePage: false,
-                                  userId: Get.find<UserController>().userModel.value.id.toString());
-                            }
-                            return;
-                          },
+        body: RefreshIndicator(
+          color: AppColors.primary,
+          onRefresh: () async {
+            if (fromBusinessDrawer) {
+              await orderController.getOrderListingBusiness(
+                  updatePage: false,
+                  userId: Get.find<VendorController>()
+                      .vendorOrBusinessDetail!
+                      .page!
+                      .user!
+                      .id
+                      .toString());
+            } else {
+              await orderController.getOrderListing(
+                  updatePage: false,
+                  userId: Get.find<UserController>().userModel.value.id.toString());
+            }
+            return;
+          },
+          child: Column(
+            children: [
+              orderController.globalOrderList == null
+                  ? Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: const JobListViewShimmer(),
+                      ),
+                    )
+                  : orderController.globalOrderList!.isEmpty
+                      ? Expanded(
+                          child: Center(
+                              child: NoDataFound(
+                            title: "No Order Available",
+                            subTitle: "",
+                            showRefreshButton: true,
+                            refreshOnTap: () {
+                              orderController.globalOrderList = null;
+                              orderController.update();
+                              Future.delayed(const Duration(seconds: 1), () {
+                                if (fromBusinessDrawer) {
+                                  orderController.getOrderListingBusiness(
+                                      updatePage: false,
+                                      userId: Get.find<VendorController>()
+                                          .vendorOrBusinessDetail!
+                                          .page!
+                                          .user!
+                                          .id
+                                          .toString());
+                                } else {
+                                  orderController.getOrderListing(
+                                      updatePage: false,
+                                      userId:
+                                          Get.find<UserController>().userModel.value.id.toString());
+                                }
+                              });
+                            },
+                          )),
+                        )
+                      : Expanded(
                           child: Padding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             child: ListView.builder(
@@ -275,9 +275,9 @@ class OrderListing extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ),
-            if (orderController.isLoadingMoreData) Util().loadingStateForListing(context),
-          ],
+              if (orderController.isLoadingMoreData) Util().loadingStateForListing(context),
+            ],
+          ),
         ),
       );
     });

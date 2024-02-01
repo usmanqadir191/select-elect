@@ -3,8 +3,8 @@
     <string name="default_notification_channel" translatable="false">com.app.selectnelect</string>
 
     <!--    <string name="app_name">SelectnElect</string>-->
-<!--    <string name="title_activity_main">MyApp</string>-->
-<!--    <string name="package_name">com.domain.appname</string>-->
-<!--    <string name="custom_url_scheme">com.domain.appname</string>-->
-<!--    <string name="default_notification_channel_id">com.domain.appname.urgent</string>-->
+    <!--    <string name="title_activity_main">MyApp</string>-->
+    <!--    <string name="package_name">com.domain.appname</string>-->
+    <!--    <string name="custom_url_scheme">com.domain.appname</string>-->
+    <!--    <string name="default_notification_channel_id">com.domain.appname.urgent</string>-->
 </resources>

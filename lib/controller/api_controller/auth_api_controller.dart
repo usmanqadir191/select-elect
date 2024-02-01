@@ -96,9 +96,7 @@ class AuthApiController extends GetxController implements GetxService {
     GeneralResponseModel? generalResponseModel =
         await authenticationRepository.loginWithPhoneNumberRepo(userModel);
     if (generalResponseModel?.status?.success == true) {
-      postLoginSignupFunctions(generalResponseModel!);
-      Util.dismiss();
-      Get.offAllNamed(routeDashboard);
+      await postLoginSignupFunctions(generalResponseModel!);
     } else if (generalResponseModel?.status?.success == false &&
         (generalResponseModel?.error?.isEmpty ?? true) &&
         generalResponseModel?.status?.message != null &&

@@ -204,6 +204,8 @@ class CommentContent extends StatelessWidget {
                     Get.put(PostStatisticsController());
                     Get.find<PostStatisticsController>().commentLikesCountOnTap(commentModel!);
                   },
+                  iconWidth: 16.w,
+                  iconHeight: 16.h,
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -225,10 +227,12 @@ class CommentContent extends StatelessWidget {
                             "${commentModel?.user?.firstName ?? ""} ${commentModel?.user?.lastName ?? ""}";
                         commentsCon.update();
                       },
-                      child: const IconButtonWithCount(
-                        iconPath: AppAssets.comment,
+                      child: IconButtonWithCount(
+                        iconPath: AppAssets.commentGS,
                         countWithUnit: AppTexts.reply,
                         color: AppColors.generalSecondary,
+                        iconHeight: 16.h,
+                        iconWidth: 16.w,
                       ),
                     ),
                   ],

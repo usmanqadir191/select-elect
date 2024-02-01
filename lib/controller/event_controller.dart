@@ -5,7 +5,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
@@ -62,6 +61,8 @@ class EventController extends GetxController {
   List<UserGlobal> invitedFollowers = [];
   List<UserGlobal> searchedInvitedFollowers = [];
 
+  bool isLoadingData = false;
+
   /*
   \\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//\\//
   //----- Functions to go to events board of any user or profile or events details -----\\
@@ -78,11 +79,10 @@ class EventController extends GetxController {
         index: eventsDataListing.length,
         isPublic: isPublic == 1 ? true : false,
         eventsPagination: GlobalPaginationModel(),
-        eventsScrollController: ScrollController(),
-        eventsRefreshController: RefreshController()));
+        eventsScrollController: ScrollController()));
     if (isPage == true) {
       Get.toNamed(routeEventScreen, arguments: eventsDataListing.length - 1)?.then((value) {
-        Future.delayed(const Duration(milliseconds: 150), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           eventsDataListing.removeLast();
           if (eventsDataListing.isEmpty) {
             Get.delete<EventController>();
@@ -156,6 +156,10 @@ class EventController extends GetxController {
           !isExpired(
               eventsDetails.last.eventDetails!.endDate, eventsDetails.last.eventDetails!.endTime)) {
         getFollowersListingRequest(userId!, updatePage: false, type: PageTypeEnums.Event.name);
+        invitedFollowers = [];
+        invitedFollowers = List<UserGlobal>.from(
+            (eventsDetails.last.eventDetails?.eventMembers?.map((e) => e.toJson()).toList() ?? [])
+                .map((e) => UserGlobal.fromJson(e))).toList();
         Get.toNamed(routeInviteFollowers);
       } else {
         Uri? profileUrl = await generateDynamicLink();
@@ -388,9 +392,8 @@ class EventController extends GetxController {
           eventsDataListing[index].eventsScrollController.position.pixels) {
         if (eventsDataListing[index].eventsPagination.currentPage! <
             eventsDataListing[index].eventsPagination.lastPage!) {
-          await getEventsListingRequest(eventsDataListing[index].userId, updatePage: true);
-        } else {
-          eventsDataListing[index].eventsRefreshController.loadNoData();
+          await getEventsListingRequest(eventsDataListing[index].userId,
+              updatePage: true, isPublic: 0);
         }
       }
     });
@@ -707,6 +710,8 @@ class EventController extends GetxController {
     try {
       int page = 1;
       if (updatePage == true) {
+        isLoadingData = true;
+        update();
         if (isGoing == 0) {
           page = exploreEventsListingPagination.currentPage! + 1;
         } else {
@@ -773,7 +778,7 @@ class EventController extends GetxController {
     } else {
       eventsDataListing.last.events ??= [];
     }
-
+    isLoadingData = false;
     update();
   }
 
@@ -839,12 +844,15 @@ class EventController extends GetxController {
   ///
   /// Controller function to get events timeline
   getEventTimeline(int id, {bool? updatePage = false}) async {
-    log("eventTimeLINE");
+    if (updatePage!) {
+      isLoadingData = true;
+      update();
+    }
     GeneralResponseModel? generalResponseModel = await CommonApiController()
         .getTimelineRequestForAllTypeOfPages(id,
             updatePage: updatePage,
             pageNumber:
-                updatePage! ? ((eventsDetails.last.timelinePagination.currentPage ?? 0) + 1) : 1,
+                updatePage ? ((eventsDetails.last.timelinePagination.currentPage ?? 0) + 1) : 1,
             isPublic: 0);
     if (generalResponseModel != null) {
       if (generalResponseModel.data != null) {
@@ -862,6 +870,7 @@ class EventController extends GetxController {
             generalResponseModel.globalPaginationModel ?? GlobalPaginationModel();
       }
       eventsDetails.last.eventTimeline ??= [];
+      isLoadingData = false;
       update();
     }
   }
@@ -923,6 +932,7 @@ class EventController extends GetxController {
       {String? action = "Followers", String? type, bool? updatePage = false}) async {
     int currentPage = 1;
     if (updatePage!) {
+      isLoadingData = true;
       update();
     }
     try {
@@ -947,6 +957,7 @@ class EventController extends GetxController {
     }
     followers ??= [];
     searchedFollowers ??= [];
+    isLoadingData = false;
     update();
   }
 

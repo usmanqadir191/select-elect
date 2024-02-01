@@ -14,6 +14,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/event_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ExploreTab extends StatelessWidget {
   const ExploreTab({super.key});
@@ -234,6 +235,7 @@ class ExploreTab extends StatelessWidget {
                           );
                         },
                       ),
+                      if (eventsController.isLoadingData) Util().loadingStateForListing(context)
                     ],
                   ),
                 ),

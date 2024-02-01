@@ -47,6 +47,8 @@ class CommonApiController extends GetxController implements GetxService {
   int? pageId;
   int? oldIndex = 0;
   int newIndex = 0;
+  int receivedMedia = 0;
+  int totalMedia = 0;
 
   ///
   /// close reorder issue popup

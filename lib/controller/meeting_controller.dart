@@ -7,7 +7,6 @@ import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/member_controller.dart';
@@ -32,7 +31,6 @@ import 'package:select_elect/utils/util.dart';
 class MeetingController extends GetxController {
   MeetingController(this.isPrivate);
 
-  RefreshController pageMeetingsRefreshController = RefreshController();
   Rx<LocalMeetingModel> localCreateMeetingModel = LocalMeetingModel().obs;
   List<GlobalMemberModel>? listOfInvitedMember = [];
   List<GlobalMeetingModel>? globalMeetingList;
@@ -42,6 +40,8 @@ class MeetingController extends GetxController {
   GlobalPaginationModel meetingPagination = GlobalPaginationModel();
   GlobalPaginationModel invitedMeetingsPagination = GlobalPaginationModel();
   ScrollController manageMeetingScrollController = ScrollController();
+  ScrollController managePastMeetingScrollController = ScrollController();
+  ScrollController manageUpcomingMeetingScrollController = ScrollController();
   ScrollController userPastMeetingsScrollController = ScrollController();
   ScrollController userUpcomingMeetingsScrollController = ScrollController();
   TextEditingController meetingDate = TextEditingController();
@@ -60,6 +60,10 @@ class MeetingController extends GetxController {
     if (Get.isRegistered<PartyController>()) {
       getMeetingListApi(userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
       addListenerToManageScrolling(
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
+      addListenerToManagePastScrolling(
+          userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
+      addListenerToManageUpcomingScrolling(
           userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
     } else {
       getUserInvitedMeetingsListing();
@@ -301,9 +305,28 @@ class MeetingController extends GetxController {
           manageMeetingScrollController.position.pixels) {
         if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
           await getMeetingListApi(updatePage: true, userId: userId);
-        } else {
-          pageMeetingsRefreshController.refreshCompleted();
-          update();
+        }
+      }
+    });
+  }
+
+  addListenerToManageUpcomingScrolling({String? userId}) {
+    manageUpcomingMeetingScrollController.addListener(() async {
+      if (manageUpcomingMeetingScrollController.position.maxScrollExtent ==
+          manageUpcomingMeetingScrollController.position.pixels) {
+        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
+          await getMeetingListApi(updatePage: true, userId: userId);
+        }
+      }
+    });
+  }
+
+  addListenerToManagePastScrolling({String? userId}) {
+    managePastMeetingScrollController.addListener(() async {
+      if (managePastMeetingScrollController.position.maxScrollExtent ==
+          managePastMeetingScrollController.position.pixels) {
+        if (meetingPagination.currentPage! < meetingPagination.lastPage!) {
+          await getMeetingListApi(updatePage: true, userId: userId);
         }
       }
     });

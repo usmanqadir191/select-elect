@@ -2,21 +2,18 @@
 
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/comments_controller.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/local_data_controllers/post_synchronization_controller.dart';
-
 import 'package:select_elect/controller/party_controller.dart';
 import 'package:select_elect/controller/politician_controller.dart';
 import 'package:select_elect/controller/profile_view_controller.dart';
@@ -106,7 +103,6 @@ class HomeController extends GetxController
   List<FindYourBallot>? findYourBallotListing;
   GlobalPaginationModel newsFeedPagination = GlobalPaginationModel();
   ScrollController newsFeedScrollController = ScrollController();
-  RefreshController newsFeedRefreshController = RefreshController();
   List<GlobalTimelineModel>? newsFeedListing;
 
   ///ToolTip

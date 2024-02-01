@@ -1194,8 +1194,6 @@ class Util {
                                                     userController
                                                             .allPagesList[index].displayName ??
                                                         ""),
-                                                isPending: index == 1 ? true : false,
-                                                secImage: index == 1 ? AppAssets.commentSvg : null,
                                               ),
                                               WidgetSpacer(
                                                 width: 16.w,
@@ -1619,6 +1617,7 @@ class Util {
       dense: true,
       contentPadding: EdgeInsets.zero,
       horizontalTitleGap: 12.w,
+      minLeadingWidth: 26.w,
       leading: SvgPicture.asset(
         iconPath,
         height: 24.h,

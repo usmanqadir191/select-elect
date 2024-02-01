@@ -104,6 +104,8 @@ class AppTexts {
   static const String comment = "Comment";
   static const String copyText = "Copy Text";
   static const String downloadPhotos = "Download Photos";
+  static const String downloading = "Downloading";
+  static const String downloadedSuccessfully = "Downloaded successfully";
   static const String reportPost = "Report post";
   static const String postInfo = "Post Info";
   static const String shares = "Shares";
@@ -895,5 +897,10 @@ class AppTexts {
       "You are invited to become a member for the following organization";
   static const noResultsFound =
       "Details not found. The resource you are looking for may have been deleted.";
+
+  static const progress = "Progress:";
+  static const preparingToDownload = "Preparing to download";
+
   static const thisProductIsSetToHidde = "This product is set to hidden";
+
 }

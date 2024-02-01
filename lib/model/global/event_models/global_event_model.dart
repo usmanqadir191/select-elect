@@ -61,6 +61,10 @@ class GlobalEventModel {
         : json['is_going'] ?? false;
     page = json['page'] != null ? Page.fromJson(json['page']) : null;
     eventHost = json['host'] != null ? UserGlobal.fromJson(json['host']) : null;
+    if (json['event_members'] != null) {
+      eventMembers =
+          List<UserGlobal>.from(json['event_members'].map((e) => UserGlobal.fromJson(e))).toList();
+    }
     totalGoing = json['total_going'] ?? 0;
     createdBy = json['created_by'];
     updatedBy = json['updated_by'];
@@ -94,6 +98,7 @@ class GlobalEventModel {
   int? totalGoing;
   String? createdAt;
   String? updatedAt;
+  List<UserGlobal>? eventMembers;
 
   Map<String, dynamic> toJson() {
     final map = <String, dynamic>{};

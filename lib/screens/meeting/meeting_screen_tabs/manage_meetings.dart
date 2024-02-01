@@ -9,6 +9,7 @@ import 'package:select_elect/screens/components/no_data_exists.dart';
 import 'package:select_elect/screens/components/shimmer/job_shimmer.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
 import 'package:select_elect/utils/extra_function.dart';
+import 'package:select_elect/utils/util.dart';
 
 class ManageMeeting extends StatelessWidget {
   final MeetingStatusEnums meetingStatusEnums;
@@ -74,7 +75,13 @@ class ManageMeeting extends StatelessWidget {
             )
           else
             Expanded(
+              flex: 9,
               child: ListView.builder(
+                controller: meetingStatusEnums == MeetingStatusEnums.manage
+                    ? meetingController.manageMeetingScrollController
+                    : meetingStatusEnums == MeetingStatusEnums.upcoming
+                        ? meetingController.manageUpcomingMeetingScrollController
+                        : meetingController.managePastMeetingScrollController,
                 itemCount: meetingController.globalMeetingList?.length ?? 0,
                 physics: const ClampingScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -101,7 +108,11 @@ class ManageMeeting extends StatelessWidget {
                   }
                 },
               ),
-            )
+            ),
+          if(meetingController.isLoadingMoreData)
+          Expanded(
+              flex: 2,
+              child: Center(child: Util().loadingStateForListing(context),))
         ],
       );
     });

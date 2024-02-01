@@ -89,8 +89,10 @@ class AppAssets {
   ///news feed icons
   static const like = "${assetsIcon}like.svg";
   static const comment = "${assetsIcon}comment.svg";
+  static const commentGS = "${assetsIcon}comment_GS.svg";
   static const share = "${assetsIcon}share.svg";
   static const lock = "${assetsIcon}lock.svg";
+  static const lockSVG = "${assetsIcon}lock_svg.svg";
   static const global = "${assetsIcon}globe.svg";
   static const download = "${assetsIcon}download.svg";
   static const copy = "${assetsIcon}copy.svg";

@@ -89,6 +89,11 @@ class PartyTimeLine extends StatelessWidget {
                                   returnNameForPost(partyController.timelineListing?[index].user),
                               globalTimelineModel: partyController.timelineListing?[index],
                               isLiked: partyController.timelineListing?[index].isLiked,
+                              onPageChanged: (int page) {
+                                partyController.timelineListing?[index].currentVisibleMedia =
+                                    page + 1;
+                                partyController.update();
+                              },
                               captionReadMoreOnTap: () {
                                 partyController
                                     .readMorePostCaption(partyController.timelineListing?[index]);

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
@@ -128,119 +127,113 @@ class HomeNewsFeed extends StatelessWidget {
                 ///TODO for the time being we are hiding chat icon from home but in future it will be functional
               ],
             ),
-            body: Column(
-              children: [
-                ///TODO for now we are hiding verify email pop up in future we will show it and make it functional
-                // HomeWarningMSG(
-                //   showSecondaryText: false,
-                //   closeOnTap: () {
-                //     homeController.closeHomePopUp(true);
-                //   },
-                // ),
-                Expanded(
-                    child: Container(
-                  color: AppColors.generalPlaceHolder.withOpacity(0.3),
-                  child: Column(
-                    children: [
-                      Container(
-                        decoration: const BoxDecoration(
-                          color: AppColors.background,
-                          boxShadow: [
-                            BoxShadow(
-                                offset: Offset(0, 1),
-                                color: AppColors.generalBG,
-                                blurRadius: 0.5,
-                                spreadRadius: 0.4)
-                          ],
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              UserAvatar(
-                                radius: 20.h,
-                                imagePath: Get.find<UserController>().userModel.value.profileImage,
-                                errorText: Get.find<UserController>().userModel.value.firstName !=
-                                        null
-                                    ? splitFullNameToFirstAndLastName(
-                                        "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}")
-                                    : null,
-                              ),
-                              WidgetSpacer(
-                                width: 12.w,
-                              ),
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap: () {
-                                    Util().createPostOrPoll(
-                                        Get.find<UserController>().userModel.value.id!,
-                                        PageTypeEnums.User,
-                                        TimelineTypeEnums.UserTimeline);
-                                  },
-                                  child: CommonTextFieldNewWithLabel(
-                                    showLabel: false,
-                                    borderRadius: 80.r,
-                                    enabled: false,
-                                    hintText: AppTexts.whatIsOnYourMind,
-                                    onSaved: (value) {
-                                      ///TODO of search on saved
-                                    },
-                                    validator: (value) {
-                                      ///TODO of search field validator
-                                      return null;
-                                    },
-                                    outerLabelText: '',
-                                  ),
-                                ),
-                              )
+            body: RefreshIndicator(
+              onRefresh: () async {
+                await homeController.getNewsFeedListingRequest(updatePage: false);
+              },
+              child: Column(
+                children: [
+                  ///TODO for now we are hiding verify email pop up in future we will show it and make it functional
+                  // HomeWarningMSG(
+                  //   showSecondaryText: false,
+                  //   closeOnTap: () {
+                  //     homeController.closeHomePopUp(true);
+                  //   },
+                  // ),
+                  Expanded(
+                      child: Container(
+                    color: AppColors.generalPlaceHolder.withOpacity(0.3),
+                    child: Column(
+                      children: [
+                        Container(
+                          decoration: const BoxDecoration(
+                            color: AppColors.background,
+                            boxShadow: [
+                              BoxShadow(
+                                  offset: Offset(0, 1),
+                                  color: AppColors.generalBG,
+                                  blurRadius: 0.5,
+                                  spreadRadius: 0.4)
                             ],
                           ),
-                        ),
-                      ),
-                      if (homeController.newsFeedListing == null)
-                        const Expanded(
-                          child: NewsFeedListingShimmer(
-                            totalCount: 8,
-                          ),
-                        )
-                      else if (homeController.newsFeedListing!.isEmpty)
-
-                        ///no politician
-                        ///found widget
-                        Expanded(
-                          child: Align(
-                              alignment: Alignment.center,
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                                child: NoDataFound(
-                                  title: "No posts found",
-                                  subTitle: "No posts found yet",
-                                  showRefreshButton: true,
-                                  refreshOnTap: () async {
-                                    homeController.newsFeedListing = null;
-                                    homeController.update();
-                                    await homeController.getNewsFeedListingRequest(
-                                        updatePage: false);
-                                  },
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                UserAvatar(
+                                  radius: 20.h,
+                                  imagePath:
+                                      Get.find<UserController>().userModel.value.profileImage,
+                                  errorText: Get.find<UserController>().userModel.value.firstName !=
+                                          null
+                                      ? splitFullNameToFirstAndLastName(
+                                          "${Get.find<UserController>().userModel.value.firstName!} ${Get.find<UserController>().userModel.value.lastName!}")
+                                      : null,
                                 ),
-                              )),
-                        )
-                      else
-                        Expanded(
-                          child: SmartRefresher(
-                            controller: homeController.newsFeedRefreshController,
-                            scrollController: homeController.newsFeedScrollController,
-                            onRefresh: () async {
-                              await homeController.getNewsFeedListingRequest(updatePage: false);
-                              homeController.newsFeedRefreshController.refreshCompleted();
-                            },
-                            enablePullUp: true,
-                            onTwoLevel: (value) async {
-                              await homeController.getNewsFeedListingRequest(updatePage: true);
-                              homeController.newsFeedRefreshController.refreshCompleted();
-                            },
+                                WidgetSpacer(
+                                  width: 12.w,
+                                ),
+                                Expanded(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Util().createPostOrPoll(
+                                          Get.find<UserController>().userModel.value.id!,
+                                          PageTypeEnums.User,
+                                          TimelineTypeEnums.UserTimeline);
+                                    },
+                                    child: CommonTextFieldNewWithLabel(
+                                      showLabel: false,
+                                      borderRadius: 80.r,
+                                      enabled: false,
+                                      hintText: AppTexts.whatIsOnYourMind,
+                                      onSaved: (value) {
+                                        ///TODO of search on saved
+                                      },
+                                      validator: (value) {
+                                        ///TODO of search field validator
+                                        return null;
+                                      },
+                                      outerLabelText: '',
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        if (homeController.newsFeedListing == null)
+                          const Expanded(
+                            child: NewsFeedListingShimmer(
+                              totalCount: 8,
+                            ),
+                          )
+                        else if (homeController.newsFeedListing!.isEmpty)
+
+                          ///no politician
+                          ///found widget
+                          Expanded(
+                            child: Align(
+                                alignment: Alignment.center,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                  child: NoDataFound(
+                                    title: "No posts found",
+                                    subTitle: "No posts found yet",
+                                    showRefreshButton: true,
+                                    refreshOnTap: () async {
+                                      homeController.newsFeedListing = null;
+                                      homeController.update();
+                                      await homeController.getNewsFeedListingRequest(
+                                          updatePage: false);
+                                    },
+                                  ),
+                                )),
+                          )
+                        else
+                          Expanded(
                             child: ListView.builder(
+                                controller: homeController.newsFeedScrollController,
                                 itemCount: homeController.newsFeedListing?.length ?? 0,
                                 physics: const ClampingScrollPhysics(),
                                 padding: EdgeInsets.symmetric(vertical: 4.h),
@@ -339,11 +332,15 @@ class HomeNewsFeed extends StatelessWidget {
                                   );
                                 }),
                           ),
-                        ),
-                    ],
-                  ),
-                ))
-              ],
+                        if(homeController.isLoadingMoreData)
+                          Expanded(
+                              flex: 2,
+                              child: Center(child: Util().loadingStateForListing(context),))
+                      ],
+                    ),
+                  ))
+                ],
+              ),
             ),
           );
         } else {

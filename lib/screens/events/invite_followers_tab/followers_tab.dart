@@ -147,13 +147,20 @@ class FollowersListingTab extends StatelessWidget {
                             return InkWell(
                               onTap: () {
                                 if (eventController.invitedFollowers
-                                    .contains(eventController.followers![index])) {
+                                    .where((element) =>
+                                        element.id == eventController.followers![index].id)
+                                    .toList()
+                                    .isNotEmpty) {
                                   eventController.invitedFollowers
                                       .remove(eventController.followers![index]);
                                   eventController.selectAll.value = false;
                                 } else {
                                   eventController.invitedFollowers
                                       .add(eventController.followers![index]);
+                                  if (eventController.invitedFollowers.length ==
+                                      eventController.followers?.length) {
+                                    eventController.selectAll.value = true;
+                                  }
                                 }
                                 eventController.update();
                               },
@@ -163,7 +170,11 @@ class FollowersListingTab extends StatelessWidget {
                                   children: [
                                     CommonRadioButton(
                                         selected: eventController.invitedFollowers
-                                                .contains(eventController.followers![index])
+                                                .where((element) =>
+                                                    element.id ==
+                                                    eventController.followers![index].id)
+                                                .toList()
+                                                .isNotEmpty
                                             ? true
                                             : false),
                                     WidgetSpacer(
@@ -175,8 +186,11 @@ class FollowersListingTab extends StatelessWidget {
                                             "${eventController.followers?[index].profileImage}"),
                                         width: 40.h,
                                         height: 40.h,
-                                        errorImg: splitFullNameToFirstAndLastName(
-                                            "${eventController.followers?[index].firstName ?? eventController.followers?[index].email}"),
+                                        errorImg: splitFullNameToFirstAndLastName(eventController
+                                                    .followers?[index].firstName?.isNotEmpty ??
+                                                false
+                                            ? "${eventController.followers?[index].firstName} ${eventController.followers?[index].lastName}"
+                                            : eventController.followers?[index].email ?? ""),
                                         isPending: false,
                                       ),
                                     ),
