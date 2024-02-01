@@ -232,6 +232,7 @@ class HomeNewsFeed extends StatelessWidget {
                           )
                         else
                           Expanded(
+                            flex: 9,
                             child: ListView.builder(
                                 controller: homeController.newsFeedScrollController,
                                 itemCount: homeController.newsFeedListing?.length ?? 0,
@@ -332,10 +333,12 @@ class HomeNewsFeed extends StatelessWidget {
                                   );
                                 }),
                           ),
-                        if(homeController.isLoadingMoreData)
+                        if (homeController.isLoadingMoreData)
                           Expanded(
                               flex: 2,
-                              child: Center(child: Util().loadingStateForListing(context),))
+                              child: Center(
+                                child: Util().loadingStateForListing(context),
+                              ))
                       ],
                     ),
                   ))

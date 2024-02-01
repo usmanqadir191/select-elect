@@ -1336,8 +1336,12 @@ class HomeController extends GetxController
   ///
   getNewsFeedListingRequest({bool? updatePage = false}) async {
     try {
+      if (updatePage!) {
+        isLoadingMoreData = true;
+        update();
+      }
       GeneralResponseModel? generalResponseModel = await HomeRepository()
-          .getNewsFeedListing(page: updatePage! ? newsFeedPagination.currentPage! + 1 : 1);
+          .getNewsFeedListing(page: updatePage ? newsFeedPagination.currentPage! + 1 : 1);
       if (generalResponseModel?.status?.success == true) {
         if (updatePage) {
           newsFeedListing ??= [];
@@ -1359,6 +1363,7 @@ class HomeController extends GetxController
       log("Exception in news feed listing request => ${e.toString()}");
     }
     Util.dismiss();
+    isLoadingMoreData = false;
     newsFeedListing ??= [];
     update();
   }

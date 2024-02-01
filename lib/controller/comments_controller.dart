@@ -28,6 +28,7 @@ class CommentsController extends GetxController {
   List<CommentsHistoryModel> commentsHistoryListing = [];
   List<GlobalCommentModel> formattedComments = [];
   bool? isLoading = false;
+  bool isLoadingMoreData = false;
   final GlobalKey<FormState> commentForKey = GlobalKey();
 
   CommentsController();
@@ -137,10 +138,14 @@ class CommentsController extends GetxController {
   ///
   getCommentsListingRequest(int postId, {bool? updatePage = false}) async {
     try {
+      if (updatePage!) {
+        isLoadingMoreData = true;
+        update();
+      }
       GeneralResponseModel? generalResponseModel = await Get.find<CommonApiController>()
           .getCommentsListingRequest(
               postId,
-              updatePage!
+              updatePage
                   ? (commentsHistoryListing.last.commentsPagination?.currentPage ?? 0) + 1
                   : null);
       if (generalResponseModel?.status?.success == true && generalResponseModel?.data != null) {
@@ -161,6 +166,7 @@ class CommentsController extends GetxController {
       log("Exception in parsing comments data=> ${e.toString()}");
     }
     commentsHistoryListing.last.commentsListing ??= [];
+    isLoadingMoreData = false;
     update();
   }
 
