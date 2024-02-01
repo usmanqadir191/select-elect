@@ -1,20 +1,20 @@
-// ignore_for_file: use_build_context_synchronously
 import 'dart:developer';
 import 'package:date_format/date_format.dart';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_dynamic_links/firebase_dynamic_links.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
-import 'dart:io' show Platform;
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/app_config_controller.dart';
+import 'package:select_elect/controller/common_api_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/event_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
@@ -39,7 +39,6 @@ import 'package:select_elect/screens/components/position_badges/running.dart';
 import 'package:select_elect/utils/util.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:path/path.dart' as p;
 
 String? emailValidator(String? value, String? validationError) {
   value = value.toString().trim();
@@ -1070,47 +1069,90 @@ void pickFile() async {
   if (result == null) return;
 }
 
-getDirectoryPath() async {
-  String? downloadDirectory;
-  if (Platform.isAndroid) {
-    final externalStorageFolder = await getExternalStorageDirectory();
-    if (externalStorageFolder != null) {
-      downloadDirectory = p.join(externalStorageFolder.path, "Downloads");
-    }
-    return externalStorageFolder?.path;
-  } else {
-    final downloadFolder = await getLibraryDirectory();
-    if (downloadFolder != null) {
-      downloadDirectory = downloadFolder.path;
-      return downloadDirectory;
-    }
-  }
-  return downloadDirectory;
-}
-
 ///global function to download media from post
 ///
+
 downloadMediaToDevice(List<dynamic> media) async {
-// FileDownloader.setLogEnabled(true);
-// FileDownloader.setMaximumParallelDownloads(10);
-// Util.showToast("Downloading has been started, for progress see notification bar");
-// await FileDownloader.downloadFiles(
-//     urls: media.map((e) => e.toString()).toList(),
-//     isParallel: true,
-//     onAllDownloaded: () {
-//       Util.showToast("Media Downloaded successfully");
-//     },
-//     downloadDestination: DownloadDestinations.publicDownloads,
-//     notificationType: NotificationType.progressOnly);
-  for (int i = 0; i < media.map((e) => e.toString()).toList().length; i++) {
-    final taskId = await FlutterDownloader.enqueue(
-      url: media.map((e) => e.toString()).toList().first,
-      headers: {},
-      savedDir: await getDirectoryPath(),
-      showNotification: true,
-      saveInPublicStorage: true,
-      openFileFromNotification: true, // click on notification to open downloaded file (for Android)
+  for (int i = 0; i < media.length; i++) {
+    Get.find<CommonApiController>().receivedMedia = 0;
+    Get.find<CommonApiController>().totalMedia = 0;
+    try {
+      var response = await Dio().get(media[i], options: Options(responseType: ResponseType.bytes),
+          onReceiveProgress: (int received, int? total) {
+        if (total != null && total > 0) {
+          int percentage = ((received / total) * 100).floor();
+          updateNotification(percentage, i == media.length - 1);
+        }
+      });
+      final result = await ImageGallerySaver.saveImage(Uint8List.fromList(response.data),
+          quality: 100, name: media[i].toString().split("/").last);
+      print(result);
+    } catch (e) {
+      print('Error: $e');
+    }
+    // Get.back();
+  }
+}
+
+///update media downloading progress notification
+///
+Future<void> updateNotification(int progress, bool playSound) async {
+  var androidPlatformChannelSpecifics = AndroidNotificationDetails(
+    'download_progress',
+    'Download Progress',
+    channelDescription: 'Shows download progress',
+    icon: "app_icon",
+    importance: Importance.high,
+    priority: Priority.high,
+    showProgress: true,
+    maxProgress: 100,
+    enableVibration: progress == 100 && playSound ? true : false,
+    playSound: progress == 100 && playSound ? true : false,
+    onlyAlertOnce: true,
+    progress: progress,
+  );
+
+  var iOSPlatformChannelSpecifics = const DarwinNotificationDetails(
+    badgeNumber: 0,
+    presentSound: true,
+  );
+
+  var platformChannelSpecifics = NotificationDetails(
+    android: androidPlatformChannelSpecifics,
+    iOS: iOSPlatformChannelSpecifics,
+  );
+  if (progress < 100) {
+    await FlutterLocalNotificationsPlugin().show(
+      0,
+      'Downloading Image',
+      'Download progress: $progress%',
+      platformChannelSpecifics,
+      payload: 'item x',
     );
+  } else {
+    // Display notification for completed download
+    await FlutterLocalNotificationsPlugin().show(
+      0,
+      'Image Downloaded',
+      'Image has been successfully downloaded.',
+      platformChannelSpecifics,
+      payload: 'item x',
+    );
+    await FlutterLocalNotificationsPlugin().cancel(0);
+  }
+}
+
+///function to return title for downloading media
+///
+titleForDownloadingMedia(int index) {
+  if (index == 0) {
+    return "1st media";
+  } else if (index == 1) {
+    return "2nd Media";
+  } else if (index == 2) {
+    return "3rd Media";
+  } else if (index == 3) {
+    return "4rth media";
   }
 }
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/meeting_controller.dart';
 import 'package:select_elect/controller/party_controller.dart';
@@ -59,13 +58,10 @@ class MeetingScreen extends StatelessWidget {
             commonTabBar(meetingTabs,
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h)),
             Expanded(
-              child: SmartRefresher(
-                controller: Get.find<MeetingController>().pageMeetingsRefreshController,
-                scrollController: Get.find<MeetingController>().manageMeetingScrollController,
+              child: RefreshIndicator(
                 onRefresh: () async {
                   await Get.find<MeetingController>().getMeetingListApi(
                       userId: Get.find<PartyController>().partyDetail!.page!.user!.id.toString());
-                  Get.find<MeetingController>().pageMeetingsRefreshController.refreshCompleted();
                 },
                 child: Container(
                   color: AppColors.background,

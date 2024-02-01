@@ -1,8 +1,6 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/controller/vendor_controller.dart';
 import 'package:select_elect/helpers/api.dart';
@@ -19,7 +17,6 @@ class OrderController extends GetxController {
 
   GlobalPaginationModel myOrderPagination = GlobalPaginationModel();
   ScrollController? myOrderScrollController = ScrollController();
-  RefreshController? ordersRefreshController = RefreshController();
   List<GlobalOrderModel>? globalOrderList;
   GlobalOrderModel? orderDetail;
   RxBool isPrivate = false.obs;
