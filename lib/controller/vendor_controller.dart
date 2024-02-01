@@ -1535,9 +1535,9 @@ class VendorController extends GetxController with GetSingleTickerProviderStateM
           await VendorRepository().productHideShowRepo(productId, status);
       if (generalResponseModel?.status?.success == true) {
         Util.showToast(generalResponseModel?.status?.message ?? "");
-        // globalProductList?.removeWhere((element) => element.id == id);
+        productDetail?.status = int.parse(status);
         Util.dismiss();
-        Get.back();
+        // Get.back();
         update();
       } else if (generalResponseModel?.status?.success == false &&
           generalResponseModel?.status?.message != null) {

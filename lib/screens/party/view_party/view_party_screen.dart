@@ -171,7 +171,10 @@ class ViewPartyScreen extends StatelessWidget {
                           if (partyController.partyDetail!.page!.memberStatus == "pending")
                             SliverToBoxAdapter(
                               child: MemberRequestWarning(
-                                isParty: partyController.isParty.value,
+                                title: partyController.isParty.isTrue
+                                    ? AppTexts.youAreInvitedToBecomeForAFollowingParty
+                                    : AppTexts.youAreInvitedToBecomeForAFollowingOrg,
+                                buttonText: AppTexts.view,
                                 onTap: () {
                                   Get.toNamed(routeAddNewMemberInvitation);
                                 },

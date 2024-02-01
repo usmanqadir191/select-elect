@@ -895,4 +895,5 @@ class AppTexts {
       "You are invited to become a member for the following organization";
   static const noResultsFound =
       "Details not found. The resource you are looking for may have been deleted.";
+  static const thisProductIsSetToHidde = "This product is set to hidden";
 }

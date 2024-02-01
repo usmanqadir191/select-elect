@@ -10,8 +10,11 @@ import 'package:select_elect/screens/components/spacers/spacer.dart';
 
 class MemberRequestWarning extends StatelessWidget {
   final Function()? onTap;
-  final bool? isParty;
-  const MemberRequestWarning({super.key, this.onTap, this.isParty});
+
+  final String title;
+  final String buttonText;
+  const MemberRequestWarning(
+      {super.key, this.onTap, required this.title, required this.buttonText});
 
   @override
   Widget build(BuildContext context) {
@@ -32,20 +35,15 @@ class MemberRequestWarning extends StatelessWidget {
               SizedBox(
                 width: 247.w,
                 child: Text(
-                  isParty == true
-                      ? AppTexts.youAreInvitedToBecomeForAFollowingParty
-                      : AppTexts.youAreInvitedToBecomeForAFollowingOrg,
+                  title,
                   style: AppTextStyle.bodyNormalBold
                       .copyWith(fontSize: 15.sp, color: AppColors.primary),
                 ),
               ),
             ],
           ),
-          // WidgetSpacer(
-          //   width: 4.w,
-          // ),
           TextButtonWidget(
-            label: AppTexts.view,
+            label: buttonText,
             onTap: onTap,
             textStyle: AppTextStyle.bodyNormalBold.copyWith(color: AppColors.primary700),
           ),
