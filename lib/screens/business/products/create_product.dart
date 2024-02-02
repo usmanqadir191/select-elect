@@ -42,7 +42,7 @@ class CreateNewProduct extends StatelessWidget {
             },
             showBackButton: true,
             centerTitle: false,
-            title: fromEdit ? AppTexts.editProduct : AppTexts.addProduct,
+            title: fromEdit ? AppTexts.updateProduct : AppTexts.addProduct,
             elevation: 5,
             actions: [
               Padding(
@@ -56,7 +56,7 @@ class CreateNewProduct extends StatelessWidget {
                       height: 36.h,
                       textColor: AppColors.white,
                       isActive: vendorController.createProductValidation(),
-                      title: fromEdit ? AppTexts.edit : AppTexts.create),
+                      title: fromEdit ? AppTexts.update : AppTexts.create),
                 ),
               )
             ]),

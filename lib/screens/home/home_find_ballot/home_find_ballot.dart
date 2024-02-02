@@ -156,7 +156,6 @@ class HomeFindBallot extends StatelessWidget {
                               textEditingController: homeController.addressSearchController,
                               googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
                               textStyle: AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
-
                               inputDecoration: InputDecoration(
                                   isDense: true,
                                   focusedBorder: InputBorder.none,
@@ -164,7 +163,7 @@ class HomeFindBallot extends StatelessWidget {
                                       color: AppColors.generalPlaceHolder, fontSize: 14.sp),
                                   hintText: "Kansas, USA",
                                   contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
+                                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                                   enabledBorder: InputBorder.none,
                                   border: InputBorder.none,
                                   errorBorder: InputBorder.none,
@@ -179,12 +178,15 @@ class HomeFindBallot extends StatelessWidget {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        SizedBox(
-                                          child: Center(
-                                            child: SvgPicture.asset(
-                                              AppAssets.marker,
-                                              height: 18.w,
-                                              width: 18.w,
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                          child: SizedBox(
+                                            child: Center(
+                                              child: SvgPicture.asset(
+                                                AppAssets.marker,
+                                                height: 18.w,
+                                                width: 18.w,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -193,16 +195,11 @@ class HomeFindBallot extends StatelessWidget {
                                   )),
                               isCrossBtnShown: false,
                               debounceTime: 200,
-                              // default 600 ms,
                               countries: const ["US"],
                               isLatLngRequired: true,
-                              // if you required coordinates from place detail
                               getPlaceDetailWithLatLng: (Prediction prediction) {
-                                // this method will return latlng with place detail
-
                                 homeController.update();
                               },
-                              // ack is called when isLatLngRequired is true
                               itemClick: (Prediction prediction) {
                                 homeController.addressSearchController.text =
                                     prediction.description!;
@@ -210,7 +207,6 @@ class HomeFindBallot extends StatelessWidget {
                                     TextSelection.fromPosition(
                                         TextPosition(offset: prediction.description?.length ?? 0));
                               },
-                              // if we want to make custom list item builder
                               itemBuilder: (context, index, Prediction prediction) {
                                 return Container(
                                   padding: const EdgeInsets.all(10),

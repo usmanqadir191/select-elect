@@ -632,6 +632,7 @@ class AppTexts {
   static const deleteProduct = "Delete Product";
   static const productSetToHidden = "This product is set to hidden";
   static const editProduct = "Edit Product";
+  static const updateProduct = "Update Product";
   static const show = "Show";
   static const topProduct = "Top Product";
   static const subCategory = "Sub Category";

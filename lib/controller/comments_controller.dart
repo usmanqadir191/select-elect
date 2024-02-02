@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
@@ -65,7 +64,6 @@ class CommentsController extends GetxController {
         commentsScrollerController: ScrollController());
     commentsHistoryListing.add(commentsHistoryModel);
     addListenerToCommentsScrolling(globalTimelineModel.id!);
-    // getCommentsListingRequest(globalTimelineModel.id!);
     if (fromSinglePost == false) {
       getCommentsListingRequest(globalTimelineModel.id!);
       Get.toNamed(routeCommentsScreen, arguments: commentsHistoryListing.length - 1)?.then((value) {
