@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -236,6 +237,9 @@ class CreateNewProduct extends StatelessWidget {
                   initialText: vendorController.localCreateProduct.value.price,
                   contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 12.h),
                   inputType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
+                  ],
                   onSaved: (value) {
                     vendorController.addUpProductDetailToLocal(value, ProductDetailsEnums.price);
                   },
