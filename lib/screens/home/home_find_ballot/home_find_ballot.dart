@@ -9,6 +9,7 @@ import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
+import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -125,14 +126,15 @@ class HomeFindBallot extends StatelessWidget {
             body: SingleChildScrollView(
               child: Column(
                 children: [
-                  if (homeController.isClose.value == false)
-                    HomeWarningMSG(
-                      showSecondaryText: true,
-                      closeOnTap: () {
-                        homeController.closeHomePopUp(true);
-                        homeController.update();
-                      },
-                    ),
+                  if (Get.find<UserController>().checkIfUserDataIsFilled() == true)
+                    if (homeController.isClose.value == false)
+                      HomeWarningMSG(
+                        showSecondaryText: true,
+                        closeOnTap: () {
+                          homeController.closeHomePopUp(true);
+                          homeController.update();
+                        },
+                      ),
                   WidgetSpacer(
                     height: 24.h,
                   ),

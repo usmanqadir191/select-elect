@@ -672,8 +672,8 @@ class UserController extends GetxController
     partyList = [];
     allPagesList = [];
     politicianList = [];
-    politicianList = [];
     eventList = [];
+    organizationList = [];
     businessList = [];
     update();
     GeneralResponseModel? generalResponseModel = await UserRepository().getUserPagesRepo();
@@ -789,5 +789,19 @@ class UserController extends GetxController
     localReportProblem.value.problemMedia;
     localReportProblem.value.problemMedia = File(file.path);
     update();
+  }
+
+  checkIfUserDataIsFilled() {
+    if ((userModel.value.profileImage?.isNotEmpty ?? false) &&
+        (userModel.value.coverImage?.isNotEmpty ?? false) &&
+        (userModel.value.about?.isNotEmpty ?? false) &&
+        (userModel.value.dob?.isNotEmpty ?? false) &&
+        (userModel.value.address?.isNotEmpty ?? false) &&
+        (userModel.value.partyAffiliationId != null) &&
+        (userModel.value.gender?.isNotEmpty ?? false)) {
+      return false;
+    } else {
+      return true;
+    }
   }
 }

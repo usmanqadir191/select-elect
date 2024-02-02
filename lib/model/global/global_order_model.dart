@@ -117,8 +117,8 @@ class OrderItems {
   int? productId;
   GlobalProductModel? product;
   int? quantity;
-  int? price;
-  int? totalAmount;
+  num? price;
+  num? totalAmount;
   int? tax;
   int? createdBy;
   int? updatedBy;

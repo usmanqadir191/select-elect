@@ -57,6 +57,7 @@ class SharePostScreen extends StatelessWidget {
                       height: 35.h,
                       child: MainButton(
                         onTap: () {
+                          closeKeyBoard(context);
                           homeController.isSharedPostOpen.value = false;
                           homeController.sharePostRequest(homeController.createPostModel.value);
                         },
