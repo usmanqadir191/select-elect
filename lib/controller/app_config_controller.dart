@@ -53,6 +53,7 @@ class AppConfigController extends GetxController implements GetxService {
   List<GlobalAppSettingModel> appSettingList = [];
   RxString privacyPolicy = "".obs;
   RxString termCondition = "".obs;
+  RxBool foregroundNotificationListenerCalled = false.obs;
 
   ///load years data from assets
   loadYearsJsonFile(BuildContext context) async {
@@ -571,6 +572,11 @@ class AppConfigController extends GetxController implements GetxService {
     } catch (e) {
       log("exception in get event-categories => ${e.toString()}");
     }
+    update();
+  }
+
+  updateForegroundNotificationListenerCalled(bool value) {
+    foregroundNotificationListenerCalled.value = value;
     update();
   }
 }

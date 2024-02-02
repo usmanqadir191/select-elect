@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:select_elect/controller/app_config_controller.dart';
 import 'package:select_elect/controller/dashboard_controller.dart';
 import 'package:select_elect/controller/discover_controller.dart';
 import 'package:select_elect/controller/home_controller.dart';
@@ -62,10 +63,10 @@ class BottomNavBarState extends State<BottomNavBar> {
   }
 
   checkNotification() async {
-    if (Get.find<DashboardController>().foregroundNotificationListenerCalled.isFalse) {
+    if (Get.find<AppConfigController>().foregroundNotificationListenerCalled.isFalse) {
       onFgNotification(context);
       log("checkNotification");
-      Get.find<DashboardController>().updateForegroundNotificationListenerCalled(true);
+      Get.find<AppConfigController>().updateForegroundNotificationListenerCalled(true);
       await handleInitialFcmMessage(context);
     }
   }

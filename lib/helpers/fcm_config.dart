@@ -129,8 +129,7 @@ Future<void> onBgNotification(RemoteMessage message) async {
 
   log("data = $msg");
   log("notification = $msg2");
-  log("message = $msg3");
-  log("message = $msg4");
+
   //
   // final InitializationSettings initializationSettings =
   //     InitializationSettings(android: foregroundFcmSettings.android, iOS: null, macOS: null);
@@ -335,6 +334,7 @@ Future onTapFgNotification(RemoteMessage? message, BuildContext context) async {
             .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
       } else if (message.data['model_name'] == "Comment" &&
           message.data['body'].toString().contains("commented on")) {
+        log("Go to politican commnt page ");
         Get.find<NotificationController>()
             .routeToCommentScreen(int.parse(message.data['model_id'].toString()));
       }

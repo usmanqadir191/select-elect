@@ -322,7 +322,7 @@ class AppTexts {
   static const String doYouWantToExitThisApp = "Do you want to exit this app?";
   static const String ownershipWarning = "Are you sure you want to transfer ownership?";
   static const String deletePoliticianPageWarning =
-      "will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
+      " will be permanently deleted from the system and would no longer be accessed by anyone. Are you sure?";
   static const String youWillAskedToTransferOwnership = "You will be asked to transfer ownership";
   static const String wasElected = "Was this person elected?";
   static const String general = "General";
@@ -902,5 +902,4 @@ class AppTexts {
   static const preparingToDownload = "Preparing to download";
 
   static const thisProductIsSetToHidde = "This product is set to hidden";
-
 }
