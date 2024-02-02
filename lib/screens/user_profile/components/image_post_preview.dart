@@ -143,7 +143,7 @@ class ImagePostPreviewScreen extends StatelessWidget {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              postTimeFormat(mediaPreviewCon.postDetailsListing.last.updatedAt ??
+                              postTimeFormat(mediaPreviewCon.postDetailsListing.last.createdAt ??
                                   DateTime.now().toUtc().toString()),
                               style: AppTextStyle.captionRegular.copyWith(
                                   fontSize: 12.sp, color: AppColors.white.withOpacity(0.5)),
