@@ -977,8 +977,8 @@ launchMapIOS(BuildContext context, {String? address}) async {
 
   urlAppleMaps = 'https://maps.apple.com/?q=$query';
 
-  if (await canLaunch(urlAppleMaps)) {
-    await launch(urlAppleMaps);
+  if (await canLaunchUrl(Uri.parse(urlAppleMaps))) {
+    await launchUrl(Uri.parse(urlAppleMaps));
   } else {
     throw 'Could not launch $url';
   }
