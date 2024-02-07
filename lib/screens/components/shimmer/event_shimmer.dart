@@ -47,7 +47,7 @@ class EventShimmer extends StatelessWidget {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.r),
+                          borderRadius: BorderRadius.circular(8.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -58,7 +58,7 @@ class EventShimmer extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.r),
+                          borderRadius: BorderRadius.circular(8.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -69,7 +69,7 @@ class EventShimmer extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.r),
+                          borderRadius: BorderRadius.circular(8.r),
                           color: AppColors.white,
                         ),
                         height: 20.h,
@@ -93,7 +93,7 @@ class EventShimmer extends StatelessWidget {
                           ),
                           Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4.r),
+                              borderRadius: BorderRadius.circular(8.r),
                               color: AppColors.white,
                             ),
                             height: 20.h,
@@ -106,7 +106,7 @@ class EventShimmer extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4.r),
+                          borderRadius: BorderRadius.circular(8.r),
                           color: AppColors.white,
                         ),
                         height: 40.h,
