@@ -159,7 +159,7 @@ class EventBasicInfo extends StatelessWidget {
                         hintStyle: AppTextStyle.bodyNormalRegular
                             .copyWith(color: AppColors.generalPlaceHolder, fontSize: 14.sp),
                         hintText: AppTexts.searchAddress,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                         enabledBorder: InputBorder.none,
                         border: InputBorder.none,
                         errorBorder: InputBorder.none,
@@ -175,12 +175,15 @@ class EventBasicInfo extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.end,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              SizedBox(
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    AppAssets.marker,
-                                    height: 18.w,
-                                    width: 18.w,
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                                child: SizedBox(
+                                  child: Center(
+                                    child: SvgPicture.asset(
+                                      AppAssets.marker,
+                                      height: 18.w,
+                                      width: 18.w,
+                                    ),
                                   ),
                                 ),
                               ),

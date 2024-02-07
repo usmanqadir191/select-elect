@@ -1,8 +1,8 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:developer' as devtools;
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -124,8 +124,6 @@ Future<void> handleInitialFcmMessage(
 Future<void> onBgNotification(RemoteMessage message) async {
   final msg = "Handling a background notification ${message.data}";
   final msg2 = "Handling a background notification title ${message.notification?.title}";
-  final msg4 = "Handling a background notification body ${message.notification?.body}";
-  final msg3 = "Handling a background notification $message";
 
   log("data = $msg");
   log("notification = $msg2");

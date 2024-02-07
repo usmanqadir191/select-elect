@@ -15,44 +15,45 @@ class NoInternetAvailable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SvgDisplayComponent(
-            iconPath: AppAssets.noInternetSvg,
-            height: 300.h,
-            width: double.infinity,
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          Text(
-            AppTexts.noInternet,
-            style:
-                AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
-            textAlign: TextAlign.center,
-          ),
-          Text(
-            AppTexts.youAreNotConnectedToInternet,
-            style: AppTextStyle.bodySmallRegular
-                .copyWith(fontSize: 14.sp, height: 1.6),
-            textAlign: TextAlign.center,
-          ),
-          WidgetSpacer(
-            height: 24.h,
-          ),
-          SizedBox(
-            width: 100.w,
-            child: MainButton(
-                onTap: () {
-                  Get.offAllNamed(routeSplash);
-                },
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-                isActive: true,
-                title: AppTexts.refresh),
-          )
-        ],
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SvgDisplayComponent(
+              iconPath: AppAssets.noInternetSvg,
+              height: 300.h,
+              width: double.infinity,
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            Text(
+              AppTexts.noInternet,
+              style: AppTextStyle.headingsH5.copyWith(fontSize: 24.sp, height: 1.9),
+              textAlign: TextAlign.center,
+            ),
+            Text(
+              AppTexts.youAreNotConnectedToInternet,
+              style: AppTextStyle.bodySmallRegular.copyWith(fontSize: 14.sp, height: 1.6),
+              textAlign: TextAlign.center,
+            ),
+            WidgetSpacer(
+              height: 24.h,
+            ),
+            SizedBox(
+              width: 100.w,
+              child: MainButton(
+                  onTap: () {
+                    Get.offAllNamed(routeSplash);
+                  },
+                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                  isActive: true,
+                  title: AppTexts.refresh),
+            )
+          ],
+        ),
       ),
     );
   }

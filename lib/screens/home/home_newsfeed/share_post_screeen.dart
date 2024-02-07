@@ -250,7 +250,10 @@ class SharePostScreen extends StatelessWidget {
                 height: 8.h,
               ),
               GestureDetector(
-                onTap: () {
+                onTap: () async {
+                  Util.showLoading(AppTexts.pleaseWait);
+                  await Get.find<UserController>().getUserAllPagesRequest();
+                  Util.dismiss();
                   Util.chooseAccountForPost();
                 },
                 child: Container(

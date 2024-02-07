@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:select_elect/helpers/app_assets.dart';
 import 'package:select_elect/helpers/app_colors.dart';
-import 'package:select_elect/helpers/app_text.dart';
 import 'package:select_elect/helpers/app_text_style.dart';
 import 'package:select_elect/screens/components/buttons/text_button.dart';
 import 'package:select_elect/screens/components/spacers/spacer.dart';
@@ -13,6 +12,7 @@ class MemberRequestWarning extends StatelessWidget {
 
   final String title;
   final String buttonText;
+
   const MemberRequestWarning(
       {super.key, this.onTap, required this.title, required this.buttonText});
 

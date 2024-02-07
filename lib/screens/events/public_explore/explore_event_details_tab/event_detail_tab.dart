@@ -106,20 +106,23 @@ class EventDetailTab extends StatelessWidget {
               eventController.eventsDetails.last.eventDetails?.category?.title ?? "",
               style: AppTextStyle.bodyNormalRegular,
             ),
-          WidgetSpacer(
-            height: 12.h,
-          ),
           if (eventController.eventsDetails.last.eventDetails?.partyDetail != null &&
               eventController.eventsDetails.last.eventDetails!.partyDetail!.name!.isNotEmpty)
-            Text(
-              AppTexts.partyAffiliation,
-              style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
-            ),
-          if (eventController.eventsDetails.last.eventDetails?.partyDetail != null &&
-              eventController.eventsDetails.last.eventDetails!.partyDetail!.name!.isNotEmpty)
-            Text(
-              eventController.eventsDetails.last.eventDetails?.partyDetail?.name ?? "",
-              style: AppTextStyle.bodyNormalRegular,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WidgetSpacer(
+                  height: 12.h,
+                ),
+                Text(
+                  AppTexts.partyAffiliation,
+                  style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
+                ),
+                Text(
+                  eventController.eventsDetails.last.eventDetails?.partyDetail?.name ?? "",
+                  style: AppTextStyle.bodyNormalRegular,
+                ),
+              ],
             ),
           WidgetSpacer(
             height: 12.h,

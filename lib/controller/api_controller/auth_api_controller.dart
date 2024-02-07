@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:select_elect/configs/routes.dart';
 import 'package:select_elect/controller/auth_controller.dart';
+import 'package:select_elect/controller/issues_controller.dart';
 import 'package:select_elect/controller/notificaion_controller.dart';
 import 'package:select_elect/controller/user_controller.dart';
 import 'package:select_elect/helpers/app_text.dart';
@@ -26,6 +27,9 @@ class AuthApiController extends GetxController implements GetxService {
     Util.dismiss();
     Get.find<NotificationController>().saveUserDeviceInfoRequest(
         response.data!['user']['id'], await FCMNotifications().getFCMDeviceToken() ?? "");
+    if (Get.find<IssuesController>().issuesListing?.isEmpty ?? true) {
+      Get.find<IssuesController>().getIssuesListing();
+    }
     Get.offAllNamed(routeDashboard);
   }
 
