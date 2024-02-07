@@ -33,7 +33,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 24.h,
@@ -46,7 +46,7 @@ class JobDetailShimmer extends StatelessWidget {
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2.r),
+                      borderRadius: BorderRadius.circular(4.r),
                       color: AppColors.white,
                     ),
                     height: 24.h,
@@ -57,7 +57,7 @@ class JobDetailShimmer extends StatelessWidget {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2.r),
+                      borderRadius: BorderRadius.circular(4.r),
                       color: AppColors.white,
                     ),
                     height: 24.h,
@@ -68,7 +68,7 @@ class JobDetailShimmer extends StatelessWidget {
                   ),
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2.r),
+                      borderRadius: BorderRadius.circular(4.r),
                       color: AppColors.white,
                     ),
                     height: 24.h,
@@ -76,38 +76,12 @@ class JobDetailShimmer extends StatelessWidget {
                   ),
                 ],
               ),
-              // WidgetSpacer(
-              //   height: 16.h,
-              // ),
-              // Row(
-              //   children: [
-              //     Container(
-              //       decoration: const BoxDecoration(
-              //         shape: BoxShape.circle,
-              //         color: AppColors.white,
-              //       ),
-              //       height: 24.h,
-              //       width: 24.h,
-              //     ),
-              //     WidgetSpacer(
-              //       width: 6.h,
-              //     ),
-              //     Container(
-              //       decoration: BoxDecoration(
-              //         borderRadius: BorderRadius.circular(2.r),
-              //         color: AppColors.white,
-              //       ),
-              //       height: 24.h,
-              //       width: 200.w,
-              //     ),
-              //   ],
-              // ),
               WidgetSpacer(
                 height: 24.h,
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -118,7 +92,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 50.h,
@@ -129,7 +103,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 28.h,
@@ -140,7 +114,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -151,7 +125,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -162,7 +136,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -173,7 +147,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -184,7 +158,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -195,7 +169,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -206,7 +180,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -217,7 +191,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -228,7 +202,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
@@ -239,7 +213,7 @@ class JobDetailShimmer extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(2.r),
+                  borderRadius: BorderRadius.circular(4.r),
                   color: AppColors.white,
                 ),
                 height: 20.h,
