@@ -3508,8 +3508,15 @@ class Util {
               InkWell(
                 onTap: () {
                   HomeController homeController = Get.find<HomeController>();
-                  homeController.createPostModel.value = CreatePostModel();
-                  homeController.update();
+                  if (timelineTypeEnum == TimelineTypeEnums.IssueTimeline) {
+                    homeController.createPostModel.value = CreatePostModel(
+                        globalIssueModel: homeController.createPostModel.value.globalIssueModel);
+                    homeController.update();
+                  } else {
+                    homeController.createPostModel.value = CreatePostModel();
+                    homeController.update();
+                  }
+
                   homeController.createPostModel.value.postText = null;
                   homeController.createPostModel.value.postMedia = null;
                   homeController.createPostModel.value.deletedMedia = null;
@@ -3546,7 +3553,8 @@ class Util {
                   onTap: () {
                     Get.back();
                     HomeController homeController = Get.find<HomeController>();
-                    homeController.createPostModel.value = CreatePostModel();
+                    homeController.createPostModel.value = CreatePostModel(
+                        globalIssueModel: homeController.createPostModel.value.globalIssueModel);
                     homeController.update();
                     // homeController.createPostModel.value.typeId =
                     //     Get.find<UserController>().userModel.value.id!;
