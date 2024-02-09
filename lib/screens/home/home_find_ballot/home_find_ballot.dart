@@ -95,6 +95,7 @@ class HomeFindBallot extends StatelessWidget {
                       onTap: () {
                         Get.toNamed(routeNotificationScreen);
                         notificationCon.getNotificationsListingRequest();
+                        Get.find<UserController>().getUserAllPagesRequest();
                       },
                       svg: AppAssets.bellDarker,
                       showBorder: false,

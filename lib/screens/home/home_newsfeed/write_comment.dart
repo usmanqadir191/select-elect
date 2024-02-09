@@ -28,22 +28,28 @@ class WriteComment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-        child: Padding(
-      padding: commentsController
-                  .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
-              0
-          ? EdgeInsets.zero
-          : EdgeInsets.only(
-              bottom:
-                  MediaQuery.of(context).padding.bottom + MediaQuery.of(context).viewInsets.bottom),
+    return Padding(
+      padding: EdgeInsets.zero,
+      // padding: commentsController
+      //             .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
+      //         0
+      //     ? EdgeInsets.zero
+      //     : EdgeInsets.only(
+      //         bottom:
+      //             MediaQuery.of(context).padding.bottom + MediaQuery.of(context).viewInsets.bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Container(
             width: Get.width,
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+            padding: EdgeInsets.only(
+                left: 16.w,
+                right: 16.w,
+                top: 16.h,
+                bottom: 12.h +
+                    MediaQuery.of(context).padding.bottom +
+                    MediaQuery.of(context).viewInsets.bottom),
             decoration: BoxDecoration(
                 color: commentsController
                             .commentsHistoryListing[profileId].globalTimelineModel?.commentStatus ==
@@ -239,6 +245,6 @@ class WriteComment extends StatelessWidget {
           ),
         ],
       ),
-    ));
+    );
   }
 }

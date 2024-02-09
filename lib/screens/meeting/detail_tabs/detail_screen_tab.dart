@@ -334,6 +334,7 @@ class DetailScreenTab extends StatelessWidget {
                                 Get.find<MediaPreviewController>().update();
                                 Get.toNamed(routeImagePreview);
                               },
+                              forMeeting: true,
                               onTap: () async {
                                 downloadMediaToDevice(meetingController.meetingDetails!.attachments!
                                     .map((e) => addBaseUrlToImagePath(e.mediaPath.toString()))

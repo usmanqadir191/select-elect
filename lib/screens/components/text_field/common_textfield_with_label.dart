@@ -189,8 +189,8 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                     borderRadius: BorderRadius.circular(widget.borderRadius ?? kBorderRadius8),
                   ),
             border: widget.disableBorder == true
-                ? const OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                ? OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? 8.0)),
                     borderSide: BorderSide.none)
                 : OutlineInputBorder(
                     borderSide: const BorderSide(
@@ -210,8 +210,8 @@ class _CommonTextFieldNewWithLabelState extends State<CommonTextFieldNewWithLabe
                     ),
                   ),
             focusedErrorBorder: widget.disableBorder == true
-                ? const OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                ? OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? 8.0)),
                     borderSide: BorderSide.none)
                 : OutlineInputBorder(
                     borderSide: const BorderSide(

@@ -38,6 +38,7 @@ class PersonsTabs extends StatelessWidget {
               prefixPadding: EdgeInsets.only(
                 left: 6.w,
               ),
+              borderRadius: 0.r,
               capitalization: TextCapitalization.none,
               contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               onFieldSubmit: (_) => FocusScope.of(context).nextFocus(),

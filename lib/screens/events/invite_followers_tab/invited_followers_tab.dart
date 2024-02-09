@@ -33,6 +33,7 @@ class InvitedFollowersTab extends StatelessWidget {
             prefixPadding: EdgeInsets.only(
               left: 4.w,
             ),
+            borderRadius: 0.r,
             capitalization: TextCapitalization.none,
             contentPadding: EdgeInsets.symmetric(horizontal: 90.w, vertical: 12.h),
             onSaved: (value) {},

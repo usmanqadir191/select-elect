@@ -109,9 +109,10 @@ class ProductsListing extends StatelessWidget {
                               ],
                             ),
                           ),
-                        WidgetSpacer(height: 16.h),
-                        // if ((businessController.globalProductList?.isEmpty ?? false))
-                        //   WidgetSpacer(height: 100.h),
+                        if ((businessController.globalProductList?.isEmpty ?? true))
+                          WidgetSpacer(height: fromRoute == true ? 230.h : 130.h)
+                        else
+                          WidgetSpacer(height: 16.h),
                         if ((businessController.globalProductList?.isEmpty ?? true))
                           Center(
                             child: NoDataFound(

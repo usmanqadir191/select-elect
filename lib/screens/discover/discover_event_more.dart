@@ -92,7 +92,7 @@ class DiscoverEventMore extends StatelessWidget {
                               pageTitle: event.partyDetail?.name ?? "",
                               location: discoverSearchController
                                       .suggestedEventsListing?[index].page?.address ??
-                                  "",
+                                  AppTexts.notAvailable,
                               dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
                                     dd,
                                     " ",

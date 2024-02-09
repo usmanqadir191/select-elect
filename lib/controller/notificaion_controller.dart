@@ -47,6 +47,7 @@ class NotificationController extends GetxController implements GetxService {
   onInit() {
     addListenerToNotificationsScrolling();
     getNotificationsListingRequest(updatePage: false);
+
     super.onInit();
   }
 

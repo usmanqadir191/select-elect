@@ -60,7 +60,7 @@ class SearchEvent extends StatelessWidget {
                         pageTitle: event.partyDetail?.name ?? "",
                         location: discoverSearchController
                                 .discoverSearchModel?.suggestedEvent?[index].page?.address ??
-                            "",
+                            AppTexts.notAvailable,
                         dateTime: "Starts ${functionToFormatTheDate(date.toString(), [
                               dd,
                               " ",

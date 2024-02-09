@@ -32,6 +32,7 @@ class CommentsScreen extends StatelessWidget {
             statusBarBrightness: Brightness.dark),
         child: Scaffold(
             backgroundColor: AppColors.background,
+            extendBodyBehindAppBar: true,
             appBar: showAppBar!
                 ? customAppBar(
                     showBackButton: true,
