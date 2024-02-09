@@ -142,7 +142,7 @@ class CommonEventWidget extends StatelessWidget {
                       SizedBox(
                         width: minusWidth != null ? minusWidth! - 5.w : Get.width - 100.w,
                         child: Text(
-                          location,
+                          location.isNotEmpty ? location : AppTexts.notAvailable,
                           style: AppTextStyle.captionRegular,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

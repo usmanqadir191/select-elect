@@ -51,7 +51,11 @@ class EventDetailTab extends StatelessWidget {
               title: "${eventController.eventsDetails.last.eventDetails?.totalGoing} going"),
           CommonEventDetailTile(
             svg: AppAssets.marker,
-            title: eventController.eventsDetails.last.eventDetails?.eventVenue?.address ?? "",
+            title:
+                (eventController.eventsDetails.last.eventDetails?.eventVenue?.address?.isNotEmpty ??
+                        false)
+                    ? eventController.eventsDetails.last.eventDetails!.eventVenue!.address!
+                    : AppTexts.notAvailable,
             showArrow: false,
             onTap: () {},
           ),
