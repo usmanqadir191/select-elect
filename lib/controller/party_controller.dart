@@ -1603,10 +1603,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       ]);
     }
     if (partyDetailModel?.level != null) {
-      detailList.add([
-        isParty.isTrue ? AppTexts.partyLevel : AppTexts.geographicLevel,
-        partyDetail?.level?.name ?? ""
-      ]);
+      detailList.add([AppTexts.level, partyDetail?.level?.name ?? ""]);
     }
 
     if (isParty.isFalse) {
@@ -1619,10 +1616,10 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
       }
 
       if (partyDetailModel?.ideology != null) {
-        detailList.add([AppTexts.organizationIdeology, partyDetailModel?.ideology?.name ?? ""]);
+        detailList.add([AppTexts.ideology, partyDetailModel?.ideology?.name ?? ""]);
       }
       if (partyDetailModel?.type != null) {
-        detailList.add([AppTexts.typeOfOrganization, partyDetailModel?.type?.name ?? ""]);
+        detailList.add([AppTexts.type, partyDetailModel?.type?.name ?? ""]);
       }
       if (partyDetailModel?.page != null &&
           partyDetailModel!.page!.address != null &&
@@ -1635,7 +1632,7 @@ class PartyController extends GetxController with GetSingleTickerProviderStateMi
     if (partyDetailModel?.ideologyId != null &&
         partyDetailModel?.ideologyId.runtimeType == String) {
       detailList.add([
-        AppTexts.partyIdeology,
+        AppTexts.ideology,
         Get.find<AppConfigController>()
                 .getIdeologyNameFromId(int.parse(partyDetailModel!.ideologyId ?? "")) ??
             ""
