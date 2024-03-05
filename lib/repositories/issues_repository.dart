@@ -6,7 +6,7 @@ class IssuesRepository extends ApiHelper {
   ///
   ///API function to get general issues listing
   ///
-  Future<GeneralResponseModel?> getIssuesListing({int? page = 1, int? perPage = 10}) async {
+  Future<GeneralResponseModel?> getIssuesListing({int? page = 1, int? perPage = 20}) async {
     try {
       dynamic resultData = await super
           .get("issuesListing", super.getApiUrls()[issuesListing]!, super.getAuthHeader());
