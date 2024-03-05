@@ -151,7 +151,7 @@ class EventBasicInfo extends StatelessWidget {
                   height: 50.h,
                   child: GooglePlaceAutoCompleteTextField(
                     textEditingController: eventController.addressSearchController,
-                    googleAPIKey: "AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU",
+                    googleAPIKey: "AIzaSyDVN0xUNB5NGGXqSPXln5f8sJdFYVOeMtQ",
                     textStyle: AppTextStyle.bodyNormalRegular.copyWith(height: 1.6),
                     inputDecoration: InputDecoration(
                         isDense: true,

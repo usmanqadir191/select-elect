@@ -17,7 +17,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCNbXXyMiOPWI58Rxm6Pj8AxnJ_ytYKToU" />
+            android:value="AIzaSyDVN0xUNB5NGGXqSPXln5f8sJdFYVOeMtQ" />
         <meta-data
             android:name="com.dexterous.flutterlocalnotifications.small_icon"
             android:resource="@drawable/app_icon" />
