@@ -269,26 +269,28 @@ class HomeBallotCompareResult extends StatelessWidget {
                                           : AppTexts.notAvailable,
                                       heading: "Party"),
                                 ]),
-                                TableRow(children: [
-                                  TableRowTile(
-                                      value: Get.find<AppConfigController>().getStateNameFromId(
-                                          homeController.compareResult.first.candidacyDetails
-                                                      ?.stateId !=
-                                                  null
-                                              ? homeController
-                                                  .compareResult.first.candidacyDetails!.stateId!
-                                              : 0),
-                                      heading: AppTexts.state),
-                                  TableRowTile(
-                                      value: Get.find<AppConfigController>().getStateNameFromId(
-                                          homeController.compareResult.last.candidacyDetails
-                                                      ?.stateId !=
-                                                  null
-                                              ? homeController
-                                                  .compareResult.last.candidacyDetails!.stateId!
-                                              : 0),
-                                      heading: AppTexts.state),
-                                ]),
+
+                                ///TODO commenting state for the time being on behalf of the Adnan
+                                // TableRow(children: [
+                                //   TableRowTile(
+                                //       value: Get.find<AppConfigController>().getStateNameFromId(
+                                //           homeController.compareResult.first.candidacyDetails
+                                //                       ?.stateId !=
+                                //                   null
+                                //               ? homeController
+                                //                   .compareResult.first.candidacyDetails!.stateId!
+                                //               : 0),
+                                //       heading: AppTexts.state),
+                                //   TableRowTile(
+                                //       value: Get.find<AppConfigController>().getStateNameFromId(
+                                //           homeController.compareResult.last.candidacyDetails
+                                //                       ?.stateId !=
+                                //                   null
+                                //               ? homeController
+                                //                   .compareResult.last.candidacyDetails!.stateId!
+                                //               : 0),
+                                //       heading: AppTexts.state),
+                                // ]),
                                 TableRow(children: [
                                   TableRowTile(
                                     value:

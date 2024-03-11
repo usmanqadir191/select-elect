@@ -74,9 +74,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SvgDisplayComponent(
-                      iconPath: AppAssets.logo,
+                      iconPath: AppAssets.appIcon,
                       height: 48.w,
                       width: 42.h,
+                      type: "asset",
                     ),
                     WidgetSpacer(
                       width: 12.w,

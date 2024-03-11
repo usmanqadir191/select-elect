@@ -29,6 +29,14 @@ class SvgDisplayComponent extends StatelessWidget {
         color: color,
         fit: boxFit ?? BoxFit.contain,
       );
+    } else if (type?.toLowerCase() == "asset") {
+      return Image.asset(
+        iconPath,
+        height: (height ?? 1) * 1.12,
+        width: (height ?? 1) * 1.12,
+        color: color,
+        fit: boxFit ?? BoxFit.contain,
+      );
     } else {
       return SvgPicture.asset(
         iconPath,
