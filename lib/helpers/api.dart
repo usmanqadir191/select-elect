@@ -46,7 +46,7 @@ class ApiHelper {
   String logout = "auth/logout";
   String deactivateAccount = "deactivate-account";
   String reportApplicationProblem = "app-reports";
-  String block = "block-account";
+  String block = "block-user";
 
   ///politician related end points
   ///
