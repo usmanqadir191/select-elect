@@ -70,7 +70,7 @@ class PoliticalExperienceAccordion extends StatelessWidget {
                       height: 2.h,
                     ),
                     Text(
-                      "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getElectionNameFromId(politicalExperienceModel!.electionTypeId!)} ${politicalExperienceModel?.startYear}",
+                      "${Get.find<AppConfigController>().getStateNameFromId(int.parse(politicalExperienceModel!.stateId!.toString()))} · ${Get.find<AppConfigController>().getLevelObjectFromId(politicalExperienceModel!.electionTypeId!)?.name} ${politicalExperienceModel?.startYear}",
                       style: AppTextStyle.captionRegular
                           .copyWith(fontSize: 12.sp, color: AppColors.generalSecondary),
                     ),

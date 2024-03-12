@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:date_format/date_format.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -1044,7 +1045,7 @@ class PoliticianController extends GetxController with GetSingleTickerProviderSt
     localPoliticalExperience.value.positionName = politicalExperienceModel.position?.id;
     positionController.text = politicalExperienceModel.position?.positionName ?? "";
     localPoliticalExperience.value.typeOfElection = Get.find<AppConfigController>()
-        .getElectionTypeObjectFromId(politicalExperienceModel.electionTypeId!);
+        .getLevelObjectFromId(politicalExperienceModel.electionTypeId!);
     Get.find<AppConfigController>()
         .getEndYearList(int.parse(localPoliticalExperience.value.startYear!));
     localPoliticianModel.value.isAddingPoliticalExperience = true;

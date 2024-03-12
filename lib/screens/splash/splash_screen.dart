@@ -75,8 +75,8 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                   children: [
                     SvgDisplayComponent(
                       iconPath: AppAssets.appIcon,
-                      height: 48.w,
-                      width: 42.h,
+                      height: 80.w,
+                      width: 80.h,
                       type: "asset",
                     ),
                     WidgetSpacer(

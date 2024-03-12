@@ -166,7 +166,7 @@ class AddPoliticalExperienceForm extends StatelessWidget {
                         .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),
                   items: Get.find<AppConfigController>()
-                      .electionTypes
+                      .levels
                       .map((GlobalPartyLevelModel item) => DropdownMenuItem<GlobalPartyLevelModel>(
                             value: item,
                             child: Text(
