@@ -33,7 +33,7 @@ class PoliticiansListingItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
         onTap: onPressed,
-        contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 0.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 4.h),
         leading: isImage == true
             ? ClipOval(
                 child: CommonCacheNetworkLetter(

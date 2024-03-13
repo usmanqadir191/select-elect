@@ -110,11 +110,11 @@ class EventBasicInfo extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                    label: AppTexts.partyAffiliation,
+                    label: AppTexts.affiliation,
                     value: eventController.localAddEvent.value.partyAffiliation,
                     isRequired: false,
                     hintText: Text(
-                      AppTexts.partyAffiliation,
+                      AppTexts.affiliation,
                       style: AppTextStyle.bodyNormalRegular
                           .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                     ),
@@ -228,11 +228,11 @@ class EventBasicInfo extends StatelessWidget {
                   height: 16.h,
                 ),
                 CommonDropdownFormField(
-                  label: AppTexts.politicalLevel,
+                  label: AppTexts.level,
                   value: eventController.localAddEvent.value.politicalLevel,
                   isRequired: false,
                   hintText: Text(
-                    AppTexts.politicalLevel,
+                    AppTexts.level,
                     style: AppTextStyle.bodyNormalRegular
                         .copyWith(fontSize: 14.sp, color: AppColors.generalPlaceHolder),
                   ),

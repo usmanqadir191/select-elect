@@ -119,7 +119,7 @@ class EventDetailTab extends StatelessWidget {
                   height: 12.h,
                 ),
                 Text(
-                  AppTexts.partyAffiliation,
+                  AppTexts.affiliation,
                   style: AppTextStyle.bodySmallRegular.copyWith(color: AppColors.generalSecondary),
                 ),
                 Text(
