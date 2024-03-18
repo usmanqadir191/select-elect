@@ -75,7 +75,9 @@ class EventBasicInfo extends StatelessWidget {
                 CommonDropdownFormField(
                     label: AppTexts.category,
                     value: eventController.localAddEvent.value.category ??
-                        Get.find<AppConfigController>().eventCategoriesList.first,
+                        (Get.find<AppConfigController>().eventCategoriesList.isNotEmpty
+                            ? Get.find<AppConfigController>().eventCategoriesList.first
+                            : null),
                     isRequired: true,
                     hintText: Text(
                       AppTexts.category,
