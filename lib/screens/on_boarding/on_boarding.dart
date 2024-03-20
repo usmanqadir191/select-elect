@@ -52,18 +52,27 @@ class OnBoarding extends StatelessWidget {
                                 children: [
                                   TextSpan(
                                     text: AppTexts.select,
-                                    style: AppTextStyle.headingsH4
-                                        .copyWith(fontSize: 32.sp, color: AppColors.primary),
+                                    style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: '\'',
+                                    style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                    ),
                                   ),
                                   TextSpan(
                                     text: AppTexts.n,
-                                    style: AppTextStyle.headingsH4
-                                        .copyWith(fontSize: 32.sp, color: AppColors.accent),
+                                    style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                    ),
                                   ),
                                   TextSpan(
                                     text: AppTexts.elect,
-                                    style: AppTextStyle.headingsH4
-                                        .copyWith(fontSize: 32.sp, color: AppColors.secondary500),
+                                    style: AppTextStyle.headingsH4.copyWith(
+                                      fontSize: 32.sp,
+                                    ),
                                   ),
                                 ]),
                           ),

@@ -38,7 +38,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         seconds: 3,
       ),
       vsync: this,
-      value: 0.4,
+      value: 0.5,
     )..repeat(reverse: false);
     _animation = CurvedAnimation(
       parent: _controller!.view,
@@ -69,39 +69,41 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
               child: ScaleTransition(
                 scale: _animation!,
                 alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SvgDisplayComponent(
-                      iconPath: AppAssets.appIcon,
-                      height: 80.w,
-                      width: 80.h,
-                      type: "asset",
-                    ),
-                    WidgetSpacer(
-                      width: 12.w,
-                    ),
-                    RichText(
-                      text: TextSpan(
-                          text: AppTexts.select,
-                          style: AppTextStyle.headingsH4
-                              .copyWith(fontSize: 32.sp, color: AppColors.primary),
-                          children: [
-                            TextSpan(
-                                text: AppTexts.n,
-                                style: AppTextStyle.headingsH4
-                                    .copyWith(fontSize: 32.sp, color: AppColors.accent),
-                                children: const [TextSpan()]),
-                            TextSpan(
-                                text: AppTexts.elect,
-                                style: AppTextStyle.headingsH4
-                                    .copyWith(fontSize: 32.sp, color: AppColors.secondary500),
-                                children: const [TextSpan()]),
-                          ]),
-                    ),
-                  ],
+                child: SvgDisplayComponent(
+                  iconPath: AppAssets.appIcon,
+                  height: 150.w,
+                  width: 150.w,
+                  type: "asset",
                 ),
+
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   crossAxisAlignment: CrossAxisAlignment.center,
+                //   children: [
+                //
+                //     // WidgetSpacer(
+                //     //   width: 12.w,
+                //     // ),
+                //     // RichText(
+                //     //   text: TextSpan(
+                //     //       text: AppTexts.select,
+                //     //       style: AppTextStyle.headingsH4
+                //     //           .copyWith(fontSize: 32.sp, color: AppColors.primary),
+                //     //       children: [
+                //     //         TextSpan(
+                //     //             text: AppTexts.n,
+                //     //             style: AppTextStyle.headingsH4
+                //     //                 .copyWith(fontSize: 32.sp, color: AppColors.accent),
+                //     //             children: const [TextSpan()]),
+                //     //         TextSpan(
+                //     //             text: AppTexts.elect,
+                //     //             style: AppTextStyle.headingsH4
+                //     //                 .copyWith(fontSize: 32.sp, color: AppColors.secondary500),
+                //     //             children: const [TextSpan()]),
+                //     //       ]),
+                //     // ),
+                //   ],
+                // ),
               ),
             ),
             CupertinoActivityIndicator(
